@@ -31,6 +31,8 @@ npm start
 
 Fungua `my-year/token-year-2026.html` katika Chrome au Edge. Chagua siku kwenye ramani ya joto ili kuchunguza matumizi ya kila saa.
 
+Uchanganuzi huo huo pia hutengeneza ripoti tofauti ya gharama katika `my-year/cost-year-2026.html`.
+
 Ukiendesha tena, chagua folda mpya ya matokeo. Mfano huu unaruka uchanganuzi wa ujumbe lakini bado unasoma matukio ya vipindi ili kuhesabu tokeni.
 
 ```sh
@@ -45,7 +47,7 @@ Makadirio ya gharama ya API yanaweza kutofautiana na bili yako.
 
 ### Faragha
 
-Weka HTML na JSON kamili kuwa za faragha. Ukiamua kujiunga na orodha ya vinara, kagua na uwasilishe `my-year/token-year-2026.entry.json` pekee.
+Weka faili zote mbili za HTML na JSON kamili kuwa za faragha. Ukiamua kujiunga na orodha ya vinara, kagua na uwasilishe `my-year/token-year-2026.entry.json` pekee.
 
 ### Maagizo kwa msaidizi wa AI kwenye kompyuta yako
 
@@ -53,9 +55,10 @@ Tumia msaidizi anayehifadhi yaliyomo kwenye faili na matokeo ya terminal kwenye 
 
 ```text
 Fuata mwongozo wa https://github.com/Han-1413141/token-year kutengeneza ripoti yangu ya Token Year ya 2026 kwenye kompyuta yangu.
-Kagua vifurushi vinavyohitajika, chunguza vipindi vinavyotumika kwenye kifaa hiki bila intaneti na ufungue HTML.
+Kagua vifurushi vinavyohitajika, chunguza vipindi vinavyotumika kwenye kifaa hiki bila intaneti na ufungue token-year-2026.html.
 Fupisha jumla ya tokeni, siku niliyokuwa na shughuli nyingi zaidi, modeli niliyotumia zaidi na mapengo kwenye data.
 Usitume data yangu popote wala kujiunga na orodha ya vinara.
+Tengeneza token-year-2026.html na cost-year-2026.html kwa uchanganuzi mmoja. Nipe viungo vya ndani ninavyoweza kubofya ili kufungua ripoti zote mbili bila kupakia chochote mtandaoni.
 ```
 
 </details>
@@ -71,13 +74,20 @@ npm start
 
 Fungua `my-year/token-year-2026.html` katika Chrome au Edge. Tumia vitufe vya mishale au vituo vilivyo chini kuhamia sura nyingine. Bofya idadi ya tokeni ili kuona namba kamili. Peleka fokasi kwenye ramani ya joto na utumie vitufe vya mishale kuhamia tarehe nyingine. Bofya siku yenye shughuli au ubonyeze Enter ili kuona maelezo, kisha elekeza kielekezi kwenye chati au utumie mishale ya kushoto na kulia kuchunguza saa moja baada ya nyingine.
 
-Hifadhi faili zote tatu kwenye kompyuta yako na uziweke nje ya hazina za umma.
+Hifadhi faili zote nne kwenye kompyuta yako na uziweke nje ya hazina za umma.
 
 | Faili katika `my-year/` | Yaliyomo |
 | --- | --- |
-| `token-year-2026.html` | Ripoti shirikishi yenye kila kitu inachohitaji |
+| `token-year-2026.html` | Ripoti ya matumizi · Ripoti shirikishi yenye kila kitu inachohitaji |
+| `cost-year-2026.html` | Makadirio ya gharama za mwaka · AgentRates |
 | `token-year-2026.json` | Takwimu kamili na maelezo binafsi |
 | `token-year-2026.entry.json` | Jumla za mwaka, modeli na shughuli zinazostahili kuingizwa kwenye orodha ya viwango ya hiari pekee |
+
+**Historia ya matumizi ya modeli** · Ripoti ya mwaka ya Token + Ripoti ya gharama za mwaka
+
+Modeli　/　Matumizi ya kwanza　/　Matumizi ya mwisho　/　Siku zenye rekodi　/　Matumizi ya Token　/　Makadirio ya gharama
+
+Siku ambazo modeli ilitumika zimeangaziwa. Saa zinaonyeshwa kulingana na ukanda wa saa wa eneo husika wakati ripoti ilipotolewa.
 
 Chagua saraka mpya ya matokeo kila unapoendesha programu. CLI hulinda ripoti zilizopo zisiandikwe upya.
 
@@ -92,7 +102,7 @@ Kwa chaguo-msingi, kichanganuzi hutumia saraka yako ya nyumbani na huzingatia `C
 
 Tumia msaidizi anayeweza kuweka data binafsi kwenye kompyuta yako. Iwapo anatuma yaliyomo kwenye faili au matokeo ya terminali kwa huduma ya wingu, tekeleza amri zilizo hapo juu mwenyewe.
 
-> Unda ripoti yangu ya Token Year ya 2026 kwenye kompyuta hii ukitumia https://github.com/Han-1413141/token-year. Kagua msimbo na vitegemezi, hakiki Node.js 24 na Python 3.11+ ya hiari, kisha fuata README. Bila kuunganisha intaneti, changanua zana zote za AI zinazotumika kwenye kifaa hiki na ambazo programu inaunga mkono, ukijumuisha vipindi vilivyobanwa na vilivyohifadhiwa kwenye nyaraka, na uondoe nakala zinazojirudia inapowezekana. Kwanza unda HTML, JSON kamili na faili tofauti ya token-year-2026.entry.json. Tumia mihuri ya muda na zana kuhakiki ujumbe niliotuma usiku wa manane zaidi na kazi kuu za siku yenye matumizi yangu makubwa zaidi. Kwa ujumbe mfupi wa kufuatilia, rejelea tu yaliyotangulia katika mazungumzo yaleyale. Ondoa makabidhiano ya kazi, utekelezaji ulioratibiwa na kazi zilizoendelea chinichini katika hesabu ya ujumbe wangu mwenyewe. Ukiweza kuthibitisha maelezo, tumia --memories na saraka mpya ya matokeo kueleza kazi na hatua zilizoleta mabadiliko kwa maneno yako mwenyewe. Weka makabidhiano na utekelezaji ulioratibiwa katika sehemu ya shughuli za chinichini. Fungua HTML kwa Kiswahili. Fupisha jumla ya tokeni za mwaka, tarehe, muda na kazi ya ujumbe huo, siku yenye shughuli nyingi zaidi pamoja na modeli iliyoongoza na saa za matumizi makubwa zaidi, kilele cha jana, modeli inayoongoza na upeo wa data. Kadiria gharama sawa ya API kwa CNY ukitenganisha modeli, ingizo, akiba na tokeo. Taja sehemu ya matumizi yenye bei zinazojulikana na tarehe ya bei. Changanua virai, maombi ya kwanza, mihtasari ya kazi, kiwango cha juhudi za kufikiri, njia za ushirikiano na VBTI kwenye kifaa hiki. Ruka chochote kisicho na ushahidi. Kamwe usitume kumbukumbu, mazungumzo, ripoti au taarifa binafsi mahali pengine. Usiniingize katika orodha ya viwango.
+> Unda ripoti yangu ya Token Year ya 2026 kwenye kompyuta hii ukitumia https://github.com/Han-1413141/token-year. Kagua msimbo na vitegemezi, hakiki Node.js 24 na Python 3.11+ ya hiari, kisha fuata README. Bila kuunganisha intaneti, changanua zana zote za AI zinazotumika kwenye kifaa hiki na ambazo programu inaunga mkono, ukijumuisha vipindi vilivyobanwa na vilivyohifadhiwa kwenye nyaraka, na uondoe nakala zinazojirudia inapowezekana. Kwanza unda faili zote mbili za HTML, JSON kamili na faili tofauti ya token-year-2026.entry.json. Tumia mihuri ya muda na zana kuhakiki ujumbe niliotuma usiku wa manane zaidi na kazi kuu za siku yenye matumizi yangu makubwa zaidi. Kwa ujumbe mfupi wa kufuatilia, rejelea tu yaliyotangulia katika mazungumzo yaleyale. Ondoa makabidhiano ya kazi, utekelezaji ulioratibiwa na kazi zilizoendelea chinichini katika hesabu ya ujumbe wangu mwenyewe. Ukiweza kuthibitisha maelezo, tumia --memories na saraka mpya ya matokeo kueleza kazi na hatua zilizoleta mabadiliko kwa maneno yako mwenyewe. Weka makabidhiano na utekelezaji ulioratibiwa katika sehemu ya shughuli za chinichini. Fungua token-year-2026.html kwa Kiswahili. Fupisha jumla ya tokeni za mwaka, tarehe, muda na kazi ya ujumbe huo, siku yenye shughuli nyingi zaidi pamoja na modeli iliyoongoza na saa za matumizi makubwa zaidi, kilele cha jana, modeli inayoongoza na upeo wa data. Kadiria gharama sawa ya API kwa CNY ukitenganisha modeli, ingizo, akiba na tokeo. Taja sehemu ya matumizi yenye bei zinazojulikana na tarehe ya bei. Changanua virai, maombi ya kwanza, mihtasari ya kazi, kiwango cha juhudi za kufikiri, njia za ushirikiano na VBTI kwenye kifaa hiki. Ruka chochote kisicho na ushahidi. Kamwe usitume kumbukumbu, mazungumzo, ripoti au taarifa binafsi mahali pengine. Usiniingize katika orodha ya viwango. Tengeneza token-year-2026.html na cost-year-2026.html kwa uchanganuzi mmoja. Nipe viungo vya ndani ninavyoweza kubofya ili kufungua ripoti zote mbili bila kupakia chochote mtandaoni.
 
 ## Kichanganuzi kinaweza kuona nini?
 
@@ -106,8 +116,22 @@ Tumia msaidizi anayeweza kuweka data binafsi kwenye kompyuta yako. Iwapo anatuma
 
 Toa muhuri wa muda pamoja na ukanda wa saa, programu ya mtumiaji, modeli na jumla ya tokeni iliyohesabiwa mapema. Maandishi ya ujumbe hayahitajiki. Ongeza tu matukio yaliyokosekana katika uchanganuzi. Kiingizaji data hakiwezi kuondoa kwa uhakika nakala zinazojirudia katika vyanzo tofauti.
 
+Ili kukadiria gharama, ongeza `tokens` yenye vipengele visivyoingiliana ambavyo jumla yake ni `total`. Sehemu zilizoachwa huhesabiwa kama 0. Jumla pekee huhesabiwa katika matumizi bila kukadiria gharama.
+
 ```json
-[{"timestamp":"2026-12-30T21:20:00+08:00","client":"My CLI","model":"example","total":182900}]
+[{
+  "timestamp": "2026-12-30T21:20:00+08:00",
+  "client": "My CLI",
+  "model": "gpt-6.3-astra",
+  "total": 182900,
+  "tokens": {
+    "input": 10000,
+    "cacheRead": 170000,
+    "cacheWrite": 0,
+    "output": 2500,
+    "reasoning": 400
+  }
+}]
 ```
 
 Tumia amri ya kwanza kuunganisha vyanzo au ya pili kutumia data iliyoingizwa pekee.
@@ -177,11 +201,9 @@ Trilioni 1 ni sawa na 1,000 B. B, M na K humaanisha bilioni, milioni na elfu mta
 
 ## Makadirio ya thamani ya matumizi ya API kwa CNY
 
-[Jedwali la bei la nje ya mtandao](../../src/pricing.mjs) hutumia viwango vya marejeleo vya API za maandishi na [kiwango cha kati cha ubadilishaji wa USD/CNY](https://www1.xinhuanet.com/fortune/20261231/84274289c8bb42bdbfc99fe53ad90667/c.html) cha tarehe 31 Desemba 2026, yaani CNY 6.6988 kwa kila USD. Wakati wa kutengeneza ripoti, programu haitumi maombi ya kupata bei.
+Ripoti zote mbili hutumia orodha ya bei ya [AgentRates](https://rates.modelcost-ai.com/) (`agentrates@0.3.0`, `2026-12-28.20`) bila mtandao na vipengele vya matumizi vilivyorekodiwa kukadiria gharama kwa bei ya kawaida ya msingi ya API. Uandishi kwenye akiba hutumia bei ya muda mfupi. Ripoti ya gharama hupanga kiasi kwa mwezi, siku, modeli, zana na aina ya gharama. Matumizi yenye taarifa pungufu au njia ya kutoza isiyo wazi huorodheshwa kando. Jumla hazionyeshi hali za kila ombi, kwa hivyo bei za muktadha mrefu, nyakati tofauti au uchakataji wa haraka hazitumiki. Kiasi kinachoripotiwa na zana na ada za usajili haviongezwi. Angalia bili kwa gharama halisi.
 
-Kwa [OpenAI](https://developers.openai.com/api/docs/pricing) na [Gemini](https://aistudio.google.com/docs/pricing), makadirio hutumia bei za kawaida za muktadha mfupi. Kwa [Gemini Argon](https://cloud.google.com/blog/products/ai-machine-learning/gemini-4-argon-available-on-google-cloud), hutumia bei ya kawaida baada ya ofa kuisha, na kwa [DeepSeek](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/), bei za saa zenye matumizi machache. Makadirio hayazingatii mabadiliko ya bei ya zamani, miktadha mirefu, madaraja ya huduma, vipindi vya saa, usajili wala punguzo.
-
-Bei kwa kila tokeni milioni moja hutofautiana kwa ingizo lisilo kwenye akiba, usomaji wa akiba, uandishi kwenye akiba unaotozwa kando na tokeo. Katika Codex, ingizo hujumuisha tokeni zilizopatikana kwenye akiba na tokeo hujumuisha tokeni za kufikiri. Tokscale hutenganisha vipengele hivyo. Bei zilizohifadhiwa kwenye kifaa hutumika tu ikiwa jumla ya vipengele inalingana na jumla iliyorekodiwa. Vinginevyo, pengo linaweza kujazwa kwa kiasi cha kuaminika kilichotolewa na zana au makadirio ya katalogi ya Tokscale kwa USD, yakipatikana. Kila rekodi huhesabiwa mara moja.
+[kiwango cha kati cha ubadilishaji wa USD/CNY](https://www1.xinhuanet.com/fortune/20261231/84274289c8bb42bdbfc99fe53ad90667/c.html) · 2026-12-31 · 1 USD = 6.6988 CNY
 
 Kiasi kikuu kinahusu tu matumizi yenye bei zinazojulikana. Kikokotoo cha mwaka mzima huanza na bei ya wastani ya matumizi hayo, ambayo unaweza kubadilisha. Uwiano wa modeli au wa matumizi ya akiba unaweza kuwa tofauti kwa matumizi ambayo bei zake hazijulikani.
 

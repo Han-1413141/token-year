@@ -31,6 +31,8 @@ npm start
 
 Otwórz `my-year/token-year-2026.html` w Chrome lub Edge. Wybierz dzień na mapie cieplnej, by zobaczyć dane dla poszczególnych godzin.
 
+To samo skanowanie tworzy też osobny raport kosztów w pliku `my-year/cost-year-2026.html`.
+
 Przy kolejnym uruchomieniu wybierz nowy katalog wyjściowy. W tym przykładzie pomijamy analizę wiadomości, ale nadal odczytujemy zdarzenia sesji, by policzyć tokeny.
 
 ```sh
@@ -45,7 +47,7 @@ Szacowany koszt API może się różnić od kwoty na rachunku.
 
 ### Prywatność
 
-Zachowaj dla siebie plik HTML i pełny plik JSON. Jeśli chcesz dołączyć do rankingu, sprawdź i prześlij wyłącznie `my-year/token-year-2026.entry.json`.
+Zachowaj dla siebie oba pliki HTML i pełny plik JSON. Jeśli chcesz dołączyć do rankingu, sprawdź i prześlij wyłącznie `my-year/token-year-2026.entry.json`.
 
 ### Polecenie dla lokalnego asystenta AI
 
@@ -53,10 +55,11 @@ Użyj asystenta, który przechowuje treść plików i wyniki z terminala wyłąc
 
 ```text
 Zgodnie z instrukcją pod adresem https://github.com/Han-1413141/token-year wygeneruj lokalnie mój raport Token Year za 2026 rok.
-Sprawdź zależności, przeskanuj obsługiwane sesje lokalne w trybie offline i otwórz plik HTML.
+Sprawdź zależności, przeskanuj obsługiwane sesje lokalne w trybie offline i otwórz plik token-year-2026.html.
 Podaj łączną liczbę tokenów, dzień największej aktywności i najczęściej używany model.
 Wskaż luki w danych.
 Nigdzie nie wysyłaj moich danych ani nie dołączaj do rankingu.
+Wygeneruj token-year-2026.html i cost-year-2026.html podczas jednego skanowania. Podaj mi klikalne lokalne linki do obu raportów, niczego nie przesyłaj.
 ```
 
 </details>
@@ -72,13 +75,20 @@ npm start
 
 Otwórz `my-year/token-year-2026.html` w Chrome lub Edge. Przechodź między rozdziałami za pomocą klawiszy strzałek lub przystanków u dołu strony. Kliknij liczbę tokenów, aby zobaczyć dokładną wartość. Ustaw fokus na mapie cieplnej i przechodź między datami za pomocą strzałek. Kliknij aktywny dzień lub naciśnij Enter, aby zobaczyć szczegóły. Następnie wskaż miejsce na wykresie lub użyj strzałek w lewo i w prawo, aby sprawdzić poszczególne godziny.
 
-Zachowaj wszystkie 3 pliki na komputerze i nie umieszczaj ich w publicznych repozytoriach.
+Zachowaj wszystkie 4 pliki na komputerze i nie umieszczaj ich w publicznych repozytoriach.
 
 | Plik w katalogu `my-year/` | Zawartość |
 | --- | --- |
-| `token-year-2026.html` | Samodzielny raport interaktywny |
+| `token-year-2026.html` | Raport użycia · Samodzielny raport interaktywny |
+| `cost-year-2026.html` | Szacunkowe koszty roczne · AgentRates |
 | `token-year-2026.json` | Pełne statystyki i prywatne notatki |
 | `token-year-2026.entry.json` | Wyłącznie roczne sumy i zbiorcze dane o modelach i aktywności, które można zgłosić do opcjonalnego rankingu |
+
+**Historia użycia modeli** · Roczne zużycie tokenów + Roczny raport kosztów
+
+Modele　/　Pierwsze użycie　/　Ostatnie użycie　/　Dni z danymi　/　Zużycie tokenów　/　Szacunkowy koszt
+
+Wyróżniono dni, w których korzystano z modelu. Godziny podano według lokalnej strefy czasowej obowiązującej w chwili utworzenia raportu.
 
 Przy każdym uruchomieniu wybierz nowy katalog wyjściowy. CLI chroni istniejące raporty przed nadpisaniem.
 
@@ -93,7 +103,7 @@ Domyślnie skaner korzysta z katalogu domowego, a w przypadku Codex uwzględnia 
 
 Użyj asystenta, który potrafi zachować prywatne dane na Twoim komputerze. Jeśli wysyła zawartość plików lub wyniki poleceń z terminala do chmury, wykonaj powyższe polecenia samodzielnie.
 
-> Wygeneruj na tym komputerze mój raport Token Year za 2026 rok, korzystając z https://github.com/Han-1413141/token-year. Przejrzyj kod i zależności, sprawdź dostępność Node.js 24 i opcjonalnie Pythona 3.11+, a następnie postępuj według README. Przeskanuj offline wszystkie obsługiwane lokalne narzędzia AI, uwzględniając sesje skompresowane i zarchiwizowane. W miarę możliwości usuń duplikaty z wyników. Najpierw wygeneruj HTML, pełny JSON i osobny plik token-year-2026.entry.json. Na podstawie znaczników czasu i danych z narzędzi zweryfikuj, którą wiadomość wysłałem najpóźniej w nocy i jakie były główne zadania w dniu największego zużycia. Kontekstu krótkich dopowiedzeń szukaj wyłącznie w tej samej rozmowie. Do moich wiadomości nie zaliczaj przekazań zadań, uruchomień według harmonogramu ani kontynuacji w tle. Jeśli uda się zweryfikować szczegóły, użyj --memories i nowego katalogu wyjściowego, aby własnymi słowami opisać zadania i przełomowe momenty. Przekazania zadań i uruchomienia według harmonogramu pozostaw w sekcji pracy w tle. Otwórz raport HTML w języku polskim. Podaj roczne zużycie tokenów, datę, godzinę i zadanie związane z tą wiadomością, dzień największego zużycia wraz z wiodącym modelem i godzinami szczytu, wczorajszy szczyt, najczęściej używany model i zakres dostępnych danych. Oszacuj równowartość kosztu API w CNY z podziałem na modele, dane wejściowe, pamięć podręczną i dane wyjściowe. Podaj, jaką część zużycia udało się wycenić i z jakiego dnia pochodzą ceny. Lokalnie przeanalizuj frazy, pierwsze prośby, podsumowania zadań, poziom wysiłku przy rozumowaniu, tryby współpracy i VBTI. Pomiń wszystko, czego nie potwierdzają dane. Nigdy nie wysyłaj poza ten komputer dzienników, rozmów, raportów ani danych osobowych. Nie zgłaszaj mnie do rankingu.
+> Wygeneruj na tym komputerze mój raport Token Year za 2026 rok, korzystając z https://github.com/Han-1413141/token-year. Przejrzyj kod i zależności, sprawdź dostępność Node.js 24 i opcjonalnie Pythona 3.11+, a następnie postępuj według README. Przeskanuj offline wszystkie obsługiwane lokalne narzędzia AI, uwzględniając sesje skompresowane i zarchiwizowane. W miarę możliwości usuń duplikaty z wyników. Najpierw wygeneruj oba pliki HTML, pełny JSON i osobny plik token-year-2026.entry.json. Na podstawie znaczników czasu i danych z narzędzi zweryfikuj, którą wiadomość wysłałem najpóźniej w nocy i jakie były główne zadania w dniu największego zużycia. Kontekstu krótkich dopowiedzeń szukaj wyłącznie w tej samej rozmowie. Do moich wiadomości nie zaliczaj przekazań zadań, uruchomień według harmonogramu ani kontynuacji w tle. Jeśli uda się zweryfikować szczegóły, użyj --memories i nowego katalogu wyjściowego, aby własnymi słowami opisać zadania i przełomowe momenty. Przekazania zadań i uruchomienia według harmonogramu pozostaw w sekcji pracy w tle. Otwórz raport token-year-2026.html w języku polskim. Podaj roczne zużycie tokenów, datę, godzinę i zadanie związane z tą wiadomością, dzień największego zużycia wraz z wiodącym modelem i godzinami szczytu, wczorajszy szczyt, najczęściej używany model i zakres dostępnych danych. Oszacuj równowartość kosztu API w CNY z podziałem na modele, dane wejściowe, pamięć podręczną i dane wyjściowe. Podaj, jaką część zużycia udało się wycenić i z jakiego dnia pochodzą ceny. Lokalnie przeanalizuj frazy, pierwsze prośby, podsumowania zadań, poziom wysiłku przy rozumowaniu, tryby współpracy i VBTI. Pomiń wszystko, czego nie potwierdzają dane. Nigdy nie wysyłaj poza ten komputer dzienników, rozmów, raportów ani danych osobowych. Nie zgłaszaj mnie do rankingu. Wygeneruj token-year-2026.html i cost-year-2026.html podczas jednego skanowania. Podaj mi klikalne lokalne linki do obu raportów, niczego nie przesyłaj.
 
 ## Co widzi skaner
 
@@ -107,8 +117,22 @@ Użyj asystenta, który potrafi zachować prywatne dane na Twoim komputerze. Je�
 
 Podaj znacznik czasu ze strefą czasową, nazwę klienta, model i obliczoną wcześniej sumę tokenów. Treść wiadomości jest zbędna. Dodaj tylko zdarzenia, których nie wykrył skaner. Importer nie potrafi niezawodnie usuwać duplikatów między źródłami.
 
+Aby oszacować koszt, dodaj `tokens`. Składniki nie mogą się pokrywać, a ich suma musi być równa `total`. Pominięte pola mają wartość 0. Samą sumę uwzględnia się w użyciu bez wyceny.
+
 ```json
-[{"timestamp":"2026-12-30T21:20:00+08:00","client":"My CLI","model":"example","total":182900}]
+[{
+  "timestamp": "2026-12-30T21:20:00+08:00",
+  "client": "My CLI",
+  "model": "gpt-6.3-astra",
+  "total": 182900,
+  "tokens": {
+    "input": 10000,
+    "cacheRead": 170000,
+    "cacheWrite": 0,
+    "output": 2500,
+    "reasoning": 400
+  }
+}]
 ```
 
 Użyj pierwszego polecenia, aby połączyć źródła, lub drugiego, aby użyć wyłącznie importowanych danych.
@@ -178,11 +202,9 @@ Użyj ponownie wszystkich podanych wcześniej opcji `--home` i `--extra`. CLI pr
 
 ## Szacunkowa równowartość kosztu API w CNY
 
-[Lokalna tabela cen](../../src/pricing.mjs) korzysta ze stawek referencyjnych tekstowych API i [średniego kursu USD/CNY](https://www1.xinhuanet.com/fortune/20261231/84274289c8bb42bdbfc99fe53ad90667/c.html) z 31 grudnia 2026 roku, wynoszącego 6,6988 CNY za 1 USD. Generowanie raportu nie wysyła zapytań o ceny.
+Oba raporty szacują koszty według standardowej stawki podstawowej API na podstawie lokalnego cennika [AgentRates](https://rates.modelcost-ai.com/) (`agentrates@0.3.0`, `2026-12-28.20`) i zarejestrowanych składników użycia. Zapisy w pamięci podręcznej podlegają stawce krótkoterminowej. Raport kosztów dzieli kwoty według miesięcy, dni, modeli, narzędzi i rodzajów opłat. Użycie bez wystarczających danych lub z nieznanym kanałem rozliczeń widnieje osobno. Sumy nie określają warunków poszczególnych żądań, dlatego pomija się stawki za długi kontekst, porę dnia i przyspieszone przetwarzanie. Kwoty zwrócone przez narzędzia i abonamenty nie są doliczane. Faktyczne opłaty sprawdź na fakturze.
 
-Dla [OpenAI](https://developers.openai.com/api/docs/pricing) i [Gemini](https://aistudio.google.com/docs/pricing) obowiązują standardowe stawki za krótki kontekst, dla [Gemini Argon](https://cloud.google.com/blog/products/ai-machine-learning/gemini-4-argon-available-on-google-cloud) standardowa stawka po zakończeniu promocji, a dla [DeepSeek](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/) stawki poza szczytem. Szacunek pomija historyczne zmiany cen, długie konteksty, poziomy usług, przedziały godzinowe, subskrypcje i rabaty.
-
-Stawki za milion tokenów rozróżniają dane wejściowe spoza pamięci podręcznej, odczyty z pamięci podręcznej, osobno rozliczane zapisy do niej i dane wyjściowe. W Codex dane wejściowe obejmują trafienia w pamięci podręcznej, a dane wyjściowe obejmują rozumowanie. Tokscale rozdziela te składniki. Ceny lokalne mają zastosowanie tylko wtedy, gdy składniki sumują się do wartości łącznej. W przeciwnym razie lukę może uzupełnić wiarygodna kwota podana przez narzędzie lub szacunek w USD z katalogu Tokscale, o ile takie dane są dostępne. Każdy rekord liczy się raz.
+[średniego kursu USD/CNY](https://www1.xinhuanet.com/fortune/20261231/84274289c8bb42bdbfc99fe53ad90667/c.html) · 2026-12-31 · 1 USD = 6.6988 CNY
 
 Główna kwota obejmuje tylko wycenione zużycie. Kalkulator całoroczny przyjmuje początkowo średnią stawkę dla tego zużycia. Możesz ją zmienić. W niewycenionej części proporcje użycia modeli lub pamięci podręcznej mogą być inne.
 

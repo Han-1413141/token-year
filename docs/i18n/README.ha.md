@@ -31,6 +31,8 @@ npm start
 
 Buɗe `my-year/token-year-2026.html` a Chrome ko Edge. Zaɓi rana a taswirar launuka don bincika kowace awa.
 
+Binciken nan ɗaya yana kuma ƙirƙirar rahoton kuɗi na daban a `my-year/cost-year-2026.html`.
+
 Idan za ka sake gudanarwa, zaɓi sabon babban fayil don sakamakon. Wannan misalin yana tsallake nazarin saƙonni amma yana karanta abubuwan da suka faru a zaman don ƙirga token.
 
 ```sh
@@ -45,7 +47,7 @@ Kiyasin kuɗin API na iya bambanta da abin da aka caje ka.
 
 ### Sirri
 
-Ka kiyaye sirrin HTML da cikakken JSON. Idan ka zaɓi shiga jerin masu gaba, ka duba sannan ka aika `my-year/token-year-2026.entry.json` kaɗai.
+Ka kiyaye sirrin fayilolin HTML guda biyu da cikakken JSON. Idan ka zaɓi shiga jerin masu gaba, ka duba sannan ka aika `my-year/token-year-2026.entry.json` kaɗai.
 
 ### Umarni ga mataimakin AI na kan kwamfuta
 
@@ -53,9 +55,10 @@ Yi amfani da mataimaki da ke riƙe abin da ke cikin fayiloli da sakamakon tashar
 
 ```text
 Bi jagorar da ke https://github.com/Han-1413141/token-year don samar da rahotona na Token Year na 2026 a kwamfutata.
-Duba kayan da ake buƙata, bincika zaman da tsarin ke iya karantawa a kwamfutata ba tare da intanet ba, sannan ka buɗe HTML.
+Duba kayan da ake buƙata, bincika zaman da tsarin ke iya karantawa a kwamfutata ba tare da intanet ba, sannan ka buɗe token-year-2026.html.
 Taƙaita jimillar token, ranar da na fi aiki, samfurin da na fi amfani da shi da gibin bayanai.
 Kada ka aika bayanana ko'ina ko ka shiga jerin masu gaba.
+Ƙirƙiri token-year-2026.html da cost-year-2026.html a bincike ɗaya. Ka ba ni hanyoyin haɗi na cikin kwamfuta da zan danna in buɗe rahotannin biyu. Kada ka ɗora kome a intanet.
 ```
 
 </details>
@@ -71,13 +74,20 @@ npm start
 
 Ka buɗe `my-year/token-year-2026.html` a Chrome ko Edge. Ka yi amfani da maɓallan kibiyoyi ko wuraren tsayawa da ke ƙasa don matsawa tsakanin babuka. Danna adadin token don ganin cikakken adadin. Ka mayar da hankali kan taswirar launuka mai nuna yawan aiki sannan ka yi amfani da maɓallan kibiyoyi don matsawa tsakanin ranaku. Danna ranar da aka yi aiki ko ka latsa Enter don ganin cikakkun bayanai, sannan ka kai alamar linzamin kwamfuta kan zanen ƙididdiga ko ka yi amfani da kibiyoyin hagu da dama don bincika sa'o'i ɗaya bayan ɗaya.
 
-Ka adana dukkan fayiloli uku a kwamfutarka kuma ka nisanta su da ma'ajiyoyin da jama'a ke iya gani.
+Ka adana dukkan fayiloli huɗu a kwamfutarka kuma ka nisanta su da ma'ajiyoyin da jama'a ke iya gani.
 
 | Fayil a `my-year/` | Abin da ke ciki |
 | --- | --- |
-| `token-year-2026.html` | Rahoto mai amsa wa mai karatu wanda ke ɗauke da duk abin da yake buƙata |
+| `token-year-2026.html` | Rahoton amfani · Rahoto mai amsa wa mai karatu wanda ke ɗauke da duk abin da yake buƙata |
+| `cost-year-2026.html` | Ƙiyasin kuɗin shekara · AgentRates |
 | `token-year-2026.json` | Cikakkun ƙididdiga da rubutun sirri |
 | `token-year-2026.entry.json` | Jimillar shekara, ta samfuran AI da ta ayyuka da suka cancanci shiga jerin masu kan gaba na zaɓi kaɗai |
+
+**Tarihin amfani da samfura** · Rahoton Token na shekara + Rahoton kuɗin shekara
+
+Samfura　/　Amfani na farko　/　Amfani na ƙarshe　/　Yawan ranakun da ke da bayanai　/　Yawan Token da aka yi amfani da su　/　Kiyasin kuɗi
+
+An haskaka ranakun da aka rubuta bayanan amfani. An nuna lokuta bisa yankin lokaci na gida a lokacin ƙirƙirar rahoton.
 
 Ka zaɓi sabon kundin sakamako a duk lokacin da ka gudanar da shirin. CLI yana hana rubutu a kan rahotannin da ake da su.
 
@@ -92,7 +102,7 @@ A saitin farko, mai binciken fayiloli yana amfani da babban kundin mai amfani a 
 
 Ka yi amfani da mataimaki mai iya riƙe bayanan sirri a kwamfutarka. Idan yana aika abubuwan da ke cikin fayiloli ko sakamakon tagar umarni zuwa sabis na girgije, ka aiwatar da umarnin da ke sama da kanka.
 
-> Ka ƙirƙiri rahotona na Token Year na 2026 a wannan kwamfutar ta amfani da https://github.com/Han-1413141/token-year. Ka duba lambar shirin da abubuwan da ya dogara da su, ka tabbatar da Node.js 24 da Python 3.11+ na zaɓi, sannan ka bi README. Ka binciki duk kayan aikin AI masu goyon baya a kwamfuta ba tare da intanet ba, har da zaman aikin da aka matse da waɗanda aka kai ma'ajiyar tarihi, ka kuma cire maimaitawa inda zai yiwu. Da farko ka samar da HTML, cikakken JSON da token-year-2026.entry.json a ware. Ka yi amfani da tambarin lokaci da kayan aiki don tabbatar da saƙon da na aika mafi dare da manyan ayyukan ranar da na fi amfani da token. Don gajerun saƙonnin biyo baya, ka waiwayi wannan tattaunawar kaɗai. Ka ware miƙa aiki, ayyukan da aka tsara lokacinsu da ci gaban aiki a bayan fage daga saƙonnina. Idan ka iya tabbatar da cikakkun bayanai, ka yi amfani da --memories da sabon kundin sakamako don bayyana ayyukan da muhimman sauye-sauye da kalamanka. Ka bar miƙa aiki da ayyukan da aka tsara lokacinsu a sashen bayan fage. Ka buɗe HTML da Hausa. Ka taƙaita adadin token na shekara, kwanan wata da lokaci da aikin wannan saƙo, ranar da aka fi aiki da samfurin da ya fi kan gaba da sa'o'in da aka fi aiki a ranar, lokacin da aka fi aiki jiya, samfurin da ya fi kan gaba gaba ɗaya da yadda bayanai suka cika. Ka kimanta kwatankwacin kuɗin API a CNY bisa ga samfurin AI, shigarwa, ma'ajiyar wucin gadi da fitarwa. Ka haɗa gwargwadon amfanin da aka samu farashinsa da ranar farashin. Ka nazarci jimloli, buƙatun farko, taƙaitattun bayanan ayyuka, matakin ƙoƙarin tunani, hanyoyin haɗin gwiwa da VBTI a kwamfutar. Tsallake duk abin da ba shi da shaida. Kada ka taɓa aika rajistoci, tattaunawa, rahotanni ko bayanan sirri zuwa wani wuri. Kada ka saka ni cikin jerin masu kan gaba.
+> Ka ƙirƙiri rahotona na Token Year na 2026 a wannan kwamfutar ta amfani da https://github.com/Han-1413141/token-year. Ka duba lambar shirin da abubuwan da ya dogara da su, ka tabbatar da Node.js 24 da Python 3.11+ na zaɓi, sannan ka bi README. Ka binciki duk kayan aikin AI masu goyon baya a kwamfuta ba tare da intanet ba, har da zaman aikin da aka matse da waɗanda aka kai ma'ajiyar tarihi, ka kuma cire maimaitawa inda zai yiwu. Da farko ka samar da fayilolin HTML guda biyu, cikakken JSON da token-year-2026.entry.json a ware. Ka yi amfani da tambarin lokaci da kayan aiki don tabbatar da saƙon da na aika mafi dare da manyan ayyukan ranar da na fi amfani da token. Don gajerun saƙonnin biyo baya, ka waiwayi wannan tattaunawar kaɗai. Ka ware miƙa aiki, ayyukan da aka tsara lokacinsu da ci gaban aiki a bayan fage daga saƙonnina. Idan ka iya tabbatar da cikakkun bayanai, ka yi amfani da --memories da sabon kundin sakamako don bayyana ayyukan da muhimman sauye-sauye da kalamanka. Ka bar miƙa aiki da ayyukan da aka tsara lokacinsu a sashen bayan fage. Ka buɗe token-year-2026.html da Hausa. Ka taƙaita adadin token na shekara, kwanan wata da lokaci da aikin wannan saƙo, ranar da aka fi aiki da samfurin da ya fi kan gaba da sa'o'in da aka fi aiki a ranar, lokacin da aka fi aiki jiya, samfurin da ya fi kan gaba gaba ɗaya da yadda bayanai suka cika. Ka kimanta kwatankwacin kuɗin API a CNY bisa ga samfurin AI, shigarwa, ma'ajiyar wucin gadi da fitarwa. Ka haɗa gwargwadon amfanin da aka samu farashinsa da ranar farashin. Ka nazarci jimloli, buƙatun farko, taƙaitattun bayanan ayyuka, matakin ƙoƙarin tunani, hanyoyin haɗin gwiwa da VBTI a kwamfutar. Tsallake duk abin da ba shi da shaida. Kada ka taɓa aika rajistoci, tattaunawa, rahotanni ko bayanan sirri zuwa wani wuri. Kada ka saka ni cikin jerin masu kan gaba. Ƙirƙiri token-year-2026.html da cost-year-2026.html a bincike ɗaya. Ka ba ni hanyoyin haɗi na cikin kwamfuta da zan danna in buɗe rahotannin biyu. Kada ka ɗora kome a intanet.
 
 ## Abin da mai binciken fayiloli zai iya gani
 
@@ -106,8 +116,22 @@ Ka yi amfani da mataimaki mai iya riƙe bayanan sirri a kwamfutarka. Idan yana a
 
 Ka samar da tambarin lokaci tare da yankin lokaci, manhajar mai amfani, samfurin AI da jimillar token da aka riga aka ƙididdige. Ba a buƙatar rubutun saƙo. Ka ƙara abubuwan da bincike bai gano ba kaɗai. Mai shigo da bayanai ba zai iya cire maimaitawa tsakanin tushe daban-daban cikin aminci ba.
 
+Don ƙiyasta kuɗi, ƙara `tokens` da sassan da ba sa maimaituwa kuma jimlarsu ta yi daidai da `total`. Ana ɗaukar wuraren da aka tsallake a matsayin 0. Idan jimla kaɗai ce, ana ƙirga amfani ba tare da ƙiyasta kuɗi ba.
+
 ```json
-[{"timestamp":"2026-12-30T21:20:00+08:00","client":"My CLI","model":"example","total":182900}]
+[{
+  "timestamp": "2026-12-30T21:20:00+08:00",
+  "client": "My CLI",
+  "model": "gpt-6.3-astra",
+  "total": 182900,
+  "tokens": {
+    "input": 10000,
+    "cacheRead": 170000,
+    "cacheWrite": 0,
+    "output": 2500,
+    "reasoning": 400
+  }
+}]
 ```
 
 Yi amfani da umarni na farko don haɗa tushe ko na biyu don amfani da abin da aka shigo da shi kaɗai.
@@ -177,11 +201,9 @@ Tiriliyan 1 ya yi daidai da 1,000 B. B, M da K suna nufin biliyan, miliyan da du
 
 ## Ƙimar kuɗin API da aka kiyasta a CNY
 
-[Jadawalin farashi na cikin kwamfuta](../../src/pricing.mjs) yana amfani da farashin misali na API na rubutu da [matsakaicin farashin musayar USD/CNY](https://www1.xinhuanet.com/fortune/20261231/84274289c8bb42bdbfc99fe53ad90667/c.html) na 31 ga Disamba, 2026, wato 6.6988 CNY kan kowace USD. Ba a aika buƙatar farashi lokacin ƙirƙirar rahoton.
+Rahotannin biyu suna amfani da jerin farashin [AgentRates](https://rates.modelcost-ai.com/) (`agentrates@0.3.0`, `2026-12-28.20`) na cikin kwamfuta da sassan amfani da aka rubuta don ƙiyasta kuɗi bisa daidaitaccen farashin asali na API. Rubutu a ma’ajiya ta wucin gadi yana amfani da farashin ɗan gajeren lokaci. Rahoton kuɗi yana rarraba kuɗi ta wata, rana, samfurin AI, kayan aiki da nau’in caji. Yana ware amfani da ba shi da isasshen bayani ko hanyar caji bayyananniya. Jimloli ba sa nuna yanayin kowace buƙata, don haka ba a amfani da farashin dogon mahalli, lokutan rana ko saurin aiki na musamman. Ba a ƙara kuɗin da kayan aiki suka bayar ko na rajista. Duba takardar biyan kuɗi don sanin ainihin caji.
 
-Ga [OpenAI](https://developers.openai.com/api/docs/pricing) da [Gemini](https://aistudio.google.com/docs/pricing) ana amfani da farashin yau da kullum na gajeren bayanin mahalli, ga [Gemini Argon](https://cloud.google.com/blog/products/ai-machine-learning/gemini-4-argon-available-on-google-cloud) farashin yau da kullum bayan ƙarewar rangwamen talla, ga [DeepSeek](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/) kuma farashin lokacin da ba a cika amfani ba. Kimantawar ba ta la'akari da sauye-sauyen farashin baya, dogayen bayanan mahalli, matakan sabis, zangon lokaci, rajistar biyan kuɗi ko rangwame ba.
-
-Farashin kowace token miliyan ɗaya ya bambanta tsakanin shigarwar da ba ta cikin ma'ajiyar wucin gadi, karatu daga ma'ajiyar, rubutu dabam a ma'ajiyar da fitarwa. Shigarwar Codex ta haɗa da abin da aka samu a ma'ajiyar wucin gadi, fitarwa kuma ta haɗa da tunani. Tokscale yana ware waɗannan sassa. Ana amfani da farashin da ke kwamfuta idan lissafin sassan ya yi daidai da jimilla kawai. In ba haka ba, idan akwai, ana iya cike giɓin da adadin kuɗi daga amintaccen kayan aiki ko kimar kundin farashin Tokscale a USD. Ana ƙirga kowane bayani sau ɗaya.
+[matsakaicin farashin musayar USD/CNY](https://www1.xinhuanet.com/fortune/20261231/84274289c8bb42bdbfc99fe53ad90667/c.html) · 2026-12-31 · 1 USD = 6.6988 CNY
 
 Babban adadin yana nuna amfanin da aka samu farashinsa kaɗai. Na'urar lissafin shekara gaba ɗaya tana farawa da matsakaicin wannan farashi, wanda za ka iya gyarawa. Amfanin da ba a san farashinsa ba na iya bambanta a rabon samfuran AI ko amfanin ma'ajiyar wucin gadi.
 

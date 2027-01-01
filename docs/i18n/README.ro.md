@@ -31,6 +31,8 @@ npm start
 
 Deschide `my-year/token-year-2026.html` în Chrome sau Edge. Selectează o zi pe harta de intensitate pentru a vedea detaliile pe ore.
 
+Aceeași scanare creează și un raport separat de costuri în `my-year/cost-year-2026.html`.
+
 La a doua rulare, alege un alt director pentru rezultate. Acest exemplu omite analiza mesajelor, dar citește în continuare evenimentele sesiunilor pentru a număra tokenurile.
 
 ```sh
@@ -45,7 +47,7 @@ Costul API estimat poate diferi de suma facturată.
 
 ### Confidențialitate
 
-Păstrează confidențiale fișierul HTML și fișierul JSON complet. Dacă alegi să participi la clasament, verifică și trimite doar `my-year/token-year-2026.entry.json`.
+Păstrează confidențiale ambele fișiere HTML și fișierul JSON complet. Dacă alegi să participi la clasament, verifică și trimite doar `my-year/token-year-2026.entry.json`.
 
 ### Instrucțiuni pentru un asistent AI local
 
@@ -53,9 +55,10 @@ Folosește un asistent care păstrează pe calculatorul tău conținutul fișier
 
 ```text
 Urmează ghidul de la https://github.com/Han-1413141/token-year pentru a-mi genera local raportul Token Year pentru 2026.
-Verifică dependențele, scanează offline sesiunile locale compatibile și deschide fișierul HTML.
+Verifică dependențele, scanează offline sesiunile locale compatibile și deschide fișierul token-year-2026.html.
 Prezintă-mi pe scurt numărul total de tokenuri, ziua cea mai aglomerată, modelul cel mai folosit și ce date lipsesc.
 Nu trimite datele mele nicăieri și nu mă înscrie în clasament.
+Generează token-year-2026.html și cost-year-2026.html într-o singură scanare. Dă-mi linkuri locale pe care să pot face clic pentru a deschide ambele rapoarte, fără a încărca nimic online.
 ```
 
 </details>
@@ -71,13 +74,20 @@ npm start
 
 Deschide `my-year/token-year-2026.html` în Chrome sau Edge. Folosește tastele săgeată sau stațiile din partea de jos pentru a trece de la un capitol la altul. Dă clic pe un număr de tokeni pentru a vedea valoarea exactă. Mută focalizarea pe harta termică și folosește săgețile pentru a naviga între date. Dă clic pe o zi activă sau apasă Enter pentru detalii, apoi mută cursorul pe grafic sau folosește săgețile stânga și dreapta pentru a explora fiecare oră.
 
-Păstrează toate cele 3 fișiere pe computer și nu le publica în depozite publice.
+Păstrează toate cele 4 fișiere pe computer și nu le publica în depozite publice.
 
 | Fișier în `my-year/` | Conținut |
 | --- | --- |
-| `token-year-2026.html` | Raport interactiv autonom |
+| `token-year-2026.html` | Raport de utilizare · Raport interactiv autonom |
+| `cost-year-2026.html` | Estimarea costurilor anuale · AgentRates |
 | `token-year-2026.json` | Statistici complete și notițe private |
 | `token-year-2026.entry.json` | Doar totalurile anuale, pe model și de activitate eligibile pentru clasamentul opțional |
+
+**Istoricul utilizării modelelor** · Raport anual de consum de tokenuri + Raport anual de costuri
+
+Modele　/　Prima utilizare　/　Ultima utilizare　/　Zile cu date　/　Consum de tokenuri　/　Cost estimat
+
+Zilele cu activitate înregistrată sunt evidențiate. Orele sunt afișate în fusul orar local din momentul generării raportului.
 
 Alege un director de ieșire nou la fiecare rulare. Interfața CLI împiedică suprascrierea rapoartelor existente.
 
@@ -92,7 +102,7 @@ node cli.mjs --home /path/to/profile --out ./my-year/another
 
 Folosește un asistent care poate păstra datele private pe computerul tău. Dacă trimite conținutul fișierelor sau rezultatele din terminal unui serviciu cloud, rulează chiar tu comenzile de mai sus.
 
-> Generează pe acest computer raportul meu Token Year pentru 2026 folosind https://github.com/Han-1413141/token-year. Examinează codul și dependențele, verifică Node.js 24 și, opțional, Python 3.11+, apoi urmează instrucțiunile din README. Scanează offline toate instrumentele AI locale compatibile, inclusiv sesiunile comprimate și arhivate, și elimină duplicatele unde se poate. Generează mai întâi fișierul HTML, fișierul JSON complet și fișierul separat token-year-2026.entry.json. Verifică pe baza marcajelor temporale și a instrumentelor mesajul pe care l-am trimis cel mai târziu în noapte și principalele sarcini din ziua cu cel mai mare consum. Pentru mesajele scurte de continuare, caută context doar în aceeași conversație. Exclude din mesajele mele transferurile între asistenți, rulările programate și continuările în fundal. Dacă poți verifica detaliile, folosește --memories și un director de ieșire nou ca să descrii în cuvintele tale sarcinile și momentele decisive. Păstrează transferurile și rulările programate în secțiunea de activitate în fundal. Deschide fișierul HTML în limba română. Rezumă consumul anual de tokeni, data, ora și sarcina asociate acelui mesaj, ziua cea mai aglomerată cu modelul dominant și orele de vârf, vârful de ieri, modelul cel mai folosit și acoperirea datelor. Estimează costul echivalent prin API în CNY, separat pe modele, intrări, cache și ieșiri. Precizează ce parte din consum are prețuri disponibile și data prețurilor. Analizează local expresiile, primele solicitări, rezumatele sarcinilor, efortul de raționament, modurile de colaborare și VBTI. Omite tot ce nu se poate susține cu dovezi. Nu trimite niciodată în altă parte jurnale, conversații, rapoarte sau informații personale. Nu mă înscrie în clasament.
+> Generează pe acest computer raportul meu Token Year pentru 2026 folosind https://github.com/Han-1413141/token-year. Examinează codul și dependențele, verifică Node.js 24 și, opțional, Python 3.11+, apoi urmează instrucțiunile din README. Scanează offline toate instrumentele AI locale compatibile, inclusiv sesiunile comprimate și arhivate, și elimină duplicatele unde se poate. Generează mai întâi ambele fișiere HTML, fișierul JSON complet și fișierul separat token-year-2026.entry.json. Verifică pe baza marcajelor temporale și a instrumentelor mesajul pe care l-am trimis cel mai târziu în noapte și principalele sarcini din ziua cu cel mai mare consum. Pentru mesajele scurte de continuare, caută context doar în aceeași conversație. Exclude din mesajele mele transferurile între asistenți, rulările programate și continuările în fundal. Dacă poți verifica detaliile, folosește --memories și un director de ieșire nou ca să descrii în cuvintele tale sarcinile și momentele decisive. Păstrează transferurile și rulările programate în secțiunea de activitate în fundal. Deschide fișierul token-year-2026.html în limba română. Rezumă consumul anual de tokeni, data, ora și sarcina asociate acelui mesaj, ziua cea mai aglomerată cu modelul dominant și orele de vârf, vârful de ieri, modelul cel mai folosit și acoperirea datelor. Estimează costul echivalent prin API în CNY, separat pe modele, intrări, cache și ieșiri. Precizează ce parte din consum are prețuri disponibile și data prețurilor. Analizează local expresiile, primele solicitări, rezumatele sarcinilor, efortul de raționament, modurile de colaborare și VBTI. Omite tot ce nu se poate susține cu dovezi. Nu trimite niciodată în altă parte jurnale, conversații, rapoarte sau informații personale. Nu mă înscrie în clasament. Generează token-year-2026.html și cost-year-2026.html într-o singură scanare. Dă-mi linkuri locale pe care să pot face clic pentru a deschide ambele rapoarte, fără a încărca nimic online.
 
 ## Ce poate vedea scanerul
 
@@ -106,8 +116,22 @@ Folosește un asistent care poate păstra datele private pe computerul tău. Dac
 
 Furnizează un marcaj temporal cu fus orar, clientul, modelul și totalul de tokeni calculat în prealabil. Nu este nevoie de textul mesajelor. Adaugă doar evenimentele care lipsesc din scanare. Importatorul nu poate elimina în mod fiabil duplicatele dintre surse.
 
+Pentru estimarea costului, adaugă `tokens` cu valori care nu se suprapun și a căror sumă este `total`. Câmpurile omise au valoarea 0. Un total fără detalii contează doar la utilizare, fără estimarea costului.
+
 ```json
-[{"timestamp":"2026-12-30T21:20:00+08:00","client":"My CLI","model":"example","total":182900}]
+[{
+  "timestamp": "2026-12-30T21:20:00+08:00",
+  "client": "My CLI",
+  "model": "gpt-6.3-astra",
+  "total": 182900,
+  "tokens": {
+    "input": 10000,
+    "cacheRead": 170000,
+    "cacheWrite": 0,
+    "output": 2500,
+    "reasoning": 400
+  }
+}]
 ```
 
 Folosește prima comandă pentru a combina sursele sau a doua pentru a utiliza doar datele importate.
@@ -177,11 +201,9 @@ Refolosește opțiunile `--home` și `--extra` folosite inițial, dacă este caz
 
 ## Valoarea estimată prin API în CNY
 
-[Tabelul offline de prețuri](../../src/pricing.mjs) folosește tarifele de referință ale API-urilor pentru text și [cursul mediu USD/CNY](https://www1.xinhuanet.com/fortune/20261231/84274289c8bb42bdbfc99fe53ad90667/c.html) din 31 decembrie 2026, de 6,6988 CNY pentru 1 USD. Generarea raportului nu trimite cereri de prețuri.
+Ambele rapoarte estimează costurile la tariful API standard de bază, din catalogul offline [AgentRates](https://rates.modelcost-ai.com/) (`agentrates@0.3.0`, `2026-12-28.20`) și componentele de utilizare înregistrate. Scrierile în cache folosesc tariful pe termen scurt. Raportul de costuri grupează sumele pe luni, zile, modele, instrumente și tipuri de cost. Utilizarea cu date insuficiente sau canal de facturare incert apare separat. Totalurile nu indică condițiile fiecărei cereri, deci se exclud tarifele pentru context lung, intervale orare și procesare accelerată. Nu se adaugă sumele raportate de instrumente sau abonamentele. Verifică factura pentru costurile reale.
 
-Pentru [OpenAI](https://developers.openai.com/api/docs/pricing) și [Gemini](https://aistudio.google.com/docs/pricing) se folosesc tarifele standard pentru contexte scurte, pentru [Gemini Argon](https://cloud.google.com/blog/products/ai-machine-learning/gemini-4-argon-available-on-google-cloud) tariful standard de după promoție, iar pentru [DeepSeek](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/) tarifele din afara orelor de vârf. Estimarea nu ia în calcul variațiile istorice, contextele lungi, nivelurile de serviciu, intervalele orare, abonamentele sau reducerile.
-
-Tarifele pe milion de tokeni disting între intrările care nu provin din cache, citirile din cache, scrierile în cache contabilizate separat și ieșiri. În Codex, intrările includ accesările reușite ale cache-ului, iar ieșirile includ raționamentul. Tokscale separă aceste componente. Prețurile locale se aplică doar dacă suma componentelor corespunde totalului. În caz contrar, unde există date, se poate folosi o sumă fiabilă furnizată de instrument sau o estimare în USD din catalogul Tokscale. Fiecare înregistrare se numără o singură dată.
+[cursul mediu USD/CNY](https://www1.xinhuanet.com/fortune/20261231/84274289c8bb42bdbfc99fe53ad90667/c.html) · 2026-12-31 · 1 USD = 6.6988 CNY
 
 Cifra principală acoperă doar consumul pentru care se cunosc prețurile. Calculatorul pentru întregul an pornește de la tariful mediu al acestui consum, pe care îl poți modifica. Consumul fără preț cunoscut poate avea o altă distribuție pe modele sau un alt grad de utilizare a cache-ului.
 

@@ -1,0 +1,125 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>ModelCost · 2026</title>
+  <!--style-->
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="brand" dir="ltr">
+      <svg viewBox="0 0 42 42" width="33" height="33" fill="none" aria-hidden="true">
+        <circle cx="21" cy="21" r="16" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M5 19C13 24 24 19 35 10M7 29C15 30 28 24 37 17M13 35C18 35 31 31 35 25" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M11 1L13 8L20 10L13 12L11 19L9 12L2 10L9 8Z" fill="currentColor"/>
+      </svg>
+      <span>Model<b>Cost</b></span>
+    </div>
+    <h1>2026 <span data-text="title"></span></h1>
+    <div class="controls">
+      <a id="historyLink" href="#modelHistory"></a>
+      <a id="usage"><span data-text="usage"></span> <span aria-hidden="true">↗</span></a>
+      <select id="language" data-label="language"></select>
+      <select id="currency" data-label="currency" dir="ltr"><option> CNY </option><option> USD </option></select>
+      <button id="export" class="action">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+        <span data-text="export"></span>
+      </button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <article>
+    <div class="hero">
+      <img src="<!--art-->" alt="" aria-hidden="true">
+      <div class="meteor" aria-hidden="true"></div>
+      <div class="story">
+        <div class="intro"><span aria-hidden="true">✦</span> <span data-text="estimate"></span></div>
+        <div id="amount" dir="auto"></div>
+        <p data-text="note"></p>
+        <div class="privacy">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3.5 5.2V11c0 5.6 5 9 8.5 11 3.5-2 8.5-5.4 8.5-11V5.2Z"/><path d="m8.5 11.7 2.5 2.4 4.7-4.8"/></svg>
+          <span data-text="private"></span>
+        </div>
+      </div>
+    </div>
+    <div id="stats"></div>
+  </article>
+  <div class="panels">
+    <section class="trace">
+      <div class="section-top">
+        <h2 data-text="trace"></h2>
+        <div class="switch" role="group" data-label="trace">
+          <button data-period="days" data-text="day"></button><button data-period="months" data-text="month"></button>
+        </div>
+      </div>
+      <div id="readout" aria-live="polite"></div>
+      <div id="chart" role="slider" tabindex="0" aria-valuemin="1" data-label="trace"></div>
+    </section>
+    <section class="allocation">
+      <div class="section-top">
+        <h2 data-text="allocation"></h2>
+        <div class="switch" role="group" data-label="allocation">
+          <button data-group="models" data-text="models"></button><button data-group="clients" data-text="tools"></button>
+        </div>
+      </div>
+      <div id="map"></div>
+      <div id="mapNote" aria-live="polite"></div>
+    </section>
+    <section class="historyBlock" id="modelHistory">
+      <h2 id="historyTitle"></h2>
+      <div id="modelLog"></div>
+    </section>
+    <section class="details" id="details">
+      <div class="section-top">
+        <h2 data-text="details"></h2>
+        <select id="detailType" data-label="group">
+          <option value="models" data-text="models"></option><option value="clients" data-text="tools"></option>
+          <option value="months" data-text="month"></option><option value="days" data-text="day"></option>
+        </select>
+      </div>
+      <div class="scroll">
+        <table>
+          <thead><tr><th id="col"></th><th data-text="total"></th><th data-text="coverage"></th><th id="feeCol"></th><th data-text="share"></th></tr></thead>
+          <tbody></tbody>
+          <tfoot></tfoot>
+        </table>
+      </div>
+      <button id="more"></button>
+    </section>
+    <div class="side">
+      <section>
+        <h2 data-text="items"></h2>
+        <div id="composition"></div>
+      </section>
+      <section>
+        <h2 data-text="coverage"></h2>
+        <div id="scope"></div>
+        <details id="scan" hidden><summary data-text="check"></summary></details>
+      </section>
+    </div>
+  </div>
+  <section class="method">
+    <div class="section-top">
+      <h2 data-text="method"></h2>
+      <a target="_blank" rel="noreferrer noopener" href="https://rates.modelcost-ai.com/">AgentRates · <span data-text="catalog"></span> ↗</a>
+    </div>
+    <p data-text="basis"></p>
+    <p data-text="scope"></p>
+    <p id="write" data-text="writeRate"></p>
+    <div class="meta">
+      <span><span data-text="version"></span> <b id="source" dir="ltr"></b></span>
+      <span><span data-text="exchange"></span> <b id="fx" dir="ltr"></b></span>
+    </div>
+  </section>
+</main>
+<footer class="wrap" dir="ltr">✧　ModelCost　 /　 AgentRates　 ·　 2026　✧</footer>
+<script id="cost-payload" type="application/json"><!--payload--></script>
+<!--app-->
+</body>
+</html>

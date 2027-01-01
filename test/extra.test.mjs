@@ -39,7 +39,11 @@ test('SClaw only counts sessions once and respects local year, cache and broken 
   const stats = activity(2026);
   assert.deepEqual(await scanExtra(home, 2026, true, undefined, stats), {
     chars: { 有: 1, 用: 1 },
-    rows: [{ client: 'sclaw', hour: +new Date(2026, 0, 1), total: 10, model: 'demo' }],
+    rows: [{
+      client: 'sclaw', hour: +new Date(2026, 0, 1), total: 10, model: 'demo',
+      first: timestamp, last: timestamp,
+      tokens: { input: 5, cacheRead: 3, output: 2, cacheWrite: 0 },
+    }],
     errors: 1,
   });
   assert.equal(stats.finish().latestMessage.client, 'sclaw');

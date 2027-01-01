@@ -31,6 +31,8 @@ npm start
 
 Mở `my-year/token-year-2026.html` trong Chrome hoặc Edge. Chọn một ngày trên bản đồ nhiệt để xem chi tiết từng giờ.
 
+Cùng lần quét đó cũng tạo báo cáo chi phí riêng tại `my-year/cost-year-2026.html`.
+
 Khi chạy lần thứ hai, hãy chọn thư mục đầu ra mới. Ví dụ này bỏ qua bước phân tích tin nhắn nhưng vẫn đọc các sự kiện trong phiên để đếm token.
 
 ```sh
@@ -45,7 +47,7 @@ Chi phí API ước tính có thể khác với số tiền trên hóa đơn.
 
 ### Quyền riêng tư
 
-Giữ riêng tệp HTML và tệp JSON đầy đủ. Nếu muốn tham gia bảng xếp hạng, hãy kiểm tra và chỉ gửi `my-year/token-year-2026.entry.json`.
+Giữ riêng cả hai tệp HTML và tệp JSON đầy đủ. Nếu muốn tham gia bảng xếp hạng, hãy kiểm tra và chỉ gửi `my-year/token-year-2026.entry.json`.
 
 ### Câu lệnh cho trợ lý AI chạy trên máy
 
@@ -53,9 +55,10 @@ Hãy dùng trợ lý giữ nội dung tệp và kết quả từ cửa sổ dòn
 
 ```text
 Làm theo hướng dẫn tại https://github.com/Han-1413141/token-year để tạo báo cáo Token Year 2026 của tôi trên máy.
-Kiểm tra các gói phụ thuộc, quét ngoại tuyến các phiên được hỗ trợ trên máy rồi mở tệp HTML.
+Kiểm tra các gói phụ thuộc, quét ngoại tuyến các phiên được hỗ trợ trên máy rồi mở tệp token-year-2026.html.
 Tóm tắt tổng số token, ngày tôi dùng AI nhiều nhất, mô hình tôi dùng nhiều nhất và những phần dữ liệu còn thiếu.
 Không gửi dữ liệu của tôi đi đâu hay tham gia bảng xếp hạng.
+Tạo token-year-2026.html và cost-year-2026.html trong cùng một lần quét. Cho tôi đường dẫn cục bộ có thể nhấp để mở từng báo cáo, không tải gì lên mạng.
 ```
 
 </details>
@@ -71,13 +74,20 @@ npm start
 
 Mở `my-year/token-year-2026.html` trong Chrome hoặc Edge. Dùng các phím mũi tên hoặc các điểm dừng ở cuối trang để chuyển chương. Nhấp vào số token để xem con số chính xác. Đặt tiêu điểm vào bản đồ nhiệt rồi dùng các phím mũi tên để di chuyển giữa các ngày. Nhấp vào một ngày có hoạt động hoặc nhấn Enter để xem chi tiết, sau đó trỏ vào biểu đồ hoặc dùng phím mũi tên trái và phải để xem từng giờ.
 
-Giữ cả 3 tệp trên máy tính của bạn và tránh đưa chúng vào kho mã công khai.
+Giữ cả 4 tệp trên máy tính của bạn và tránh đưa chúng vào kho mã công khai.
 
 | Tệp trong `my-year/` | Nội dung |
 | --- | --- |
-| `token-year-2026.html` | Báo cáo tương tác độc lập, có sẵn mọi tài nguyên cần thiết |
+| `token-year-2026.html` | Báo cáo sử dụng · Báo cáo tương tác độc lập, có sẵn mọi tài nguyên cần thiết |
+| `cost-year-2026.html` | Chi phí ước tính cả năm · AgentRates |
 | `token-year-2026.json` | Số liệu thống kê đầy đủ và ghi chú riêng tư |
 | `token-year-2026.entry.json` | Chỉ gồm số liệu tổng hợp theo năm, mô hình và hoạt động đủ điều kiện tham gia bảng xếp hạng tự nguyện |
+
+**Lịch sử sử dụng mô hình** · Báo cáo Token năm + Báo cáo chi phí năm
+
+Mô hình　/　Lần dùng đầu tiên　/　Lần dùng gần nhất　/　Số ngày có dữ liệu　/　Số Token đã dùng　/　Chi phí ước tính
+
+Những ngày có sử dụng mô hình được tô sáng. Thời gian hiển thị theo múi giờ địa phương tại thời điểm tạo báo cáo.
 
 Chọn một thư mục đầu ra mới cho mỗi lần chạy. CLI ngăn ghi đè các báo cáo hiện có.
 
@@ -92,7 +102,7 @@ Theo mặc định, trình quét dùng thư mục cá nhân của bạn và tuâ
 
 Hãy dùng trợ lý có thể giữ dữ liệu riêng tư trên máy tính của bạn. Nếu trợ lý gửi nội dung tệp hoặc kết quả dòng lệnh lên dịch vụ đám mây, hãy tự chạy các lệnh ở trên.
 
-> Hãy tạo báo cáo Token Year năm 2026 của tôi trên máy tính này bằng https://github.com/Han-1413141/token-year. Xem xét mã nguồn và các gói phụ thuộc, kiểm tra Node.js 24 và Python 3.11+ (tùy chọn), rồi làm theo README. Quét ngoại tuyến tất cả công cụ AI cục bộ được hỗ trợ, kể cả các phiên đã nén và lưu trữ, đồng thời loại bỏ bản ghi trùng lặp khi có thể. Trước tiên, tạo tệp HTML, tệp JSON đầy đủ và tệp token-year-2026.entry.json riêng. Dùng dấu thời gian và công cụ để xác minh tin nhắn tôi gửi muộn nhất trong đêm cũng như các tác vụ chính vào ngày tôi dùng nhiều token nhất. Với các tin nhắn tiếp nối ngắn, chỉ tra lại ngữ cảnh trong cùng cuộc trò chuyện. Loại các lượt bàn giao, lần chạy theo lịch và lượt tiếp tục chạy ngầm khỏi tin nhắn do chính tôi gửi. Nếu xác minh được chi tiết, hãy dùng --memories và thư mục đầu ra mới để mô tả các tác vụ và bước ngoặt bằng lời của bạn. Giữ các lượt bàn giao và lần chạy theo lịch trong mục hoạt động nền. Mở tệp HTML bằng tiếng Việt. Tóm tắt tổng số token cả năm, ngày giờ và tác vụ của tin nhắn đó, ngày bận rộn nhất cùng mô hình đứng đầu và các giờ cao điểm của ngày ấy, mức đỉnh hôm qua, mô hình dẫn đầu cả năm và độ bao phủ dữ liệu. Ước tính chi phí API tương đương bằng CNY theo mô hình, đầu vào, bộ nhớ đệm và đầu ra. Nêu tỷ lệ dữ liệu có giá và ngày áp dụng giá. Phân tích cụm từ, yêu cầu đầu tiên, tóm tắt tác vụ, mức độ suy luận, chế độ cộng tác và VBTI ngay trên máy. Bỏ qua mọi nội dung thiếu bằng chứng. Tuyệt đối không gửi nhật ký, cuộc trò chuyện, báo cáo hoặc thông tin cá nhân đi nơi khác. Không đưa tôi lên bảng xếp hạng.
+> Hãy tạo báo cáo Token Year năm 2026 của tôi trên máy tính này bằng https://github.com/Han-1413141/token-year. Xem xét mã nguồn và các gói phụ thuộc, kiểm tra Node.js 24 và Python 3.11+ (tùy chọn), rồi làm theo README. Quét ngoại tuyến tất cả công cụ AI cục bộ được hỗ trợ, kể cả các phiên đã nén và lưu trữ, đồng thời loại bỏ bản ghi trùng lặp khi có thể. Trước tiên, tạo cả hai tệp HTML, tệp JSON đầy đủ và tệp token-year-2026.entry.json riêng. Dùng dấu thời gian và công cụ để xác minh tin nhắn tôi gửi muộn nhất trong đêm cũng như các tác vụ chính vào ngày tôi dùng nhiều token nhất. Với các tin nhắn tiếp nối ngắn, chỉ tra lại ngữ cảnh trong cùng cuộc trò chuyện. Loại các lượt bàn giao, lần chạy theo lịch và lượt tiếp tục chạy ngầm khỏi tin nhắn do chính tôi gửi. Nếu xác minh được chi tiết, hãy dùng --memories và thư mục đầu ra mới để mô tả các tác vụ và bước ngoặt bằng lời của bạn. Giữ các lượt bàn giao và lần chạy theo lịch trong mục hoạt động nền. Mở tệp token-year-2026.html bằng tiếng Việt. Tóm tắt tổng số token cả năm, ngày giờ và tác vụ của tin nhắn đó, ngày bận rộn nhất cùng mô hình đứng đầu và các giờ cao điểm của ngày ấy, mức đỉnh hôm qua, mô hình dẫn đầu cả năm và độ bao phủ dữ liệu. Ước tính chi phí API tương đương bằng CNY theo mô hình, đầu vào, bộ nhớ đệm và đầu ra. Nêu tỷ lệ dữ liệu có giá và ngày áp dụng giá. Phân tích cụm từ, yêu cầu đầu tiên, tóm tắt tác vụ, mức độ suy luận, chế độ cộng tác và VBTI ngay trên máy. Bỏ qua mọi nội dung thiếu bằng chứng. Tuyệt đối không gửi nhật ký, cuộc trò chuyện, báo cáo hoặc thông tin cá nhân đi nơi khác. Không đưa tôi lên bảng xếp hạng. Tạo token-year-2026.html và cost-year-2026.html trong cùng một lần quét. Cho tôi đường dẫn cục bộ có thể nhấp để mở từng báo cáo, không tải gì lên mạng.
 
 ## Trình quét có thể đọc những gì?
 
@@ -106,8 +116,22 @@ Hãy dùng trợ lý có thể giữ dữ liệu riêng tư trên máy tính c�
 
 Cung cấp dấu thời gian kèm múi giờ, ứng dụng khách, mô hình và tổng số token đã tính sẵn. Không cần nội dung tin nhắn. Chỉ thêm những sự kiện còn thiếu sau khi quét. Công cụ nhập không thể loại trùng một cách đáng tin cậy giữa các nguồn.
 
+Để ước tính chi phí, thêm `tokens` với các thành phần không trùng nhau và có tổng bằng `total`. Trường bị bỏ qua được tính là 0. Bản ghi chỉ có tổng vẫn được tính vào mức sử dụng nhưng không được định giá.
+
 ```json
-[{"timestamp":"2026-12-30T21:20:00+08:00","client":"My CLI","model":"example","total":182900}]
+[{
+  "timestamp": "2026-12-30T21:20:00+08:00",
+  "client": "My CLI",
+  "model": "gpt-6.3-astra",
+  "total": 182900,
+  "tokens": {
+    "input": 10000,
+    "cacheRead": 170000,
+    "cacheWrite": 0,
+    "output": 2500,
+    "reasoning": 400
+  }
+}]
 ```
 
 Dùng lệnh đầu tiên để kết hợp các nguồn hoặc lệnh thứ 2 để chỉ sử dụng dữ liệu nhập.
@@ -177,11 +201,9 @@ Dùng lại các tùy chọn `--home` và `--extra` nếu đã đặt từ đầ
 
 ## Ước tính giá trị API bằng CNY
 
-[Bảng giá ngoại tuyến](../../src/pricing.mjs) dùng giá tham khảo của API văn bản và [tỷ giá trung tâm USD/CNY](https://www1.xinhuanet.com/fortune/20261231/84274289c8bb42bdbfc99fe53ad90667/c.html) ngày 31 tháng 12 năm 2026, ở mức 6.6988 CNY cho mỗi USD. Quá trình tạo báo cáo không gửi yêu cầu tra giá.
+Cả hai báo cáo dùng bảng giá ngoại tuyến của [AgentRates](https://rates.modelcost-ai.com/) (`agentrates@0.3.0`, `2026-12-28.20`) và các thành phần sử dụng đã ghi nhận để ước tính theo giá API cơ bản tiêu chuẩn. Ghi bộ nhớ đệm dùng giá ngắn hạn. Báo cáo chi phí phân tích theo tháng, ngày, mô hình, công cụ và khoản phí. Phần sử dụng thiếu dữ liệu hoặc chưa rõ kênh tính phí được liệt kê riêng. Dữ liệu tổng hợp không cho biết điều kiện của từng yêu cầu nên không áp dụng giá ngữ cảnh dài, theo khung giờ hoặc tăng tốc. Không cộng thêm số tiền do công cụ trả về hay phí thuê bao. Xem hóa đơn để biết số tiền thực tế.
 
-[OpenAI](https://developers.openai.com/api/docs/pricing) và [Gemini](https://aistudio.google.com/docs/pricing) dùng giá tiêu chuẩn cho ngữ cảnh ngắn, [Gemini Argon](https://cloud.google.com/blog/products/ai-machine-learning/gemini-4-argon-available-on-google-cloud) dùng giá tiêu chuẩn sau khuyến mãi và [DeepSeek](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/) dùng giá ngoài giờ cao điểm. Ước tính không tính đến thay đổi giá trong quá khứ, ngữ cảnh dài, cấp dịch vụ, khung giờ, gói thuê bao và chiết khấu.
-
-Đơn giá mỗi triệu token được tách theo đầu vào không dùng bộ nhớ đệm, lượt đọc bộ nhớ đệm, lượt ghi bộ nhớ đệm tính riêng và đầu ra. Với Codex, đầu vào gồm cả phần tìm thấy trong bộ nhớ đệm và đầu ra gồm cả phần suy luận. Tokscale tách riêng các thành phần này. Giá lưu trên máy chỉ áp dụng khi tổng các thành phần khớp với tổng đã ghi nhận. Nếu không khớp, hệ thống có thể dùng số tiền đáng tin cậy do công cụ cung cấp hoặc ước tính bằng USD từ danh mục Tokscale nếu có. Mỗi bản ghi chỉ tính một lần.
+[tỷ giá trung tâm USD/CNY](https://www1.xinhuanet.com/fortune/20261231/84274289c8bb42bdbfc99fe53ad90667/c.html) · 2026-12-31 · 1 USD = 6.6988 CNY
 
 Con số chính chỉ bao gồm phần sử dụng có dữ liệu giá. Công cụ ước tính cho cả năm lấy đơn giá trung bình của phần đó làm giá trị ban đầu và cho phép bạn chỉnh sửa. Phần chưa có giá có thể khác về tỷ trọng các mô hình hoặc mức sử dụng bộ nhớ đệm.
 

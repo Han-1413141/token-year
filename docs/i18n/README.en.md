@@ -31,6 +31,8 @@ npm start
 
 Open `my-year/token-year-2026.html` in Chrome or Edge. Select a day on the heatmap to explore individual hours.
 
+Each scan also creates a separate cost report at `my-year/cost-year-2026.html`.
+
 For a second run, choose a new output directory. This example skips message analysis while still reading session events to count tokens.
 
 ```sh
@@ -45,7 +47,7 @@ An estimated API cost may differ from your bill.
 
 ### Privacy
 
-Keep the HTML and full JSON private. If you choose to join the leaderboard, review and submit only `my-year/token-year-2026.entry.json`.
+Keep both HTML files and full JSON private. If you choose to join the leaderboard, review and submit only `my-year/token-year-2026.entry.json`.
 
 ### Prompt for a local AI assistant
 
@@ -53,9 +55,10 @@ Use an assistant that keeps file contents and terminal output on your computer. 
 
 ```text
 Follow the guide at https://github.com/Han-1413141/token-year to generate my 2026 Token Year report locally.
-Check dependencies, scan supported local sessions offline and open the HTML.
+Check dependencies, scan supported local sessions offline and open token-year-2026.html.
 Summarize total tokens, my busiest day, top model and gaps in coverage.
 Do not send my data anywhere or join the leaderboard.
+Generate token-year-2026.html and cost-year-2026.html in the same scan. Give me clickable local links to both reports without uploading anything.
 ```
 
 </details>
@@ -71,13 +74,20 @@ npm start
 
 Open `my-year/token-year-2026.html` in Chrome or Edge. Use the arrow keys or the stops along the bottom to move between chapters. Click a token count for the exact number. Focus the heatmap and use the arrow keys to move between dates. Click an active day or press Enter to see details, then point at the chart or use the left and right arrows to explore individual hours.
 
-Keep all three files on your computer and out of public repositories.
+Keep all four files on your computer and out of public repositories.
 
 | File in `my-year/` | Contents |
 | --- | --- |
-| `token-year-2026.html` | Self-contained interactive report |
+| `token-year-2026.html` | Self-contained interactive usage report |
+| `cost-year-2026.html` | Annual cost estimate · AgentRates |
 | `token-year-2026.json` | Full statistics and private notes |
 | `token-year-2026.entry.json` | Only the annual, model and activity totals eligible for the optional leaderboard |
+
+**Model usage history** · Annual Token report + Annual cost report
+
+Models　/　First used　/　Last used　/　Days with records　/　Token usage　/　Estimated cost
+
+Highlighted dates show when the model was used. Times are shown in the local time zone in effect when the report was generated.
 
 Choose a fresh output directory for each run. The CLI protects existing reports from overwrites.
 
@@ -92,7 +102,7 @@ By default the scanner uses your home directory and honors `CODEX_HOME` for Code
 
 Use an assistant that can keep private data on your computer. If it sends file contents or terminal output to a cloud service, run the commands above yourself.
 
-> Generate my 2026 Token Year report on this computer using https://github.com/Han-1413141/token-year. Review the code and dependencies, check Node.js 24 and optional Python 3.11+, then follow the README. Scan all supported local AI tools offline, including compressed and archived sessions, and deduplicate where possible. Generate the HTML, full JSON and separate token-year-2026.entry.json first. Use the timestamps and tools to verify the message I sent latest at night and the main tasks on my highest-usage day. For short follow-ups, look back only in the same conversation. Exclude handoffs, scheduled runs and background continuations from my own messages. If you can verify details, use --memories and a fresh output directory to describe the tasks and turning points in your own words. Keep handoffs and scheduled runs in the background section. Open the HTML in English. Summarize annual tokens, the date, time and task of that message, the busiest day with its leading model and peak hours, yesterday’s peak, the top model and data coverage. Estimate the API equivalent in CNY by model, input, cache and output. Include pricing coverage and the price date. Analyze phrases, first requests, task summaries, reasoning effort, collaboration modes and VBTI locally. Skip anything without evidence. Never send logs, conversations, reports or personal information elsewhere. Do not enter me on the leaderboard.
+> Generate my 2026 Token Year report on this computer using https://github.com/Han-1413141/token-year. Review the code and dependencies, check Node.js 24 and optional Python 3.11+, then follow the README. Scan all supported local AI tools offline, including compressed and archived sessions, and deduplicate where possible. Generate token-year-2026.html, cost-year-2026.html, the full JSON and token-year-2026.entry.json in a single scan. Use the timestamps and tools to verify the message I sent latest at night and the main tasks on my highest-usage day. For short follow-ups, look back only in the same conversation. Exclude handoffs, scheduled runs and background continuations from my own messages. If you can verify details, use --memories and a fresh output directory to describe the tasks and turning points in your own words. Keep handoffs and scheduled runs in the background section. Open token-year-2026.html in English. Summarize annual tokens, the date, time and task of that message, the busiest day with its leading model and peak hours, yesterday’s peak, the top model and data coverage. Estimate the API equivalent in CNY by model, input, cache and output. Include pricing coverage and the price date. Analyze phrases, first requests, task summaries, reasoning effort, collaboration modes and VBTI locally. Skip anything without evidence. Never send logs, conversations, reports or personal information elsewhere. Do not enter me on the leaderboard. Give me clickable local links to the final usage and cost reports without uploading anything.
 
 ## What the scanner can see
 
@@ -106,8 +116,22 @@ Use an assistant that can keep private data on your computer. If it sends file c
 
 Supply a timestamp with time zone, client, model and precomputed token total. No message text is needed. Add only events missing from the scan. The importer cannot reliably deduplicate across sources.
 
+For a cost estimate, include `tokens` with non-overlapping counts that add up to `total`. Omitted fields count as zero. A total alone counts toward usage but cannot be priced.
+
 ```json
-[{"timestamp":"2026-12-30T21:20:00+08:00","client":"My CLI","model":"example","total":182900}]
+[{
+  "timestamp": "2026-12-30T21:20:00+08:00",
+  "client": "My CLI",
+  "model": "gpt-6.3-astra",
+  "total": 182900,
+  "tokens": {
+    "input": 10000,
+    "cacheRead": 170000,
+    "cacheWrite": 0,
+    "output": 2500,
+    "reasoning": 400
+  }
+}]
 ```
 
 Use the first command to combine sources or the second to use only the import.
@@ -177,11 +201,9 @@ Reuse any original `--home` and `--extra` options. The CLI stops if the date, mi
 
 ## Estimated API value in CNY
 
-The [offline price table](../../src/pricing.mjs) uses text API reference rates and the [USD/CNY midpoint](https://www1.xinhuanet.com/fortune/20261231/84274289c8bb42bdbfc99fe53ad90667/c.html) on December 31, 2026, at 6.6988 CNY per USD. Generation makes no pricing requests.
+Both reports use the offline [AgentRates](https://rates.modelcost-ai.com/) (`agentrates@0.3.0`, `2026-12-28.20`) catalog and recorded usage components to estimate costs at standard base API list prices. Cache writes use the short-term rate. The cost report groups estimates by month, day, model, tool and charge type. Usage with missing evidence or an unclear billing route is listed separately. Aggregates cannot establish individual request conditions, so long-context, time-of-day and accelerated rates are excluded. The estimate does not include tool-reported amounts or subscription payments. Check your bill for actual charges.
 
-[OpenAI](https://developers.openai.com/api/docs/pricing) and [Gemini](https://aistudio.google.com/docs/pricing) use standard short-context rates, [Gemini Argon](https://cloud.google.com/blog/products/ai-machine-learning/gemini-4-argon-available-on-google-cloud) its post-promotion standard rate and [DeepSeek](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/) off-peak rates. Historical changes, long contexts, service tiers, time bands, subscriptions and discounts are outside the estimate.
-
-Rates per million tokens distinguish uncached input, cache reads, separate cache writes and output. Codex input includes cache hits and output includes reasoning. Tokscale separates those components. Local prices apply only when components reconcile with the total. Otherwise, where available, a trusted tool amount or Tokscale catalog estimate in USD can fill the gap. Each record counts once.
+[USD/CNY midpoint](https://www1.xinhuanet.com/fortune/20261231/84274289c8bb42bdbfc99fe53ad90667/c.html) · 2026-12-31 · 1 USD = 6.6988 CNY
 
 The main figure covers priced usage only. The full-year calculator starts with its average rate, which you can edit. Unpriced usage may have a different model or cache mix.
 

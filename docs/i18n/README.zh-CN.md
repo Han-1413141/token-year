@@ -31,6 +31,8 @@ npm start
 
 用 Chrome 或 Edge 打开 `my-year/token-year-2026.html`。在热力图上选一天，即可查看每小时的用量。
 
+同一次扫描还会生成独立的费用年报 `my-year/cost-year-2026.html`。
+
 再次运行时，请换一个新的输出目录。下面的命令会跳过消息内容分析，仍会读取会话事件来统计 Token。
 
 ```sh
@@ -45,7 +47,7 @@ node cli.mjs --out ./my-year/second --no-text
 
 ### 隐私
 
-HTML 和完整 JSON 请留在本机。如决定参加排行榜，请先核对数据，只提交 `my-year/token-year-2026.entry.json` 中的汇总信息。
+两份 HTML 和完整 JSON 请留在本机。如决定参加排行榜，请先核对数据，只提交 `my-year/token-year-2026.entry.json` 中的汇总信息。
 
 ### 可复制给本地 AI 助手的提示词
 
@@ -53,9 +55,10 @@ HTML 和完整 JSON 请留在本机。如决定参加排行榜，请先核对数
 
 ```text
 请按 https://github.com/Han-1413141/token-year 的指南，在本机生成我的 2026 年 Token Year 报告。
-检查依赖，离线扫描支持的本地会话，打开 HTML。
+检查依赖，离线扫描支持的本地会话，打开 token-year-2026.html。
 告诉我 Token 总量、用量最高的一天、用量最多的模型，以及哪些记录未能统计。
 不要向外发送我的数据，也不要替我参加排行榜。
+请用同一次扫描生成用量年报 token-year-2026.html 和费用年报 cost-year-2026.html，并在回复中给出两个可点击的本地文件链接，不上传任何文件。
 ```
 
 </details>
@@ -71,13 +74,20 @@ npm start
 
 双击 `my-year/token-year-2026.html`，用 Chrome 或 Edge 查看。按左右键或点击底部站点切换章节。点击用量数字显示完整整数，选中热力图后可用方向键逐格查看。点击有用量的日期或按 Enter 打开明细，移动鼠标或用左右键查看小时用量。封面和最后一站都能打开「微信分享」。
 
-请将三份文件留在自己的电脑上，不要提交到公开仓库。
+请将四份文件留在自己的电脑上，不要提交到公开仓库。
 
 | `my-year/` 里的文件 | 内容 |
 | --- | --- |
-| `token-year-2026.html` | 可独立打开的交互式年报 |
+| `token-year-2026.html` | 可独立打开的交互式用量年报 |
+| `cost-year-2026.html` | 年度费用估算 · AgentRates |
 | `token-year-2026.json` | 完整统计与私人手记 |
 | `token-year-2026.entry.json` | 仅包含可自愿上榜的全年用量、模型和使用时间汇总 |
+
+**模型使用历程** · Token 年报 + 年度费用报告
+
+模型　/　首次使用　/　最后使用　/　有记录的天数　/　Token 用量　/　估算费用
+
+高亮标出有使用记录的日期，时间以生成报告时的本地时区为准。
 
 为防止覆盖原有报告，再次生成时请换一个输出目录。
 
@@ -92,7 +102,7 @@ node cli.mjs --home /path/to/profile --out ./my-year/another
 
 请使用能在本机处理私人记录的助手。如果助手会把文件内容或终端输出发到云端，建议直接运行上面的命令。
 
-> 请在我的电脑上使用 https://github.com/Han-1413141/token-year 生成 2026 年度 Token 报告。先检查仓库、依赖、Node.js 24 及可选的 Python 3.11+ 环境，再按 README 操作。用我电脑里各个 Harness 的本地记录，读取压缩和归档会话并去重。先生成离线 HTML、完整统计 JSON 和独立的上榜文件 token-year-2026.entry.json。按其中的时间和工具，在本机核对我最晚亲自发出的消息和用量最高日的主要任务。简短追问要回看同一会话，并排除助手交接、定时任务和后台续跑。只在能确认具体细节时，按 README 用 --memories 和新输出目录补充手记。交接和定时工作只写进「幕后」。写明当时在忙什么，有哪些转折，不复制原文。打开生成的 HTML，切换到简体中文，告诉我全年总量、本人最晚发言的日期、时刻和任务、单日用量最高的日期及其主要模型和高峰时段、昨日高峰、最常用的模型和数据覆盖范围。按型号、输入、缓存和输出分开折算人民币，告诉我计价覆盖率和参考价格日期。常用话、首问特征、任务摘要、思考强度、协作模式及 VBTI 都在本机统计，缺少明确记录的项目跳过。不要外发日志、对话、报告或个人信息，不要替我上榜。
+> 请在我的电脑上使用 https://github.com/Han-1413141/token-year 生成 2026 年度 Token 报告。先检查仓库、依赖、Node.js 24 及可选的 Python 3.11+ 环境，再按 README 操作。用我电脑里各个 Harness 的本地记录，读取压缩和归档会话并去重。先用同一次扫描生成用量年报 token-year-2026.html、费用年报 cost-year-2026.html、完整统计 JSON 和上榜文件 token-year-2026.entry.json。按其中的时间和工具，在本机核对我最晚亲自发出的消息和用量最高日的主要任务。简短追问要回看同一会话，并排除助手交接、定时任务和后台续跑。只在能确认具体细节时，按 README 用 --memories 和新输出目录补充手记。交接和定时工作只写进「幕后」。写明当时在忙什么，有哪些转折，不复制原文。打开生成的 token-year-2026.html，切换到简体中文，告诉我全年总量、本人最晚发言的日期、时刻和任务、单日用量最高的日期及其主要模型和高峰时段、昨日高峰、最常用的模型和数据覆盖范围。按型号、输入、缓存和输出分开折算人民币，告诉我计价覆盖率和参考价格日期。常用话、首问特征、任务摘要、思考强度、协作模式及 VBTI 都在本机统计，缺少明确记录的项目跳过。不要外发日志、对话、报告或个人信息，不要替我上榜。请在回复中给出两份最终年报的可点击本地文件链接。
 
 ### 每个人的手记怎么生成
 
@@ -155,8 +165,22 @@ node cli.mjs --memories .local/story.memories.json --out my-year/with-notes
 
 每条记录提供带时区的时间、工具、模型和已经算好的 Token 总量，不需要正文。请只补充自动扫描没有覆盖的记录，导入文件与自动扫描之间不做推测性去重。
 
+要估算费用，请附上 `tokens`。各分项不能重复，合计须等于 `total`，省略的分项按 0 计。只有总量的记录仍计入用量，但不计价。
+
 ```json
-[{"timestamp":"2026-12-30T21:20:00+08:00","client":"My CLI","model":"example","total":182900}]
+[{
+  "timestamp": "2026-12-30T21:20:00+08:00",
+  "client": "My CLI",
+  "model": "gpt-6.3-astra",
+  "total": 182900,
+  "tokens": {
+    "input": 10000,
+    "cacheRead": 170000,
+    "cacheWrite": 0,
+    "output": 2500,
+    "reasoning": 400
+  }
+}]
 ```
 
 ```sh
@@ -179,11 +203,11 @@ node cli.mjs --extra usage.json --extra-only --out my-year/import
 
 ## 人民币等值
 
-本地价表见 [src/pricing.mjs](../../src/pricing.mjs)。按 2026 年 12 月 31 日的文本 API 参考价和[人民币汇率中间价](https://www1.xinhuanet.com/fortune/20261231/84274289c8bb42bdbfc99fe53ad90667/c.html)统一换算，1 美元折合 6.6988 元。模型价格与汇率均固定，离线生成时不访问价格服务。
+两份报告都用 [AgentRates](https://rates.modelcost-ai.com/) (`agentrates@0.3.0`, `2026-12-28.20`) 的离线价库，按有记录的用量分项和标准基础档 API 标价估算。缓存写入按短期标准计价。费用年报按月、日、模型、工具和费用项目汇总，缺少计价依据或无法确认渠道的用量单列。汇总记录不能还原每次请求的条件，因此不套用长上下文、分时或加速档价格。估算不叠加工具回传金额或套餐实付，实际支出以账单为准。
 
-- [OpenAI](https://developers.openai.com/api/docs/pricing) 与 [Gemini](https://aistudio.google.com/docs/pricing) 取标准短上下文单价，[Gemini Argon](https://cloud.google.com/blog/products/ai-machine-learning/gemini-4-argon-available-on-google-cloud) 取促销后的标准价。[DeepSeek](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/) 统一取空闲时段价。未还原历史价格、长上下文溢价、服务档位、分时计费、订阅和折扣。
-- 分项按每百万 Token 的未命中输入、缓存读取、独立缓存写入、输出价格计费。Codex 的输入已含命中量，输出已含推理，避免重复。Tokscale 使用互斥的输入、输出、读写缓存与推理分项。仅当分项和等于记录总量时套用本地单价。没有适用单价或分项时，才采用可信来源标记下的工具报告金额或 Tokscale 目录估算值（美元），同一条记录只计一次。
-- 主数字只含已计价部分。明细里的全年试算以这部分的平均价为默认值，用户可更改综合单价。未计价部分的模型和缓存比例可能不同。以上只供估算 API 等值，实际支出看账单。
+[人民币汇率中间价](https://www1.xinhuanet.com/fortune/20261231/84274289c8bb42bdbfc99fe53ad90667/c.html) · 2026-12-31 · 1 USD = 6.6988 CNY
+
+报告中的估算金额只含已计价部分。明细里的全年试算以这部分的平均价为默认值，用户可更改综合单价。未计价部分的模型和缓存比例可能不同。
 
 ## ModelCost 与 VBTI
 

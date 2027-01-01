@@ -36,6 +36,8 @@ if (typeof bundled.default?.fetch !== 'function') throw new Error('Invalid Worke
 for (const name of [
   'index.html',
   'style.css',
+  'history.css',
+  'history.js',
   'app.js',
   'translations.js',
   'locale.js',

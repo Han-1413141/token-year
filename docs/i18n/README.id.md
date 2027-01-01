@@ -31,6 +31,8 @@ npm start
 
 Buka `my-year/token-year-2026.html` di Chrome atau Edge. Pilih satu hari di peta panas untuk melihat rincian per jam.
 
+Pemindaian yang sama juga membuat laporan biaya terpisah di `my-year/cost-year-2026.html`.
+
 Saat menjalankannya lagi, pilih direktori keluaran baru. Contoh ini melewati analisis pesan, tetapi tetap membaca peristiwa sesi untuk menghitung token.
 
 ```sh
@@ -45,7 +47,7 @@ Estimasi biaya API bisa berbeda dari tagihan Anda.
 
 ### Privasi
 
-Jaga kerahasiaan berkas HTML dan JSON lengkap. Jika Anda memilih ikut papan peringkat, periksa dan kirim hanya `my-year/token-year-2026.entry.json`.
+Jaga kerahasiaan kedua berkas HTML dan JSON lengkap. Jika Anda memilih ikut papan peringkat, periksa dan kirim hanya `my-year/token-year-2026.entry.json`.
 
 ### Prompt untuk asisten AI lokal
 
@@ -53,9 +55,10 @@ Gunakan asisten yang menyimpan isi berkas dan keluaran terminal hanya di kompute
 
 ```text
 Ikuti panduan di https://github.com/Han-1413141/token-year untuk membuat laporan Token Year 2026 saya secara lokal.
-Periksa dependensi, pindai sesi lokal yang didukung secara luring, lalu buka HTML.
+Periksa dependensi, pindai sesi lokal yang didukung secara luring, lalu buka token-year-2026.html.
 Ringkas total token, hari tersibuk saya, model yang paling sering digunakan, dan bagian yang belum tercakup.
 Jangan kirim data saya ke mana pun atau ikut papan peringkat.
+Buat token-year-2026.html dan cost-year-2026.html dalam satu pemindaian. Berikan tautan lokal yang bisa saya klik untuk membuka kedua laporan tanpa mengunggah apa pun.
 ```
 
 </details>
@@ -71,13 +74,20 @@ npm start
 
 Buka `my-year/token-year-2026.html` di Chrome atau Edge. Gunakan tombol panah atau titik pemberhentian di bagian bawah untuk berpindah bab. Klik jumlah token untuk melihat angka persisnya. Arahkan fokus ke peta panas dan gunakan tombol panah untuk berpindah tanggal. Klik hari aktif atau tekan Enter untuk melihat detail, lalu arahkan penunjuk ke grafik atau gunakan panah kiri dan kanan untuk menelusuri data per jam.
 
-Simpan ketiga berkas di komputer Anda dan jangan masukkan ke repositori publik.
+Simpan keempat berkas di komputer Anda dan jangan masukkan ke repositori publik.
 
 | Berkas di `my-year/` | Isi |
 | --- | --- |
-| `token-year-2026.html` | Laporan interaktif yang dapat dibuka secara mandiri |
+| `token-year-2026.html` | Laporan penggunaan · Laporan interaktif yang dapat dibuka secara mandiri |
+| `cost-year-2026.html` | Estimasi biaya tahunan · AgentRates |
 | `token-year-2026.json` | Statistik lengkap dan catatan pribadi |
 | `token-year-2026.entry.json` | Hanya total tahunan, total per model, dan total aktivitas yang memenuhi syarat untuk dibagikan secara sukarela di papan peringkat |
+
+**Riwayat penggunaan model** · Laporan Token tahunan + Laporan biaya tahunan
+
+Model　/　Pertama digunakan　/　Terakhir digunakan　/　Jumlah hari dengan catatan　/　Pemakaian Token　/　Estimasi biaya
+
+Tanggal saat model digunakan ditandai dengan warna. Waktu ditampilkan sesuai zona waktu lokal saat laporan dibuat.
 
 Pilih direktori keluaran baru setiap kali menjalankan perintah. CLI mencegah laporan yang sudah ada tertimpa.
 
@@ -92,7 +102,7 @@ Secara default, pemindai menggunakan direktori beranda Anda dan mengikuti pengat
 
 Gunakan asisten yang dapat menjaga data pribadi tetap di komputer Anda. Jika asisten mengirim isi berkas atau keluaran terminal ke layanan cloud, jalankan sendiri perintah di atas.
 
-> Buat laporan Token Year 2026 saya di komputer ini menggunakan https://github.com/Han-1413141/token-year. Tinjau kode dan dependensinya, periksa Node.js 24 dan Python 3.11+ yang bersifat opsional, lalu ikuti README. Pindai semua alat AI lokal yang didukung secara luring, termasuk sesi terkompresi dan sesi yang diarsipkan. Hapus duplikat jika memungkinkan. Buat dahulu HTML, JSON lengkap, dan berkas token-year-2026.entry.json terpisah. Gunakan stempel waktu dan informasi alat untuk memverifikasi pesan yang saya kirim paling larut malam serta tugas utama pada hari dengan penggunaan tertinggi. Untuk pesan tindak lanjut yang singkat, telusuri hanya percakapan yang sama. Jangan hitung pengalihan tugas antaragen, eksekusi terjadwal, dan kelanjutan pekerjaan di latar belakang sebagai pesan saya sendiri. Jika detailnya dapat diverifikasi, gunakan --memories dan direktori keluaran baru untuk menguraikan tugas dan titik balik dengan kata-kata sendiri. Tempatkan pengalihan tugas dan eksekusi terjadwal di bagian latar belakang. Buka HTML dalam bahasa Indonesia. Ringkas total token tahunan, tanggal, waktu dan tugas terkait pesan tersebut, hari tersibuk beserta model yang paling banyak digunakan dan jam puncaknya, puncak penggunaan kemarin, model teratas, serta cakupan data. Perkirakan biaya API yang setara dalam CNY menurut model, masukan, cache, dan keluaran. Sertakan cakupan harga dan tanggal acuan harga. Analisis frasa, permintaan pertama, ringkasan tugas, tingkat upaya penalaran, mode kolaborasi, dan VBTI secara lokal. Lewati apa pun yang tidak didukung bukti. Jangan pernah mengirim log, percakapan, laporan, atau informasi pribadi ke tempat lain. Jangan daftarkan saya di papan peringkat.
+> Buat laporan Token Year 2026 saya di komputer ini menggunakan https://github.com/Han-1413141/token-year. Tinjau kode dan dependensinya, periksa Node.js 24 dan Python 3.11+ yang bersifat opsional, lalu ikuti README. Pindai semua alat AI lokal yang didukung secara luring, termasuk sesi terkompresi dan sesi yang diarsipkan. Hapus duplikat jika memungkinkan. Buat dahulu kedua berkas HTML, JSON lengkap, dan berkas token-year-2026.entry.json terpisah. Gunakan stempel waktu dan informasi alat untuk memverifikasi pesan yang saya kirim paling larut malam serta tugas utama pada hari dengan penggunaan tertinggi. Untuk pesan tindak lanjut yang singkat, telusuri hanya percakapan yang sama. Jangan hitung pengalihan tugas antaragen, eksekusi terjadwal, dan kelanjutan pekerjaan di latar belakang sebagai pesan saya sendiri. Jika detailnya dapat diverifikasi, gunakan --memories dan direktori keluaran baru untuk menguraikan tugas dan titik balik dengan kata-kata sendiri. Tempatkan pengalihan tugas dan eksekusi terjadwal di bagian latar belakang. Buka token-year-2026.html dalam bahasa Indonesia. Ringkas total token tahunan, tanggal, waktu dan tugas terkait pesan tersebut, hari tersibuk beserta model yang paling banyak digunakan dan jam puncaknya, puncak penggunaan kemarin, model teratas, serta cakupan data. Perkirakan biaya API yang setara dalam CNY menurut model, masukan, cache, dan keluaran. Sertakan cakupan harga dan tanggal acuan harga. Analisis frasa, permintaan pertama, ringkasan tugas, tingkat upaya penalaran, mode kolaborasi, dan VBTI secara lokal. Lewati apa pun yang tidak didukung bukti. Jangan pernah mengirim log, percakapan, laporan, atau informasi pribadi ke tempat lain. Jangan daftarkan saya di papan peringkat. Buat token-year-2026.html dan cost-year-2026.html dalam satu pemindaian. Berikan tautan lokal yang bisa saya klik untuk membuka kedua laporan tanpa mengunggah apa pun.
 
 ## Data yang dapat dibaca pemindai
 
@@ -106,8 +116,22 @@ Gunakan asisten yang dapat menjaga data pribadi tetap di komputer Anda. Jika asi
 
 Sertakan stempel waktu dengan zona waktu, klien, model, dan total token yang telah dihitung. Teks pesan tidak diperlukan. Tambahkan hanya peristiwa yang belum tercakup dalam pemindaian. Pengimpor tidak dapat mengenali duplikat lintas sumber secara andal.
 
+Untuk estimasi biaya, tambahkan `tokens` dengan komponen yang tidak tumpang tindih dan berjumlah `total`. Kolom yang dihilangkan bernilai 0. Total tanpa perincian hanya dihitung sebagai penggunaan tanpa estimasi biaya.
+
 ```json
-[{"timestamp":"2026-12-30T21:20:00+08:00","client":"My CLI","model":"example","total":182900}]
+[{
+  "timestamp": "2026-12-30T21:20:00+08:00",
+  "client": "My CLI",
+  "model": "gpt-6.3-astra",
+  "total": 182900,
+  "tokens": {
+    "input": 10000,
+    "cacheRead": 170000,
+    "cacheWrite": 0,
+    "output": 2500,
+    "reasoning": 400
+  }
+}]
 ```
 
 Gunakan perintah pertama untuk menggabungkan sumber atau perintah kedua untuk hanya menggunakan data impor.
@@ -177,11 +201,9 @@ Gunakan kembali opsi `--home` dan `--extra` jika sebelumnya digunakan. CLI berhe
 
 ## Perkiraan nilai penggunaan API dalam CNY
 
-[Tabel harga luring](../../src/pricing.mjs) menggunakan tarif acuan API teks dan [kurs tengah USD/CNY](https://www1.xinhuanet.com/fortune/20261231/84274289c8bb42bdbfc99fe53ad90667/c.html) pada 31 Desember 2026 sebesar 6,6988 CNY per USD. Pembuatan laporan tidak mengirim permintaan data harga.
+Kedua laporan memakai katalog luring [AgentRates](https://rates.modelcost-ai.com/) (`agentrates@0.3.0`, `2026-12-28.20`) dan perincian penggunaan yang tercatat untuk menaksir biaya dengan tarif dasar standar API. Penulisan cache memakai tarif jangka pendek. Laporan biaya merinci biaya per bulan, hari, model, alat, dan komponen biaya. Penggunaan dengan data kurang atau jalur penagihan yang belum jelas dicantumkan terpisah. Data gabungan tidak menunjukkan kondisi setiap permintaan sehingga tarif konteks panjang, waktu tertentu, dan akselerasi tidak berlaku. Nominal dari alat dan biaya langganan tidak ditambahkan. Periksa tagihan untuk biaya aktual.
 
-[OpenAI](https://developers.openai.com/api/docs/pricing) dan [Gemini](https://aistudio.google.com/docs/pricing) menggunakan tarif standar untuk konteks pendek, [Gemini Argon](https://cloud.google.com/blog/products/ai-machine-learning/gemini-4-argon-available-on-google-cloud) menggunakan tarif standar setelah masa promosi, dan [DeepSeek](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/) menggunakan tarif di luar jam sibuk. Perkiraan ini tidak memperhitungkan perubahan harga sebelumnya, konteks panjang, tingkat layanan, pembagian waktu tarif, langganan, atau diskon.
-
-Tarif per juta token dibedakan menurut masukan yang tidak tersimpan di cache, pembacaan cache, penulisan cache yang ditagih terpisah, dan keluaran. Di Codex, masukan mencakup token yang ditemukan di cache dan keluaran mencakup penalaran. Tokscale memisahkan komponen tersebut. Harga lokal hanya digunakan jika jumlah komponen sesuai dengan total. Jika tidak, nilai tepercaya dari alat atau perkiraan katalog Tokscale dalam USD dapat digunakan bila tersedia. Setiap catatan dihitung sekali.
+[kurs tengah USD/CNY](https://www1.xinhuanet.com/fortune/20261231/84274289c8bb42bdbfc99fe53ad90667/c.html) · 2026-12-31 · 1 USD = 6.6988 CNY
 
 Angka utama hanya mencakup penggunaan yang diketahui harganya. Kalkulator setahun penuh menggunakan tarif rata-rata penggunaan tersebut sebagai nilai awal yang dapat Anda ubah. Penggunaan tanpa data harga mungkin memiliki komposisi model atau cache yang berbeda.
 

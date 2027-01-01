@@ -1,0 +1,106 @@
+
+/* The same chronological model ledger appears in both reports. */
+dialog.historyDialog { width: min(1230px, 94vw); padding: 28px 32px; }
+.historyDialog #close { z-index: 1; }
+.historyBlock { grid-column: 1 / -1; scroll-margin-top: 20px; }
+#modelLog { --sub: #adc1d9; --edge-color: #ffffff18; font-variant-numeric: tabular-nums; }
+#modelLog .historyTop { display: flex; align-items: center; gap: 14px; margin: 12px 0 15px; }
+#modelLog .historyIntro { flex: 1; color: var(--sub); font-size: 13px; line-height: 1.6; }
+#modelLog .historyIntro bdi { display: inline-block; color: #d3e1f0; margin-inline-start: 10px; }
+#modelLog input[type=search] {
+  background: #08182d; color: #fafcff; border-radius: 10px; border: 1px solid #ffffff2a;
+  padding: 10px 13px; width: clamp(190px,19vw,265px); height: 41px; font: inherit; font-size: 14px; margin: 0;
+}
+#modelLog input::placeholder { color: var(--sub); }
+#modelLog output { position: static; opacity: 1; transform: none; background: transparent; color: #8ddbd3; font-size: 13px; }
+#modelLog .historyList { max-height: 420px; border-radius: 12px; overflow: auto; scrollbar-width: thin; scrollbar-color: #546d86 #091831; }
+.historyDialog #modelLog .historyList { max-height: 54vh; }
+#modelLog table { width: 100%; margin: 0; text-align: start; min-width: 845px; border-collapse: separate; border-spacing: 0; }
+#modelLog th, #modelLog td {
+  font-size: 14px; line-height: 1.45; text-align: start; padding: 11px 10px;
+  border-bottom: 1px solid var(--edge-color); color: #f3f6fc; white-space: nowrap; font-weight: 450;
+}
+#modelLog th { background: #182d47; position: sticky; top: 0; z-index: 1; color: #bfcee0; white-space: normal; font-size: 13px; }
+#modelLog td:first-child { word-break: break-word; white-space: normal; width: 20%; font-weight: 620; }
+#modelLog td:nth-child(2), #modelLog th:nth-child(2) { width: 24%; min-width: 160px; }
+#modelLog td:nth-child(3), #modelLog td:nth-child(4) { width: 11.5%; }
+#modelLog td:nth-child(n+5), #modelLog th:nth-child(n+5) { text-align: end; }
+#modelLog th:nth-child(5) { max-width: 10em; }
+#modelLog td:nth-child(7) { color: #ffda94; font-weight: 570; }
+#modelLog tr:hover td { background: #ffffff07; }
+#modelLog small { display: block; margin-top: 1px; font-size: 12px; font-weight: 420; color: var(--sub); }
+#modelLog .historyAxis { display: flex; justify-content: space-between; font-size: 11px; gap: 3px; color: var(--sub); }
+#modelLog svg { width: 100%; display: block; height: 16px; background: repeating-linear-gradient(90deg,#ffffff0b 0 calc(100% / 12 - 1px),#90bad338 calc(100% / 12 - 1px) calc(100% / 12)); border-radius: 3px; }
+#modelLog .historyEmpty { padding: 3rem; text-align: center; color: var(--sub); font-size: 15px; }
+#modelLog input:focus-visible, #modelLog .historyList:focus-visible { outline: 2px solid #ffc267; outline-offset: 2px; }
+
+/* The playhead moves in first-use order, independent of the UI direction. */
+#modelLog .flight {
+  margin: 17px 0;
+  border-radius: 16px;
+  border: 1px solid #abcdff33;
+  overflow: hidden;
+  background: #04162b;
+}
+#modelLog .flightSky { height: 260px; isolation: isolate; position: relative; overflow: hidden; }
+#modelLog .flightSky::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg,#05172faf, #0b204662 65%, #261f3970),linear-gradient(0deg,#05142abd,transparent 62%,#09152b22);
+}
+#modelLog .flightArt {
+  position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover;
+  object-position: 64% 40%; opacity: .85; pointer-events: none;
+}
+#modelLog .flight canvas, #modelLog .flightRail {
+  display: block; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+}
+#modelLog .flight button {
+  font: inherit; box-sizing: border-box; cursor: pointer; min-width: 0;
+  margin: 0; white-space: nowrap; letter-spacing: 0; text-align: center; line-height: 1.2;
+}
+#modelLog button.flightCard {
+  position: absolute; left: 0; top: 0; width: 256px; height: 94px; text-align: left;
+  pointer-events: auto; border: 1px solid #a7c6f54f; border-radius: 13px;
+  background: linear-gradient(110deg,#122e4af7,#081832ec);
+  box-shadow: 0 5px 12px #01112444; color: white;
+  padding: 11px 15px; overflow: hidden; will-change: transform, opacity;
+}
+#modelLog .flightCard::after {
+  content: ""; position: absolute; left: 15px; top: 0; width: 50px; height: 2px;
+  background: var(--light); box-shadow: 0 0 12px var(--light);
+}
+#modelLog .flightCard:is(.current,:hover,:focus-visible) {
+  border-color: var(--light); box-shadow: 0 0 17px #74c4fe40; background: linear-gradient(105deg,#173e60f7,#132c48f7);
+}
+#modelLog .flightCard > time { font-size: 12px; line-height: 15px; color: #c7d6eb; display: block; }
+#modelLog .flightCard > bdi { display: block; font-weight: 650; font-size: 17px; margin: 4px 0 6px; line-height: 22px; }
+#modelLog .flightCard > span { display: flex; font-size: 13px; gap: 8px; justify-content: space-between; color: var(--light); }
+#modelLog .flightCard > span bdi:last-child { color: #ffdc9a; }
+#modelLog .flightCard bdi { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#modelLog .flightControls {
+  background: #091a30; display: flex; align-items: center; gap: 12px; padding: 10px 16px; color: #d9ecff;
+  border-top: 1px solid #ffffff15;
+}
+#modelLog .flightControls button {
+  height: 32px; width: 34px; padding: 0 5px; border: 1px solid #ffffff29; border-radius: 9px;
+  background: #132941; color: white; font: 21px/1 "Segoe UI",system-ui,sans-serif;
+}
+#modelLog .flightControls .flightToggle { font-family: inherit; font-size: 13px; font-weight: 600; min-width: 86px; width: auto; padding: 0 16px; color: #162539; background: #ffda91; }
+#modelLog .flightControls button:hover { filter: brightness(1.18); }
+#modelLog .flightControls button:disabled { cursor: default; opacity: .4; }
+#modelLog .flightControls input[type="range"] {
+  appearance: auto; flex: 1; width: auto; padding: 0; border: 0; background: transparent;
+  min-height: 16px; height: 16px; margin: 0; cursor: pointer; accent-color: #ffda91;
+}
+#modelLog .flightCount { min-width: 55px; text-align: center; font-size: 13px; color: #c1d5ee; }
+#modelLog .flight [hidden],#modelLog .flight[hidden] { display: none !important; }
+#modelLog tr.chosen td { background: #ffcf8517; color: #ffda91; }
+#modelLog .flight button:focus-visible { outline: 2px solid #ffda91; outline-offset: 2px; }
+dialog.historyDialog #modelLog .historyList { max-height: clamp(190px, calc(86dvh - 516px), 425px); }
+dialog.historyDialog #panel h2 { margin-bottom: 0; font-size: 28px; }
+dialog.historyDialog #close { z-index: 3; }
+
+.pairTitles { display: flex; align-items: center; justify-content: center; gap: 16px; color: #ffda91; background: #132e4b; border: 1px solid #ffffff1c; border-radius: 13px; padding: 15px; margin: 16px 0; }
+.pairTitles b { font-size: 15px; text-align: center; font-weight: 550; }
+.pairTitles b:first-child { color: #91e2dc; }
+.pairTitles span { color: #bfcee0; }

@@ -10,12 +10,17 @@ export function offline(report, { preview = false } = {}) {
     assets[f.slice(0, -5)] = 'data:image/webp;base64,' + read('art/' + f, 'base64');
   }
   const credits = ['portraits', 'icons', 'opencost', 'qrcode'].map((name) => read(name + '.LICENSE.txt'));
-  const payload = JSON.stringify({ report, assets, credits, preview }).replaceAll('<', '\\u003c');
+  const costLabels = report?.equivalent?.engine === 'AgentRates'
+    ? Object.fromEntries(Object.entries(JSON.parse(read('../src/cost/strings.json'))).map(
+        ([code, { title, note, basis, scope, catalog }]) => [code, { title, note, basis, scope, catalog }],
+      ))
+    : undefined;
+  const payload = JSON.stringify({ report, assets, credits, preview, costLabels }).replaceAll('<', '\\u003c');
   const policy =
     "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'";
   return read('index.html')
     .replace('<!--policy-->', `<meta http-equiv="Content-Security-Policy" content="${policy}">`)
-    .replace('<link rel="stylesheet" href="style.css">', () => '<style>' + read('style.css') + '</style>')
+    .replace(/<link rel="stylesheet" href="(style|history)\.css">/g, (_, name) => '<style>' + read(name + '.css') + '</style>')
     .replace('<!--payload-->', () => '<script id="payload" type="application/json">' + payload + '</script>')
     .replace(/<script src="([\w-]+\.js)"><\/script>/g, (_, name) => '<script>' + read(name) + '</script>')
     .replace('<script type="module" src="app.js"></script>', () => {

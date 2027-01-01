@@ -31,6 +31,8 @@ npm start
 
 Buka `my-year/token-year-2026.html` dalam Chrome atau Edge. Pilih satu hari pada peta haba untuk melihat butiran setiap jam.
 
+Imbasan yang sama turut menghasilkan laporan kos berasingan di `my-year/cost-year-2026.html`.
+
 Untuk kali kedua, pilih direktori output baharu. Contoh ini melangkau analisis mesej tetapi masih membaca peristiwa sesi untuk mengira token.
 
 ```sh
@@ -45,7 +47,7 @@ Anggaran kos API mungkin berbeza daripada bil anda.
 
 ### Privasi
 
-Rahsiakan fail HTML dan JSON penuh. Jika anda memilih untuk menyertai papan kedudukan, semak dan hantar `my-year/token-year-2026.entry.json` sahaja.
+Rahsiakan kedua-dua fail HTML dan JSON penuh. Jika anda memilih untuk menyertai papan kedudukan, semak dan hantar `my-year/token-year-2026.entry.json` sahaja.
 
 ### Arahan untuk pembantu AI setempat
 
@@ -53,9 +55,10 @@ Gunakan pembantu yang menyimpan kandungan fail dan output terminal hanya pada ko
 
 ```text
 Ikut panduan di https://github.com/Han-1413141/token-year untuk menjana laporan Token Year 2026 saya pada komputer ini.
-Semak kebergantungan, imbas sesi setempat yang disokong secara luar talian dan buka fail HTML.
+Semak kebergantungan, imbas sesi setempat yang disokong secara luar talian dan buka fail token-year-2026.html.
 Ringkaskan jumlah token, hari paling sibuk saya, model paling kerap digunakan dan data yang tidak diliputi.
 Jangan hantar data saya ke mana-mana atau sertai papan kedudukan.
+Jana token-year-2026.html dan cost-year-2026.html dalam satu imbasan. Beri saya pautan setempat yang boleh diklik untuk membuka kedua-dua laporan tanpa memuat naik apa-apa.
 ```
 
 </details>
@@ -71,13 +74,20 @@ npm start
 
 Buka `my-year/token-year-2026.html` dalam Chrome atau Edge. Gunakan kekunci anak panah atau hentian di bahagian bawah untuk beralih antara bab. Klik bilangan token untuk melihat angka tepat. Alihkan fokus ke peta haba dan gunakan kekunci anak panah untuk beralih antara tarikh. Klik hari aktif atau tekan Enter untuk melihat butiran, kemudian halakan penuding ke carta atau gunakan anak panah kiri dan kanan untuk meneliti setiap jam.
 
-Simpan ketiga-tiga fail pada komputer anda dan jangan masukkannya ke dalam repositori awam.
+Simpan keempat-empat fail pada komputer anda dan jangan masukkannya ke dalam repositori awam.
 
 | Fail dalam `my-year/` | Kandungan |
 | --- | --- |
-| `token-year-2026.html` | Laporan interaktif kendiri |
+| `token-year-2026.html` | Laporan penggunaan · Laporan interaktif kendiri |
+| `cost-year-2026.html` | Anggaran kos tahunan · AgentRates |
 | `token-year-2026.json` | Statistik penuh dan catatan peribadi |
 | `token-year-2026.entry.json` | Hanya jumlah tahunan, jumlah mengikut model dan jumlah aktiviti yang layak untuk penyertaan sukarela dalam papan kedudukan |
+
+**Sejarah penggunaan model** · Laporan Token tahunan + Laporan kos tahunan
+
+Model　/　Kali pertama digunakan　/　Kali terakhir digunakan　/　Bilangan hari dengan rekod　/　Penggunaan Token　/　Anggaran kos
+
+Tarikh dengan rekod penggunaan diserlahkan. Masa dipaparkan mengikut zon waktu tempatan semasa laporan dijana.
 
 Pilih direktori output baharu setiap kali anda menjana laporan. CLI melindungi laporan sedia ada daripada ditulis ganti.
 
@@ -92,7 +102,7 @@ Secara lalai, pengimbas menggunakan direktori utama anda dan mengikut tetapan `C
 
 Gunakan pembantu yang boleh memastikan data peribadi kekal pada komputer anda. Jika pembantu menghantar kandungan fail atau output terminal ke perkhidmatan awan, jalankan sendiri perintah di atas.
 
-> Jana laporan Token Year 2026 saya pada komputer ini menggunakan https://github.com/Han-1413141/token-year. Semak kod dan kebergantungan, periksa Node.js 24 dan Python 3.11+ yang bersifat pilihan, kemudian ikut README. Imbas semua alat AI setempat yang disokong secara luar talian, termasuk sesi yang dimampatkan dan diarkibkan, serta singkirkan rekod pendua jika boleh. Jana HTML, JSON penuh dan fail token-year-2026.entry.json yang berasingan terlebih dahulu. Gunakan cap masa dan alat untuk mengesahkan mesej yang saya hantar paling lewat pada waktu malam serta tugas utama pada hari penggunaan tertinggi saya. Untuk mesej susulan ringkas, rujuk hanya mesej terdahulu dalam perbualan yang sama. Asingkan serahan tugas, pelaksanaan berjadual dan sambungan kerja di latar belakang daripada mesej saya sendiri. Jika butiran dapat disahkan, gunakan --memories dan direktori output baharu untuk menerangkan tugas dan titik perubahan dengan kata-kata sendiri. Kekalkan serahan tugas dan pelaksanaan berjadual dalam bahagian latar belakang. Buka HTML dalam bahasa Melayu. Ringkaskan jumlah token tahunan, tarikh, waktu dan tugas bagi mesej tersebut, hari paling sibuk serta model utama dan waktu puncaknya, puncak semalam, model teratas dan liputan data. Anggarkan kos API yang setara dalam CNY mengikut model, input, cache dan output. Sertakan liputan harga dan tarikh harga. Analisis frasa, permintaan pertama, ringkasan tugas, tahap penaakulan, mod kerjasama dan VBTI secara setempat. Langkau apa-apa yang tiada bukti. Jangan sekali-kali menghantar log, perbualan, laporan atau maklumat peribadi ke tempat lain. Jangan daftarkan saya pada papan kedudukan.
+> Jana laporan Token Year 2026 saya pada komputer ini menggunakan https://github.com/Han-1413141/token-year. Semak kod dan kebergantungan, periksa Node.js 24 dan Python 3.11+ yang bersifat pilihan, kemudian ikut README. Imbas semua alat AI setempat yang disokong secara luar talian, termasuk sesi yang dimampatkan dan diarkibkan, serta singkirkan rekod pendua jika boleh. Jana kedua-dua fail HTML, JSON penuh dan fail token-year-2026.entry.json yang berasingan terlebih dahulu. Gunakan cap masa dan alat untuk mengesahkan mesej yang saya hantar paling lewat pada waktu malam serta tugas utama pada hari penggunaan tertinggi saya. Untuk mesej susulan ringkas, rujuk hanya mesej terdahulu dalam perbualan yang sama. Asingkan serahan tugas, pelaksanaan berjadual dan sambungan kerja di latar belakang daripada mesej saya sendiri. Jika butiran dapat disahkan, gunakan --memories dan direktori output baharu untuk menerangkan tugas dan titik perubahan dengan kata-kata sendiri. Kekalkan serahan tugas dan pelaksanaan berjadual dalam bahagian latar belakang. Buka token-year-2026.html dalam bahasa Melayu. Ringkaskan jumlah token tahunan, tarikh, waktu dan tugas bagi mesej tersebut, hari paling sibuk serta model utama dan waktu puncaknya, puncak semalam, model teratas dan liputan data. Anggarkan kos API yang setara dalam CNY mengikut model, input, cache dan output. Sertakan liputan harga dan tarikh harga. Analisis frasa, permintaan pertama, ringkasan tugas, tahap penaakulan, mod kerjasama dan VBTI secara setempat. Langkau apa-apa yang tiada bukti. Jangan sekali-kali menghantar log, perbualan, laporan atau maklumat peribadi ke tempat lain. Jangan daftarkan saya pada papan kedudukan. Jana token-year-2026.html dan cost-year-2026.html dalam satu imbasan. Beri saya pautan setempat yang boleh diklik untuk membuka kedua-dua laporan tanpa memuat naik apa-apa.
 
 ## Apa yang boleh dikesan oleh pengimbas
 
@@ -106,8 +116,22 @@ Gunakan pembantu yang boleh memastikan data peribadi kekal pada komputer anda. J
 
 Sediakan cap masa berserta zon waktu, klien, model dan jumlah token yang telah dikira. Teks mesej tidak diperlukan. Tambahkan hanya peristiwa yang tidak ditemui semasa imbasan. Pengimport tidak dapat mengenal pasti dan menyingkirkan semua pendua antara sumber dengan tepat.
 
+Untuk menganggarkan kos, sertakan `tokens` dengan komponen yang tidak bertindih dan berjumlah `total`. Medan yang ditinggalkan bernilai 0. Jumlah tanpa pecahan hanya dikira sebagai penggunaan tanpa anggaran kos.
+
 ```json
-[{"timestamp":"2026-12-30T21:20:00+08:00","client":"My CLI","model":"example","total":182900}]
+[{
+  "timestamp": "2026-12-30T21:20:00+08:00",
+  "client": "My CLI",
+  "model": "gpt-6.3-astra",
+  "total": 182900,
+  "tokens": {
+    "input": 10000,
+    "cacheRead": 170000,
+    "cacheWrite": 0,
+    "output": 2500,
+    "reasoning": 400
+  }
+}]
 ```
 
 Gunakan perintah pertama untuk menggabungkan sumber atau perintah kedua untuk menggunakan data import sahaja.
@@ -177,11 +201,9 @@ Gunakan semula pilihan asal `--home` dan `--extra` jika ada. CLI berhenti jika t
 
 ## Anggaran kos API yang setara dalam CNY
 
-[Jadual harga luar talian](../../src/pricing.mjs) menggunakan kadar rujukan API teks dan [kadar pertengahan USD/CNY](https://www1.xinhuanet.com/fortune/20261231/84274289c8bb42bdbfc99fe53ad90667/c.html) pada 31 Disember 2026, iaitu 6.6988 CNY bagi setiap USD. Tiada permintaan maklumat harga dibuat semasa laporan dijana.
+Kedua-dua laporan menggunakan katalog luar talian [AgentRates](https://rates.modelcost-ai.com/) (`agentrates@0.3.0`, `2026-12-28.20`) dan pecahan penggunaan yang direkodkan untuk menganggarkan kos pada kadar asas standard API. Penulisan cache menggunakan kadar jangka pendek. Laporan kos menunjukkan kos mengikut bulan, hari, model, alat dan jenis caj. Penggunaan dengan data tidak cukup atau saluran pengebilan yang tidak jelas disenaraikan berasingan. Jumlah terkumpul tidak menunjukkan keadaan setiap permintaan, jadi kadar konteks panjang, mengikut waktu dan pemprosesan dipercepat tidak digunakan. Amaun daripada alat dan yuran langganan tidak ditambah. Semak bil untuk caj sebenar.
 
-Anggaran untuk [OpenAI](https://developers.openai.com/api/docs/pricing) dan [Gemini](https://aistudio.google.com/docs/pricing) menggunakan kadar standard bagi konteks pendek, [Gemini Argon](https://cloud.google.com/blog/products/ai-machine-learning/gemini-4-argon-available-on-google-cloud) menggunakan kadar standard selepas tempoh promosi dan [DeepSeek](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/) menggunakan kadar luar waktu puncak. Anggaran ini tidak mengambil kira perubahan harga terdahulu, konteks panjang, peringkat perkhidmatan, julat waktu, langganan atau diskaun.
-
-Kadar bagi setiap sejuta token dibezakan mengikut input yang tiada dalam cache, bacaan cache, penulisan cache yang dikira berasingan dan output. Input Codex merangkumi padanan cache dan outputnya merangkumi penaakulan. Tokscale mengasingkan komponen tersebut. Harga setempat hanya digunakan jika hasil tambah komponen sepadan dengan jumlah keseluruhan. Jika tidak, amaun daripada alat yang dipercayai atau anggaran katalog Tokscale dalam USD boleh digunakan jika tersedia. Setiap rekod dikira sekali sahaja.
+[kadar pertengahan USD/CNY](https://www1.xinhuanet.com/fortune/20261231/84274289c8bb42bdbfc99fe53ad90667/c.html) · 2026-12-31 · 1 USD = 6.6988 CNY
 
 Angka utama hanya merangkumi penggunaan yang mempunyai maklumat harga. Kalkulator setahun penuh menggunakan kadar purata penggunaan tersebut sebagai nilai awal yang boleh anda ubah. Bagi penggunaan tanpa maklumat harga, perkadaran model atau penggunaan cache mungkin berbeza.
 

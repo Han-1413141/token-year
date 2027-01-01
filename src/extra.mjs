@@ -111,14 +111,22 @@ function collect(client, e, year, seen, result, file) {
   seen.add(id);
   if (client === 'sclaw' && m.role === 'assistant' && m.usage) {
     const u = m.usage;
-    const total =
-      u.totalTokens ?? (u.input ?? 0) + (u.output ?? 0) + (u.cacheRead ?? 0) + (u.cacheWrite ?? 0);
+    const tokens = {
+      input: u.input ?? 0, output: u.output ?? 0,
+      cacheRead: u.cacheRead ?? 0, cacheWrite: u.cacheWrite ?? 0,
+    };
+    const sum = Object.values(tokens).reduce((n, value) => n + value, 0);
+    const total = u.totalTokens ?? sum;
     if (!Number.isSafeInteger(total) || total < 0) result.errors++;
     else if (total)
       result.rows.push({
         hour: time.getTime() - time.getMinutes() * 60000 - time.getSeconds() * 1000 - time.getMilliseconds(),
+        first: +time, last: +time,
         model: m.model || 'unknown',
         total,
+        // Keep a trustworthy total even when the components don't reconcile.
+        ...(sum === total && Object.values(tokens).every((v) => Number.isSafeInteger(v) && v >= 0)
+          ? { tokens } : {}),
         client,
       });
     return;

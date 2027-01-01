@@ -15,7 +15,8 @@
   },
   "private": true,
   "dependencies": {
-    "@tokscale/cli": "4.30.0"
+    "@tokscale/cli": "4.30.0",
+    "agentrates": "0.3.0"
   },
   "engines": {
     "node": ">=24"

@@ -126,6 +126,7 @@ function track(map, name, date, value, model, first, last) {
 const publicStats = (map) => sorted(map).map(({ min, max, days, ...s }) => ({ ...s, days: days.size }));
 
 export function summarize({
+  equivalent,
   daily = [],
   hourly = [],
   rows = [],
@@ -149,13 +150,31 @@ export function summarize({
     plans = new Map(),
     brands = new Map();
   const warnings = [];
+  const dateOnly = new Set();
+  const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  function history(model) {
+    const clock = (stamp, day) => {
+      if (dateOnly.has(day + model.name)) return undefined;
+      const d = new Date(stamp);
+      if (dayKey(d) !== day) return undefined;
+      return pad(d.getHours()) + ':' + pad(d.getMinutes());
+    };
+    return {
+      firstTime: clock(model.min, model.first),
+      lastTime: clock(model.max, model.last),
+      activeDates: [...model.days].sort(),
+    };
+  }
   function addTotal(map, name, n) {
     map.set(name, { name, total: count((map.get(name)?.total || 0) + n) });
   }
   function add(date, client, model, n, plan, first, last) {
     if (!validDay(date)) throw Error('无效的日期');
     if (!date.startsWith(YEAR + '-') || date > asOf || !count(n)) return;
-    model = (model || 'unknown').slice(0, 96);
+    model = model || 'unknown';
+    // A daily total can precede or follow an exact event on the same date.
+    // The fallback noon used for ordering is never a recorded usage time.
+    if (!Number.isFinite(first) || !Number.isFinite(last)) dateOnly.add(date + model);
     const begin = first ?? +new Date(date + 'T12:00:00');
     const end = last ?? begin;
     dates[date] = count((dates[date] || 0) + n);
@@ -180,13 +199,13 @@ export function summarize({
   for (const r of rows) {
     const d = new Date(r.hour),
       date = dayKey(d);
-    add(date, r.client || 'codex', r.model, r.total, r.plan, r.first ?? +d, r.last ?? +d);
+    add(date, r.client || 'codex', r.model, r.total, r.plan, r.first, r.last);
     const hourKey = keyTime(date, d.getHours());
     addHour(hourKey, r.total);
     // Several tools contribute only an hourly total. Keep the coverage of each finer statistic.
     if (!r.total || !dates[date]) continue;
     const bucket = hourSources.get(hourKey) || { models: new Map(), covered: 0, exact: 0, last: 0 };
-    const name = (r.model || '').slice(0, 96).trim();
+    const name = (r.model || '').trim();
     if (name && !/^unknown$/i.test(name)) {
       bucket.covered += r.total;
       addTotal(bucket.models, name, r.total);
@@ -295,13 +314,15 @@ export function summarize({
     nights: nights.size,
     yesterday,
     hours: Array.from({ length: 24 }, (_, h) => hours.get(keyTime(yesterday, h)) || 0),
-    models: publicStats(models).map((m) => ({ ...m, brand: family(m.name) })),
+    timeZone,
+    models: publicStats(models).map((m) => ({ ...m, brand: family(m.name), ...history(models.get(m.name)) })),
     brands: publicStats(brands),
     plans: publicStats(plans),
     clients: sorted(clients),
     word,
     warnings,
-    ...insights({ daily, rows, year: YEAR, asOf, activity, dates, hours }),
+    ...(warnings.length ? { scan: { errors, mixedSnapshots: !!mixedSnapshots, mismatchDays: mismatch.size } } : {}),
+    ...insights({ daily, rows, year: YEAR, asOf, activity, dates, hours, equivalent }),
   };
   const stories = memories(report, notes, activity?.storyHints);
   if (Object.keys(stories).length) report.memories = stories;
@@ -311,7 +332,7 @@ export function summarize({
 export function customRows(text) {
   const input = JSON.parse(text);
   if (!Array.isArray(input)) throw Error('补充数据应为数组');
-  return input.map(({ timestamp, client, model, total }) => {
+  return input.map(({ timestamp, client, model, total, tokens }) => {
     const d = new Date(timestamp);
     if (
       typeof timestamp !== 'string' ||
@@ -324,6 +345,15 @@ export function customRows(text) {
       model.length > 96
     )
       throw Error('请核对补充记录中的时间、工具和模型');
-    return { hour: +d, first: +d, last: +d, client, model, total: count(total) };
+    const row = { hour: +d, first: +d, last: +d, client, model, total: count(total) };
+    if (tokens !== undefined) {
+      const keys = ['input', 'cacheRead', 'cacheWrite', 'output', 'reasoning'];
+      if (!tokens || typeof tokens !== 'object' || Array.isArray(tokens) ||
+          Object.keys(tokens).some((k) => !keys.includes(k)) ||
+          Object.values(tokens).reduce((sum, value) => sum + count(value), 0) !== total)
+        throw Error('补充记录的 tokens 必须是互斥分项，各项相加等于 total。');
+      row.tokens = tokens;
+    }
+    return row;
   });
 }

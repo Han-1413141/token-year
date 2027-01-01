@@ -10,6 +10,8 @@ my-year/
 *.jpg
 token-year-*.json
 token-year-*.html
+cost-year-*.html
+cost-year-*.csv
 .DS_Store
 Thumbs.db
 opencost-*.json

@@ -31,6 +31,8 @@ npm start
 
 Buksan ang `my-year/token-year-2026.html` sa Chrome o Edge. Pumili ng araw sa heatmap para makita ang detalye kada oras.
 
+Gumagawa rin ang parehong pag-scan ng hiwalay na ulat ng gastos sa `my-year/cost-year-2026.html`.
+
 Sa ikalawang pagpapatakbo, pumili ng bagong folder para sa output. Sa halimbawang ito, lalaktawan ang pagsusuri ng mga mensahe pero babasahin pa rin ang mga kaganapan sa session para mabilang ang mga token.
 
 ```sh
@@ -45,7 +47,7 @@ Maaaring iba ang tinatayang gastos sa API sa aktuwal mong bayarin.
 
 ### Pagkapribado
 
-Panatilihing pribado ang HTML at buong JSON. Kung sasali ka sa ranggo, suriin at isumite lang ang `my-year/token-year-2026.entry.json`.
+Panatilihing pribado ang dalawang HTML file at buong JSON. Kung sasali ka sa ranggo, suriin at isumite lang ang `my-year/token-year-2026.entry.json`.
 
 ### Prompt para sa lokal na AI assistant
 
@@ -53,9 +55,10 @@ Gumamit ng assistant na pinapanatili sa computer mo ang nilalaman ng mga file at
 
 ```text
 Sundin ang gabay sa https://github.com/Han-1413141/token-year para buuin sa computer ko ang ulat ko sa Token Year para sa 2026.
-Suriin ang mga dependency, i-scan nang offline ang mga suportadong lokal na session at buksan ang HTML.
+Suriin ang mga dependency, i-scan nang offline ang mga suportadong lokal na session at buksan ang token-year-2026.html.
 Ibuod ang kabuuang bilang ng token, araw na pinakaabala ako, pinakamadalas kong ginamit na modelo at mga puwang sa saklaw ng datos.
 Huwag ipadala kahit saan ang datos ko o isali ako sa ranggo.
+Buuin ang token-year-2026.html at cost-year-2026.html sa iisang pag-scan at ibigay sa akin ang mga lokal na link na puwedeng i-click para buksan ang dalawang ulat. Huwag mag-upload ng anuman.
 ```
 
 </details>
@@ -71,13 +74,20 @@ npm start
 
 Buksan ang `my-year/token-year-2026.html` sa Chrome o Edge. Gamitin ang mga arrow key o ang mga hintuan sa ibaba para lumipat ng kabanata. I-click ang bilang ng token para makita ang eksaktong dami. Ituon ang focus sa heatmap at gamitin ang mga arrow key para magpalipat-lipat ng petsa. I-click ang araw na may aktibidad o pindutin ang Enter para makita ang mga detalye. Pagkatapos, itapat ang pointer sa tsart o gamitin ang mga arrow pakaliwa at pakanan para suriin ang bawat oras.
 
-Itago sa computer mo ang tatlong file at huwag ilagay sa mga pampublikong repository.
+Itago sa computer mo ang apat na file at huwag ilagay sa mga pampublikong repository.
 
 | File sa `my-year/` | Nilalaman |
 | --- | --- |
-| `token-year-2026.html` | Interaktibong ulat na may lahat ng kailangan para gumana nang mag-isa |
+| `token-year-2026.html` | Ulat ng paggamit · Interaktibong ulat na may lahat ng kailangan para gumana nang mag-isa |
+| `cost-year-2026.html` | Tinatayang taunang gastos · AgentRates |
 | `token-year-2026.json` | Kumpletong estadistika at mga pribadong tala |
 | `token-year-2026.entry.json` | Mga kabuuan lang para sa taon, modelo at aktibidad na puwedeng isama sa opsiyonal na ranggo |
+
+**Kasaysayan ng paggamit ng mga modelo** · Taunang ulat sa Token + Taunang ulat sa gastos
+
+Mga modelo　/　Unang ginamit　/　Huling ginamit　/　Bilang ng araw na may rekord　/　Nagamit na Token　/　Tinatayang gastos
+
+Naka-highlight ang mga petsang may naitalang paggamit. Ang mga oras ay batay sa lokal na time zone noong ginawa ang ulat.
 
 Pumili ng bagong direktoryo para sa output sa bawat pagpapatakbo. Pinipigilan ng CLI ang pagpatong sa mga dati nang ulat.
 
@@ -92,7 +102,7 @@ Bilang default, ginagamit ng scanner ang home directory mo at sinusunod nito ang
 
 Gumamit ng assistant na kayang panatilihin sa computer mo ang pribadong datos. Kung nagpapadala ito ng nilalaman ng file o output ng terminal sa isang serbisyo sa cloud, ikaw mismo ang magpatakbo ng mga utos sa itaas.
 
-> Gawin sa computer na ito ang ulat ko sa Token Year para sa 2026 gamit ang https://github.com/Han-1413141/token-year. Suriin ang code at mga dependency, tiyaking may Node.js 24 at tingnan kung may opsiyonal na Python 3.11+, pagkatapos ay sundin ang README. I-scan nang offline ang lahat ng sinusuportahang lokal na AI tool, pati ang mga naka-compress at naka-archive na session, at alisin ang mga dobleng tala hangga't maaari. Unahin ang paggawa ng HTML, kumpletong JSON at hiwalay na token-year-2026.entry.json. Gamitin ang mga timestamp at tool para matiyak kung aling mensahe ang ipinadala ko sa pinakagabing oras at ano ang mga pangunahing gawain ko sa araw na pinakamataas ang paggamit ko. Para sa maiikling follow-up, balikan lamang ang parehong pag-uusap. Ihiwalay sa sarili kong mga mensahe ang mga pagpapasa ng gawain, nakaiskedyul na pagpapatakbo at mga pagpapatuloy sa background. Kung mapapatunayan mo ang mga detalye, gamitin ang --memories at bagong direktoryo para sa output at ilarawan sa sarili mong pananalita ang mga gawain at mahahalagang pagbabago. Ilagay sa seksiyon ng background ang mga pagpapasa ng gawain at nakaiskedyul na pagpapatakbo. Buksan ang HTML sa wikang Filipino. Ibuod ang kabuuang token sa taon, petsa, oras at gawain sa mensaheng iyon, araw na may pinakamaraming paggamit kasama ang nangunang modelo at mga oras ng pinakamataas na paggamit, pinakamataas na paggamit kahapon, nangunang modelo at saklaw ng datos. Tantiyahin sa CNY ang katumbas na gastos sa API ayon sa modelo, input, cache at output. Isama ang saklaw at petsa ng mga presyo. Lokal na suriin ang mga parirala, unang kahilingan, buod ng mga gawain, antas ng pagsisikap sa pangangatwiran, paraan ng pagtutulungan at VBTI. Laktawan ang anumang walang ebidensiya. Huwag kailanman magpadala ng mga log, pag-uusap, ulat o personal na impormasyon sa ibang lugar. Huwag mo akong isali sa ranggo.
+> Gawin sa computer na ito ang ulat ko sa Token Year para sa 2026 gamit ang https://github.com/Han-1413141/token-year. Suriin ang code at mga dependency, tiyaking may Node.js 24 at tingnan kung may opsiyonal na Python 3.11+, pagkatapos ay sundin ang README. I-scan nang offline ang lahat ng sinusuportahang lokal na AI tool, pati ang mga naka-compress at naka-archive na session, at alisin ang mga dobleng tala hangga't maaari. Unahin ang paggawa ng dalawang HTML file, kumpletong JSON at hiwalay na token-year-2026.entry.json. Gamitin ang mga timestamp at tool para matiyak kung aling mensahe ang ipinadala ko sa pinakagabing oras at ano ang mga pangunahing gawain ko sa araw na pinakamataas ang paggamit ko. Para sa maiikling follow-up, balikan lamang ang parehong pag-uusap. Ihiwalay sa sarili kong mga mensahe ang mga pagpapasa ng gawain, nakaiskedyul na pagpapatakbo at mga pagpapatuloy sa background. Kung mapapatunayan mo ang mga detalye, gamitin ang --memories at bagong direktoryo para sa output at ilarawan sa sarili mong pananalita ang mga gawain at mahahalagang pagbabago. Ilagay sa seksiyon ng background ang mga pagpapasa ng gawain at nakaiskedyul na pagpapatakbo. Buksan ang token-year-2026.html sa wikang Filipino. Ibuod ang kabuuang token sa taon, petsa, oras at gawain sa mensaheng iyon, araw na may pinakamaraming paggamit kasama ang nangunang modelo at mga oras ng pinakamataas na paggamit, pinakamataas na paggamit kahapon, nangunang modelo at saklaw ng datos. Tantiyahin sa CNY ang katumbas na gastos sa API ayon sa modelo, input, cache at output. Isama ang saklaw at petsa ng mga presyo. Lokal na suriin ang mga parirala, unang kahilingan, buod ng mga gawain, antas ng pagsisikap sa pangangatwiran, paraan ng pagtutulungan at VBTI. Laktawan ang anumang walang ebidensiya. Huwag kailanman magpadala ng mga log, pag-uusap, ulat o personal na impormasyon sa ibang lugar. Huwag mo akong isali sa ranggo. Buuin ang token-year-2026.html at cost-year-2026.html sa iisang pag-scan at ibigay sa akin ang mga lokal na link na puwedeng i-click para buksan ang dalawang ulat. Huwag mag-upload ng anuman.
 
 ## Ano ang nakikita ng scanner
 
@@ -106,8 +116,22 @@ Gumagana offline ang [Tokscale](https://github.com/junhoyeo/tokscale) 4.30.0 par
 
 Magbigay ng timestamp na may time zone, client, modelo at nakuwenta nang kabuuang bilang ng token. Hindi kailangan ang teksto ng mensahe. Idagdag lamang ang mga event na wala sa resulta ng pag-scan. Hindi maaasahan ang importer na matukoy at maalis ang lahat ng dobleng tala mula sa magkakaibang pinagmulan.
 
+Para matantiya ang gastos, idagdag ang `tokens` na may magkakahiwalay na bilang na walang doble at ang kabuuan ay `total`. Ituturing na 0 ang mga hindi isinamang field. Ang kabuuan lang ay isasama sa paggamit nang walang pagtataya ng gastos.
+
 ```json
-[{"timestamp":"2026-12-30T21:20:00+08:00","client":"My CLI","model":"example","total":182900}]
+[{
+  "timestamp": "2026-12-30T21:20:00+08:00",
+  "client": "My CLI",
+  "model": "gpt-6.3-astra",
+  "total": 182900,
+  "tokens": {
+    "input": 10000,
+    "cacheRead": 170000,
+    "cacheWrite": 0,
+    "output": 2500,
+    "reasoning": 400
+  }
+}]
 ```
 
 Gamitin ang unang utos para pagsamahin ang mga pinagmulan ng datos o ang pangalawa para gamitin lang ang inangkat na datos.
@@ -177,11 +201,9 @@ Ang 1 trilyon ay katumbas ng 1,000 B. Ang B, M at K ay nangangahulugang bilyon, 
 
 ## Tinatayang katumbas na halaga sa API sa CNY
 
-Ginagamit ng [offline na talaan ng presyo](../../src/pricing.mjs) ang mga batayang singil ng text API at ang [gitnang palitan ng USD/CNY](https://www1.xinhuanet.com/fortune/20261231/84274289c8bb42bdbfc99fe53ad90667/c.html) noong Disyembre 31, 2026 na 6.6988 CNY bawat USD. Walang ipinadadalang kahilingan para sa presyo habang ginagawa ang ulat.
+Ginagamit ng dalawang ulat ang offline na katalogo ng [AgentRates](https://rates.modelcost-ai.com/) (`agentrates@0.3.0`, `2026-12-28.20`) at mga naitalang bahagi ng paggamit para tantiyahin ang gastos sa karaniwang batayang presyo ng API. Panandaliang taripa ang gamit sa pagsulat sa cache. Nakahiwalay ang gastos ayon sa buwan, araw, modelo, tool at uri ng singil. Hiwalay din ang paggamit na kulang sa datos o hindi tiyak ang paraan ng pagsingil. Hindi makikita sa kabuuan ang kondisyon ng bawat kahilingan kaya hindi ginagamit ang mga taripa para sa mahabang konteksto, oras ng araw o pinabilis na pagproseso. Hindi idinaragdag ang mga halagang mula sa tool o bayad sa subscription. Tingnan ang bill para sa aktuwal na singil.
 
-Para sa [OpenAI](https://developers.openai.com/api/docs/pricing) at [Gemini](https://aistudio.google.com/docs/pricing), ginagamit ang karaniwang singil sa maikling konteksto. Para sa [Gemini Argon](https://cloud.google.com/blog/products/ai-machine-learning/gemini-4-argon-available-on-google-cloud), ginagamit ang karaniwang singil matapos ang promosyon, at para sa [DeepSeek](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/), ang singil sa mga oras na mababa ang demand. Hindi saklaw ng tantiya ang mga pagbabago ng presyo sa nakaraan, mahahabang konteksto, antas ng serbisyo, mga saklaw ng oras, subscription at diskuwento.
-
-Magkakaiba ang singil bawat milyong token para sa input na wala sa cache, pagbabasa mula sa cache, hiwalay na pagsusulat sa cache at output. Sa Codex, kasama sa input ang mga cache hit at sa output ang pangangatwiran. Pinaghihiwalay ng Tokscale ang mga bahaging iyon. Ginagamit lang ang mga lokal na presyo kung tugma sa kabuuan ang suma ng mga bahagi. Kung hindi, maaaring gamitin ang mapagkakatiwalaang halaga mula sa tool o ang tantiya sa USD mula sa katalogo ng Tokscale kung mayroon. Isang beses lang binibilang ang bawat tala.
+[gitnang palitan ng USD/CNY](https://www1.xinhuanet.com/fortune/20261231/84274289c8bb42bdbfc99fe53ad90667/c.html) · 2026-12-31 · 1 USD = 6.6988 CNY
 
 Saklaw lang ng pangunahing halaga ang paggamit na may nakatalang presyo. Nagsisimula ang kalkulador para sa buong taon sa average na singil para rito, na maaari mong baguhin. Maaaring iba ang proporsiyon ng mga modelo o paggamit ng cache sa bahaging walang presyo.
 

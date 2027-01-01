@@ -1,9 +1,11 @@
 #!/usr/bin/env node
 import { homedir } from 'node:os';
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, openSync, closeSync, unlinkSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
-import { YEAR, dayKey, previous, readClients, summarize, customRows } from './src/report.mjs';
+import { YEAR, dayKey, previous, readClients, customRows } from './src/report.mjs';
+import { pairedReports } from './src/pair.mjs';
+import { costOffline } from './src/cost-offline.mjs';
 import { scanCodex } from './src/codex.mjs';
 import { scanDsh } from './src/dsh.mjs';
 import { scanExtra } from './src/extra.mjs';
@@ -14,6 +16,23 @@ import { offline } from './src/offline.mjs';
 import { parseNotes } from './src/memories.mjs';
 
 const log = (msg) => process.stderr.write(msg + '\n');
+
+// Reserve every pathname exclusively. Never delete a pre-existing report if a
+// second generator uses the same destination while the local scan is running.
+function writeReports(files) {
+  const created = new Map();
+  try {
+    for (const [path] of files) created.set(path, openSync(path, 'wx', 0o600));
+    for (const [path, data] of files) writeFileSync(created.get(path), data, 'utf8');
+  } catch (error) {
+    for (const [path, fd] of created) {
+      closeSync(fd);
+      unlinkSync(path);
+    }
+    throw error;
+  }
+  for (const fd of created.values()) closeSync(fd);
+}
 
 async function main() {
   const { values: v } = parseArgs({
@@ -28,6 +47,7 @@ async function main() {
     },
   });
   if (v.help) {
+    console.log('一次本地扫描，生成用量和费用两份 HTML 年报。');
     console.log(
       'Token Year · 2026\nnode cli.mjs [--out 输出目录] [--home 用户目录] [--no-text] [--extra 补充记录.json] [--extra-only] [--memories 本地回忆.json]\n默认离线扫描并按可识别的发言生成任务手记。--extra-only 仅使用补充文件，--no-text 跳过字频、常用短句与基于输入的分析。--memories 可补充已核对的本地手记。',
     );
@@ -36,9 +56,10 @@ async function main() {
   const dir = resolve(v.out || 'my-year');
   if (v.memories && v['no-text']) throw Error('--no-text 不读取任务摘要，请勿同时使用 --memories。');
   const html = join(dir, 'token-year-2026.html'),
+    costFile = join(dir, 'cost-year-2026.html'),
     json = join(dir, 'token-year-2026.json'),
     entryFile = join(dir, 'token-year-2026.entry.json');
-  if (existsSync(html) || existsSync(json) || existsSync(entryFile))
+  if ([html, costFile, json, entryFile].some((file) => existsSync(file)))
     throw Error('已有报告，请用 --out 指定新目录以保留旧版。');
   const asOf = dayKey(new Date()),
     input = v.extra ? customRows(readFileSync(v.extra, 'utf8').replace(/^\uFEFF/, '')) : [];
@@ -74,23 +95,25 @@ async function main() {
     if (!v['no-text']) args.frequencies = [codex.chars, extra.chars, dsh.chars];
     args.errors = codex.errors + codex.invalid + extra.errors + dsh.errors;
   }
-  const report = summarize(args);
+  const { report, cost } = pairedReports(args);
   if (!report.total) throw Error('未找到 2026 年的有效用量。可指定 --home 或通过 --extra 补充记录。');
   const entry = YearEntry.fromReport(report);
   if (!entry) throw Error('年报汇总数字不在有效范围内。');
-  const page = offline(report);
   mkdirSync(dir, { recursive: true });
-  writeFileSync(html, page, { encoding: 'utf8', flag: 'wx', mode: 0o600 });
-  writeFileSync(json, JSON.stringify(report), { encoding: 'utf8', flag: 'wx', mode: 0o600 });
-  writeFileSync(entryFile, JSON.stringify(entry), { encoding: 'utf8', flag: 'wx', mode: 0o600 });
+  writeReports([
+    [html, offline(report)],
+    [costFile, costOffline(cost)],
+    [json, JSON.stringify(report)],
+    [entryFile, JSON.stringify(entry)],
+  ]);
   log(
     `合计 ${report.total.toLocaleString('en-US')} tokens · ${report.clients.length} 个工具。${report.warnings.join(' ')}`,
   );
-  log(
-    '打开 ' +
-      html +
-      '\n可在年报内直接上榜，也可单独选择 token-year-2026.entry.json。未上传任何数据。完整 HTML 和 token-year-2026.json 请留在本机。',
-  );
+  // One absolute path per line for automation. Diagnostics stay on stderr.
+  console.log(html);
+  console.log(costFile);
+  log('两个 HTML 分别是 Token 年报和费用年报。费用按 AgentRates 标价估算，未计入实付账单。');
+  log('没有上传任何数据。请将两份 HTML 和完整统计留在本机。仅 entry.json 可供自愿上榜。');
 }
 main().catch((e) => {
   log(e.code || e instanceof SyntaxError ? '读取或写入失败，请检查文件格式、权限和剩余空间。' : e.message);

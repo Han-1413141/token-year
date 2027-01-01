@@ -31,6 +31,8 @@ npm start
 
 Abra `my-year/token-year-2026.html` no Chrome ou no Edge. Selecione um dia no mapa de calor para explorar o uso hora a hora.
 
+A mesma varredura também gera um relatório de custos separado em `my-year/cost-year-2026.html`.
+
 Para executar de novo, escolha outra pasta de saída. Este exemplo pula a análise das mensagens, mas lê os eventos das sessões para contar os tokens.
 
 ```sh
@@ -45,7 +47,7 @@ O custo estimado da API pode diferir do valor da sua fatura.
 
 ### Privacidade
 
-Mantenha o HTML e o JSON completo em sigilo. Se decidir participar do ranking, revise e envie apenas `my-year/token-year-2026.entry.json`.
+Mantenha os dois arquivos HTML e o JSON completo em sigilo. Se decidir participar do ranking, revise e envie apenas `my-year/token-year-2026.entry.json`.
 
 ### Prompt para um assistente de IA local
 
@@ -53,9 +55,10 @@ Use um assistente que mantenha o conteúdo dos arquivos e a saída do terminal n
 
 ```text
 Siga o guia em https://github.com/Han-1413141/token-year para gerar minha retrospectiva de 2026 do Token Year neste computador.
-Verifique as dependências, examine offline as sessões locais compatíveis e abra o HTML.
+Verifique as dependências, examine offline as sessões locais compatíveis e abra o arquivo token-year-2026.html.
 Resuma o total de tokens, meu dia mais ativo, o modelo mais usado e as lacunas nos dados.
 Não envie meus dados a nenhum destino nem me inscreva no ranking.
+Gere token-year-2026.html e cost-year-2026.html em uma única varredura. Forneça links locais clicáveis para os dois relatórios sem enviar nenhum arquivo.
 ```
 
 </details>
@@ -71,13 +74,20 @@ npm start
 
 Abra `my-year/token-year-2026.html` no Chrome ou no Edge. Use as teclas de seta ou as paradas na parte inferior para mudar de capítulo. Clique em uma contagem de tokens para ver o número exato. Coloque o foco no mapa de calor e use as setas para mudar de data. Clique em um dia com atividade ou pressione Enter para ver os detalhes. Depois, passe o ponteiro sobre o gráfico ou use as setas para a esquerda e para a direita para explorar cada hora.
 
-Mantenha os três arquivos no seu computador, fora de repositórios públicos.
+Mantenha os quatro arquivos no seu computador, fora de repositórios públicos.
 
 | Arquivo em `my-year/` | Conteúdo |
 | --- | --- |
-| `token-year-2026.html` | Relatório interativo autônomo |
+| `token-year-2026.html` | Relatório de uso · Relatório interativo autônomo |
+| `cost-year-2026.html` | Estimativa de custo anual · AgentRates |
 | `token-year-2026.json` | Estatísticas completas e notas privadas |
 | `token-year-2026.entry.json` | Apenas os totais anuais, por modelo e de atividade que podem entrar na classificação opcional |
+
+**Histórico de uso dos modelos** · Relatório anual de Tokens + Relatório anual de custos
+
+Modelos　/　Primeiro uso　/　Último uso　/　Dias com registros　/　Tokens usados　/　Custo estimado
+
+Os dias em que o modelo foi usado aparecem em destaque. Os horários seguem o fuso horário local do momento em que o relatório foi gerado.
 
 Escolha um novo diretório de saída a cada execução. A CLI protege os relatórios existentes contra gravação por cima.
 
@@ -92,7 +102,7 @@ Por padrão, a varredura usa sua pasta pessoal e respeita `CODEX_HOME` para o Co
 
 Use um assistente capaz de manter os dados privados no seu computador. Se ele enviar o conteúdo dos arquivos ou a saída do terminal a um serviço na nuvem, execute você mesmo os comandos acima.
 
-> Gere meu relatório Token Year de 2026 neste computador usando https://github.com/Han-1413141/token-year. Revise o código e as dependências, verifique o Node.js 24 e o Python 3.11+ opcional e siga o README. Faça uma varredura offline de todas as ferramentas locais de IA compatíveis, incluindo sessões compactadas e arquivadas, e elimine duplicatas sempre que possível. Gere primeiro o HTML, o JSON completo e o arquivo separado token-year-2026.entry.json. Use os horários registrados e as ferramentas para confirmar qual mensagem enviei mais tarde da noite e quais foram as principais tarefas do dia de maior uso. Para mensagens curtas de continuação, consulte apenas o histórico da mesma conversa. Exclua das minhas mensagens os repasses entre assistentes, as execuções agendadas e as continuações em segundo plano. Se conseguir verificar os detalhes, use --memories e um novo diretório de saída para descrever as tarefas e os momentos decisivos com suas próprias palavras. Mantenha os repasses e as execuções agendadas na seção de atividades em segundo plano. Abra o HTML em português. Resuma o total anual de tokens, a data, a hora e a tarefa daquela mensagem, o dia de maior uso com seu principal modelo e horários de pico, o pico de ontem, o modelo mais usado e a cobertura dos dados. Estime o custo equivalente da API em CNY por modelo, entrada, cache e saída. Inclua a cobertura e a data dos preços. Analise localmente as expressões, as primeiras solicitações, os resumos de tarefas, o esforço de raciocínio, os modos de colaboração e o VBTI. Omita tudo o que não tiver comprovação. Nunca envie registros, conversas, relatórios ou informações pessoais para outro lugar. Não me inclua na classificação.
+> Gere meu relatório Token Year de 2026 neste computador usando https://github.com/Han-1413141/token-year. Revise o código e as dependências, verifique o Node.js 24 e o Python 3.11+ opcional e siga o README. Faça uma varredura offline de todas as ferramentas locais de IA compatíveis, incluindo sessões compactadas e arquivadas, e elimine duplicatas sempre que possível. Gere primeiro os dois arquivos HTML, o JSON completo e o arquivo separado token-year-2026.entry.json. Use os horários registrados e as ferramentas para confirmar qual mensagem enviei mais tarde da noite e quais foram as principais tarefas do dia de maior uso. Para mensagens curtas de continuação, consulte apenas o histórico da mesma conversa. Exclua das minhas mensagens os repasses entre assistentes, as execuções agendadas e as continuações em segundo plano. Se conseguir verificar os detalhes, use --memories e um novo diretório de saída para descrever as tarefas e os momentos decisivos com suas próprias palavras. Mantenha os repasses e as execuções agendadas na seção de atividades em segundo plano. Abra o arquivo token-year-2026.html em português. Resuma o total anual de tokens, a data, a hora e a tarefa daquela mensagem, o dia de maior uso com seu principal modelo e horários de pico, o pico de ontem, o modelo mais usado e a cobertura dos dados. Estime o custo equivalente da API em CNY por modelo, entrada, cache e saída. Inclua a cobertura e a data dos preços. Analise localmente as expressões, as primeiras solicitações, os resumos de tarefas, o esforço de raciocínio, os modos de colaboração e o VBTI. Omita tudo o que não tiver comprovação. Nunca envie registros, conversas, relatórios ou informações pessoais para outro lugar. Não me inclua na classificação. Gere token-year-2026.html e cost-year-2026.html em uma única varredura. Forneça links locais clicáveis para os dois relatórios sem enviar nenhum arquivo.
 
 ## O que a varredura consegue identificar
 
@@ -106,8 +116,22 @@ O [Tokscale](https://github.com/junhoyeo/tokscale) 4.30.0 funciona offline com c
 
 Informe a data e a hora com o fuso horário, o cliente, o modelo e o total de tokens já calculado. O texto das mensagens é dispensável. Acrescente apenas eventos ausentes da varredura. O importador não consegue eliminar duplicatas entre fontes de forma confiável.
 
+Para estimar o custo, inclua `tokens` com componentes sem sobreposição cuja soma seja `total`. Campos omitidos valem 0. Um total sem detalhamento conta apenas como uso, sem preço.
+
 ```json
-[{"timestamp":"2026-12-30T21:20:00+08:00","client":"My CLI","model":"example","total":182900}]
+[{
+  "timestamp": "2026-12-30T21:20:00+08:00",
+  "client": "My CLI",
+  "model": "gpt-6.3-astra",
+  "total": 182900,
+  "tokens": {
+    "input": 10000,
+    "cacheRead": 170000,
+    "cacheWrite": 0,
+    "output": 2500,
+    "reasoning": 400
+  }
+}]
 ```
 
 Use o primeiro comando para combinar fontes ou o segundo para usar apenas os dados importados.
@@ -177,11 +201,9 @@ Reutilize as opções `--home` e `--extra` da execução original, se houver. A 
 
 ## Valor estimado da API em CNY
 
-A [tabela de preços offline](../../src/pricing.mjs) usa tarifas de referência de APIs de texto e a [taxa central USD/CNY](https://www1.xinhuanet.com/fortune/20261231/84274289c8bb42bdbfc99fe53ad90667/c.html) de 31 de dezembro de 2026, de 6,6988 CNY por USD. A geração do relatório dispensa consultas externas de preços.
+Os dois relatórios estimam os custos pela tarifa básica padrão das APIs com o catálogo offline do [AgentRates](https://rates.modelcost-ai.com/) (`agentrates@0.3.0`, `2026-12-28.20`) e os componentes de uso registrados. Gravações em cache usam a tarifa de curta duração. O relatório de custos detalha os valores por mês, dia, modelo, ferramenta e tipo de cobrança. O uso sem dados suficientes ou sem canal de cobrança identificado aparece à parte. Os totais não indicam as condições de cada solicitação, por isso ficam de fora as tarifas de contexto longo, por horário e de processamento acelerado. Não se somam valores informados pelas ferramentas nem assinaturas. Consulte a fatura para ver o valor real.
 
-Para [OpenAI](https://developers.openai.com/api/docs/pricing) e [Gemini](https://aistudio.google.com/docs/pricing), usam-se as tarifas padrão de contexto curto. Para [Gemini Argon](https://cloud.google.com/blog/products/ai-machine-learning/gemini-4-argon-available-on-google-cloud), vale a tarifa padrão após a promoção e, para [DeepSeek](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/), as tarifas fora do horário de pico. A estimativa exclui variações históricas, contextos longos, níveis de serviço, faixas de horário, assinaturas e descontos.
-
-As tarifas por milhão de tokens distinguem a entrada sem cache, as leituras de cache, as gravações de cache cobradas à parte e a saída. No Codex, a entrada inclui os acertos de cache e a saída inclui o raciocínio. O Tokscale separa esses componentes. Os preços locais só se aplicam quando a soma dos componentes coincide com o total. Nos demais casos, quando disponível, usa-se um valor confiável informado pela ferramenta ou uma estimativa em USD do catálogo do Tokscale. Cada registro conta uma vez.
+[taxa central USD/CNY](https://www1.xinhuanet.com/fortune/20261231/84274289c8bb42bdbfc99fe53ad90667/c.html) · 2026-12-31 · 1 USD = 6.6988 CNY
 
 O valor principal cobre apenas o uso com preço conhecido. A calculadora anual começa com a tarifa média desse uso, que você pode editar. A combinação de modelos ou de uso de cache pode ser diferente na parcela sem preço conhecido.
 

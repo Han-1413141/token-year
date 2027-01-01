@@ -33,7 +33,7 @@ export function localVbti(codex) {
   };
 }
 
-export function insights({ daily, rows, year, asOf, activity = null, dates, hours }) {
+export function insights({ daily, rows, year, asOf, activity = null, dates, hours, equivalent }) {
   const months = Array(12).fill(0),
     weekdays = Array(7).fill(0),
     clock = Array(24).fill(0);
@@ -103,7 +103,7 @@ export function insights({ daily, rows, year, asOf, activity = null, dates, hour
     months,
     weekdays,
     clock,
-    equivalent: estimateCosts({ daily, rows, year, asOf }),
+    equivalent: equivalent ?? estimateCosts({ daily, rows, year, asOf }),
     cost,
     billing,
     totals,

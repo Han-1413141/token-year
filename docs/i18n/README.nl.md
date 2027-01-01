@@ -31,6 +31,8 @@ npm start
 
 Open `my-year/token-year-2026.html` in Chrome of Edge. Kies een dag op de heatmap om de afzonderlijke uren te bekijken.
 
+Dezelfde scan maakt ook een apart kostenrapport aan in `my-year/cost-year-2026.html`.
+
 Kies bij een tweede uitvoering een nieuwe uitvoermap. Dit voorbeeld slaat de berichtanalyse over, maar leest wel de sessiegebeurtenissen om tokens te tellen.
 
 ```sh
@@ -45,7 +47,7 @@ De geschatte API-kosten kunnen afwijken van je factuur.
 
 ### Privacy
 
-Houd het HTML-bestand en het volledige JSON-bestand privé. Wil je meedoen aan de ranglijst, controleer dan alleen `my-year/token-year-2026.entry.json` en dien uitsluitend dat bestand in.
+Houd beide HTML-bestanden en het volledige JSON-bestand privé. Wil je meedoen aan de ranglijst, controleer dan alleen `my-year/token-year-2026.entry.json` en dien uitsluitend dat bestand in.
 
 ### Prompt voor een lokale AI-assistent
 
@@ -53,9 +55,10 @@ Gebruik een assistent die de inhoud van bestanden en de uitvoer van de terminal 
 
 ```text
 Volg de handleiding op https://github.com/Han-1413141/token-year om mijn Token Year-rapport over 2026 lokaal te maken.
-Controleer de benodigde pakketten, scan ondersteunde lokale sessies offline en open het HTML-bestand.
+Controleer de benodigde pakketten, scan ondersteunde lokale sessies offline en open het bestand token-year-2026.html.
 Geef een overzicht van het totale aantal tokens, mijn drukste dag, mijn meest gebruikte model en eventuele hiaten in de gegevens.
 Stuur mijn gegevens nergens heen en meld me niet aan voor de ranglijst.
+Maak token-year-2026.html en cost-year-2026.html in één scan. Geef me aanklikbare lokale links naar beide rapporten zonder iets te uploaden.
 ```
 
 </details>
@@ -71,13 +74,20 @@ npm start
 
 Open `my-year/token-year-2026.html` in Chrome of Edge. Ga met de pijltjestoetsen of de haltes onderaan van hoofdstuk naar hoofdstuk. Klik op een tokenaantal voor het exacte getal. Geef de heatmap de focus en navigeer met de pijltjestoetsen tussen datums. Klik op een actieve dag of druk op Enter voor details. Beweeg daarna de aanwijzer over de grafiek of gebruik de pijltjes naar links en rechts om afzonderlijke uren te bekijken.
 
-Bewaar alle drie de bestanden op je computer en houd ze buiten openbare repository’s.
+Bewaar alle vier de bestanden op je computer en houd ze buiten openbare repository’s.
 
 | Bestand in `my-year/` | Inhoud |
 | --- | --- |
-| `token-year-2026.html` | Zelfstandig werkend interactief rapport |
+| `token-year-2026.html` | Gebruiksrapport · Zelfstandig werkend interactief rapport |
+| `cost-year-2026.html` | Geschatte jaarkosten · AgentRates |
 | `token-year-2026.json` | Volledige statistieken en privénotities |
 | `token-year-2026.entry.json` | Alleen de jaar-, model- en activiteitstotalen die je desgewenst op de ranglijst kunt delen |
+
+**Gebruiksgeschiedenis van modellen** · Token-jaaroverzicht + Jaarlijks kostenoverzicht
+
+Modellen　/　Eerste gebruik　/　Laatste gebruik　/　Dagen met gegevens　/　Token-verbruik　/　Geschatte kosten
+
+Dagen met geregistreerd gebruik zijn gemarkeerd. Alle tijden volgen de lokale tijdzone die gold toen het rapport werd gegenereerd.
 
 Kies voor elke uitvoering een nieuwe uitvoermap. De CLI voorkomt dat bestaande rapporten worden overschreven.
 
@@ -92,7 +102,7 @@ De scanner gebruikt standaard je persoonlijke map en houdt voor Codex rekening m
 
 Gebruik een assistent die privégegevens op je computer kan houden. Als de assistent bestandsinhoud of terminaluitvoer naar een clouddienst stuurt, voer dan zelf de bovenstaande opdrachten uit.
 
-> Maak op deze computer mijn Token Year-rapport voor 2026 met https://github.com/Han-1413141/token-year. Beoordeel de code en afhankelijkheden, controleer Node.js 24 en eventueel Python 3.11+ en volg daarna de README. Scan alle ondersteunde lokale AI-tools offline, inclusief gecomprimeerde en gearchiveerde sessies, en verwijder waar mogelijk dubbeltellingen. Maak eerst het HTML-bestand, het volledige JSON-bestand en het afzonderlijke bestand token-year-2026.entry.json. Controleer aan de hand van tijdstempels en tools welk bericht ik het laatst in de nacht verstuurde en wat de belangrijkste taken waren op de dag met het hoogste gebruik. Kijk voor korte vervolgberichten alleen terug in hetzelfde gesprek. Reken overdrachten, geplande uitvoeringen en voortzettingen op de achtergrond niet tot mijn eigen berichten. Als je de details kunt verifiëren, gebruik dan --memories en een nieuwe uitvoermap om de taken en keerpunten in je eigen woorden te beschrijven. Laat overdrachten en geplande uitvoeringen in het onderdeel over achtergrondwerk staan. Open het HTML-bestand in het Nederlands. Geef een overzicht van het jaarlijkse tokengebruik, de datum, het tijdstip en de taak van dat bericht, de drukste dag met het meest gebruikte model en de piekuren, de piek van gisteren, het meest gebruikte model van het jaar en de gegevensdekking. Schat de overeenkomstige API-kosten in CNY per model, uitgesplitst naar invoer, cache en uitvoer. Vermeld voor welk deel prijzen beschikbaar zijn en van welke datum die prijzen zijn. Analyseer woordgroepen, eerste verzoeken, taaksamenvattingen, redeneerinspanning, samenwerkingsmodi en VBTI lokaal. Sla alles over waarvoor bewijs ontbreekt. Stuur nooit logboeken, gesprekken, rapporten of persoonsgegevens naar elders. Meld me niet aan voor de ranglijst.
+> Maak op deze computer mijn Token Year-rapport voor 2026 met https://github.com/Han-1413141/token-year. Beoordeel de code en afhankelijkheden, controleer Node.js 24 en eventueel Python 3.11+ en volg daarna de README. Scan alle ondersteunde lokale AI-tools offline, inclusief gecomprimeerde en gearchiveerde sessies, en verwijder waar mogelijk dubbeltellingen. Maak eerst beide HTML-bestanden, het volledige JSON-bestand en het afzonderlijke bestand token-year-2026.entry.json. Controleer aan de hand van tijdstempels en tools welk bericht ik het laatst in de nacht verstuurde en wat de belangrijkste taken waren op de dag met het hoogste gebruik. Kijk voor korte vervolgberichten alleen terug in hetzelfde gesprek. Reken overdrachten, geplande uitvoeringen en voortzettingen op de achtergrond niet tot mijn eigen berichten. Als je de details kunt verifiëren, gebruik dan --memories en een nieuwe uitvoermap om de taken en keerpunten in je eigen woorden te beschrijven. Laat overdrachten en geplande uitvoeringen in het onderdeel over achtergrondwerk staan. Open het bestand token-year-2026.html in het Nederlands. Geef een overzicht van het jaarlijkse tokengebruik, de datum, het tijdstip en de taak van dat bericht, de drukste dag met het meest gebruikte model en de piekuren, de piek van gisteren, het meest gebruikte model van het jaar en de gegevensdekking. Schat de overeenkomstige API-kosten in CNY per model, uitgesplitst naar invoer, cache en uitvoer. Vermeld voor welk deel prijzen beschikbaar zijn en van welke datum die prijzen zijn. Analyseer woordgroepen, eerste verzoeken, taaksamenvattingen, redeneerinspanning, samenwerkingsmodi en VBTI lokaal. Sla alles over waarvoor bewijs ontbreekt. Stuur nooit logboeken, gesprekken, rapporten of persoonsgegevens naar elders. Meld me niet aan voor de ranglijst. Maak token-year-2026.html en cost-year-2026.html in één scan. Geef me aanklikbare lokale links naar beide rapporten zonder iets te uploaden.
 
 ## Wat de scanner kan zien
 
@@ -106,8 +116,22 @@ Gebruik een assistent die privégegevens op je computer kan houden. Als de assis
 
 Geef een tijdstempel met tijdzone, de client, het model en het vooraf berekende tokentotaal op. Berichttekst is niet nodig. Voeg alleen gebeurtenissen toe die in de scan ontbreken. De importfunctie kan dubbele gegevens uit verschillende bronnen niet betrouwbaar herkennen.
 
+Voeg `tokens` toe voor een kostenraming. De onderdelen mogen niet overlappen en moeten samen `total` vormen. Ontbrekende velden tellen als 0. Alleen een totaal telt mee voor het gebruik, zonder kostenraming.
+
 ```json
-[{"timestamp":"2026-12-30T21:20:00+08:00","client":"My CLI","model":"example","total":182900}]
+[{
+  "timestamp": "2026-12-30T21:20:00+08:00",
+  "client": "My CLI",
+  "model": "gpt-6.3-astra",
+  "total": 182900,
+  "tokens": {
+    "input": 10000,
+    "cacheRead": 170000,
+    "cacheWrite": 0,
+    "output": 2500,
+    "reasoning": 400
+  }
+}]
 ```
 
 Gebruik de eerste opdracht om bronnen te combineren of de tweede om alleen de geïmporteerde gegevens te gebruiken.
@@ -177,11 +201,9 @@ Gebruik de oorspronkelijke opties `--home` en `--extra` opnieuw als je die had o
 
 ## Geschatte API-waarde in CNY
 
-De [offline prijstabel](../../src/pricing.mjs) gebruikt referentietarieven voor tekst-API’s en de [middenkoers van USD/CNY](https://www1.xinhuanet.com/fortune/20261231/84274289c8bb42bdbfc99fe53ad90667/c.html) van 31 december 2026 van 6,6988 CNY per USD. Bij het maken van het rapport worden geen prijzen opgevraagd.
+Beide rapporten schatten de kosten tegen het standaardbasistarief van de API met de offline catalogus van [AgentRates](https://rates.modelcost-ai.com/) (`agentrates@0.3.0`, `2026-12-28.20`) en de vastgelegde gebruiksgegevens per onderdeel. Voor schrijfbewerkingen in de cache geldt het kortetermijntarief. Het kostenrapport toont bedragen per maand, dag, model, hulpmiddel en kostensoort. Gebruik met ontbrekende gegevens of een onduidelijk factureringskanaal staat apart. Totalen tonen niet de omstandigheden van elk verzoek. Tarieven voor lange contexten, tijdvakken en versnelde verwerking blijven daarom buiten beschouwing. Bedragen van tools en abonnementskosten worden niet opgeteld. Raadpleeg je factuur voor de werkelijke kosten.
 
-Voor [OpenAI](https://developers.openai.com/api/docs/pricing) en [Gemini](https://aistudio.google.com/docs/pricing) gelden de standaardtarieven voor korte contexten, voor [Gemini Argon](https://cloud.google.com/blog/products/ai-machine-learning/gemini-4-argon-available-on-google-cloud) het standaardtarief na de actieperiode en voor [DeepSeek](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/) de daluurtarieven. Historische prijswijzigingen, lange contexten, serviceniveaus, tijdvakken, abonnementen en kortingen vallen buiten de schatting.
-
-De tarieven per miljoen tokens onderscheiden invoer buiten de cache, lezen uit de cache, afzonderlijk in rekening gebrachte schrijfacties naar de cache en uitvoer. Bij Codex omvat de invoer ook treffers in de cache en de uitvoer ook redeneertokens. Tokscale splitst deze onderdelen uit. Lokale prijzen gelden alleen als de som van de onderdelen overeenkomt met het totaal. Anders kan de schatting, indien beschikbaar, een betrouwbaar bedrag uit de tool of een raming uit de Tokscale-catalogus in USD gebruiken. Elk record telt één keer mee.
+[middenkoers van USD/CNY](https://www1.xinhuanet.com/fortune/20261231/84274289c8bb42bdbfc99fe53ad90667/c.html) · 2026-12-31 · 1 USD = 6.6988 CNY
 
 Het hoofdbedrag omvat alleen gebruik waarvoor een prijs bekend is. De calculator voor het hele jaar neemt het gemiddelde tarief van dat gebruik als uitgangspunt. Je kunt dit tarief aanpassen. Bij gebruik zonder bekende prijs kan de verdeling over modellen of het aandeel cachegebruik anders zijn.
 

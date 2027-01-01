@@ -31,6 +31,8 @@ npm start
 
 `my-year/token-year-2026.html` dosyasını Chrome veya Edge ile açın. Saatlik ayrıntıları görmek için ısı haritasında bir gün seçin.
 
+Aynı taramada ayrıca `my-year/cost-year-2026.html` adlı ayrı bir maliyet raporu oluşturulur.
+
 İkinci çalıştırmada yeni bir çıktı dizini seçin. Bu örnekte mesaj analizi atlanır, ancak token sayımı için oturum olayları okunur.
 
 ```sh
@@ -45,7 +47,7 @@ Tahmini API maliyeti, fatura tutarınızdan farklı olabilir.
 
 ### Gizlilik
 
-HTML ve tam JSON dosyalarını gizli tutun. Sıralamaya katılmayı seçerseniz yalnızca `my-year/token-year-2026.entry.json` dosyasını inceleyip gönderin.
+Her iki HTML dosyasını ve tam JSON dosyalarını gizli tutun. Sıralamaya katılmayı seçerseniz yalnızca `my-year/token-year-2026.entry.json` dosyasını inceleyip gönderin.
 
 ### Yerel yapay zekâ asistanı için istem
 
@@ -53,9 +55,10 @@ Dosya içeriklerini ve terminal çıktılarını bilgisayarınızda tutan bir as
 
 ```text
 https://github.com/Han-1413141/token-year adresindeki kılavuzu izleyerek 2026 Token Year raporumu bilgisayarımda oluştur.
-Bağımlılıkları kontrol et, desteklenen yerel oturumları çevrimdışı tara ve HTML dosyasını aç.
+Bağımlılıkları kontrol et, desteklenen yerel oturumları çevrimdışı tara ve token-year-2026.html dosyasını aç.
 Toplam token sayısını, en yoğun günümü, en çok kullandığım modeli ve kapsam eksiklerini özetle.
 Verilerimi hiçbir yere gönderme ve sıralamaya katılma.
+Tek taramada token-year-2026.html ve cost-year-2026.html dosyalarını oluştur. Hiçbir şey yüklemeden iki raporu da açabileceğim tıklanabilir yerel bağlantılar ver.
 ```
 
 </details>
@@ -71,13 +74,20 @@ npm start
 
 Chrome veya Edge’de `my-year/token-year-2026.html` dosyasını açın. Bölümler arasında geçmek için ok tuşlarını veya alttaki durakları kullanın. Tam değeri görmek için token sayısına tıklayın. Isı haritasına odaklanıp ok tuşlarıyla tarihler arasında gezinin. Ayrıntılar için etkin bir güne tıklayın veya Enter tuşuna basın. Saatleri tek tek incelemek için imleci grafik üzerinde gezdirin veya sol ve sağ ok tuşlarını kullanın.
 
-Üç dosyayı da bilgisayarınızda saklayın ve herkese açık depolara koymayın.
+Dört dosyayı da bilgisayarınızda saklayın ve herkese açık depolara koymayın.
 
 | `my-year/` içindeki dosya | İçerik |
 | --- | --- |
-| `token-year-2026.html` | Tek başına çalışan etkileşimli rapor |
+| `token-year-2026.html` | Kullanım raporu · Tek başına çalışan etkileşimli rapor |
+| `cost-year-2026.html` | Tahmini yıllık maliyet · AgentRates |
 | `token-year-2026.json` | Tüm istatistikler ve özel notlar |
 | `token-year-2026.entry.json` | Yalnızca isteğe bağlı liderlik tablosuna uygun yıllık toplamlar, model ve etkinlik toplamları |
+
+**Model kullanım geçmişi** · Yıllık Token raporu + Yıllık maliyet raporu
+
+Modeller　/　İlk kullanım　/　Son kullanım　/　Kayıt olan gün sayısı　/　Token kullanımı　/　Tahmini maliyet
+
+Modelin kullanıldığı günler vurgulanır. Saatler, rapor oluşturulurken geçerli olan yerel saat dilimine göre gösterilir.
 
 Her çalıştırmada yeni bir çıktı dizini seçin. CLI mevcut raporların üzerine yazılmasını önler.
 
@@ -92,7 +102,7 @@ Tarayıcı varsayılan olarak kullanıcı ana dizininizi kullanır ve Codex içi
 
 Özel verileri bilgisayarınızda tutabilen bir asistan kullanın. Asistan dosya içeriklerini veya terminal çıktısını bir bulut hizmetine gönderiyorsa yukarıdaki komutları kendiniz çalıştırın.
 
-> Bu bilgisayarda https://github.com/Han-1413141/token-year kullanarak 2026 Token Year raporumu oluştur. Kodu ve bağımlılıkları incele, Node.js 24 ile isteğe bağlı Python 3.11+ kurulumlarını kontrol et, ardından README’yi izle. Sıkıştırılmış ve arşivlenmiş oturumlar dahil, desteklenen tüm yerel yapay zekâ araçlarını çevrimdışı tara ve mümkün olduğunda yinelenen kayıtları ayıkla. Önce HTML’yi, eksiksiz JSON’u ve ayrı token-year-2026.entry.json dosyasını oluştur. Zaman damgalarını ve araçları kullanarak gece en geç saatte gönderdiğim mesajı ve kullanımımın en yüksek olduğu gündeki başlıca görevleri doğrula. Kısa takip mesajlarının bağlamı için yalnızca aynı konuşmanın geçmişine bak. Görev devirlerini, zamanlanmış çalıştırmaları ve arka planda sürdürülen işleri kendi mesajlarımın dışında tut. Ayrıntıları doğrulayabiliyorsan --memories seçeneğini ve yeni bir çıktı dizinini kullanarak görevleri ve dönüm noktalarını kendi sözlerinle anlat. Görev devirleri ve zamanlanmış çalıştırmalar arka plan bölümünde kalsın. HTML’yi Türkçe aç. Yıllık token toplamını, söz konusu mesajın tarihini, saatini ve ilgili görevi, en yoğun günü, o günün önde gelen modelini ve zirve saatlerini, dünkü zirveyi, genel olarak en çok kullandığım modeli ve verilerin kapsamını özetle. API karşılığını model, girdi, önbellek ve çıktı bazında CNY cinsinden tahmin et. Fiyatlandırmanın kapsamını ve fiyat tarihini belirt. İfadeleri, ilk istekleri, görev özetlerini, akıl yürütme düzeyini, iş birliği modlarını ve VBTI’yi yerel olarak analiz et. Kanıtı olmayan her şeyi atla. Günlükleri, konuşmaları, raporları veya kişisel bilgileri asla başka bir yere gönderme. Beni liderlik tablosuna ekleme.
+> Bu bilgisayarda https://github.com/Han-1413141/token-year kullanarak 2026 Token Year raporumu oluştur. Kodu ve bağımlılıkları incele, Node.js 24 ile isteğe bağlı Python 3.11+ kurulumlarını kontrol et, ardından README’yi izle. Sıkıştırılmış ve arşivlenmiş oturumlar dahil, desteklenen tüm yerel yapay zekâ araçlarını çevrimdışı tara ve mümkün olduğunda yinelenen kayıtları ayıkla. Önce iki HTML dosyasını, eksiksiz JSON’u ve ayrı token-year-2026.entry.json dosyasını oluştur. Zaman damgalarını ve araçları kullanarak gece en geç saatte gönderdiğim mesajı ve kullanımımın en yüksek olduğu gündeki başlıca görevleri doğrula. Kısa takip mesajlarının bağlamı için yalnızca aynı konuşmanın geçmişine bak. Görev devirlerini, zamanlanmış çalıştırmaları ve arka planda sürdürülen işleri kendi mesajlarımın dışında tut. Ayrıntıları doğrulayabiliyorsan --memories seçeneğini ve yeni bir çıktı dizinini kullanarak görevleri ve dönüm noktalarını kendi sözlerinle anlat. Görev devirleri ve zamanlanmış çalıştırmalar arka plan bölümünde kalsın. token-year-2026.html dosyasını Türkçe aç. Yıllık token toplamını, söz konusu mesajın tarihini, saatini ve ilgili görevi, en yoğun günü, o günün önde gelen modelini ve zirve saatlerini, dünkü zirveyi, genel olarak en çok kullandığım modeli ve verilerin kapsamını özetle. API karşılığını model, girdi, önbellek ve çıktı bazında CNY cinsinden tahmin et. Fiyatlandırmanın kapsamını ve fiyat tarihini belirt. İfadeleri, ilk istekleri, görev özetlerini, akıl yürütme düzeyini, iş birliği modlarını ve VBTI’yi yerel olarak analiz et. Kanıtı olmayan her şeyi atla. Günlükleri, konuşmaları, raporları veya kişisel bilgileri asla başka bir yere gönderme. Beni liderlik tablosuna ekleme. Tek taramada token-year-2026.html ve cost-year-2026.html dosyalarını oluştur. Hiçbir şey yüklemeden iki raporu da açabileceğim tıklanabilir yerel bağlantılar ver.
 
 ## Tarama hangi verileri görebilir?
 
@@ -106,8 +116,22 @@ Tarayıcı varsayılan olarak kullanıcı ana dizininizi kullanır ve Codex içi
 
 Saat dilimiyle birlikte zaman damgasını, istemciyi, modeli ve önceden hesaplanmış token toplamını belirtin. Mesaj metni gerekmez. Yalnızca taramada eksik kalan olayları ekleyin. İçe aktarma aracı farklı kaynaklardaki yinelenen kayıtları güvenilir biçimde ayıklayamaz.
 
+Maliyeti tahmin etmek için `tokens` ekleyin. Kalemler çakışmamalı ve toplamları `total` değerine eşit olmalıdır. Eksik alanlar 0 sayılır. Yalnızca toplamı olan kayıtlar kullanıma dahil edilir ancak fiyatlandırılmaz.
+
 ```json
-[{"timestamp":"2026-12-30T21:20:00+08:00","client":"My CLI","model":"example","total":182900}]
+[{
+  "timestamp": "2026-12-30T21:20:00+08:00",
+  "client": "My CLI",
+  "model": "gpt-6.3-astra",
+  "total": 182900,
+  "tokens": {
+    "input": 10000,
+    "cacheRead": 170000,
+    "cacheWrite": 0,
+    "output": 2500,
+    "reasoning": 400
+  }
+}]
 ```
 
 Kaynakları birleştirmek için ilk komutu, yalnızca içe aktarılan verileri kullanmak için ikinci komutu kullanın.
@@ -177,11 +201,9 @@ Başlangıçta kullandığınız `--home` ve `--extra` seçeneklerini tekrar kul
 
 ## CNY cinsinden tahmini API değeri
 
-[Çevrimdışı fiyat tablosu](../../src/pricing.mjs), metin API’lerinin referans tarifelerini ve 31 Aralık 2026 tarihli [USD/CNY merkez kurunu](https://www1.xinhuanet.com/fortune/20261231/84274289c8bb42bdbfc99fe53ad90667/c.html) kullanır. Bu kurda 1 USD, 6,6988 CNY’ye eşittir. Rapor oluşturulurken fiyat sorgusu yapılmaz.
+İki rapor da [AgentRates](https://rates.modelcost-ai.com/) (`agentrates@0.3.0`, `2026-12-28.20`) çevrimdışı kataloğunu ve kayıtlı kullanım bileşenlerini kullanarak standart temel API tarifesi üzerinden maliyeti tahmin eder. Önbelleğe yazma için kısa süreli tarife geçerlidir. Maliyet raporu tutarları aya, güne, modele, araca ve maliyet kalemine göre gösterir. Verisi eksik veya faturalandırma kanalı belirsiz kullanımı ayrı listeler. Toplamlar her isteğin koşullarını göstermediği için uzun bağlam, saat dilimi ve hızlandırma tarifeleri uygulanmaz. Araçlardan gelen tutarlar ve abonelik ücretleri eklenmez. Gerçek tutarı faturanızdan kontrol edin.
 
-[OpenAI](https://developers.openai.com/api/docs/pricing) ve [Gemini](https://aistudio.google.com/docs/pricing) için standart kısa bağlam tarifeleri, [Gemini Argon](https://cloud.google.com/blog/products/ai-machine-learning/gemini-4-argon-available-on-google-cloud) için kampanya sonrası standart tarife, [DeepSeek](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/) için yoğun olmayan saatlerin tarifesi kullanılır. Geçmiş fiyat değişiklikleri, uzun bağlamlar, hizmet kademeleri, zaman dilimlerine göre fiyat farkları, abonelikler ve indirimler tahmine dahil edilmez.
-
-Milyon token başına fiyatlar önbelleğe alınmamış girdi, önbellekten okuma, ayrıca ücretlendirilen önbelleğe yazma ve çıktı için ayrı ayrı belirlenir. Codex girdisi önbellekten karşılanan tokenları, çıktısı ise akıl yürütme tokenlarını içerir. Tokscale bu bileşenleri ayrı gösterir. Yerel fiyatlar yalnızca bileşenlerin toplamı kayıtlı toplamla uyuştuğunda uygulanır. Aksi durumda, varsa aracın bildirdiği güvenilir tutar veya Tokscale kataloğundaki USD cinsinden tahmin kullanılabilir. Her kayıt bir kez sayılır.
+[USD/CNY merkez kurunu](https://www1.xinhuanet.com/fortune/20261231/84274289c8bb42bdbfc99fe53ad90667/c.html) · 2026-12-31 · 1 USD = 6.6988 CNY
 
 Ana tutar yalnızca fiyatı bilinen kullanımı kapsar. Yıllık hesaplayıcı başlangıçta bu kullanımın ortalama birim fiyatını kullanır. Bu değeri değiştirebilirsiniz. Fiyatı bilinmeyen kullanımda modellerin veya önbellek kullanımının dağılımı farklı olabilir.
 

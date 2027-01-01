@@ -8,6 +8,8 @@ import { boardOrigin } from './site.js';
   const enCount = (n, unit) => n + ' ' + window.YearLocale.msg(unit + (n === 1 ? '' : 's'));
   const $ = (s) => document.querySelector(s);
   const boot = JSON.parse($('#payload')?.textContent || 'null');
+  const modelHistory = window.ModelHistory.forLocale(window.YearLocale.code);
+  const historyButton = () => `<button class="portal" data-act="history">${esc(modelHistory.title)} ↗</button>`;
   const offline = !!boot || location.protocol === 'file:';
   const showcase = !!boot && !boot.report;
   const local = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
@@ -20,8 +22,13 @@ import { boardOrigin } from './site.js';
     panel = $('#panel');
   const logo = (n) => (Object.hasOwn(window.LOGOS, n) ? window.LOGOS[n] : '✦');
   const full = (n) => Number(n).toLocaleString('en-US');
-  const pct = (a, b) =>
-    !a || !b ? '0%' : a / b < 0.0001 ? '＜0.01%' : ((100 * a) / b).toFixed(a / b < 0.01 ? 2 : 1) + '%';
+  const pct = (a, b) => {
+    if (!a || !b) return '0%';
+    const format = (n) => n.toLocaleString(window.YearLocale.code, { maximumFractionDigits: 2 }) + '%';
+    if (a / b < 0.0001) return '＜' + format(0.01);
+    if (a < b && a / b > 0.9999) return '＞' + format(99.99);
+    return format((100 * a) / b);
+  };
   const units = [
     [1e12, L('兆', 'T', '兆')],
     [1e9, 'B'],
@@ -193,17 +200,11 @@ import { boardOrigin } from './site.js';
     'Use an assistant that keeps file contents and terminal output on your computer. Otherwise, run the commands yourself.',
     'ファイルの内容と端末の出力をこのパソコン内で処理できるアシスタントを使用してください。クラウドに送信される場合は、下記のコマンドを自分で実行してください。',
   );
-  const promptText = L(
-    '请在我的电脑上使用 https://github.com/Han-1413141/token-year 生成 2026 年度 Token 报告。先核对仓库和 Node.js 24 环境，检查可选的 Python 3.11+ 环境，按 README 在本机离线统计所有可用的 Harness，统计时仅读取必要的用量字段，包含压缩及归档记录，去重后生成本地 HTML、完整统计 JSON 和单独的上榜文件 token-year-2026.entry.json。先生成报告，再按时间和工具核实我最晚亲自发出的消息与用量最高日的主要任务。简短追问只回看同一会话，排除助手转交、定时工作和后台续跑。能确认具体细节时，用 --memories 和新输出目录补充脱敏手记。交接和定时工作只放在「幕后」，无法核实的跳过，不抄原文。打开年报，并告诉我总量、本人最晚发言的日期、时刻和当时的任务、用量最高的一天及其主力模型与高峰时段、昨日高峰、最常用的模型、按公开价格折算的人民币与计价覆盖率。常用语、首问特征、思考强度与 VBTI 只在本机分析，有明确记录才展示模式。不要发送日志、对话、报告或身份信息，也不要替我上榜。',
-    'Use https://github.com/Han-1413141/token-year to make my 2026 token report on this computer. Verify the repository and Node.js 24, and check for optional Python 3.11+. Follow the README to count usage offline across all available harnesses, including compressed and archived records. Read only the usage fields needed for the counts. Deduplicate the records and generate a local HTML report, the full statistics JSON, and a separate leaderboard file named token-year-2026.entry.json. Generate the report first. Then use the time and tool to verify the latest time of night I personally sent a message, what I was doing then, and the main task on my busiest day. For short follow-ups, check only that conversation. Exclude assistant handoffs, scheduled tasks and background runs. Where details can be verified, add anonymized notes with --memories in a new output directory. Put handoffs and scheduled tasks only in Behind the scenes. Skip unverified details and do not quote messages. Open the report and tell me my total, the date, time and task for my latest personal message by time of night, my busiest day with its top model and peak hours, yesterday’s peak, my most-used model, the estimated cost in CNY at public rates and the share of tokens covered by pricing. Analyze common phrases, first prompts, reasoning effort and VBTI locally only. Show modes only when explicitly recorded. Do not send logs, conversations, reports or identifying information anywhere. Do not submit a leaderboard entry for me.',
-    'このパソコンで https://github.com/Han-1413141/token-year を使い、2026年のトークン年間レポートを作成してください。リポジトリと Node.js 24 を確認し、任意の Python 3.11 以上があるかも調べてください。README に従い、利用可能なすべてのハーネスについて圧縮・アーカイブ済みの記録も含め、集計に必要な使用量の項目だけをオフラインで読み取ってください。重複を除き、ローカルの HTML レポート、集計結果全体の JSON、ランキング用の別ファイル token-year-2026.entry.json を作成してください。レポートを作成してから、時刻とツールを手がかりに、私自身が最も夜遅くに送ったメッセージと、使用量が最多の日の主な作業を確認してください。短い追加質問は同じ会話だけをさかのぼり、アシスタント間の引き継ぎ、定期実行、バックグラウンドでの継続処理は本人の発言から除外してください。具体的な内容を確認できた場合は、--memories と新しい出力先を使い、個人情報を除いた手記を追加してください。引き継ぎと定期実行は「舞台裏」だけに載せ、確認できない内容は省き、原文は転載しないでください。レポートを開き、年間総量、私が最も夜遅くに発言した日付・時刻と作業内容、使用量が最多の日とその主力モデル・ピーク時間帯、昨日のピーク、年間使用量が最多のモデル、公開料金で試算した人民元での金額と料金を適用できた割合を教えてください。よく使う表現、最初の質問の特徴、推論の強度、VBTI はローカルでのみ分析し、モードは明示的な記録がある場合だけ表示してください。ログ、会話、レポート、個人を特定できる情報は外部に送らず、ランキングにも登録しないでください。',
+  const localPrompt = L(
+    '请先确认文件内容、终端输出和对话分析均留在本机。若无法保证，请只给我本机运行命令，不读取日志或报告。\n\n请在我的电脑上使用 https://github.com/Han-1413141/token-year 整理 2026 年的用量，生成 Token 和费用两份年报。先核对仓库和 Node.js 24 环境，检查可选的 Python 3.11+ 环境，按 README 在本机运行 node cli.mjs，离线统计所有可用的 Harness，包含压缩及归档记录。计数时仅读取必要的用量字段，去重后一次生成两份本地 HTML、完整统计 JSON 和单独的上榜文件 token-year-2026.entry.json。生成后，按时间和工具核实我最晚亲自发出的消息与用量最高日的主要任务。简短追问只回看同一会话，排除助手转交、定时工作和后台续跑。能确认具体细节时，用 --memories 和新输出目录补充脱敏手记。交接和定时工作只放在「幕后」，无法核实的跳过，不抄原文。打开两份年报，在回复中给我两个可在本机直接打开的链接，分别指向 Token 年报（token-year-2026.html）和费用年报（cost-year-2026.html）。告诉我总量、本人最晚发言的日期、时刻和当时的任务、用量最高的一天及其主力模型与高峰时段、昨日高峰、最常用的模型、按 AgentRates 公开标价估算的人民币费用与计价覆盖率。请注明估算金额与实际账单可能不同。常用语、首问特征、思考强度与 VBTI 只在本机分析，有明确记录才展示模式。不要发送日志、对话、报告或身份信息，也不要替我上榜。',
+    'First confirm that file contents, terminal output and conversation analysis stay on this computer. If you cannot guarantee that, give me only the local commands without reading logs or reports.\n\nUse https://github.com/Han-1413141/token-year to create my 2026 token and cost reports on this computer. Verify the repository and Node.js 24, and check for optional Python 3.11+. Follow the README and run node cli.mjs to count usage offline across all available harnesses, including compressed and archived records. Read only the usage fields needed for the counts. In the same run, deduplicate the records and generate both local HTML reports, the full statistics JSON and a separate leaderboard file named token-year-2026.entry.json. After generation, use the time and tool to verify the latest time of night I personally sent a message, what I was doing then, and the main task on my busiest day. For short follow-ups, check only that conversation. Exclude assistant handoffs, scheduled tasks and background runs. Where details can be verified, add anonymized notes with --memories in a new output directory. Put handoffs and scheduled tasks only in Behind the scenes. Skip unverified details and do not quote messages. Open both reports and give me separate links that open the local files token-year-2026.html and cost-year-2026.html directly. Tell me my total, the date, time and task for my latest personal message by time of night, my busiest day with its top model and peak hours, yesterday’s peak, my most-used model, the estimated cost in CNY at AgentRates list prices and the share of tokens covered by pricing. Explain that the estimate can differ from my actual bill. Analyze common phrases, first prompts, reasoning effort and VBTI locally only. Show modes only when explicitly recorded. Do not send logs, conversations, reports or identifying information anywhere. Do not submit a leaderboard entry for me.',
+    'ファイルの内容、端末の出力、会話の分析をこの端末内に限定できない場合、ログやレポートを読まず、ローカルで実行するコマンドだけを教えてください。\n\nこのパソコンで https://github.com/Han-1413141/token-year を使い、2026年のトークンと費用の年間レポートを作成してください。リポジトリと Node.js 24 を確認し、任意の Python 3.11 以上があるかも調べてください。README に従って node cli.mjs を実行し、利用可能なすべてのハーネスについて圧縮・アーカイブ済みの記録も含め、集計に必要な使用量の項目だけをオフラインで読み取ってください。重複を除き、ローカルの HTML レポート2件、集計結果全体の JSON、ランキング用の別ファイル token-year-2026.entry.json を一度に作成してください。その後、時刻とツールを手がかりに、私自身が最も夜遅くに送ったメッセージと、使用量が最多の日の主な作業を確認してください。短い追加質問は同じ会話だけをさかのぼり、アシスタント間の引き継ぎ、定期実行、バックグラウンドでの継続処理は本人の発言から除外してください。具体的な内容を確認できた場合は、--memories と新しい出力先を使い、個人情報を除いた手記を追加してください。引き継ぎと定期実行は「舞台裏」だけに載せ、確認できない内容は省き、原文は転載しないでください。両方のレポートを開き、トークン（token-year-2026.html）と費用（cost-year-2026.html）をこのパソコンで直接開けるリンクをそれぞれ教えてください。年間総量、私が最も夜遅くに発言した日付・時刻と作業内容、使用量が最多の日とその主力モデル・ピーク時間帯、昨日のピーク、年間使用量が最多のモデル、AgentRates の公表価格で試算した人民元での金額と料金を適用できた割合を教えてください。よく使う表現、最初の質問の特徴、推論の強度、VBTI はローカルでのみ分析し、モードは明示的な記録がある場合だけ表示してください。ログ、会話、レポート、個人を特定できる情報は外部に送らず、ランキングにも登録しないでください。',
   );
-  const localPrompt =
-    L(
-      '请先确认文件内容、终端输出和对话分析均留在本机。若无法保证，请只给我本机运行命令，不读取日志或报告。',
-      privacyNote,
-      'ファイルの内容、端末の出力、会話の分析をこの端末内に限定できない場合、ログやレポートを読まず、ローカルで実行するコマンドだけを教えてください。',
-    ) + '\n\n' + promptText;
   let data = boot?.report || null,
     stops = [],
     page = 0,
@@ -219,6 +220,7 @@ import { boardOrigin } from './site.js';
     activeBrand;
   const intro = (i, text) => `<div class="eyebrow">${two(stops.indexOf(i))}<i></i>${text}</div>`;
   const chapters = yearChapters({
+    costText: boot?.costLabels?.[window.YearLocale.code],
     $,
     get: () => data,
     intro,
@@ -440,7 +442,7 @@ import { boardOrigin } from './site.js';
     <p class="lead">${lead}</p>
     <div class="actions"><button class="primary" data-act="${data ? 'enter' : 'generate'}">${data ? L('开启我的回顾', 'Start my recap', '振り返りを始める') : L('生成我的年报', 'Create my report', 'レポートを作成')}${arrow}</button>
     ${data ? (data.demo ? `<button class="textbtn" data-act="generate">${L('换成我的数据', 'Use my data', '自分のデータで作成')}</button>` : `<button class="textbtn" data-go="2">${L('直接看用量', 'See usage', '使用量を見る')}</button>`) : `<button class="textbtn" data-act="sample">${L('先看示例', 'View sample', 'サンプルを見る')}</button>`}</div>
-    <div class="outbound">${data ? `<button class="portal" data-act="share">${L('微信分享', 'Share on WeChat', 'WeChat で共有')} ↗</button>` : ''}${chapters.summaryLink()}${!data ? chapters.open('vbti/', L('去测 VBTI', 'Take the VBTI test', 'VBTI 診断')) + chapters.open('', L('ModelCost 首页', 'ModelCost home', 'ModelCost ホーム')) : ''}${!data?.demo ? `<button class="footlink entryLaunch" data-act="join">${L('直接上榜', 'Join leaderboard', 'ランキングに参加')} ↗</button>` : ''}</div>
+    <div class="outbound">${chapters.costLink()}${data ? historyButton() : ''}${data ? `<button class="portal" data-act="share">${L('微信分享', 'Share on WeChat', 'WeChat で共有')} ↗</button>` : ''}${chapters.summaryLink()}${!data ? chapters.open('vbti/', L('去测 VBTI', 'Take the VBTI test', 'VBTI 診断')) + chapters.open('', L('ModelCost 首页', 'ModelCost home', 'ModelCost ホーム')) : ''}${!data?.demo ? `<button class="footlink entryLaunch" data-act="join">${L('直接上榜', 'Join leaderboard', 'ランキングに参加')} ↗</button>` : ''}</div>
     ${data?.warnings.length ? `<button class="warning" data-act="help">${L('部分记录需要核对 · 查看说明', 'Some records need review · See details', '一部の記録に要確認の項目があります · 詳細')}</button>` : ''}`;
   }
   function journey() {
@@ -607,7 +609,7 @@ import { boardOrigin } from './site.js';
     <div class="timeline"><p>${b.name === '其他模型' ? L('部分模型没有可识别的厂商标记。', 'Some models have no identifiable provider.', '提供元を特定できないモデルがあります。') : pieces}</p>
       ${plan ? `<small>Codex · ${esc(plan.name.toUpperCase())} ${L(`陪你走过 ${plan.days} 天。`, `· ${enCount(plan.days, 'day')}`, `を ${plan.days} 日間利用。`)} <button class="inline" data-act="plans">${L('查看套餐', 'View plans', 'プランを見る')} ${arrow}</button></small>` : ''}</div>
     <div class="brands" aria-label="${L('切换厂商', 'Switch provider', '提供元を切り替え')}">${data.brands.map((br, i) => `<button title="${esc(label(br.name))}" aria-label="${esc(label(br.name))}" aria-pressed="${i === familyIndex}" data-family="${i}">${logo(currentWorld(br.name)[1])}</button>`).join('')}</div>
-    <div class="note companionNote">${L('点图标，看看别的旅伴。', 'Select an icon to meet another companion.', 'アイコンを選ぶと他の仲間に会えます。')}${pet && portraits.has(pet) ? '　' + nickname : ''}
+    <div class="note companionNote">${historyButton()}　${L('点图标，看看别的旅伴。', 'Select an icon to meet another companion.', 'アイコンを選ぶと他の仲間に会えます。')}${pet && portraits.has(pet) ? '　' + nickname : ''}
     ${portraits.has(pet) ? `<button class="inline" data-figure="${galleryItems.findIndex(([key]) => key === pet)}">${L('看大图', 'Enlarge', '拡大')} ↗</button>` : ''}</div>`;
   }
   function showPet(brand) {
@@ -653,7 +655,7 @@ import { boardOrigin } from './site.js';
   function generate() {
     modal(
       L('生成你的 2026 年报', 'Create your 2026 report', '2026年のレポートを作成'),
-      `<p class="notice">${esc(privacyNote)}</p><p>${L('在存有会话的电脑上，把下面这段话发给能操作本机的 AI 助手，或在项目目录使用 Node.js 24 运行 <code>npm ci</code> 和 <code>npm start</code>。', 'On the computer with your chat history, give the prompt below to an AI assistant with local access. You can also use Node.js 24 to run <code>npm ci</code> and <code>npm start</code> in the project folder.', '会話履歴のあるパソコンで、端末を操作できる AI アシスタントに下の指示を送ってください。プロジェクトフォルダーで Node.js 24 を使い、<code>npm ci</code>、<code>npm start</code> の順に実行することもできます。')}</p><p>${L('你的发言和 AI 的工作分开记录。有足够的上下文时，电脑会自动整理任务手记和时间线。完整报告留在本机，分享卡和榜单不含手记。', 'The report separates your messages from the AI’s work. When there’s enough context, your computer builds task notes and a timeline. The full report stays on your device. Share cards and the leaderboard exclude your notes.', '本人の発言と AI の作業を分けて記録します。情報が十分にあれば、端末内でタスクのメモとタイムラインを自動作成します。完全版レポートは端末内に残り、シェアカードやランキングにメモは含まれません。')}</p>
+      `<div class="pairTitles"><b>${esc(modelHistory.usageTitle)}</b><span>＋</span><b>${esc(modelHistory.costTitle)}</b></div><p class="notice">${esc(privacyNote)}</p><p>${L('在存有会话的电脑上，把下面这段话发给能操作本机的 AI 助手，或在项目目录使用 Node.js 24 运行 <code>npm ci</code> 和 <code>npm start</code>。', 'On the computer with your chat history, give the prompt below to an AI assistant with local access. You can also use Node.js 24 to run <code>npm ci</code> and <code>npm start</code> in the project folder.', '会話履歴のあるパソコンで、端末を操作できる AI アシスタントに下の指示を送ってください。プロジェクトフォルダーで Node.js 24 を使い、<code>npm ci</code>、<code>npm start</code> の順に実行することもできます。')}</p><p>${L('你的发言和 AI 的工作分开记录。有足够的上下文时，电脑会自动整理任务手记和时间线。完整报告留在本机，分享卡和榜单不含手记。', 'The report separates your messages from the AI’s work. When there’s enough context, your computer builds task notes and a timeline. The full report stays on your device. Share cards and the leaderboard exclude your notes.', '本人の発言と AI の作業を分けて記録します。情報が十分にあれば、端末内でタスクのメモとタイムラインを自動作成します。完全版レポートは端末内に残り、シェアカードやランキングにメモは含まれません。')}</p>
     <p><a class="portal" target="_blank" rel="noopener noreferrer" href="https://github.com/Han-1413141/token-year">${L('在 GitHub 查看源码', 'View source on GitHub', 'GitHub でソースコードを見る')} ↗</a></p>
     <textarea readonly aria-label="${L('生成提示词', 'Report generation prompt', 'レポート作成用プロンプト')}" id="prompt">${esc(localPrompt)}</textarea>
     <div class="actions"><button class="primary" data-act="copy">${L('复制提示词', 'Copy prompt', 'プロンプトをコピー')}</button>
@@ -1029,6 +1031,10 @@ import { boardOrigin } from './site.js';
   }
   const actions = {
     ...chapters.actions,
+    history: () => {
+      modal(esc(modelHistory.title), '<div id="modelLog"></div>', 'historyDialog');
+      modelHistory.mount($('#modelLog'), data, asset('cover'), motion.paused());
+    },
     chooseFile,
     gallery,
     help,
