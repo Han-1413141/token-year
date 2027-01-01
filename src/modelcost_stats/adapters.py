@@ -210,14 +210,20 @@ class _Session:
             self.messages.append({"role": role, "content": data})
 
     def tool(self, key, name, status="unknown"):
+        action = {"Edit": "edit", "MultiEdit": "edit", "Write": "edit",
+                  "Read": "read", "apply_patch": "edit"}.get(name) if isinstance(name, str) else None
         if key and key in self.tool_ids:
             tool = self.tool_ids[key]
+            if action:
+                tool["_action"] = action
             if name:
                 tool["kind"] = _kind(name)
             if status != "unknown":
                 tool["status"] = status
             return
         tool = {"kind": _kind(name), "status": status}
+        if action:
+            tool["_action"] = action
         self.tools.append(tool)
         if key:
             self.tool_ids[_identifier(key)] = tool

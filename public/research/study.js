@@ -84,10 +84,13 @@ function translate() {
   document.documentElement.lang = lang;
   document.documentElement.dir = ['ar', 'he', 'fa', 'ur'].includes(lang) ? 'rtl' : 'ltr';
   document.title = t.title + ' · ModelCost';
-  el('audit-text').textContent = t.auditPrompt + '\n\n' + `https://github.com/Han-1413141/token-year
-node --test test/research-*.test.mjs
+  el('audit-text').textContent = t.auditPrompt + ' ' + t.brief.forAudit + '\n\n' + `https://github.com/Han-1413141/token-year
+node --test test/research-*.test.mjs test/brief-privacy.test.mjs test/narrative.test.mjs test/*-story.test.mjs
 scripts/prepare-stats.mjs  src/prepare-stats.py  scripts/settlement-tasks.mjs
 src/modelcost_stats/research.py  src/modelcost_stats/code_apis.py
+src/modelcost_stats/context_story.py  src/modelcost_stats/trajectory_story.py
+src/modelcost_stats/narrative.py  src/modelcost_stats/outcome_story.py
+public/brief-privacy.js
 public/research-aggregate.js  public/research-schema.js
 public/research-bridge.js  public/research/study.js
 public/research/transport.js  worker/research.js
@@ -97,6 +100,9 @@ POST / GET / DELETE  ${location.origin}/api/research`;
   language.setAttribute('aria-label', t.language);
   for (const node of document.querySelectorAll('[data-text]')) {
     node.textContent = t[node.dataset.text] || '';
+  }
+  for (const item of document.querySelectorAll('[data-brief]')) {
+    item.textContent = t.brief[item.dataset.brief];
   }
   el('copy-result').textContent = '';
   el('file-status').textContent = t[fileMessage] || '';
@@ -125,7 +131,7 @@ for (const button of document.querySelectorAll('.command button')) {
   });
 }
 
-// Only new arrays and the five closed, validated group properties can leave this page.
+// Copy only validated group statistics and the two permitted properties per example.
 function summary(text) {
   const data = JSON.parse(text);
   if (!ResearchSchema.valid(data)) throw new Error();
@@ -138,11 +144,13 @@ function summary(text) {
     groups: data.groups.map(({ category, difficulty, model, tasks, columns }) => ({
       category, difficulty, model, tasks, columns: columns.map(column => [...column]),
     })),
+    ...(data.briefs ? { briefs: data.briefs.map(({ group, text }) => ({ group, text })) } : {}),
   };
 }
 function resetPreview() {
   generation++;
   payload = null;
+  clearEditor();
   showScope();
   fileMessage = '';
   el('file-status').textContent = '';
@@ -256,6 +264,7 @@ function drawPreview() {
   el('preview').hidden = false;
   el('instructions').hidden = true;
   drawFields();
+  drawBriefs();
 }
 function node(tag, text) {
   const item = document.createElement(tag);
@@ -320,12 +329,122 @@ function drawFields() {
   el('fields').scrollTop = 0;
   el('matches').textContent = matches ? numbers.format(matches) + ' / ' + numbers.format(columns.length) : t.noMatch;
 }
-el('group').addEventListener('change', drawFields);
+el('group').addEventListener('change', () => {
+  drawFields();
+  if (Array.from(el('brief-group').options).some(option => option.value === el('group').value))
+    el('brief-group').value = el('group').value;
+});
 el('section').addEventListener('change', drawFields);
 el('search').addEventListener('input', drawFields);
 el('json').addEventListener('toggle', () => {
   el('json').querySelector('pre').textContent = el('json').open && payload ? JSON.stringify(payload) : '';
 });
+
+// Keep edits in memory and render from the same object that will be sent.
+// A file selection or any change to the text invalidates the previous review.
+let briefsValid = true;
+function clearEditor() {
+  el('brief-list').replaceChildren();
+  el('brief-group').replaceChildren();
+  el('brief-review').checked = false;
+  el('brief-consent').hidden = true;
+  el('brief-problem').textContent = '';
+  el('brief-count').textContent = '';
+  el('briefs').hidden = true;
+  briefsValid = true;
+}
+function updateBriefs() {
+  const items = payload.briefs || [];
+  const inputs = el('brief-list').querySelectorAll('textarea');
+  const seen = new Set();
+  let problem = '';
+  for (const [index, { text }] of items.entries()) {
+    const invalid = !ResearchSchema.validBrief(text) ? 'blocked' : seen.has(text) ? 'duplicate' : '';
+    seen.add(text);
+    inputs[index].setAttribute('aria-invalid', String(Boolean(invalid)));
+    inputs[index].nextElementSibling.textContent = numbers.format([...text].length) + ' / ' + numbers.format(900);
+    if (!problem) problem = invalid;
+  }
+  if (!problem && ResearchSchema.byteSize(payload) > ResearchSchema.limit) problem = 'size';
+  briefsValid = !problem;
+  el('brief-problem').textContent = t.brief[problem] || '';
+  el('brief-count').textContent = numbers.format(items.length) + ' / ' + numbers.format(ResearchSchema.maxBriefs);
+  el('brief-consent').hidden = el('brief-clear').hidden = !items.length;
+  el('brief-review').disabled = !briefsValid;
+  el('brief-add').disabled = items.length >= ResearchSchema.maxBriefs || !el('brief-group').options.length;
+  el('brief-group').disabled = el('brief-add').disabled;
+  el('json').querySelector('pre').textContent = el('json').open ? JSON.stringify(payload) : '';
+  sync();
+}
+function drawBriefs() {
+  clearEditor();
+  if (payload.version !== 2) return;
+  el('briefs').hidden = false;
+  const items = payload.briefs || [];
+  for (const [index, group] of payload.groups.entries()) {
+    if (items.filter(item => item.group === index).length >= group.tasks) continue;
+    const option = el('group').options[index];
+    el('brief-group').add(new Option(option.textContent, option.value, false, option.selected));
+  }
+  for (const [index, item] of (payload.briefs || []).entries()) {
+    const card = document.createElement('div');
+    const head = document.createElement('div');
+    const label = node('label', numbers.format(index + 1) + ' · ' + t.brief.group + '  ');
+    const group = node('bdi', el('group').options[item.group].textContent);
+    group.dir = 'ltr';
+    label.append(group);
+    const input = document.createElement('textarea');
+    label.htmlFor = input.id = 'brief-' + index;
+    input.maxLength = 1801;
+    input.rows = Math.min(12, Math.max(4, 1 + Math.ceil([...item.text].length / 49)));
+    input.dir = 'auto';
+    input.spellcheck = false;
+    input.autocomplete = 'off';
+    input.setAttribute('autocorrect', 'off');
+    input.setAttribute('aria-describedby', 'brief-privacy brief-problem');
+    input.value = item.text;
+    input.addEventListener('input', () => {
+      if (mutating()) return;
+      item.text = input.value;
+      el('brief-review').checked = false;
+      updateBriefs();
+    });
+    const remove = node('button', t.brief.remove);
+    remove.type = 'button';
+    remove.addEventListener('click', () => {
+      if (mutating()) return;
+      payload.briefs.splice(index, 1);
+      if (!payload.briefs.length) delete payload.briefs;
+      drawBriefs();
+      (el('brief-' + index) || el('brief-add')).focus();
+    });
+    head.append(label, remove);
+    card.append(head, input, node('small', ''));
+    el('brief-list').append(card);
+  }
+  updateBriefs();
+}
+el('brief-add').addEventListener('click', () => {
+  if (mutating() || !payload || payload.version !== 2) return;
+  const items = payload.briefs || [];
+  if (items.length >= ResearchSchema.maxBriefs) return;
+  const group = Number(el('brief-group').value);
+  if (items.filter(item => item.group === group).length >= payload.groups[group].tasks) return;
+  items.push({ group, text: '' });
+  payload.briefs = items;
+  drawBriefs();
+  el('brief-' + (items.length - 1)).focus();
+});
+el('brief-clear').addEventListener('click', () => {
+  if (mutating() || !payload) return;
+  delete payload.briefs;
+  drawBriefs();
+  el('brief-add').focus();
+});
+el('brief-review').addEventListener('change', sync);
+function approved() {
+  return payload && (!payload.briefs || (briefsValid && el('brief-review').checked));
+}
 
 function mutating() {
   return operation === 'sending' || operation === 'deleting';
@@ -342,7 +461,8 @@ function sync() {
   el('withdraw').disabled = busy;
   el('refresh').disabled = busy;
   for (const id of ['file', 'choose', 'clear', 'language']) el(id).disabled = mutating();
-  el('submit').disabled = busy || !receipt || !payload;
+  el('briefs').disabled = mutating();
+  el('submit').disabled = busy || !receipt || !approved();
   el('submit').textContent = operation === 'sending' ? t.sending : saved ? t.replace : t.submit;
 }
 function sameReceipt(a, b) {
@@ -350,7 +470,8 @@ function sameReceipt(a, b) {
 }
 async function request(action) {
   if (operation) return;
-  if (action === 'sending' && (!receipt || !payload)) return;
+  if (action === 'sending' && (!receipt || !approved() || !ResearchSchema.valid(payload))) return;
+  const snapshot = action === 'sending' ? structuredClone(payload) : null;
   if (action === 'deleting' && !receipt?.saved) return;
   const current = generation;
   operation = action;
@@ -362,11 +483,11 @@ async function request(action) {
       receipt = latest;
     } else if (current !== generation || !sameReceipt(latest, receipt)) {
       // Another tab changed the submission. Require a fresh confirmation.
-      receipt = latest;
+      receipt = null;
       message = 'busy';
-      resetPreview();
+      el('brief-review').checked = false;
     } else {
-      receipt = action === 'sending' ? await submit(payload, latest) : await withdraw(latest);
+      receipt = action === 'sending' ? await submit(snapshot, latest) : await withdraw(latest);
       if (receipt.saved !== (action === 'sending')) throw new Error();
       if (!receipt.saved) message = 'withdrawn';
       resetPreview();
@@ -375,7 +496,9 @@ async function request(action) {
     // A lost response may mean the write succeeded. Block retries until GET resolves.
     receipt = null;
     message = ['local', 'limit', 'invalid', 'busy'].includes(error?.code) ? error.code : 'network';
-    if (mutating() || (current === generation && payload)) resetPreview();
+    // Preserve redactions and edits only in this tab. Re-check both status
+    // and consent before retrying, even if the response went missing.
+    el('brief-review').checked = false;
   } finally {
     operation = '';
     sync();

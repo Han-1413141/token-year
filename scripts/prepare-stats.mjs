@@ -76,7 +76,7 @@ async function collect({ mode, path, year, codexHome, signal }, stats, log) {
       const row = JSON.parse(line);
       if (Object.hasOwn(row, 'skipped')) summary = row;
       else {
-        stats.add(row);
+        stats.add(row.fields, row.brief);
         total++;
       }
     }
@@ -115,6 +115,7 @@ async function prepare(opts, log) {
   const payload = JSON.stringify(data);
   if (ResearchSchema.valid(data) !== true || Buffer.byteLength(payload) > ResearchSchema.limit)
     throw new Notice('摘要未通过字段或大小校验，未写入文件。');
+  if (data.briefs) log(`含 ${data.briefs.length} 段本机生成的任务摘要。提交前请核对内容，可修改、补充或删除。`);
   return data;
 }
 

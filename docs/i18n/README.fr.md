@@ -82,7 +82,7 @@ Ouvrez `my-year/token-year-2026.html` dans Chrome ou Edge. Passez d’un chapitr
 | `cost-year-2026.html` | Estimation des coûts annuels · AgentRates · Facultatif (`--outcomes`) · Dépenses totales · Coût par tâche validée |
 | `token-year-2026.json` | Statistiques complètes et notes privées |
 | `token-year-2026.entry.json` | Uniquement les totaux annuels, par modèle et d’activité admissibles au classement facultatif |
-| `modelcost-summary.json` | 789 champs répartis en 31 rubriques · Python 3.11+ |
+| `modelcost-summary.json` | 789 champs répartis en 31 rubriques · Résumés de tâches sans données identifiantes · Python 3.11+ |
 
 **Historique d’utilisation des modèles** · Bilan annuel des Tokens + Rapport annuel des coûts
 
@@ -105,12 +105,24 @@ Par défaut, l’analyseur utilise votre répertoire personnel et tient compte d
 
 Par défaut, le bilan annuel prépare un récapitulatif de 789 champs sur votre appareil. Aucune commande supplémentaire n’est nécessaire. Chaque session principale admissible dans les journaux locaux de Codex et de Claude Code compte une seule fois. Le récapitulatif nécessite Python 3.11 ou une version ultérieure et au moins 10 sessions admissibles. Les options `--no-text` et `--extra-only` désactivent chacune sa création.
 
-Dans l’un ou l’autre des rapports, cliquez sur « [Aperçu des 789 champs](https://year.modelcost-ai.com/research/?lang=fr) ». Si l’aperçu est vide, sélectionnez `modelcost-summary.json` dans le dossier du rapport. Dépliez « Demander à un agent d’auditer l’envoi » pour copier les consignes d’audit. Vérifiez le JSON. Seul un clic sur « Confirmer et envoyer » transmet les statistiques regroupées à ModelCost.
+Dans l’un ou l’autre des rapports, cliquez sur « [Aperçu des 789 champs](https://year.modelcost-ai.com/research/?lang=fr) ». Si l’aperçu est vide, sélectionnez `modelcost-summary.json` dans le dossier du rapport. Dépliez « Demander à un agent d’auditer l’envoi » pour copier les consignes d’audit. Vérifiez le JSON.
 
-- **Données transmises** · Type d’entrée, catégorie de tâche, complexité estimée au départ et famille de modèles, ainsi que les décomptes par tranche pour les appels d’outils, les nouvelles tentatives, la consommation, le coût, l’acceptation et d’autres mesures. Les statistiques incluent aussi les décomptes par tranche pour les identifiants publics de version des modèles qui ont pu être reconnus. Les statistiques comprennent les décomptes par tranche pour les sous-types de tâches, les structures du code et les noms d’API publiques reconnus. Les noms des fonctions et des variables définies dans le projet ne sont pas envoyés.
-- **Données conservées sur votre appareil** · Conversations, code, chemins de fichiers, clés d’API, comptes, identifiants de session, horodatages précis, factures détaillées, enregistrements de chaque tâche et bilan annuel complet.
+- **Données transmises** · Type d’entrée, catégorie de tâche, complexité estimée au départ et famille de modèles, ainsi que les décomptes par tranche pour les appels d’outils, les nouvelles tentatives, la consommation, le coût, l’acceptation et d’autres mesures. Les statistiques incluent aussi les décomptes par tranche pour les identifiants publics de version des modèles qui ont pu être reconnus. Les statistiques comprennent les décomptes par tranche pour les sous-types de tâches, les structures du code et les noms d’API publiques reconnus. Les noms des fonctions et des variables définies dans le projet ne sont pas envoyés. **Les résumés de tâches sans données identifiantes que vous conservez dans l’aperçu seront également envoyés.**
+- **Données conservées sur votre appareil** · Conversations, code, chemins de fichiers, clés d’API, comptes, identifiants de session, horodatages précis, factures détaillées, enregistrements de chaque tâche et bilan annuel complet. Ne collez ni conversations, ni code, ni clés secrètes, ni chemins, ni liens, ni données de compte. La vérification automatique peut laisser passer des informations sensibles.
 
 Chaque groupe contient au moins 10 enregistrements. Les valeurs sont réparties par tranches. Les effectifs par groupe et par tranche sont arrondis au multiple de 5 inférieur. Les effectifs inférieurs à 5 sont masqués. `[]` indique des données manquantes ou un seuil non atteint.
+
+**Résumés de tâches sans données identifiantes** · token-year prépare les brouillons sur votre appareil à partir de formulations prédéfinies en chinois, sans reprendre d’extraits du texte original. Chaque envoi peut contenir les résumés de 24 tâches représentatives au maximum. Les résumés sont uniquement rattachés aux groupes statistiques, sans lien avec les comptes des utilisateurs, les identifiants des tâches ou les données individuelles de chaque tâche. Vous pouvez reformuler les résumés dans votre langue.
+
+Décrivez l’objectif, les contraintes, les étapes et les résultats des vérifications. Précisez dans quel ordre les outils ont été utilisés, ce qui a échoué, les corrections apportées, l’acceptation du résultat et les retours ultérieurs. Relisez chaque résumé et supprimez les noms des personnes, des clients et des projets internes, ainsi que tout détail permettant de les identifier.
+
+Chaque résumé doit tenir sur une seule ligne de texte brut de 12 à 900 caractères. Dans chaque groupe, le nombre de résumés ne peut dépasser le nombre de tâches arrondi à la baisse. [v2 `briefs` · JSON (UTF-8) ≤ 256 KiB](../research.md#data-sources-and-limits)
+
+Vous pouvez modifier, supprimer ou ajouter des résumés dans l’aperçu. Après les avoir relus un par un, confirmez en une seule fois l’envoi des statistiques groupées et des textes conservés à ModelCost pour des travaux de recherche non publics.
+
+☐ J’ai relu tous les résumés à envoyer et je confirme qu’ils ne contiennent aucune information sensible. → **Confirmer et envoyer**
+
+**Retirer tous les résumés** · Vous pouvez aussi envoyer uniquement les statistiques regroupées. Si vous retirez tous les résumés, aucun texte ne sera envoyé. Le remplacement ou le retrait concerne à la fois les statistiques et les résumés.
 
 Vous êtes libre de transmettre vos données et de les retirer. Elles restent confidentielles. Votre classement annuel ne change pas. Ce navigateur conserve une clé distincte pour gérer votre envoi. Si vous effacez les données du site ou perdez l’accès à ce navigateur, vous risquez de ne plus pouvoir remplacer ou retirer votre envoi.
 
@@ -340,7 +352,7 @@ npm run build
 
 Ouvrez `http://127.0.0.1:4326/`. En développement local, SQLite exécute le SQL du Worker en mémoire et la base est réinitialisée à chaque redémarrage. La commande `npm run demo` génère un exemple fictif fixe. La compilation valide Cloudflare Build Output et regroupe le site public et le Worker sans les déployer.
 
-Pour l’[auto-hébergement](../../worker/README.md), indiquez uniquement votre nom d’hôte dans `reportHost` dans `public/site.js`, puis configurez D1 et l’espace de noms de limitation du débit dans `cloudflare.config.ts`. Les noms par défaut sont `modelcost-token-year` pour le Worker et `modelcost-year-2026` pour D1. Appliquez les migrations de `migrations/0001.sql` à `0006.sql` dans l’ordre en ignorant celles déjà appliquées. Compilez, puis publiez avec `cf deploy --prebuilt`. Si le nom d’hôte change, régénérez aussi les bilans et les cartes de partage. Les fichiers HTML et PNG existants conservent l’ancienne destination.
+Pour l’[auto-hébergement](../../worker/README.md), indiquez uniquement votre nom d’hôte dans `reportHost` dans `public/site.js`, puis configurez D1 et l’espace de noms de limitation du débit dans `cloudflare.config.ts`. Les noms par défaut sont `modelcost-token-year` pour le Worker et `modelcost-year-2026` pour D1. Appliquez les migrations de `migrations/0001.sql` à `0007.sql` dans l’ordre en ignorant celles déjà appliquées. Compilez, puis publiez avec `cf deploy --prebuilt`. Si le nom d’hôte change, régénérez aussi les bilans et les cartes de partage. Les fichiers HTML et PNG existants conservent l’ancienne destination.
 
 ## Crédits et licences
 

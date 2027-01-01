@@ -82,7 +82,7 @@ Abre `my-year/token-year-2026.html` en Chrome o Edge. Usa las flechas del teclad
 | `cost-year-2026.html` | Estimación del coste anual · AgentRates · Opcional (`--outcomes`) · Gasto total · Coste por tarea aceptada |
 | `token-year-2026.json` | Estadísticas completas y notas privadas |
 | `token-year-2026.entry.json` | Solo los totales anuales, por modelo y de actividad que se pueden compartir en la clasificación opcional |
-| `modelcost-summary.json` | 789 campos en 31 secciones · Python 3.11+ |
+| `modelcost-summary.json` | 789 campos en 31 secciones · Resúmenes de tareas sin datos identificativos · Python 3.11+ |
 
 **Historial de uso de modelos** · Informe anual de Tokens + Informe anual de costes
 
@@ -105,12 +105,24 @@ Por defecto, el analizador usa tu directorio personal y respeta `CODEX_HOME` par
 
 Por defecto, el informe anual genera un resumen de 789 campos en tu equipo. No hace falta ejecutar otro comando. Cada sesión principal válida de los registros locales de Codex y Claude Code cuenta una sola vez. El resumen requiere Python 3.11 o posterior y al menos 10 sesiones válidas. Si usas `--no-text` o `--extra-only`, se omite el resumen.
 
-En cualquiera de los dos informes, pulsa «[Previsualizar 789 campos](https://year.modelcost-ai.com/research/?lang=es)». Si la vista previa está vacía, elige `modelcost-summary.json` en la carpeta del informe. Abre «Pedir a un agente que audite el envío» para copiar las instrucciones de auditoría. Revisa el JSON. El resumen agrupado solo se envía a ModelCost al pulsar una vez «Confirmar y enviar».
+En cualquiera de los dos informes, pulsa «[Previsualizar 789 campos](https://year.modelcost-ai.com/research/?lang=es)». Si la vista previa está vacía, elige `modelcost-summary.json` en la carpeta del informe. Abre «Pedir a un agente que audite el envío» para copiar las instrucciones de auditoría. Revisa el JSON.
 
-- **Qué se envía** · Tipo de entrada, categoría de la tarea, complejidad estimada de antemano y familia del modelo, además de recuentos por intervalos de llamadas a herramientas, reintentos, consumo, coste, aceptación y otras medidas. Las estadísticas también incluyen recuentos por intervalos de los códigos públicos de versión del modelo que se han reconocido. Se incluyen recuentos por intervalos de los subtipos de tareas, las estructuras del código y los nombres de API públicas que se hayan reconocido. No se envían los nombres de funciones ni de variables definidas en el propio proyecto.
-- **Qué se queda en tu equipo** · Conversaciones, código, rutas de archivos, claves de API, cuentas, identificadores de sesión, marcas de tiempo exactas, facturas desglosadas, registros de tareas individuales y el informe anual completo.
+- **Qué se envía** · Tipo de entrada, categoría de la tarea, complejidad estimada de antemano y familia del modelo, además de recuentos por intervalos de llamadas a herramientas, reintentos, consumo, coste, aceptación y otras medidas. Las estadísticas también incluyen recuentos por intervalos de los códigos públicos de versión del modelo que se han reconocido. Se incluyen recuentos por intervalos de los subtipos de tareas, las estructuras del código y los nombres de API públicas que se hayan reconocido. No se envían los nombres de funciones ni de variables definidas en el propio proyecto. **También se enviarán los resúmenes de tareas sin datos identificativos que conserves en la vista previa.**
+- **Qué se queda en tu equipo** · Conversaciones, código, rutas de archivos, claves de API, cuentas, identificadores de sesión, marcas de tiempo exactas, facturas desglosadas, registros de tareas individuales y el informe anual completo. No pegues conversaciones, código, claves secretas, rutas, enlaces ni datos de cuentas. La comprobación automática puede pasar por alto información sensible.
 
 Cada grupo contiene al menos 10 registros. Los valores se agrupan en intervalos. Los recuentos por grupo y por intervalo se redondean hacia abajo a múltiplos de 5. Los recuentos inferiores a 5 se ocultan. `[]` indica que faltan datos o que no se alcanza el umbral.
+
+**Resúmenes de tareas sin datos identificativos** · token-year redacta los borradores en tu dispositivo con frases predefinidas en chino, sin copiar el texto original. Cada envío admite hasta 24 resúmenes de tareas representativas. Solo se vinculan a grupos estadísticos, sin asociarlos a cuentas de usuario, identificadores de tareas ni datos individuales de cada tarea. Puedes reescribirlos en tu idioma.
+
+Describe el objetivo, las restricciones, los pasos y los resultados de la verificación. Indica en qué orden se usaron las herramientas, qué falló, cómo se corrigió, si se aceptó el resultado y qué ocurrió después. Revisa cada resumen y elimina los nombres de personas, clientes y proyectos internos, así como cualquier detalle que permita identificarlos.
+
+Cada resumen debe tener entre 12 y 900 caracteres en una sola línea de texto sin formato. En cada grupo, el número de resúmenes no puede superar el de tareas tras redondear a la baja. [v2 `briefs` · JSON (UTF-8) ≤ 256 KiB](../research.md#data-sources-and-limits)
+
+Puedes editar, eliminar o añadir resúmenes en la vista previa. Tras revisarlos uno por uno, confirma una sola vez para enviar a ModelCost las estadísticas agrupadas junto con el texto que hayas conservado para una investigación no pública.
+
+☐ He revisado todos los resúmenes que se van a enviar y confirmo que no contienen información sensible. → **Confirmar y enviar**
+
+**Quitar todos los resúmenes** · También puedes enviar solo las estadísticas agrupadas. Si quitas todos los resúmenes, no se enviará ningún texto. Las estadísticas y los resúmenes se sustituyen o retiran juntos.
 
 Tú decides si envías tus datos. No se publican y puedes retirarlos. Tu posición en la clasificación anual no cambia. Este navegador guarda una clave aparte para gestionar tu envío. Si borras los datos del sitio o pierdes el acceso a este navegador, es posible que no puedas sustituir ni retirar el envío.
 
@@ -340,7 +352,7 @@ npm run build
 
 Abre `http://127.0.0.1:4326/`. En desarrollo local, el SQL del Worker se ejecuta en memoria con SQLite y los datos se restablecen al reiniciar. `npm run demo` genera un ejemplo ficticio fijo. La compilación valida Cloudflare Build Output y empaqueta el sitio público y el Worker sin desplegarlos.
 
-Para [alojar el sitio en tu propio servidor](../../worker/README.md), asigna a `reportHost` en `public/site.js` únicamente tu nombre de host y configura D1 y el espacio de nombres del límite de solicitudes en `cloudflare.config.ts`. Los valores predeterminados son `modelcost-token-year` para el Worker y `modelcost-year-2026` para D1. Aplica las migraciones desde `migrations/0001.sql` hasta `0006.sql` en orden y omite las ya aplicadas. Compila y después publica con `cf deploy --prebuilt`. Si cambias el nombre de host, también tendrás que volver a generar los informes y las tarjetas para compartir. Los archivos HTML y PNG existentes conservan el destino anterior.
+Para [alojar el sitio en tu propio servidor](../../worker/README.md), asigna a `reportHost` en `public/site.js` únicamente tu nombre de host y configura D1 y el espacio de nombres del límite de solicitudes en `cloudflare.config.ts`. Los valores predeterminados son `modelcost-token-year` para el Worker y `modelcost-year-2026` para D1. Aplica las migraciones desde `migrations/0001.sql` hasta `0007.sql` en orden y omite las ya aplicadas. Compila y después publica con `cf deploy --prebuilt`. Si cambias el nombre de host, también tendrás que volver a generar los informes y las tarjetas para compartir. Los archivos HTML y PNG existentes conservan el destino anterior.
 
 ## Créditos y licencias
 

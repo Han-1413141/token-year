@@ -277,7 +277,7 @@ window.YearValueText = {
     },
     "mission": {
       "title": "为什么做 ModelCost",
-      "research": "预览 789 项统计",
+      "research": "预览 789 项统计与任务摘要",
       "story": "我们的使命是统计模型在真实任务中的性价比，让人们看到最具性价比的智能，实现智能的性价比普惠。",
       "mission": "ModelCost 把大家愿意分享的同类任务放在一起，比较各个模型的验收通过率。算上失败和重试的费用，才能看清平均做成一件事要花多少钱。",
       "invite": "我们希望你选模型时，能少花些试错的钱。你今天试出来的经验，明天也许正好有人用得上。",
@@ -290,7 +290,10 @@ window.YearValueText = {
       "rates": "用开源计费引擎复算费用",
       "source": "查看源码",
       "calculator": "打开计费工具",
-      "preview": "在浏览器中预览分组统计，确认后才提交。"
+      "preview": "先在浏览器里核对分组统计和脱敏任务摘要，确认后才会提交。",
+      "briefNote": "也可以只提交分组统计。移除全部摘要后，提交内容将不含文字。",
+      "briefPrivacy": "不要粘贴对话、代码、密钥、路径、链接或账号。自动检查可能漏掉敏感信息。",
+      "studyScope": "提交的资料只用于非公开研究。你可以替换或撤回整份资料，不影响年榜。"
     },
     "githubAccount": "GitHub 账号",
     "peersIntro": "想看看自己的使用习惯和别人有什么不同，可以从年报里挑几项数字来比。参加对比不会让你出现在公开年榜上。",
@@ -607,7 +610,10 @@ window.YearValueText = {
       "rates": "用開源計費引擎重新計算費用",
       "source": "查看原始碼",
       "calculator": "開啟計費工具",
-      "preview": "在瀏覽器中預覽分組統計，確認後才會送出。"
+      "preview": "在瀏覽器中預覽分組統計，確認後才會送出。 你在預覽中保留的去識別化任務摘要也會一併送出。",
+      "briefNote": "你也可以只送出分組統計。移除所有摘要後，送出的內容將不含文字。",
+      "briefPrivacy": "請勿貼上對話、程式碼、金鑰、路徑、連結或帳號。自動檢查可能漏掉敏感資訊。",
+      "studyScope": "由您自願填報，資料不公開，可撤回，不影響年度排名。"
     },
     "githubAccount": "GitHub 帳號",
     "monitor": {
@@ -910,7 +916,7 @@ window.YearValueText = {
     },
     "mission": {
       "title": "Why we built ModelCost",
-      "research": "Preview 789 fields",
+      "research": "Preview 789 metrics and task summaries",
       "story": "Our mission is to measure what AI models cost and how well they work on real tasks, so everyone can see which models offer the best value and afford to use them.",
       "mission": "ModelCost groups similar tasks people choose to share and compares how often each model passes acceptance checks. Counting failed attempts and retries gives us the average cost of getting a task done.",
       "invite": "We hope you’ll spend less on trial and error when choosing a model. What you learn today might be just what someone else needs tomorrow.",
@@ -923,7 +929,10 @@ window.YearValueText = {
       "rates": "Recalculate costs with the open-source billing engine",
       "source": "View source code",
       "calculator": "Open cost calculator",
-      "preview": "Preview grouped statistics in your browser. They’re submitted only after you confirm."
+      "preview": "Review grouped statistics and any task summaries you keep before confirming.",
+      "briefNote": "You can submit just the grouped statistics. Remove all summaries to submit without any text.",
+      "briefPrivacy": "Don’t paste conversations, code, secret keys, paths, links or account details. Automated checks can miss sensitive information.",
+      "studyScope": "Voluntary, self-reported and private. You can withdraw. Your annual ranking is unaffected."
     },
     "githubAccount": "GitHub account",
     "monitor": {
@@ -1239,7 +1248,10 @@ window.YearValueText = {
       "rates": "Recalcula los costes con el motor de facturación de código abierto",
       "source": "Ver código fuente",
       "calculator": "Abrir calculadora de costes",
-      "preview": "Revisa las estadísticas agrupadas en tu navegador. Solo se enviarán cuando lo confirmes."
+      "preview": "Revisa las estadísticas agrupadas en tu navegador. Solo se enviarán cuando lo confirmes. También se enviarán los resúmenes de tareas sin datos identificativos que conserves en la vista previa.",
+      "briefNote": "También puedes enviar solo las estadísticas agrupadas. Si quitas todos los resúmenes, no se enviará ningún texto.",
+      "briefPrivacy": "No pegues conversaciones, código, claves secretas, rutas, enlaces ni datos de cuentas. La comprobación automática puede pasar por alto información sensible.",
+      "studyScope": "Tú decides si envías tus datos. No se publican y puedes retirarlos. Tu posición en la clasificación anual no cambia."
     },
     "githubAccount": "Cuenta de GitHub",
     "monitor": {
@@ -1555,7 +1567,10 @@ window.YearValueText = {
       "rates": "ओपन सोर्स बिलिंग इंजन से खर्च की दोबारा गणना करें",
       "source": "सोर्स कोड देखें",
       "calculator": "खर्च का कैलकुलेटर खोलें",
-      "preview": "समूहों में बाँटे गए आँकड़ों का पूर्वावलोकन ब्राउज़र में देखें। आपके पुष्टि करने पर ही इन्हें भेजा जाएगा।"
+      "preview": "समूहों में बाँटे गए आँकड़ों का पूर्वावलोकन ब्राउज़र में देखें। आपके पुष्टि करने पर ही इन्हें भेजा जाएगा। पूर्वावलोकन में रखे वे कार्य सारांश भी भेजे जाएँगे जिनसे पहचान संबंधी जानकारी हटा दी गई है।",
+      "briefNote": "आप सिर्फ़ समूहवार आँकड़े भी भेज सकते हैं। सभी सारांश हटाने पर कोई टेक्स्ट नहीं भेजा जाएगा।",
+      "briefPrivacy": "बातचीत, कोड, गुप्त कुंजियाँ, पाथ, लिंक या खाते की जानकारी पेस्ट न करें। स्वचालित जाँच में कुछ संवेदनशील जानकारी छूट सकती है।",
+      "studyScope": "आँकड़े आप अपनी इच्छा से खुद देते हैं। ये सार्वजनिक नहीं होते और आप इन्हें वापस ले सकते हैं। आपकी सालाना रैंकिंग पर कोई असर नहीं पड़ता।"
     },
     "githubAccount": "GitHub खाता",
     "monitor": {
@@ -1871,7 +1886,10 @@ window.YearValueText = {
       "rates": "أعد حساب التكاليف بمحرّك الفوترة مفتوح المصدر",
       "source": "عرض الشيفرة المصدرية",
       "calculator": "فتح حاسبة التكاليف",
-      "preview": "عاين الإحصاءات المجمّعة في المتصفح. لن تُرسل إلا بعد تأكيدك."
+      "preview": "عاين الإحصاءات المجمّعة في المتصفح. لن تُرسل إلا بعد تأكيدك. ستُرسل أيضًا ملخصات المهام التي أزلت منها البيانات التعريفية وأبقيتها في المعاينة.",
+      "briefNote": "يمكنك إرسال الإحصاءات المجمّعة فقط. إذا أزلت جميع الملخصات فلن يُرسل أي نص.",
+      "briefPrivacy": "لا تلصق محادثات أو شفرات برمجية أو مفاتيح سرية أو مسارات أو روابط أو بيانات حسابات. قد لا يكتشف الفحص الآلي بعض المعلومات الحساسة.",
+      "studyScope": "تقدّم بياناتك بنفسك طوعًا. لن تُنشر، ويمكنك سحبها دون أي تأثير على ترتيبك السنوي."
     },
     "githubAccount": "حساب GitHub",
     "monitor": {
@@ -2187,7 +2205,10 @@ window.YearValueText = {
       "rates": "Recalculez les coûts avec le moteur de facturation open source",
       "source": "Voir le code source",
       "calculator": "Ouvrir le calculateur de coûts",
-      "preview": "Prévisualisez les statistiques regroupées dans votre navigateur. Elles ne seront envoyées qu’après votre confirmation."
+      "preview": "Prévisualisez les statistiques regroupées dans votre navigateur. Elles ne seront envoyées qu’après votre confirmation. Les résumés de tâches sans données identifiantes que vous conservez dans l’aperçu seront également envoyés.",
+      "briefNote": "Vous pouvez aussi envoyer uniquement les statistiques regroupées. Si vous retirez tous les résumés, aucun texte ne sera envoyé.",
+      "briefPrivacy": "Ne collez ni conversations, ni code, ni clés secrètes, ni chemins, ni liens, ni données de compte. La vérification automatique peut laisser passer des informations sensibles.",
+      "studyScope": "Vous êtes libre de transmettre vos données et de les retirer. Elles restent confidentielles. Votre classement annuel ne change pas."
     },
     "githubAccount": "Compte GitHub",
     "monitor": {
@@ -2503,7 +2524,10 @@ window.YearValueText = {
       "rates": "ওপেন সোর্স বিলিং ইঞ্জিন দিয়ে খরচ আবার হিসাব করুন",
       "source": "সোর্স কোড দেখুন",
       "calculator": "খরচের ক্যালকুলেটর খুলুন",
-      "preview": "ব্রাউজারে গোষ্ঠীভিত্তিক পরিসংখ্যান আগে দেখে নিন। আপনি নিশ্চিত করলেই তা জমা দেওয়া হবে।"
+      "preview": "ব্রাউজারে গোষ্ঠীভিত্তিক পরিসংখ্যান আগে দেখে নিন। আপনি নিশ্চিত করলেই তা জমা দেওয়া হবে। প্রিভিউতে রাখা পরিচয়সূচক তথ্যবিহীন কাজের সারাংশগুলোও পাঠানো হবে।",
+      "briefNote": "শুধু গোষ্ঠীভিত্তিক পরিসংখ্যানও জমা দিতে পারেন। সব সারাংশ সরালে কোনো লেখা জমা দেওয়া হবে না।",
+      "briefPrivacy": "কথোপকথন, কোড, গোপন কী, পাথ, লিঙ্ক বা অ্যাকাউন্টের তথ্য পেস্ট করবেন না। স্বয়ংক্রিয় পরীক্ষায় কিছু সংবেদনশীল তথ্য ধরা না-ও পড়তে পারে।",
+      "studyScope": "আপনি স্বেচ্ছায় নিজেই তথ্য দেন। তথ্য প্রকাশ করা হয় না। আপনি তা প্রত্যাহার করতে পারেন। আপনার বার্ষিক র‍্যাঙ্কিং অপরিবর্তিত থাকবে।"
     },
     "githubAccount": "GitHub অ্যাকাউন্ট",
     "monitor": {
@@ -2819,7 +2843,10 @@ window.YearValueText = {
       "rates": "Recalcule os custos com o mecanismo de cobrança de código aberto",
       "source": "Ver código-fonte",
       "calculator": "Abrir calculadora de custos",
-      "preview": "Confira a prévia das estatísticas agrupadas no navegador. Elas só serão enviadas depois da sua confirmação."
+      "preview": "Confira a prévia das estatísticas agrupadas no navegador. Elas só serão enviadas depois da sua confirmação. Os resumos de tarefas sem dados de identificação que você mantiver na prévia também serão enviados.",
+      "briefNote": "Você também pode enviar só as estatísticas agrupadas. Se remover todos os resumos, nenhum texto será enviado.",
+      "briefPrivacy": "Não cole conversas, código, chaves secretas, caminhos de arquivos, links ou dados de contas. A verificação automática pode deixar passar informações confidenciais.",
+      "studyScope": "O envio dos seus dados é voluntário. Eles não serão publicados e você pode retirá-los. Sua posição no ranking anual não muda."
     },
     "githubAccount": "Conta do GitHub",
     "monitor": {
@@ -3135,7 +3162,10 @@ window.YearValueText = {
       "rates": "Пересчитайте расходы с помощью открытого модуля тарификации",
       "source": "Исходный код",
       "calculator": "Открыть калькулятор",
-      "preview": "Предварительно просмотрите сгруппированную статистику в браузере. Она будет отправлена только после вашего подтверждения."
+      "preview": "Предварительно просмотрите сгруппированную статистику в браузере. Она будет отправлена только после вашего подтверждения. Также будут отправлены обезличенные описания задач, которые вы оставите при предварительном просмотре.",
+      "briefNote": "Можно отправить только сгруппированную статистику. Если удалить все описания, текст отправлен не будет.",
+      "briefPrivacy": "Не вставляйте переписку, код, секретные ключи, пути к файлам, ссылки и данные учётных записей. Автоматическая проверка может пропустить конфиденциальные сведения.",
+      "studyScope": "Вы предоставляете данные самостоятельно и добровольно. Они не публикуются, и вы можете их отозвать. Участие не влияет на ваше место в годовом рейтинге."
     },
     "githubAccount": "Аккаунт GitHub",
     "monitor": {
@@ -3451,7 +3481,10 @@ window.YearValueText = {
       "rates": "Hitung ulang biaya dengan mesin penagihan sumber terbuka",
       "source": "Lihat kode sumber",
       "calculator": "Buka kalkulator biaya",
-      "preview": "Pratinjau statistik yang dikelompokkan di peramban. Statistik baru dikirim setelah Anda mengonfirmasi."
+      "preview": "Pratinjau statistik yang dikelompokkan di peramban. Statistik baru dikirim setelah Anda mengonfirmasi. Ringkasan tugas tanpa informasi pengenal yang Anda pertahankan di pratinjau juga akan dikirim.",
+      "briefNote": "Anda juga dapat mengirim statistik yang dikelompokkan saja. Jika semua ringkasan dihapus, tidak ada teks yang dikirim.",
+      "briefPrivacy": "Jangan tempelkan percakapan, kode, kunci rahasia, jalur berkas, tautan, atau detail akun. Pemeriksaan otomatis bisa melewatkan informasi sensitif.",
+      "studyScope": "Anda melaporkan sendiri data ini secara sukarela. Data tidak dipublikasikan dan dapat ditarik kembali. Peringkat tahunan Anda tidak terpengaruh."
     },
     "githubAccount": "Akun GitHub",
     "monitor": {
@@ -3767,7 +3800,10 @@ window.YearValueText = {
       "rates": "اوپن سورس بلنگ انجن سے اخراجات کا دوبارہ حساب لگائیں",
       "source": "سورس کوڈ دیکھیں",
       "calculator": "لاگت کا کیلکولیٹر کھولیں",
-      "preview": "گروپوں میں تقسیم شدہ اعداد و شمار کا پیش منظر براؤزر میں دیکھیں۔ یہ آپ کی تصدیق کے بعد ہی بھیجے جائیں گے۔"
+      "preview": "گروپوں میں تقسیم شدہ اعداد و شمار کا پیش منظر براؤزر میں دیکھیں۔ یہ آپ کی تصدیق کے بعد ہی بھیجے جائیں گے۔ پیش منظر میں رکھے گئے شناختی تفصیلات سے پاک کام کے خلاصے بھی بھیجے جائیں گے۔",
+      "briefNote": "آپ صرف گروپوں میں تقسیم شدہ اعداد و شمار بھی بھیج سکتے ہیں۔ تمام خلاصے ہٹانے پر کوئی متن نہیں بھیجا جائے گا۔",
+      "briefPrivacy": "گفتگو، کوڈ، خفیہ کلیدیں، فائل کے راستے، لنکس یا اکاؤنٹ کی تفصیلات پیسٹ نہ کریں۔ خودکار جانچ میں کچھ حساس معلومات نظر انداز ہو سکتی ہیں۔",
+      "studyScope": "آپ اپنی مرضی سے خود اعداد و شمار بھیجتے ہیں۔ یہ عام نہیں کیے جائیں گے اور آپ انہیں واپس لے سکتے ہیں۔ اس سے آپ کی سالانہ درجہ بندی پر کوئی اثر نہیں پڑے گا۔"
     },
     "githubAccount": "GitHub اکاؤنٹ",
     "monitor": {
@@ -4083,7 +4119,10 @@ window.YearValueText = {
       "rates": "Kosten mit dem Open-Source-Abrechnungsmodul nachrechnen",
       "source": "Quellcode ansehen",
       "calculator": "Kostenrechner öffnen",
-      "preview": "Sieh dir die gruppierten Statistiken im Browser an. Sie werden erst nach deiner Bestätigung übermittelt."
+      "preview": "Sieh dir die gruppierten Statistiken im Browser an. Sie werden erst nach deiner Bestätigung übermittelt. Auch die Zusammenfassungen ohne identifizierende Angaben, die du in der Vorschau beibehältst, werden übermittelt.",
+      "briefNote": "Du kannst auch nur die gruppierten Statistiken übermitteln. Wenn du alle Zusammenfassungen entfernst, wird kein Text gesendet.",
+      "briefPrivacy": "Füge keine Chats, keinen Code, keine geheimen Schlüssel, Pfade, Links oder Kontodaten ein. Die automatische Prüfung kann sensible Angaben übersehen.",
+      "studyScope": "Deine Angaben sind freiwillig und bleiben vertraulich. Du kannst sie zurückziehen. Dein Platz in der Jahresrangliste bleibt unverändert."
     },
     "githubAccount": "GitHub-Konto",
     "monitor": {
@@ -4399,7 +4438,10 @@ window.YearValueText = {
       "rates": "オープンソースの料金計算エンジンで費用を再計算",
       "source": "ソースコードを見る",
       "calculator": "料金計算ツールを開く",
-      "preview": "グループ別の統計をブラウザーでプレビューできます。送信されるのは確認後のみです。"
+      "preview": "グループ別の統計をブラウザーでプレビューできます。送信されるのは確認後のみです。 プレビューに残した、識別情報を除いたタスクの要約も送信されます。",
+      "briefNote": "グループ別の統計のみを送信することもできます。要約をすべて削除すると、文章は送信されません。",
+      "briefPrivacy": "会話、コード、秘密鍵や API キー、ファイルパス、リンク、アカウント情報は貼り付けないでください。自動チェックでは機密情報を見落とすことがあります。",
+      "studyScope": "ご本人による任意の申告です。データは非公開で、提供後も撤回できます。年間ランキングには影響しません。"
     },
     "githubAccount": "GitHub アカウント",
     "monitor": {
@@ -4715,7 +4757,10 @@ window.YearValueText = {
       "rates": "ਓਪਨ ਸੋਰਸ ਬਿਲਿੰਗ ਇੰਜਣ ਨਾਲ ਖ਼ਰਚ ਦਾ ਹਿਸਾਬ ਦੁਬਾਰਾ ਲਾਓ",
       "source": "ਸੋਰਸ ਕੋਡ ਦੇਖੋ",
       "calculator": "ਖ਼ਰਚ ਦਾ ਕੈਲਕੁਲੇਟਰ ਖੋਲ੍ਹੋ",
-      "preview": "ਸਮੂਹਾਂ ਵਿੱਚ ਵੰਡੇ ਅੰਕੜਿਆਂ ਦੀ ਝਲਕ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਦੇਖੋ। ਤੁਹਾਡੇ ਵੱਲੋਂ ਪੁਸ਼ਟੀ ਕਰਨ ਤੋਂ ਬਾਅਦ ਹੀ ਇਹ ਭੇਜੇ ਜਾਣਗੇ।"
+      "preview": "ਸਮੂਹਾਂ ਵਿੱਚ ਵੰਡੇ ਅੰਕੜਿਆਂ ਦੀ ਝਲਕ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਦੇਖੋ। ਤੁਹਾਡੇ ਵੱਲੋਂ ਪੁਸ਼ਟੀ ਕਰਨ ਤੋਂ ਬਾਅਦ ਹੀ ਇਹ ਭੇਜੇ ਜਾਣਗੇ। ਝਲਕ ਵਿੱਚ ਰੱਖੇ ਕੰਮ ਦੇ ਉਹ ਸਾਰ ਵੀ ਭੇਜੇ ਜਾਣਗੇ ਜਿਨ੍ਹਾਂ ਵਿੱਚੋਂ ਪਛਾਣ ਵਾਲੇ ਵੇਰਵੇ ਹਟਾ ਦਿੱਤੇ ਗਏ ਹਨ।",
+      "briefNote": "ਤੁਸੀਂ ਸਿਰਫ਼ ਸਮੂਹਾਂ ਵਿੱਚ ਵੰਡੇ ਅੰਕੜੇ ਵੀ ਭੇਜ ਸਕਦੇ ਹੋ। ਸਾਰੇ ਸਾਰ ਹਟਾਉਣ ’ਤੇ ਕੋਈ ਟੈਕਸਟ ਨਹੀਂ ਭੇਜਿਆ ਜਾਵੇਗਾ।",
+      "briefPrivacy": "ਗੱਲਬਾਤ, ਕੋਡ, ਗੁਪਤ ਕੁੰਜੀਆਂ, ਫ਼ਾਈਲ ਪਾਥ, ਲਿੰਕ ਜਾਂ ਖਾਤੇ ਦੇ ਵੇਰਵੇ ਪੇਸਟ ਨਾ ਕਰੋ। ਸਵੈਚਲਿਤ ਜਾਂਚ ਵਿੱਚ ਕੁਝ ਸੰਵੇਦਨਸ਼ੀਲ ਜਾਣਕਾਰੀ ਰਹਿ ਸਕਦੀ ਹੈ।",
+      "studyScope": "ਤੁਸੀਂ ਆਪਣੀ ਮਰਜ਼ੀ ਨਾਲ ਖ਼ੁਦ ਅੰਕੜੇ ਦਿੰਦੇ ਹੋ। ਇਹ ਜਨਤਕ ਨਹੀਂ ਕੀਤੇ ਜਾਂਦੇ ਅਤੇ ਤੁਸੀਂ ਇਨ੍ਹਾਂ ਨੂੰ ਵਾਪਸ ਲੈ ਸਕਦੇ ਹੋ। ਤੁਹਾਡੀ ਸਾਲਾਨਾ ਦਰਜਾਬੰਦੀ ’ਤੇ ਕੋਈ ਅਸਰ ਨਹੀਂ ਪਵੇਗਾ।"
     },
     "githubAccount": "GitHub ਖਾਤਾ",
     "monitor": {
@@ -5031,7 +5076,10 @@ window.YearValueText = {
       "rates": "मुक्तस्रोत बिलिंग इंजिनने खर्च पुन्हा मोजा",
       "source": "सोर्स कोड पाहा",
       "calculator": "खर्चाचा कॅल्क्युलेटर उघडा",
-      "preview": "गटांनुसार मांडलेल्या आकडेवारीचे पूर्वावलोकन ब्राउझरमध्ये पाहा. तुम्ही पुष्टी केल्यानंतरच ती पाठवली जाईल."
+      "preview": "गटांनुसार मांडलेल्या आकडेवारीचे पूर्वावलोकन ब्राउझरमध्ये पाहा. तुम्ही पुष्टी केल्यानंतरच ती पाठवली जाईल. पूर्वावलोकनात ठेवलेले, ओळख पटवणारी माहिती काढलेले कामाचे सारांशही पाठवले जातील.",
+      "briefNote": "तुम्ही फक्त गटवार आकडेवारीही पाठवू शकता. सर्व सारांश काढल्यास कोणताही मजकूर पाठवला जाणार नाही.",
+      "briefPrivacy": "संवाद, कोड, गुप्त की, फाइलचे मार्ग, दुवे किंवा खात्याचे तपशील पेस्ट करू नका. स्वयंचलित तपासणीत काही संवेदनशील माहिती सुटू शकते.",
+      "studyScope": "तुम्ही स्वतःहून आणि स्वेच्छेने आकडेवारी देता. ती सार्वजनिक केली जात नाही आणि तुम्ही ती मागे घेऊ शकता. तुमच्या वार्षिक क्रमवारीवर परिणाम होणार नाही."
     },
     "githubAccount": "GitHub खाते",
     "monitor": {
@@ -5347,7 +5395,10 @@ window.YearValueText = {
       "rates": "ఓపెన్ సోర్స్ బిల్లింగ్ ఇంజిన్‌తో ఖర్చును మళ్లీ లెక్కించండి",
       "source": "సోర్స్ కోడ్ చూడండి",
       "calculator": "ఖర్చు కాలిక్యులేటర్ తెరవండి",
-      "preview": "గ్రూపులుగా విభజించిన గణాంకాల ప్రివ్యూను బ్రౌజర్‌లో చూడండి. మీరు నిర్ధారించిన తర్వాతే అవి పంపబడతాయి."
+      "preview": "గ్రూపులుగా విభజించిన గణాంకాల ప్రివ్యూను బ్రౌజర్‌లో చూడండి. మీరు నిర్ధారించిన తర్వాతే అవి పంపబడతాయి. గుర్తింపు వివరాలు తీసివేసి ప్రివ్యూలో ఉంచిన పని సారాంశాలు కూడా పంపబడతాయి.",
+      "briefNote": "గ్రూపుల వారీ గణాంకాలను మాత్రమే పంపవచ్చు. అన్ని సారాంశాలను తీసివేస్తే ఎలాంటి టెక్స్ట్ పంపబడదు.",
+      "briefPrivacy": "సంభాషణలు, కోడ్, రహస్య కీలు, ఫైల్ పాత్‌లు, లింక్‌లు లేదా ఖాతా వివరాలను పేస్ట్ చేయవద్దు. ఆటోమేటిక్ తనిఖీలో కొంత సున్నితమైన సమాచారం గుర్తించబడకపోవచ్చు.",
+      "studyScope": "మీరు స్వచ్ఛందంగా ఇచ్చే ఈ వివరాలను బహిరంగపరచం. మీరు వాటిని వెనక్కి తీసుకోవచ్చు. మీ వార్షిక ర్యాంకుపై ప్రభావం ఉండదు."
     },
     "githubAccount": "GitHub ఖాతా",
     "monitor": {
@@ -5663,7 +5714,10 @@ window.YearValueText = {
       "rates": "Açık kaynaklı ücretlendirme motoruyla maliyeti yeniden hesaplayın",
       "source": "Kaynak kodunu görüntüle",
       "calculator": "Ücret hesaplayıcıyı aç",
-      "preview": "Gruplandırılmış istatistikleri tarayıcında önizle. Veriler yalnızca sen onayladıktan sonra gönderilir."
+      "preview": "Gruplandırılmış istatistikleri tarayıcında önizle. Veriler yalnızca sen onayladıktan sonra gönderilir. Önizlemede bıraktığın, kimlik bilgileri çıkarılmış görev özetleri de gönderilir.",
+      "briefNote": "Yalnızca gruplandırılmış istatistikleri de gönderebilirsin. Tüm özetleri kaldırırsan hiç metin gönderilmez.",
+      "briefPrivacy": "Yazışma, kod, gizli anahtar, dosya yolu, bağlantı veya hesap bilgisi yapıştırma. Otomatik denetim bazı hassas bilgileri gözden kaçırabilir.",
+      "studyScope": "İstatistiklerini kendi beyanınla, gönüllü olarak paylaşırsın. Verilerin yayımlanmaz ve onları geri çekebilirsin. Yıllık sıralaman etkilenmez."
     },
     "githubAccount": "GitHub hesabı",
     "monitor": {
@@ -5979,7 +6033,10 @@ window.YearValueText = {
       "rates": "திறந்த மூலக் கட்டணக் கணிப்பான் மூலம் செலவை மீண்டும் கணக்கிடுங்கள்",
       "source": "மூலக் குறியீட்டைப் பார்க்க",
       "calculator": "கட்டணக் கணிப்பானைத் திறக்க",
-      "preview": "குழுவாகப் பிரித்த புள்ளிவிவரங்களின் முன்னோட்டத்தை உலாவியில் பார்க்கவும். நீங்கள் உறுதிப்படுத்திய பிறகே அவை அனுப்பப்படும்."
+      "preview": "குழுவாகப் பிரித்த புள்ளிவிவரங்களின் முன்னோட்டத்தை உலாவியில் பார்க்கவும். நீங்கள் உறுதிப்படுத்திய பிறகே அவை அனுப்பப்படும். முன்னோட்டத்தில் நீங்கள் வைத்திருக்கும், அடையாளத் தகவல்கள் நீக்கப்பட்ட பணிச் சுருக்கங்களும் அனுப்பப்படும்.",
+      "briefNote": "தொகுக்கப்பட்ட புள்ளிவிவரங்களை மட்டும் சமர்ப்பிக்கலாம். எல்லாச் சுருக்கங்களையும் நீக்கினால் உரை எதுவும் அனுப்பப்படாது.",
+      "briefPrivacy": "உரையாடல்கள், நிரல்குறி, ரகசிய விசைகள், கோப்புப் பாதைகள், இணைப்புகள் அல்லது கணக்கு விவரங்களை ஒட்ட வேண்டாம். தானியங்கிச் சோதனையில் சில முக்கியத் தகவல்கள் விடுபடலாம்.",
+      "studyScope": "விருப்பத்தின் பேரில் நீங்களே தரும் தகவல்கள் பொதுவில் வெளியிடப்படாது. எப்போது வேண்டுமானாலும் திரும்பப் பெறலாம். ஆண்டு தரவரிசையில் உங்கள் இடம் பாதிக்கப்படாது."
     },
     "githubAccount": "GitHub கணக்கு",
     "monitor": {
@@ -6295,7 +6352,10 @@ window.YearValueText = {
       "rates": "Tính lại chi phí bằng bộ tính phí mã nguồn mở",
       "source": "Xem mã nguồn",
       "calculator": "Mở công cụ tính phí",
-      "preview": "Xem trước số liệu thống kê theo nhóm trong trình duyệt. Dữ liệu chỉ được gửi sau khi bạn xác nhận."
+      "preview": "Xem trước số liệu thống kê theo nhóm trong trình duyệt. Dữ liệu chỉ được gửi sau khi bạn xác nhận. Các bản tóm tắt tác vụ đã loại bỏ thông tin nhận dạng mà bạn giữ lại trong phần xem trước cũng sẽ được gửi.",
+      "briefNote": "Bạn có thể chỉ gửi số liệu thống kê theo nhóm. Nếu xóa hết các bản tóm tắt, bạn sẽ không gửi kèm văn bản nào.",
+      "briefPrivacy": "Không dán nội dung trò chuyện, mã nguồn, khóa bí mật, đường dẫn, liên kết hoặc thông tin tài khoản. Quy trình kiểm tra tự động có thể bỏ sót thông tin nhạy cảm.",
+      "studyScope": "Bạn tự nguyện cung cấp số liệu và có thể rút lại. Dữ liệu không được công khai. Việc tham gia không ảnh hưởng đến thứ hạng hằng năm của bạn."
     },
     "githubAccount": "Tài khoản GitHub",
     "monitor": {
@@ -6611,7 +6671,10 @@ window.YearValueText = {
       "rates": "오픈 소스 요금 계산 엔진으로 비용 다시 계산하기",
       "source": "소스 코드 보기",
       "calculator": "요금 계산기 열기",
-      "preview": "브라우저에서 그룹별 통계를 미리 확인하세요. 직접 확인을 눌러야 제출됩니다."
+      "preview": "브라우저에서 그룹별 통계를 미리 확인하세요. 직접 확인을 눌러야 제출됩니다. 식별 정보를 제거한 작업 요약 중 미리 보기에 남겨 둔 내용도 전송됩니다.",
+      "briefNote": "그룹별 통계만 제출할 수도 있습니다. 요약을 모두 삭제하면 텍스트는 전송되지 않습니다.",
+      "briefPrivacy": "대화, 코드, 비밀 키, 경로, 링크, 계정 정보는 붙여넣지 마세요. 자동 검사에서 일부 민감한 정보를 놓칠 수 있습니다.",
+      "studyScope": "본인이 자발적으로 제출하며 데이터는 공개되지 않습니다. 제출 후에도 철회할 수 있고 연간 순위에는 영향을 주지 않습니다."
     },
     "githubAccount": "GitHub 계정",
     "monitor": {
@@ -6927,7 +6990,10 @@ window.YearValueText = {
       "rates": "Ricalcola i costi con il motore di fatturazione open source",
       "source": "Vedi il codice sorgente",
       "calculator": "Apri il calcolatore",
-      "preview": "Controlla l’anteprima delle statistiche raggruppate nel browser. Verranno inviate solo dopo la tua conferma."
+      "preview": "Controlla l’anteprima delle statistiche raggruppate nel browser. Verranno inviate solo dopo la tua conferma. Verranno inviati anche i riepiloghi delle attività senza dati identificativi che conservi nell’anteprima.",
+      "briefNote": "Puoi anche inviare solo le statistiche raggruppate. Se rimuovi tutti i riepiloghi, non verrà inviato alcun testo.",
+      "briefPrivacy": "Non incollare conversazioni, codice, chiavi segrete, percorsi, link o dati degli account. Il controllo automatico potrebbe non rilevare alcune informazioni sensibili.",
+      "studyScope": "L’invio dei dati è volontario. I dati restano riservati e puoi ritirarli. La tua posizione nella classifica annuale non cambia."
     },
     "githubAccount": "Account GitHub",
     "monitor": {
@@ -7243,7 +7309,10 @@ window.YearValueText = {
       "rates": "هزینه‌ها را با موتور تعرفه‌گذاری متن‌باز دوباره محاسبه کنید",
       "source": "مشاهدهٔ کد منبع",
       "calculator": "باز کردن ابزار محاسبهٔ هزینه",
-      "preview": "پیش‌نمایش آمار گروه‌بندی‌شده را در مرورگر ببینید. آمار تنها پس از تأیید شما ارسال می‌شود."
+      "preview": "پیش‌نمایش آمار گروه‌بندی‌شده را در مرورگر ببینید. آمار تنها پس از تأیید شما ارسال می‌شود. خلاصه‌های بدون اطلاعات شناسایی‌کننده که در پیش‌نمایش نگه می‌دارید نیز ارسال می‌شوند.",
+      "briefNote": "می‌توانید فقط آمار گروه‌بندی‌شده را ارسال کنید. اگر همهٔ خلاصه‌ها را حذف کنید، متنی ارسال نمی‌شود.",
+      "briefPrivacy": "گفت‌وگو، کد، کلید محرمانه، مسیر، پیوند یا اطلاعات حساب را اینجا جای‌گذاری نکنید. ممکن است بررسی خودکار برخی اطلاعات حساس را تشخیص ندهد.",
+      "studyScope": "آمار را خودتان به‌صورت داوطلبانه ارسال می‌کنید. داده‌ها عمومی نمی‌شوند و می‌توانید آن‌ها را پس بگیرید. مشارکت در رتبهٔ سالانهٔ شما اثری ندارد."
     },
     "githubAccount": "حساب GitHub",
     "monitor": {
@@ -7559,7 +7628,10 @@ window.YearValueText = {
       "rates": "Kokotoa gharama upya kwa injini huria ya ukokotoaji wa ada",
       "source": "Angalia msimbo chanzo",
       "calculator": "Fungua kikokotoo cha ada",
-      "preview": "Hakiki takwimu zilizopangwa katika makundi kwenye kivinjari chako. Zitatumwa tu baada ya wewe kuthibitisha."
+      "preview": "Hakiki takwimu zilizopangwa katika makundi kwenye kivinjari chako. Zitatumwa tu baada ya wewe kuthibitisha. Mihtasari ya kazi isiyo na taarifa za utambulisho utakayoacha kwenye onyesho la kukagua itatumwa pia.",
+      "briefNote": "Unaweza kutuma takwimu zilizopangwa katika makundi pekee. Ukiondoa mihtasari yote, hakuna maandishi yatakayotumwa.",
+      "briefPrivacy": "Usibandike mazungumzo, msimbo, funguo za siri, njia za faili, viungo au taarifa za akaunti. Ukaguzi wa kiotomatiki unaweza kukosa baadhi ya taarifa nyeti.",
+      "studyScope": "Unatoa taarifa mwenyewe kwa hiari. Data haichapishwi na unaweza kuiondoa. Nafasi yako katika orodha ya mwaka haitaathirika."
     },
     "githubAccount": "Akaunti ya GitHub",
     "monitor": {
@@ -7875,7 +7947,10 @@ window.YearValueText = {
       "rates": "ઓપન સોર્સ બિલિંગ એન્જિનથી ખર્ચ ફરી ગણો",
       "source": "સોર્સ કોડ જુઓ",
       "calculator": "ખર્ચ ગણવાનું સાધન ખોલો",
-      "preview": "જૂથ પ્રમાણે ગોઠવેલા આંકડા બ્રાઉઝરમાં પહેલાં જોઈ લો. તમે પુષ્ટિ કરશો પછી જ તે મોકલાશે."
+      "preview": "જૂથ પ્રમાણે ગોઠવેલા આંકડા બ્રાઉઝરમાં પહેલાં જોઈ લો. તમે પુષ્ટિ કરશો પછી જ તે મોકલાશે. પ્રીવ્યૂમાં રાખેલા, ઓળખની વિગતો કાઢેલા કાર્યસારાંશ પણ મોકલાશે.",
+      "briefNote": "તમે ફક્ત જૂથવાર આંકડા પણ મોકલી શકો છો. બધા સારાંશ કાઢી નાખશો તો કોઈ લખાણ મોકલાશે નહીં.",
+      "briefPrivacy": "વાતચીત, કોડ, ગુપ્ત કી, પાથ, લિંક કે ખાતાની વિગતો પેસ્ટ કરશો નહીં. આપમેળે થતી તપાસમાં સંવેદનશીલ માહિતી રહી જઈ શકે છે.",
+      "studyScope": "તમે સ્વેચ્છાએ આપેલી માહિતી જાહેર કરવામાં આવતી નથી. તમે તે પાછી ખેંચી શકો છો. તમારા વાર્ષિક ક્રમ પર કોઈ અસર નહીં પડે."
     },
     "githubAccount": "GitHub ખાતું",
     "monitor": {
@@ -8191,7 +8266,10 @@ window.YearValueText = {
       "rates": "คำนวณค่าใช้จ่ายอีกครั้งด้วยระบบคิดราคาแบบโอเพนซอร์ส",
       "source": "ดูซอร์สโค้ด",
       "calculator": "เปิดเครื่องมือคิดราคา",
-      "preview": "ดูตัวอย่างสถิติที่จัดกลุ่มไว้ในเบราว์เซอร์ ระบบจะส่งข้อมูลเมื่อคุณยืนยันแล้วเท่านั้น"
+      "preview": "ดูตัวอย่างสถิติที่จัดกลุ่มไว้ในเบราว์เซอร์ ระบบจะส่งข้อมูลเมื่อคุณยืนยันแล้วเท่านั้น ระบบจะส่งสรุปงานที่ลบข้อมูลระบุตัวตนแล้วซึ่งคุณเก็บไว้ในหน้าตัวอย่างด้วย",
+      "briefNote": "คุณเลือกส่งเฉพาะสถิติที่จัดกลุ่มไว้ได้ หากลบสรุปทั้งหมด ระบบจะไม่ส่งข้อความใด ๆ",
+      "briefPrivacy": "อย่าวางบทสนทนา โค้ด คีย์ลับ พาธไฟล์ ลิงก์ หรือข้อมูลบัญชี การตรวจสอบอัตโนมัติอาจตรวจไม่พบข้อมูลที่ละเอียดอ่อนบางส่วน",
+      "studyScope": "คุณส่งข้อมูลด้วยตนเองตามความสมัครใจและขอถอนข้อมูลได้ ข้อมูลจะไม่เผยแพร่ต่อสาธารณะ การเข้าร่วมไม่มีผลต่ออันดับประจำปีของคุณ"
     },
     "githubAccount": "บัญชี GitHub",
     "monitor": {
@@ -8507,7 +8585,10 @@ window.YearValueText = {
       "rates": "Przelicz koszty za pomocą otwartego silnika rozliczeń",
       "source": "Zobacz kod źródłowy",
       "calculator": "Otwórz kalkulator kosztów",
-      "preview": "Sprawdź podgląd pogrupowanych statystyk w przeglądarce. Zostaną wysłane dopiero po potwierdzeniu."
+      "preview": "Sprawdź podgląd pogrupowanych statystyk w przeglądarce. Zostaną wysłane dopiero po potwierdzeniu. Wysłane zostaną również pozostawione w podglądzie podsumowania zadań bez danych identyfikujących.",
+      "briefNote": "Możesz też wysłać tylko pogrupowane statystyki. Po usunięciu wszystkich podsumowań żaden tekst nie zostanie wysłany.",
+      "briefPrivacy": "Nie wklejaj rozmów, kodu, tajnych kluczy, ścieżek, linków ani danych kont. Automatyczna kontrola może przeoczyć informacje poufne.",
+      "studyScope": "Dane podajesz samodzielnie i dobrowolnie. Pozostają poufne i możesz je wycofać. Udział nie wpływa na Twoje miejsce w rankingu rocznym."
     },
     "githubAccount": "Konto GitHub",
     "monitor": {
@@ -8823,7 +8904,10 @@ window.YearValueText = {
       "rates": "Перерахуйте витрати за допомогою системи тарифікації з відкритим кодом",
       "source": "Переглянути вихідний код",
       "calculator": "Відкрити калькулятор витрат",
-      "preview": "Перегляньте згруповану статистику в браузері перед надсиланням. Її буде надіслано лише після вашого підтвердження."
+      "preview": "Перегляньте згруповану статистику в браузері перед надсиланням. Її буде надіслано лише після вашого підтвердження. Також буде надіслано знеособлені описи завдань, які ви залишите під час попереднього перегляду.",
+      "briefNote": "Можна надіслати лише згруповану статистику. Якщо видалити всі описи, текст не надсилатиметься.",
+      "briefPrivacy": "Не вставляйте листування, код, секретні ключі, шляхи до файлів, посилання чи дані облікових записів. Автоматична перевірка може пропустити конфіденційну інформацію.",
+      "studyScope": "Ви надаєте дані самостійно й добровільно. Їх не публікують, і ви можете їх відкликати. Участь не впливає на ваше місце в річному рейтингу."
     },
     "githubAccount": "Обліковий запис GitHub",
     "monitor": {
@@ -9139,7 +9223,10 @@ window.YearValueText = {
       "rates": "Kira semula kos dengan enjin pengebilan sumber terbuka",
       "source": "Lihat kod sumber",
       "calculator": "Buka kalkulator kos",
-      "preview": "Lihat pratonton statistik mengikut kumpulan dalam pelayar. Statistik hanya akan dihantar selepas anda mengesahkannya."
+      "preview": "Lihat pratonton statistik mengikut kumpulan dalam pelayar. Statistik hanya akan dihantar selepas anda mengesahkannya. Ringkasan tugasan tanpa maklumat pengenalan yang anda kekalkan dalam pratonton juga akan dihantar.",
+      "briefNote": "Anda juga boleh menghantar statistik mengikut kumpulan sahaja. Jika semua ringkasan dibuang, tiada teks akan dihantar.",
+      "briefPrivacy": "Jangan tampal perbualan, kod, kunci rahsia, laluan fail, pautan atau butiran akaun. Semakan automatik mungkin terlepas maklumat sensitif.",
+      "studyScope": "Anda melaporkan sendiri data ini secara sukarela. Data tidak didedahkan kepada umum dan boleh ditarik balik. Kedudukan tahunan anda tidak terjejas."
     },
     "githubAccount": "Akaun GitHub",
     "monitor": {
@@ -9455,7 +9542,10 @@ window.YearValueText = {
       "rates": "Kalkulahin ulit ang gastos gamit ang open-source na billing engine",
       "source": "Tingnan ang source code",
       "calculator": "Buksan ang kalkulator ng gastos",
-      "preview": "Silipin ang pinangkat na estadistika sa browser. Ipapadala lang ito kapag kinumpirma mo."
+      "preview": "Silipin ang pinangkat na estadistika sa browser. Ipapadala lang ito kapag kinumpirma mo. Ipapadala rin ang mga buod ng gawain na inalisan ng pagkakakilanlan at pinili mong panatilihin sa preview.",
+      "briefNote": "Puwede ring pinangkat na estadistika lang ang isumite. Kapag inalis mo ang lahat ng buod, walang tekstong ipapadala.",
+      "briefPrivacy": "Huwag mag-paste ng usapan, code, sikretong key, path, link o detalye ng account. Maaaring may sensitibong impormasyong hindi matukoy ng awtomatikong pagsusuri.",
+      "studyScope": "Kusang-loob mong iuulat ang sarili mong datos. Mananatili itong pribado at maaari mo itong bawiin. Hindi maaapektuhan ang ranggo mo para sa taon."
     },
     "githubAccount": "Account sa GitHub",
     "monitor": {
@@ -9771,7 +9861,10 @@ window.YearValueText = {
       "rates": "Bereken de kosten opnieuw met de opensourcesoftware voor facturering",
       "source": "Broncode bekijken",
       "calculator": "Kostencalculator openen",
-      "preview": "Bekijk de gegroepeerde statistieken vooraf in je browser. Ze worden pas verstuurd na je bevestiging."
+      "preview": "Bekijk de gegroepeerde statistieken vooraf in je browser. Ze worden pas verstuurd na je bevestiging. De taaksamenvattingen zonder herleidbare gegevens die je in het voorbeeld laat staan, worden ook verstuurd.",
+      "briefNote": "Je kunt ook alleen de gegroepeerde statistieken versturen. Als je alle samenvattingen verwijdert, wordt er geen tekst verstuurd.",
+      "briefPrivacy": "Plak geen gesprekken, code, geheime sleutels, bestandspaden, links of accountgegevens. De automatische controle kan gevoelige informatie missen.",
+      "studyScope": "Je verstrekt de gegevens zelf en vrijwillig. Ze blijven privé en je kunt je inzending intrekken. Je plaats op de jaarranglijst blijft gelijk."
     },
     "githubAccount": "GitHub-account",
     "monitor": {
@@ -10087,7 +10180,10 @@ window.YearValueText = {
       "rates": "חישוב מחדש של העלויות באמצעות מנוע חיוב בקוד פתוח",
       "source": "הצגת קוד המקור",
       "calculator": "פתיחת מחשבון העלויות",
-      "preview": "אפשר לראות תצוגה מקדימה של הנתונים לפי קבוצות בדפדפן. הנתונים יישלחו רק לאחר אישורך."
+      "preview": "אפשר לראות תצוגה מקדימה של הנתונים לפי קבוצות בדפדפן. הנתונים יישלחו רק לאחר אישורך. יישלחו גם סיכומי המשימות ללא פרטים מזהים שבחרת להשאיר בתצוגה המקדימה.",
+      "briefNote": "אפשר לשלוח רק את הנתונים המקובצים. אם יוסרו כל הסיכומים, לא יישלח טקסט.",
+      "briefPrivacy": "אין להדביק שיחות, קוד, מפתחות סודיים, נתיבים, קישורים או פרטי חשבון. הבדיקה האוטומטית עלולה להחמיץ מידע רגיש.",
+      "studyScope": "הדיווח עצמי ובהתנדבות. הנתונים לא יפורסמו ואפשר למשוך אותם. ההשתתפות לא תשפיע על הדירוג השנתי שלך."
     },
     "githubAccount": "חשבון GitHub",
     "monitor": {
@@ -10403,7 +10499,10 @@ window.YearValueText = {
       "rates": "Sake lissafa kuɗi da manhajar lissafi mai buɗaɗɗen lambar tushe",
       "source": "Duba lambar tushe",
       "calculator": "Buɗe kalkuletar kuɗi",
-      "preview": "Duba ƙididdigar da aka rarraba bisa rukuni a burauzarka. Ba za a aika da ita ba sai ka tabbatar."
+      "preview": "Duba ƙididdigar da aka rarraba bisa rukuni a burauzarka. Ba za a aika da ita ba sai ka tabbatar. Za a kuma aika taƙaitattun bayanan aiki da aka cire bayanan ganewa waɗanda ka bari a samfotin.",
+      "briefNote": "Za ka iya aika ƙididdigar da aka rarraba bisa rukuni kawai. Idan ka cire duk taƙaitattun bayanan, ba za a aika wani rubutu ba.",
+      "briefPrivacy": "Kada ka liƙa tattaunawa, lambar shiri, maɓallan sirri, hanyoyin fayiloli, mahaɗai ko bayanan asusu. Binciken atomatik na iya kasa gano wasu bayanai masu muhimmanci da ya kamata a ɓoye.",
+      "studyScope": "Kai da kanka za ka bayar da bayanan bisa son rai. Ba za a bayyana su ga jama'a ba. Za ka iya janye su. Hakan ba zai shafi matsayinka a jerin shekara ba."
     },
     "githubAccount": "Asusun GitHub",
     "monitor": {
@@ -10719,7 +10818,10 @@ window.YearValueText = {
       "rates": "ಮುಕ್ತ ತಂತ್ರಾಂಶದ ಬಿಲ್ಲಿಂಗ್ ಎಂಜಿನ್‌ನಿಂದ ವೆಚ್ಚ ಮರುಲೆಕ್ಕ ಹಾಕಿ",
       "source": "ಸೋರ್ಸ್ ಕೋಡ್ ನೋಡಿ",
       "calculator": "ವೆಚ್ಚದ ಕ್ಯಾಲ್ಕುಲೇಟರ್ ತೆರೆಯಿರಿ",
-      "preview": "ಗುಂಪುಗಳಾಗಿ ವಿಂಗಡಿಸಿದ ಅಂಕಿಅಂಶಗಳ ಮುನ್ನೋಟವನ್ನು ಬ್ರೌಸರ್‌ನಲ್ಲಿ ನೋಡಿ. ನೀವು ದೃಢೀಕರಿಸಿದ ನಂತರವೇ ಅವುಗಳನ್ನು ಸಲ್ಲಿಸಲಾಗುತ್ತದೆ."
+      "preview": "ಗುಂಪುಗಳಾಗಿ ವಿಂಗಡಿಸಿದ ಅಂಕಿಅಂಶಗಳ ಮುನ್ನೋಟವನ್ನು ಬ್ರೌಸರ್‌ನಲ್ಲಿ ನೋಡಿ. ನೀವು ದೃಢೀಕರಿಸಿದ ನಂತರವೇ ಅವುಗಳನ್ನು ಸಲ್ಲಿಸಲಾಗುತ್ತದೆ. ಮುನ್ನೋಟದಲ್ಲಿ ನೀವು ಉಳಿಸಿದ, ಗುರುತಿನ ಮಾಹಿತಿ ತೆಗೆದ ಕಾರ್ಯ ಸಾರಾಂಶಗಳನ್ನೂ ಕಳುಹಿಸಲಾಗುತ್ತದೆ.",
+      "briefNote": "ಗುಂಪುವಾರು ಅಂಕಿಅಂಶಗಳನ್ನು ಮಾತ್ರವೂ ಸಲ್ಲಿಸಬಹುದು. ಎಲ್ಲ ಸಾರಾಂಶಗಳನ್ನು ತೆಗೆದುಹಾಕಿದರೆ ಯಾವುದೇ ಪಠ್ಯವನ್ನು ಕಳುಹಿಸಲಾಗುವುದಿಲ್ಲ.",
+      "briefPrivacy": "ಸಂಭಾಷಣೆಗಳು, ಕೋಡ್, ರಹಸ್ಯ ಕೀಗಳು, ಫೈಲ್ ಮಾರ್ಗಗಳು, ಲಿಂಕ್‌ಗಳು ಅಥವಾ ಖಾತೆಯ ವಿವರಗಳನ್ನು ಅಂಟಿಸಬೇಡಿ. ಸ್ವಯಂಚಾಲಿತ ಪರಿಶೀಲನೆಯಲ್ಲಿ ಕೆಲವು ಸೂಕ್ಷ್ಮ ಮಾಹಿತಿ ಪತ್ತೆಯಾಗದೇ ಇರಬಹುದು.",
+      "studyScope": "ನೀವು ಸ್ವಯಂಪ್ರೇರಣೆಯಿಂದ ನೀಡುವ ಮಾಹಿತಿಯನ್ನು ಸಾರ್ವಜನಿಕವಾಗಿ ಪ್ರಕಟಿಸುವುದಿಲ್ಲ. ಅದನ್ನು ಹಿಂಪಡೆಯಬಹುದು. ನಿಮ್ಮ ವಾರ್ಷಿಕ ಶ್ರೇಯಾಂಕದ ಮೇಲೆ ಪರಿಣಾಮ ಬೀರುವುದಿಲ್ಲ."
     },
     "githubAccount": "GitHub ಖಾತೆ",
     "monitor": {
@@ -11035,7 +11137,10 @@ window.YearValueText = {
       "rates": "ഓപ്പൺ സോഴ്‌സ് ബില്ലിങ് എൻജിൻ ഉപയോഗിച്ച് ചെലവ് വീണ്ടും കണക്കാക്കുക",
       "source": "സോഴ്‌സ് കോഡ് കാണുക",
       "calculator": "ചെലവ് കണക്കാക്കാനുള്ള ഉപകരണം തുറക്കുക",
-      "preview": "ഗ്രൂപ്പുകളായി തിരിച്ച കണക്കുകളുടെ പ്രിവ്യൂ ബ്രൗസറിൽ കാണുക. നിങ്ങൾ സ്ഥിരീകരിച്ച ശേഷം മാത്രമേ അവ സമർപ്പിക്കൂ."
+      "preview": "ഗ്രൂപ്പുകളായി തിരിച്ച കണക്കുകളുടെ പ്രിവ്യൂ ബ്രൗസറിൽ കാണുക. നിങ്ങൾ സ്ഥിരീകരിച്ച ശേഷം മാത്രമേ അവ സമർപ്പിക്കൂ. പ്രിവ്യൂവിൽ നിങ്ങൾ നിലനിർത്തിയ, തിരിച്ചറിയൽ വിവരങ്ങൾ നീക്കിയ ജോലിസംഗ്രഹങ്ങളും അയയ്ക്കും.",
+      "briefNote": "ഗ്രൂപ്പുകളായി തിരിച്ച കണക്കുകൾ മാത്രം സമർപ്പിക്കാം. എല്ലാ സംഗ്രഹങ്ങളും നീക്കിയാൽ എഴുത്തൊന്നും അയയ്ക്കില്ല.",
+      "briefPrivacy": "സംഭാഷണങ്ങൾ, കോഡ്, രഹസ്യ കീകൾ, ഫയൽ പാതകൾ, ലിങ്കുകൾ, അക്കൗണ്ട് വിവരങ്ങൾ എന്നിവ ഒട്ടിക്കരുത്. സ്വയമേവയുള്ള പരിശോധനയിൽ ചില രഹസ്യ വിവരങ്ങൾ കണ്ടെത്താനാകാതെ വരാം.",
+      "studyScope": "നിങ്ങൾ സ്വമേധയാ നൽകുന്ന വിവരങ്ങൾ പരസ്യപ്പെടുത്തില്ല. ഇവ പിൻവലിക്കാം. വാർഷിക റാങ്കിങ്ങിൽ നിങ്ങളുടെ സ്ഥാനത്തെ ഇത് ബാധിക്കില്ല."
     },
     "githubAccount": "GitHub അക്കൗണ്ട്",
     "monitor": {
@@ -11351,7 +11456,10 @@ window.YearValueText = {
       "rates": "በክፍት ምንጭ የክፍያ ማስያ ወጪውን እንደገና ያስሉ",
       "source": "ምንጭ ኮድ ይመልከቱ",
       "calculator": "የክፍያ ማስያውን ይክፈቱ",
-      "preview": "በቡድን የተጠቃለለውን ስታቲስቲክስ በአሳሹ ውስጥ አስቀድመው ይመልከቱ። የሚላከው እርስዎ ካረጋገጡ በኋላ ብቻ ነው።"
+      "preview": "በቡድን የተጠቃለለውን ስታቲስቲክስ በአሳሹ ውስጥ አስቀድመው ይመልከቱ። የሚላከው እርስዎ ካረጋገጡ በኋላ ብቻ ነው። በቅድመ ዕይታው ያስቀሯቸው መለያ መረጃ የተወገደባቸው የተግባር ማጠቃለያዎችም ይላካሉ።",
+      "briefNote": "የተቧደነውን ስታቲስቲክስ ብቻ መላክ ይችላሉ። ሁሉንም ማጠቃለያዎች ካስወገዱ ምንም ጽሑፍ አይላክም።",
+      "briefPrivacy": "ውይይቶችን፣ ኮድ፣ ምስጢራዊ ቁልፎችን፣ የፋይል ዱካዎችን፣ አገናኞችን ወይም የመለያ መረጃን አይለጥፉ። ራስ-ሰር ፍተሻው አንዳንድ ስሱ መረጃዎችን ላያገኝ ይችላል።",
+      "studyScope": "መረጃውን ራስዎ በፈቃድዎ ይሰጣሉ። ለሕዝብ አይገለጽም። መልሰው ማስወገድ ይችላሉ። ይህ ዓመታዊ ደረጃዎን አይነካም።"
     },
     "githubAccount": "የGitHub መለያ",
     "monitor": {
@@ -11667,7 +11775,10 @@ window.YearValueText = {
       "rates": "Recalculează costurile cu motorul de tarifare open-source",
       "source": "Vezi codul sursă",
       "calculator": "Deschide calculatorul de costuri",
-      "preview": "Previzualizează statisticile grupate în browser. Acestea vor fi trimise numai după ce confirmi."
+      "preview": "Previzualizează statisticile grupate în browser. Acestea vor fi trimise numai după ce confirmi. Vor fi trimise și rezumatele fără date de identificare pe care le păstrezi în previzualizare.",
+      "briefNote": "Poți trimite și doar statisticile grupate. Dacă elimini toate rezumatele, nu se va trimite niciun text.",
+      "briefPrivacy": "Nu lipi conversații, cod, chei secrete, căi de fișiere, linkuri sau date de cont. Verificarea automată poate omite informații sensibile.",
+      "studyScope": "Trimiterea datelor este voluntară. Datele nu sunt publicate și le poți retrage. Poziția ta în clasamentul anual nu se schimbă."
     },
     "githubAccount": "Cont GitHub",
     "monitor": {
@@ -11983,7 +12094,10 @@ window.YearValueText = {
       "rates": "အရင်းအမြစ်ဖွင့် ငွေတွက်စနစ်နဲ့ ကုန်ကျစရိတ် ပြန်တွက်ပါ",
       "source": "ရင်းမြစ်ကုဒ် ကြည့်ရန်",
       "calculator": "ကုန်ကျစရိတ် တွက်စက်ဖွင့်ရန်",
-      "preview": "အုပ်စုခွဲထားသော စာရင်းအင်းများကို ဘရောက်ဇာတွင် အစမ်းကြည့်ပါ။ သင်အတည်ပြုပြီးမှသာ ပေးပို့မည်။"
+      "preview": "အုပ်စုခွဲထားသော စာရင်းအင်းများကို ဘရောက်ဇာတွင် အစမ်းကြည့်ပါ။ သင်အတည်ပြုပြီးမှသာ ပေးပို့မည်။ အကြိုကြည့်ရှုမှုတွင် ချန်ထားသည့် မည်သူမည်ဝါဖြစ်ကြောင်း ဖော်ထုတ်နိုင်သော အချက်များ ဖယ်ထားပြီးသား လုပ်ငန်းအကျဉ်းချုပ်များကိုလည်း ပေးပို့မည်။",
+      "briefNote": "အုပ်စုခွဲထားသော စာရင်းအင်းများကိုသာ ပေးပို့နိုင်သည်။ အကျဉ်းချုပ်အားလုံးကို ဖယ်လိုက်လျှင် စာသားပေးပို့မည် မဟုတ်ပါ။",
+      "briefPrivacy": "စကားပြောမှတ်တမ်း၊ ကုဒ်၊ လျှို့ဝှက်ကီး၊ ဖိုင်လမ်းကြောင်း၊ လင့်ခ် သို့မဟုတ် အကောင့်အချက်အလက် မကူးထည့်ပါနှင့်။ အလိုအလျောက် စစ်ဆေးရာတွင် အရေးကြီးသော ကိုယ်ရေးအချက်အလက်အချို့ လွတ်သွားနိုင်သည်။",
+      "studyScope": "မိမိဆန္ဒအလျောက် ကိုယ်တိုင်ပေးပို့နိုင်ပါသည်။ အချက်အလက်များကို အများသို့ မဖော်ပြပါ။ ပြန်လည်ရုပ်သိမ်းနိုင်ပြီး သင့်နှစ်စဉ်အဆင့်ကို မထိခိုက်ပါ။"
     },
     "githubAccount": "GitHub အကောင့်",
     "monitor": {
@@ -12299,7 +12413,10 @@ window.YearValueText = {
       "rates": "खुला स्रोतको बिलिङ इन्जिनबाट खर्च फेरि हिसाब गर्नुहोस्",
       "source": "सोर्स कोड हेर्नुहोस्",
       "calculator": "खर्च गणक खोल्नुहोस्",
-      "preview": "समूहमा छुट्याइएको तथ्याङ्कको पूर्वावलोकन ब्राउजरमा हेर्नुहोस्। तपाईंले पुष्टि गरेपछि मात्र यो पठाइन्छ।"
+      "preview": "समूहमा छुट्याइएको तथ्याङ्कको पूर्वावलोकन ब्राउजरमा हेर्नुहोस्। तपाईंले पुष्टि गरेपछि मात्र यो पठाइन्छ। पूर्वावलोकनमा राखिएका पहिचान खुल्ने विवरण हटाइएका कार्य सारांश पनि पठाइनेछन्।",
+      "briefNote": "तपाईंले समूहगत तथ्याङ्क मात्र पनि पठाउन सक्नुहुन्छ। सबै सारांश हटाउँदा कुनै पाठ पठाइने छैन।",
+      "briefPrivacy": "कुराकानी, कोड, गोप्य कुञ्जी, फाइल पथ, लिङ्क वा खाताको विवरण पेस्ट नगर्नुहोस्। स्वचालित जाँचमा केही संवेदनशील जानकारी छुट्न सक्छ।",
+      "studyScope": "तपाईं स्वेच्छाले आफैँ तथ्याङ्क दिनुहुन्छ। यी तथ्याङ्क सार्वजनिक गरिँदैनन् र तपाईंले फिर्ता लिन सक्नुहुन्छ। तपाईंको वार्षिक वरीयतामा असर पर्दैन।"
     },
     "githubAccount": "GitHub खाता",
     "monitor": {

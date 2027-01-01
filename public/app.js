@@ -1351,7 +1351,8 @@ npm start</textarea>
     }
   });
   const resume = /^#(chapter|sample)-(\d{1,2})$/.exec(location.hash);
-  const historyRoute = /^#(?:sample-)?(history|plans)$/.exec(location.hash);
+  const historyHash = /^#(?:sample-)?(history|plans)$/;
+  const historyRoute = historyHash.exec(location.hash);
   start(!data && (resume?.[1] === 'sample' || historyRoute) ? window.SAMPLE : data);
   if (historyRoute) {
     watchHistory(historyRoute[1] === 'plans' && !!data.plans?.length);
@@ -1371,7 +1372,16 @@ npm start</textarea>
     }
     generate();
   }
-  window.addEventListener('hashchange', syncGeneration);
+  window.addEventListener('hashchange', () => {
+    syncGeneration();
+    const next = historyHash.exec(location.hash);
+    if (!next || beforeGeneration || box.open || document.body.classList.contains('watchingHistory')) return;
+    // A #monitor → #sample-history link is a same-document navigation.
+    document.querySelector('#mcValue[open]')?.close();
+    if (!data) start(window.SAMPLE);
+    watchHistory(next[1] === 'plans' && !!data.plans?.length);
+    try { history.replaceState(null, '', location.href.split('#')[0]); } catch {}
+  });
   syncGeneration();
   acceptReport();
   if (!offline) window.YearPeers.receive(entry =>

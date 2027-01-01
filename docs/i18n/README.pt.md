@@ -82,7 +82,7 @@ Abra `my-year/token-year-2026.html` no Chrome ou no Edge. Use as teclas de seta 
 | `cost-year-2026.html` | Estimativa de custo anual · AgentRates · Opcional (`--outcomes`) · Gasto total · Custo por tarefa aprovada |
 | `token-year-2026.json` | Estatísticas completas e notas privadas |
 | `token-year-2026.entry.json` | Apenas os totais anuais, por modelo e de atividade que podem entrar na classificação opcional |
-| `modelcost-summary.json` | 789 campos em 31 seções · Python 3.11+ |
+| `modelcost-summary.json` | 789 campos em 31 seções · Resumos de tarefas sem dados de identificação · Python 3.11+ |
 
 **Histórico de uso dos modelos** · Relatório anual de Tokens + Relatório anual de custos
 
@@ -105,12 +105,24 @@ Por padrão, a varredura usa sua pasta pessoal e respeita `CODEX_HOME` para o Co
 
 Por padrão, o relatório anual gera um resumo de 789 campos no seu dispositivo. Não é preciso executar outro comando. Cada sessão principal válida nos registros locais do Codex e do Claude Code conta uma única vez. O resumo requer Python 3.11 ou superior e pelo menos 10 sessões válidas. Usar `--no-text` ou `--extra-only` pula essa etapa.
 
-Em qualquer um dos dois relatórios, clique em “[Prévia dos 789 campos](https://year.modelcost-ai.com/research/?lang=pt)”. Se a prévia estiver vazia, selecione `modelcost-summary.json` na pasta do relatório. Expanda “Pedir a um agente que audite o envio” para copiar as instruções de auditoria. Confira o JSON. O resumo agrupado só é enviado ao ModelCost quando você clica uma vez em “Confirmar e enviar”.
+Em qualquer um dos dois relatórios, clique em “[Prévia dos 789 campos](https://year.modelcost-ai.com/research/?lang=pt)”. Se a prévia estiver vazia, selecione `modelcost-summary.json` na pasta do relatório. Expanda “Pedir a um agente que audite o envio” para copiar as instruções de auditoria. Confira o JSON.
 
-- **O que é enviado** · Tipo de entrada, categoria da tarefa, complexidade estimada no início e família do modelo, além de contagens por faixa de chamadas de ferramentas, novas tentativas, consumo, custo, aceitação e outras métricas. As estatísticas também incluem contagens por faixa dos códigos públicos de versão dos modelos que puderam ser identificados. As estatísticas incluem contagens por faixa dos subtipos de tarefas, das estruturas de código e dos nomes de APIs públicas reconhecidos. Os nomes de funções e variáveis definidas no próprio projeto não são enviados.
-- **O que fica no dispositivo** · Conversas, código, caminhos de arquivos, chaves de API, contas, identificadores de sessão, datas e horários exatos, faturas detalhadas, registros individuais de tarefas e o relatório anual completo.
+- **O que é enviado** · Tipo de entrada, categoria da tarefa, complexidade estimada no início e família do modelo, além de contagens por faixa de chamadas de ferramentas, novas tentativas, consumo, custo, aceitação e outras métricas. As estatísticas também incluem contagens por faixa dos códigos públicos de versão dos modelos que puderam ser identificados. As estatísticas incluem contagens por faixa dos subtipos de tarefas, das estruturas de código e dos nomes de APIs públicas reconhecidos. Os nomes de funções e variáveis definidas no próprio projeto não são enviados. **Os resumos de tarefas sem dados de identificação que você mantiver na prévia também serão enviados.**
+- **O que fica no dispositivo** · Conversas, código, caminhos de arquivos, chaves de API, contas, identificadores de sessão, datas e horários exatos, faturas detalhadas, registros individuais de tarefas e o relatório anual completo. Não cole conversas, código, chaves secretas, caminhos de arquivos, links ou dados de contas. A verificação automática pode deixar passar informações confidenciais.
 
 Cada grupo contém pelo menos 10 registros. Os valores são agrupados em faixas. As contagens por grupo e por faixa são arredondadas para baixo em múltiplos de 5. Contagens inferiores a 5 ficam ocultas. `[]` indica dados ausentes ou abaixo do limite mínimo.
+
+**Resumos de tarefas sem dados de identificação** · O token-year cria rascunhos no seu dispositivo com frases predefinidas em chinês, sem copiar trechos do texto original. Cada envio pode incluir resumos de até 24 tarefas representativas. Os resumos ficam vinculados apenas aos grupos estatísticos, sem ligação com contas de usuário, IDs de tarefas ou dados de cada tarefa. Você pode reescrevê-los no seu idioma.
+
+Descreva o objetivo, as restrições, as etapas e os resultados da verificação. Informe a ordem de uso das ferramentas, o que falhou, como foi corrigido, se o resultado foi aceito e o que aconteceu depois. Revise cada resumo e remova os nomes de pessoas, clientes e projetos internos, além de qualquer detalhe que permita identificá-los.
+
+Cada resumo deve ter de 12 a 900 caracteres em uma única linha de texto simples. Em cada grupo, o número de resumos não pode ultrapassar o número de tarefas arredondado para baixo. [v2 `briefs` · JSON (UTF-8) ≤ 256 KiB](../research.md#data-sources-and-limits)
+
+Na prévia, você pode editar, remover ou acrescentar resumos. Depois de revisar cada um, confirme uma única vez para enviar as estatísticas agrupadas e os textos que manteve ao ModelCost para pesquisa não pública.
+
+☐ Revisei todos os resumos que serão enviados e confirmo que não contêm informações confidenciais. → **Confirmar e enviar**
+
+**Remover todos os resumos** · Você também pode enviar só as estatísticas agrupadas. Se remover todos os resumos, nenhum texto será enviado. As estatísticas e os resumos são substituídos ou retirados juntos.
 
 O envio dos seus dados é voluntário. Eles não serão publicados e você pode retirá-los. Sua posição no ranking anual não muda. Este navegador guarda uma chave separada para gerenciar seu envio. Se você limpar os dados do site ou perder o acesso a este navegador, talvez não consiga substituir ou retirar os dados enviados.
 
@@ -340,7 +352,7 @@ npm run build
 
 Abra `http://127.0.0.1:4326/`. No ambiente de desenvolvimento local, o SQL do Worker é executado em memória com SQLite e os dados são reinicializados a cada reinício. O comando `npm run demo` gera um exemplo fictício fixo. O processo de compilação valida o Cloudflare Build Output e empacota o site público e o Worker sem publicá-los.
 
-Para [hospedar o site por conta própria](../../worker/README.md), defina `reportHost` em `public/site.js` apenas com o nome do host e configure o D1 e o namespace de limitação de requisições em `cloudflare.config.ts`. Os nomes padrão são `modelcost-token-year` para o Worker e `modelcost-year-2026` para o D1. Aplique as migrações de `migrations/0001.sql` a `0006.sql` em ordem, pulando as já aplicadas. Compile e publique com `cf deploy --prebuilt`. Se mudar o nome do host, gere novamente os relatórios e os cartões de compartilhamento. Os arquivos HTML e PNG existentes mantêm o destino anterior.
+Para [hospedar o site por conta própria](../../worker/README.md), defina `reportHost` em `public/site.js` apenas com o nome do host e configure o D1 e o namespace de limitação de requisições em `cloudflare.config.ts`. Os nomes padrão são `modelcost-token-year` para o Worker e `modelcost-year-2026` para o D1. Aplique as migrações de `migrations/0001.sql` a `0007.sql` em ordem, pulando as já aplicadas. Compile e publique com `cf deploy --prebuilt`. Se mudar o nome do host, gere novamente os relatórios e os cartões de compartilhamento. Os arquivos HTML e PNG existentes mantêm o destino anterior.
 
 ## Créditos e licenças
 

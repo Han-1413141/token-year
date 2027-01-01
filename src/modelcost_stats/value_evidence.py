@@ -90,9 +90,17 @@ def _external_stop(raw):
                for source in (raw.get("progress"), history))
 
 
+def conflicting_checks(row):
+    """An incomplete or contradictory independent check cannot support a verdict."""
+    total, passed = row.get("checks_total"), row.get("checks_passed")
+    if type(total) is not int or total <= 0:
+        return False
+    return type(passed) is not int or (passed == total) != (row.get("outcome") == "success")
+
+
 def _independent(row):
     status = row.get("outcome")
-    return (row.get("independent_review") is True and row.get("evaluation") in ("tests", "review", "benchmark")
+    return (not conflicting_checks(row) and row.get("independent_review") is True and row.get("evaluation") in ("tests", "review", "benchmark")
             and status in ("success", "partial", "failed") and row.get("verified_success") is (status == "success"))
 
 

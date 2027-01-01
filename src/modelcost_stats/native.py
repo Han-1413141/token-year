@@ -167,6 +167,9 @@ def _tool(event, item, counts):
                 if change.get("type") == action:
                     counts["patch_" + action + "s"] += 1
     tool = {"kind": kind, "status": status, "cost_usd": None}
+    # Local action labels are independent of the argument/path contents.
+    if typ in ("FileChange", "ImageView"):
+        tool["_action"] = "edit" if typ == "FileChange" else "view"
     if kind == "other":
         if typ == "McpToolCall":
             tool["_family"] = "computer" if "cua_repl" in str(item.get("server", "")).lower() else "mcp"
@@ -205,6 +208,9 @@ class Turn:
             value = _message(data, self.counts)
             phases.capture(self,event,answer=value and value.get("_answer"))
             if value:
+                for key in ("started_at_ms", "completed_at_ms"):
+                    if type(event.get(key)) is int:
+                        value[key] = event[key]
                 self.messages.append(value)
             return
         phases.capture(self,event)

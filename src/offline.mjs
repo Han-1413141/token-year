@@ -1,6 +1,7 @@
 import { boardOrigin } from '../public/site.js';
 import { ResearchSchema } from '../public/research-schema.js';
 import { readFileSync } from 'node:fs';
+import { inlineResearchSchema } from './research-inline.mjs';
 import { annualArt } from './annual-art.mjs';
 const root = new URL('../public/', import.meta.url);
 const read = (file, enc = 'utf8') => readFileSync(new URL(file, root), enc);
@@ -19,7 +20,7 @@ export function researchPreviewScript(research) {
   }
   const bridge = read('research-bridge.js')
     .replace("import { boardOrigin as origin } from './site.js';", () => 'const origin = ' + JSON.stringify(boardOrigin) + ';')
-    .replace("import { ResearchSchema } from './research-schema.js';", () => read('research-schema.js'))
+    .replace("import { ResearchSchema } from './research-schema.js';", inlineResearchSchema)
     .replace(/^export /gm, '');
   const literal = JSON.stringify(text).replaceAll('<', '\\u003c');
   return `<script id="research-bridge">(() => {

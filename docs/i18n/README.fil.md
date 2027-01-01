@@ -82,7 +82,7 @@ Buksan ang `my-year/token-year-2026.html` sa Chrome o Edge. Gamitin ang mga arro
 | `cost-year-2026.html` | Tinatayang taunang gastos · AgentRates · Opsyonal (`--outcomes`) · Kabuuang gastos · Gastos bawat tinanggap na gawain |
 | `token-year-2026.json` | Kumpletong estadistika at mga pribadong tala |
 | `token-year-2026.entry.json` | Mga kabuuan lang para sa taon, modelo at aktibidad na puwedeng isama sa opsiyonal na ranggo |
-| `modelcost-summary.json` | 789 field sa 31 seksyon · Python 3.11+ |
+| `modelcost-summary.json` | 789 field sa 31 seksyon · Mga buod ng gawain na inalisan ng pagkakakilanlan · Python 3.11+ |
 
 **Kasaysayan ng paggamit ng mga modelo** · Taunang ulat sa Token + Taunang ulat sa gastos
 
@@ -105,12 +105,24 @@ Bilang default, ginagamit ng scanner ang home directory mo at sinusunod nito ang
 
 Awtomatikong inihahanda sa device na ito ang buod ng 789 field ng taunang ulat. Hindi na kailangang magpatakbo ng ibang command. Isang beses lang binibilang ang bawat kwalipikadong pangunahing session sa mga lokal na log ng Codex at Claude Code. Kailangan ng Python 3.11 o mas bago at hindi bababa sa 10 kwalipikadong session para sa buod. Nilalaktawan ito kapag ginamit ang `--no-text` o `--extra-only`.
 
-I-click ang “[I-preview ang 789 field](https://year.modelcost-ai.com/research/?lang=fil)” sa alinman sa dalawang ulat. Kung blangko ang preview, piliin ang `modelcost-summary.json` sa folder ng ulat. Buksan ang “Ipa-audit sa agent ang pag-upload” para kopyahin ang mga tagubilin sa pag-audit. Suriin ang JSON. Ipapadala lang sa ModelCost ang buod ayon sa grupo kapag isang beses mong na-click ang “Kumpirmahin at ipasa”.
+I-click ang “[I-preview ang 789 field](https://year.modelcost-ai.com/research/?lang=fil)” sa alinman sa dalawang ulat. Kung blangko ang preview, piliin ang `modelcost-summary.json` sa folder ng ulat. Buksan ang “Ipa-audit sa agent ang pag-upload” para kopyahin ang mga tagubilin sa pag-audit. Suriin ang JSON.
 
-- **Mga ipapadala** · Uri ng input, kategorya ng gawain, paunang tantiya sa pagiging kumplikado at pamilya ng modelo, pati mga bilang ayon sa saklaw para sa pagtawag sa mga tool, muling pagsubok, paggamit, gastos, pagtanggap sa resulta at iba pang sukatan. Kasama rin sa estadistika ang mga bilang ayon sa saklaw para sa mga natukoy na pampublikong kodigo ng bersiyon ng modelo. Kasama ang mga bilang ayon sa saklaw para sa mga subkategorya ng gawain, estruktura ng code at mga natukoy na pangalan ng pampublikong API. Hindi ipinapadala ang mga pangalan ng function o variable na tinukoy sa mismong proyekto.
-- **Mga mananatili sa device** · Mga chat, code, path ng file, API key, account, session ID, eksaktong oras at petsa, detalyadong singil kada transaksyon, tala ng bawat gawain at ang buong ulat.
+- **Mga ipapadala** · Uri ng input, kategorya ng gawain, paunang tantiya sa pagiging kumplikado at pamilya ng modelo, pati mga bilang ayon sa saklaw para sa pagtawag sa mga tool, muling pagsubok, paggamit, gastos, pagtanggap sa resulta at iba pang sukatan. Kasama rin sa estadistika ang mga bilang ayon sa saklaw para sa mga natukoy na pampublikong kodigo ng bersiyon ng modelo. Kasama ang mga bilang ayon sa saklaw para sa mga subkategorya ng gawain, estruktura ng code at mga natukoy na pangalan ng pampublikong API. Hindi ipinapadala ang mga pangalan ng function o variable na tinukoy sa mismong proyekto. **Ipapadala rin ang mga buod ng gawain na inalisan ng pagkakakilanlan at pinili mong panatilihin sa preview.**
+- **Mga mananatili sa device** · Mga chat, code, path ng file, API key, account, session ID, eksaktong oras at petsa, detalyadong singil kada transaksyon, tala ng bawat gawain at ang buong ulat. Huwag mag-paste ng usapan, code, sikretong key, path, link o detalye ng account. Maaaring may sensitibong impormasyong hindi matukoy ng awtomatikong pagsusuri.
 
 May hindi bababa sa 10 tala bawat pangkat. Pinapangkat ang mga halaga ayon sa saklaw. Ang bilang ng mga tala sa bawat pangkat at saklaw ay niro-round down sa pinakamalapit na multiple ng 5. Itinatago ang mga bilang na mas mababa sa 5. Ang `[]` ay nangangahulugang walang datos o kulang ito sa minimum.
+
+**Mga buod ng gawain na inalisan ng pagkakakilanlan** · Gumagawa ang token-year ng mga draft sa iyong device gamit ang mga nakatakdang pariralang Tsino nang hindi sumisipi sa orihinal na teksto. Sa bawat pagpapadala, puwedeng isama ang buod ng hanggang 24 na gawaing kumakatawan sa kani-kanilang grupo. Nakaugnay lang ang mga buod sa mga grupo ng istatistika, at walang ugnayan sa account ng gumagamit, ID ng bawat gawain o datos ng indibidwal na gawain. Puwede mong isulat muli ang mga ito sa sarili mong wika.
+
+Linawin ang layunin, mga limitasyon, mga hakbang at resulta ng pagsusuri. Isama ang pagkakasunod-sunod ng paggamit ng mga tool, kung ano ang pumalya at paano ito inayos, kung tinanggap ang resulta at ano ang sumunod na nangyari. Suriin ang bawat buod at alisin ang mga pangalan ng tao, kliyente at panloob na proyekto, pati ang mga detalyeng makapagpapakilala sa kanila.
+
+Gumamit ng isang linya ng tekstong walang format na may 12 hanggang 900 karakter sa bawat buod. Hindi puwedeng lumampas ang bilang ng mga buod sa bawat grupo sa bilang ng mga gawain nito matapos i-round down. [v2 `briefs` · JSON (UTF-8) ≤ 256 KiB](../research.md#data-sources-and-limits)
+
+Puwede kang mag-edit, mag-alis o magdagdag ng mga buod sa preview. Pagkatapos suriin ang bawat isa, isang kumpirmasyon lang ang kailangan para maipadala ang mga istatistika ng grupo kasama ng tekstong pinanatili mo sa ModelCost para sa pananaliksik na hindi bukas sa publiko.
+
+☐ Nasuri ko na ang lahat ng buod na isusumite at kinukumpirma kong walang sensitibong impormasyon sa mga ito. → **Kumpirmahin at ipasa**
+
+**Alisin ang lahat ng buod** · Puwede ring pinangkat na estadistika lang ang isumite. Kapag inalis mo ang lahat ng buod, walang tekstong ipapadala. Sabay na pinapalitan o binabawi ang mga estadistika at buod.
 
 Kusang-loob mong iuulat ang sarili mong datos. Mananatili itong pribado at maaari mo itong bawiin. Hindi maaapektuhan ang ranggo mo para sa taon. May hiwalay na key na nakaimbak sa browser na ito para mapamahalaan mo ang ipinasa mo. Kung buburahin mo ang datos ng site o mawawalan ka ng access sa browser na ito, baka hindi mo na mapalitan o mabawi ang ipinasa mo.
 
@@ -340,7 +352,7 @@ npm run build
 
 Buksan ang `http://127.0.0.1:4326/`. Sa lokal na pagbuo, pinapatakbo ng SQLite sa memorya ang SQL ng Worker at nabubura ang datos sa bawat pag-restart. Gumagawa ang `npm run demo` ng iisang kathang-isip na halimbawa sa bawat pagtakbo. Sinusuri ng build ang bisa ng Cloudflare Build Output at pinapakete ang pampublikong site at Worker nang walang pag-deploy.
 
-Para sa [sariling pagho-host](../../worker/README.md), ilagay lang ang iyong hostname sa `reportHost` sa `public/site.js` at i-configure ang D1 at ang namespace para sa rate limit sa `cloudflare.config.ts`. Ang mga default na pangalan ay `modelcost-token-year` para sa Worker at `modelcost-year-2026` para sa D1. Ilapat nang sunod-sunod ang `migrations/0001.sql` hanggang `0006.sql` at laktawan ang mga nailapat nang migration. Patakbuhin ang build, saka i-publish gamit ang `cf deploy --prebuilt`. Kung magpapalit ng hostname, kailangan ding gumawa ulit ng mga ulat at card na ibabahagi. Sa dating destinasyon pa rin nakaturo ang mga kasalukuyang HTML at PNG file.
+Para sa [sariling pagho-host](../../worker/README.md), ilagay lang ang iyong hostname sa `reportHost` sa `public/site.js` at i-configure ang D1 at ang namespace para sa rate limit sa `cloudflare.config.ts`. Ang mga default na pangalan ay `modelcost-token-year` para sa Worker at `modelcost-year-2026` para sa D1. Ilapat nang sunod-sunod ang `migrations/0001.sql` hanggang `0007.sql` at laktawan ang mga nailapat nang migration. Patakbuhin ang build, saka i-publish gamit ang `cf deploy --prebuilt`. Kung magpapalit ng hostname, kailangan ding gumawa ulit ng mga ulat at card na ibabahagi. Sa dating destinasyon pa rin nakaturo ang mga kasalukuyang HTML at PNG file.
 
 ## Mga pagkilala at lisensiya
 

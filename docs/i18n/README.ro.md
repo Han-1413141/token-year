@@ -82,7 +82,7 @@ Deschide `my-year/token-year-2026.html` în Chrome sau Edge. Folosește tastele 
 | `cost-year-2026.html` | Estimarea costurilor anuale · AgentRates · Opțional (`--outcomes`) · Cheltuieli totale · Cost pe sarcină acceptată |
 | `token-year-2026.json` | Statistici complete și notițe private |
 | `token-year-2026.entry.json` | Doar totalurile anuale, pe model și de activitate eligibile pentru clasamentul opțional |
-| `modelcost-summary.json` | 789 de câmpuri în 31 de secțiuni · Python 3.11+ |
+| `modelcost-summary.json` | 789 de câmpuri în 31 de secțiuni · Rezumate ale sarcinilor fără date de identificare · Python 3.11+ |
 
 **Istoricul utilizării modelelor** · Raport anual de consum de tokenuri + Raport anual de costuri
 
@@ -105,12 +105,24 @@ node cli.mjs --home /path/to/profile --out ./my-year/another
 
 În mod implicit, raportul anual generează pe dispozitivul tău un rezumat cu 789 de câmpuri. Nu trebuie să rulezi altă comandă. Fiecare sesiune principală eligibilă din jurnalele locale Codex și Claude Code se numără o singură dată. Rezumatul necesită Python 3.11 sau o versiune ulterioară și cel puțin 10 sesiuni eligibile. Dacă folosești `--no-text` sau `--extra-only`, rezumatul este omis.
 
-În oricare dintre cele două rapoarte, apasă pe „[Previzualizează 789 de câmpuri](https://year.modelcost-ai.com/research/?lang=ro)”. Dacă previzualizarea este goală, alege `modelcost-summary.json` din dosarul raportului. Extinde „Cere unui agent să verifice trimiterea datelor” pentru a copia instrucțiunile de verificare. Verifică datele JSON. Rezumatul pe grupuri este trimis către ModelCost doar când apeși o dată pe „Confirmă și trimite”.
+În oricare dintre cele două rapoarte, apasă pe „[Previzualizează 789 de câmpuri](https://year.modelcost-ai.com/research/?lang=ro)”. Dacă previzualizarea este goală, alege `modelcost-summary.json` din dosarul raportului. Extinde „Cere unui agent să verifice trimiterea datelor” pentru a copia instrucțiunile de verificare. Verifică datele JSON.
 
-- **Ce se trimite** · Tipul datelor de intrare, categoria sarcinii, complexitatea estimată inițial și familia modelului, precum și totaluri pe intervale pentru apelurile de instrumente, reîncercări, consum, cost, acceptare și alți indicatori. Statisticile includ și totaluri pe intervale pentru codurile publice de versiune ale modelelor care au putut fi identificate. Statisticile includ totaluri pe intervale pentru subtipurile de sarcini, structurile de cod și denumirile recunoscute ale API-urilor publice. Numele funcțiilor și ale variabilelor definite în proiect nu sunt trimise.
-- **Ce rămâne pe dispozitiv** · Conversațiile, codul, căile către fișiere, cheile API, conturile, identificatorii de sesiune, datele și orele exacte, facturile detaliate, înregistrările individuale ale sarcinilor și raportul anual complet.
+- **Ce se trimite** · Tipul datelor de intrare, categoria sarcinii, complexitatea estimată inițial și familia modelului, precum și totaluri pe intervale pentru apelurile de instrumente, reîncercări, consum, cost, acceptare și alți indicatori. Statisticile includ și totaluri pe intervale pentru codurile publice de versiune ale modelelor care au putut fi identificate. Statisticile includ totaluri pe intervale pentru subtipurile de sarcini, structurile de cod și denumirile recunoscute ale API-urilor publice. Numele funcțiilor și ale variabilelor definite în proiect nu sunt trimise. **Vor fi trimise și rezumatele fără date de identificare pe care le păstrezi în previzualizare.**
+- **Ce rămâne pe dispozitiv** · Conversațiile, codul, căile către fișiere, cheile API, conturile, identificatorii de sesiune, datele și orele exacte, facturile detaliate, înregistrările individuale ale sarcinilor și raportul anual complet. Nu lipi conversații, cod, chei secrete, căi de fișiere, linkuri sau date de cont. Verificarea automată poate omite informații sensibile.
 
 Fiecare grup are cel puțin 10 înregistrări. Valorile sunt împărțite pe intervale. Numărul de înregistrări din fiecare grup și din fiecare interval se rotunjește în jos la un multiplu de 5. Numerele mai mici de 5 sunt ascunse. `[]` indică date lipsă sau un prag neatins.
+
+**Rezumate ale sarcinilor fără date de identificare** · token-year pregătește schițe pe dispozitivul tău cu formulări prestabilite în chineză, fără a cita textul original. Fiecare trimitere poate include rezumatele a cel mult 24 de sarcini reprezentative. Rezumatele sunt asociate numai cu grupurile statistice, fără legături cu conturile de utilizator, ID-urile sarcinilor sau datele fiecărei sarcini. Le poți rescrie în limba ta.
+
+Descrie clar obiectivul sarcinii, constrângerile, pașii urmați și rezultatele verificării. Precizează ordinea în care ai folosit instrumentele, ce nu a funcționat, cum ai remediat problema, dacă rezultatul a fost acceptat și ce a urmat. Recitește fiecare rezumat și elimină numele persoanelor, clienților și proiectelor interne, precum și detaliile care ar putea permite identificarea acestora.
+
+Fiecare rezumat trebuie să aibă între 12 și 900 de caractere de text simplu, pe un singur rând. În fiecare grup, numărul de rezumate nu poate depăși numărul de sarcini rotunjit în jos. [v2 `briefs` · JSON (UTF-8) ≤ 256 KiB](../research.md#data-sources-and-limits)
+
+În previzualizare poți edita, elimina sau adăuga rezumate. După ce le verifici pe rând, confirmă o singură dată pentru a trimite statisticile grupate împreună cu textele păstrate către ModelCost pentru cercetare nepublică.
+
+☐ Am verificat toate rezumatele care urmează să fie trimise și confirm că nu conțin informații sensibile. → **Confirmă și trimite**
+
+**Elimină toate rezumatele** · Poți trimite și doar statisticile grupate. Dacă elimini toate rezumatele, nu se va trimite niciun text. Înlocuirea sau retragerea se aplică împreună statisticilor și rezumatelor.
 
 Trimiterea datelor este voluntară. Datele nu sunt publicate și le poți retrage. Poziția ta în clasamentul anual nu se schimbă. Acest browser păstrează o cheie separată pentru gestionarea datelor trimise. Dacă ștergi datele site-ului sau pierzi accesul la acest browser, este posibil să nu mai poți înlocui sau retrage datele trimise.
 
@@ -340,7 +352,7 @@ npm run build
 
 Deschide `http://127.0.0.1:4326/`. Mediul local de dezvoltare execută instrucțiunile SQL ale Worker-ului în memorie cu SQLite și se resetează la repornire. `npm run demo` generează un exemplu fictiv fix. Procesul de compilare validează Cloudflare Build Output și împachetează site-ul public și Worker-ul fără a le publica.
 
-Pentru [găzduirea pe infrastructura proprie](../../worker/README.md), setează `reportHost` în `public/site.js` doar la numele gazdei tale și configurează D1 și spațiul de nume pentru limitarea frecvenței cererilor în `cloudflare.config.ts`. Valorile implicite sunt `modelcost-token-year` pentru Worker și `modelcost-year-2026` pentru D1. Aplică în ordine migrările de la `migrations/0001.sql` până la `0006.sql`, omițându-le pe cele deja aplicate. Compilează proiectul, apoi publică-l cu `cf deploy --prebuilt`. Schimbarea numelui gazdei necesită și regenerarea rapoartelor și a cardurilor de partajare. Fișierele HTML și PNG existente păstrează vechea destinație.
+Pentru [găzduirea pe infrastructura proprie](../../worker/README.md), setează `reportHost` în `public/site.js` doar la numele gazdei tale și configurează D1 și spațiul de nume pentru limitarea frecvenței cererilor în `cloudflare.config.ts`. Valorile implicite sunt `modelcost-token-year` pentru Worker și `modelcost-year-2026` pentru D1. Aplică în ordine migrările de la `migrations/0001.sql` până la `0007.sql`, omițându-le pe cele deja aplicate. Compilează proiectul, apoi publică-l cu `cf deploy --prebuilt`. Schimbarea numelui gazdei necesită și regenerarea rapoartelor și a cardurilor de partajare. Fișierele HTML și PNG existente păstrează vechea destinație.
 
 ## Mulțumiri și licențe
 

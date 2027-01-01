@@ -38,7 +38,7 @@ Each scan also creates a separate cost report at `my-year/cost-year-2026.html`.
 | `cost-year-2026.html` | Annual cost estimate · AgentRates · Optional (`--outcomes`) · Total spend · Cost per accepted task |
 | `token-year-2026.json` | Full statistics and private notes |
 | `token-year-2026.entry.json` | Only the annual, model and activity totals eligible for the optional leaderboard |
-| `modelcost-summary.json` | 789 fields in 31 sections · Python 3.11+ |
+| `modelcost-summary.json` | 789 fields in 31 sections · optional redacted task summaries · Python 3.11+ |
 
 **Model usage history** · Annual Token report + Annual cost report
 
@@ -57,18 +57,21 @@ By default the scanner uses your home directory and honors `CODEX_HOME` for Code
 
 ### Contribute AI task statistics
 
-[600 core fields + 189 additional fields.](docs/research-fields.csv) · [Data sources, evidence and settlements](docs/research.md)
+[600 core fields + 189 additional fields.](docs/research-fields.csv) · [Data sources, text examples and settlements](docs/research.md#data-sources-and-limits)
 
 The annual report prepares 789 fields locally by default. No extra command is needed. Each eligible main session in your local Codex and Claude Code logs counts once. The summary requires Python 3.11+ and at least 10 eligible sessions. Either `--no-text` or `--extra-only` skips this step.
 
-In either report, click [Preview 789 fields](https://year.modelcost-ai.com/research/?lang=en). If the preview is empty, choose `modelcost-summary.json` from the report folder. Expand **Ask an agent to audit the upload** to copy the audit prompt. Review the JSON first. The preview does not submit your data. A single click on **Confirm and submit** sends the grouped summary to ModelCost.
+**When you confirm, ModelCost receives the 789 grouped statistics and any redacted task summaries you keep in the preview for private research.** Generating or previewing the report does not submit data. To share statistics alone, click **Remove all summaries** first.
 
-- **What is sent** · Input type, task category, estimated complexity and model family, with grouped counts for tools, retries, usage, cost, acceptance and other measures. The statistics also include counts by range for recognized public model version IDs. Includes counts grouped by range for task subtypes, code structures and recognized public API names. Names of functions and variables defined in your project are not sent.
-- **What stays local** · Chats, code, paths, API keys, accounts, session IDs, exact timestamps, itemized bills, individual tasks and the full report.
+Click [Preview 789 fields](https://year.modelcost-ai.com/research/?lang=en) from either report. If it is empty, choose `modelcost-summary.json` from the report folder. Expand **Ask an agent to audit the upload** to copy the audit prompt.
 
-At least 10 records per group. Values are binned. Group sizes and bin counts are rounded down to multiples of 5. Counts below 5 are hidden. `[]` means missing or below threshold.
+- **Grouped statistics** cover the input source, task category and subtype, estimated complexity, model family, code structure, tool calls, retries, usage, cost and acceptance. They include counts for recognized public model versions and API names.
+- **Redacted task summaries** are drafted locally using fixed Chinese phrases without quoting your messages. Check the goal, constraints, order of tool use, failures and corrections, acceptance and follow-up. Edit or remove drafts, or select a group and add a summary in your own language. You can include up to 24 representative examples. Each links to a group without an account, task ID or individual metric row.
+- **Before submitting**, remove names, clients, internal projects and other identifying details. Do not paste chats, code, paths, links, keys, account details, precise timestamps, bills or the full report. Automated checks can miss sensitive information. Review the outgoing JSON. If you keep text, check the review box once for all summaries, then click **Confirm and submit**.
 
-Voluntary, self-reported and private. You can withdraw. Your annual ranking is unaffected. This browser keeps a separate key to manage your submission. Clearing site data or losing access to this browser may prevent replacement or withdrawal.
+Each entry in the optional v2 `briefs` array takes one line of plain text, 12–900 Unicode code points. The entire UTF-8 JSON document must fit within 256 KiB. Each group contains at least 10 records. Group sizes and bin counts are rounded down to multiples of 5. Counts below 5 are hidden. `[]` means missing or below threshold. The number of examples per group cannot exceed its rounded size. Legacy 600-field files still work.
+
+Participation is voluntary and independent of the annual leaderboard. Replace or withdraw the statistics and text together in this browser. Clearing site data or losing access to this browser may prevent either action.
 
 ### Copy this prompt into an AI assistant
 
@@ -296,7 +299,7 @@ npm run build
 
 Open `http://127.0.0.1:4326/`. Local development runs the Worker's SQL in memory with SQLite and resets on restart. `npm run demo` generates a fixed fictional example. The build validates Cloudflare Build Output and bundles the public site and Worker without deploying.
 
-For [self-hosting](worker/README.md), set `reportHost` in `public/site.js` to your hostname alone and configure D1 and the rate-limit namespace in `cloudflare.config.ts`. Defaults are `modelcost-token-year` for the Worker and `modelcost-year-2026` for D1. Apply `migrations/0001.sql` through `0006.sql` in order, skipping applied migrations. Build, then publish with `cf deploy --prebuilt`. A new hostname also requires regenerating reports and sharing cards. Existing HTML and PNG files retain the old destination.
+For [self-hosting](worker/README.md), set `reportHost` in `public/site.js` to your hostname alone and configure D1 and the rate-limit namespace in `cloudflare.config.ts`. Defaults are `modelcost-token-year` for the Worker and `modelcost-year-2026` for D1. Apply `migrations/0001.sql` through `0007.sql` in order, skipping applied migrations. Build, then publish with `cf deploy --prebuilt`. A new hostname also requires regenerating reports and sharing cards. Existing HTML and PNG files retain the old destination.
 
 ## Credits and licenses
 

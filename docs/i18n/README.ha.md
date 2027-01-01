@@ -82,7 +82,7 @@ Ka buɗe `my-year/token-year-2026.html` a Chrome ko Edge. Ka yi amfani da maɓal
 | `cost-year-2026.html` | Ƙiyasin kuɗin shekara · AgentRates · Na zaɓi (`--outcomes`) · Jimillar kuɗin da aka kashe · Kuɗin kowane aiki da aka karɓa |
 | `token-year-2026.json` | Cikakkun ƙididdiga da rubutun sirri |
 | `token-year-2026.entry.json` | Jimillar shekara, ta samfuran AI da ta ayyuka da suka cancanci shiga jerin masu kan gaba na zaɓi kaɗai |
-| `modelcost-summary.json` | Filaye 789 a sassa 31 · Python 3.11+ |
+| `modelcost-summary.json` | Filaye 789 a sassa 31 · Taƙaitattun bayanan aiki da aka cire bayanan ganewa · Python 3.11+ |
 
 **Tarihin amfani da samfura** · Rahoton Token na shekara + Rahoton kuɗin shekara
 
@@ -105,12 +105,24 @@ A saitin farko, mai binciken fayiloli yana amfani da babban kundin mai amfani a 
 
 A saitin asali, rahoton shekara yana shirya ƙididdigar filaye 789 a na'urarka kai tsaye. Ba sai ka sake gudanar da wani umarni ba. Ana ƙirga kowane babban zama da ya cika sharuɗɗa a bayanan Codex da Claude Code na na'urarka sau ɗaya. Taƙaitawar tana buƙatar Python 3.11 ko sabuwar siga da aƙalla zaman aiki 10 da suka cika sharuɗɗa. Idan ka yi amfani da `--no-text` ko `--extra-only`, za a tsallake wannan mataki.
 
-Danna “[Duba samfotin filaye 789](https://year.modelcost-ai.com/research/?lang=ha)” a ɗaya daga cikin rahotannin biyu. Idan samfotin babu komai, zaɓi `modelcost-summary.json` daga babban fayil ɗin rahoton. Buɗe “Nemi wakilin AI ya binciki yadda ake aikawa” don kwafi umarnin bincike. Duba abin da ke cikin JSON. Sai ka danna “Tabbatar ka aika” sau ɗaya kafin a aika wa ModelCost taƙaitaccen bayanin kowane rukuni.
+Danna “[Duba samfotin filaye 789](https://year.modelcost-ai.com/research/?lang=ha)” a ɗaya daga cikin rahotannin biyu. Idan samfotin babu komai, zaɓi `modelcost-summary.json` daga babban fayil ɗin rahoton. Buɗe “Nemi wakilin AI ya binciki yadda ake aikawa” don kwafi umarnin bincike. Duba abin da ke cikin JSON.
 
-- **Abin da za a aika** · Nau'in bayanan da aka shigar, rukunin aiki, ƙiyasin wahala kafin fara aiki da dangin samfurin AI, tare da ƙididdiga bisa rukunai na kiran kayan aiki, sake gwadawa, amfani da albarkatu, kuɗi, amincewa da sakamako da sauran ma'aunai. Ƙididdigar ta kuma haɗa da adadin da aka rarraba bisa rukuni don lambobin sigar samfurin AI da aka bayyana a fili kuma aka iya ganewa. An haɗa ƙididdiga bisa rukunai na ƙananan nau’o’in aiki, tsarin lambar shiri da sunayen API na jama’a da aka iya ganewa. Ba a aika sunayen ayyukan lamba ko masu canji da aka ayyana a cikin aikin ba.
-- **Abin da zai zauna a na'urarka** · Tattaunawa, lambar shiri, hanyoyin fayiloli, maɓallan API, asusu, lambobin shaidar zama, ainihin lokuta, bayanan kowane caji, bayanan kowane aiki da cikakken rahoton shekara.
+- **Abin da za a aika** · Nau'in bayanan da aka shigar, rukunin aiki, ƙiyasin wahala kafin fara aiki da dangin samfurin AI, tare da ƙididdiga bisa rukunai na kiran kayan aiki, sake gwadawa, amfani da albarkatu, kuɗi, amincewa da sakamako da sauran ma'aunai. Ƙididdigar ta kuma haɗa da adadin da aka rarraba bisa rukuni don lambobin sigar samfurin AI da aka bayyana a fili kuma aka iya ganewa. An haɗa ƙididdiga bisa rukunai na ƙananan nau’o’in aiki, tsarin lambar shiri da sunayen API na jama’a da aka iya ganewa. Ba a aika sunayen ayyukan lamba ko masu canji da aka ayyana a cikin aikin ba. **Za a kuma aika taƙaitattun bayanan aiki da aka cire bayanan ganewa waɗanda ka bari a samfotin.**
+- **Abin da zai zauna a na'urarka** · Tattaunawa, lambar shiri, hanyoyin fayiloli, maɓallan API, asusu, lambobin shaidar zama, ainihin lokuta, bayanan kowane caji, bayanan kowane aiki da cikakken rahoton shekara. Kada ka liƙa tattaunawa, lambar shiri, maɓallan sirri, hanyoyin fayiloli, mahaɗai ko bayanan asusu. Binciken atomatik na iya kasa gano wasu bayanai masu muhimmanci da ya kamata a ɓoye.
 
 Kowane rukuni yana da aƙalla bayanai 10. Ana raba ƙimomi zuwa zanguna. Ana rage adadin bayanai na kowane rukuni da kowane zango zuwa lamba mafi kusa a ƙasa da 5 ke rabawa ba tare da saura ba. Ana ɓoye adadin da bai kai 5 ba. `[]` na nufin babu bayanai ko ba a kai ƙa'idar da aka sa ba.
+
+**Taƙaitattun bayanan aiki da aka cire bayanan ganewa** · token-year yana shirya daftari a na’urarka da jimlolin Sinanci da aka riga aka tsara ba tare da ɗauko wani ɓangare na rubutun asali ba. A kowane aikawa za ka iya haɗa taƙaitattun bayanan ayyuka har 24 da ke wakiltar rukunansu. Ana haɗa su da rukunin ƙididdiga kawai, ba da asusun mai amfani ko lambar tantance kowane aiki ko bayanansa na ɗaiɗaiku ba. Kana iya sake rubuta shi da harshenka.
+
+Bayyana manufar aikin, iyakoki, matakan da aka bi da sakamakon tantancewa. Bayyana jerin yadda aka yi amfani da kayan aiki, abin da bai yi nasara ba da yadda aka gyara shi, ko an karɓi sakamakon da abin da ya biyo baya. Duba kowane taƙaitaccen bayani ka cire sunayen mutane, abokan ciniki da ayyukan cikin gida, da duk wani bayani da zai sa a gane su.
+
+Kowane bayani ya kasance rubutu marar ado a layi ɗaya mai haruffa 12 zuwa 900. Adadin taƙaitattun bayanai a kowane rukuni ba zai wuce adadin ayyukan rukunin bayan an rage shi zuwa ninkin biyar mafi kusa ba. [v2 `briefs` · JSON (UTF-8) ≤ 256 KiB](../research.md#data-sources-and-limits)
+
+A samfoti za ka iya gyara, cire ko ƙara taƙaitattun bayanai. Bayan ka duba kowane ɗaya, ka tabbatar sau ɗaya don aika ƙididdigar rukuni da rubutun da ka bari tare zuwa ModelCost don bincike da ba a buɗe wa jama’a ba.
+
+☐ Na duba duk taƙaitattun bayanan da za a aika kuma na tabbatar babu bayanan sirri a cikinsu. → **Tabbatar ka aika**
+
+**Cire duk taƙaitattun bayanai** · Za ka iya aika ƙididdigar da aka rarraba bisa rukuni kawai. Idan ka cire duk taƙaitattun bayanan, ba za a aika wani rubutu ba. Ana maye gurbin ƙididdiga da taƙaitattun bayanai tare ko a janye su tare.
 
 Kai da kanka za ka bayar da bayanan bisa son rai. Ba za a bayyana su ga jama'a ba. Za ka iya janye su. Hakan ba zai shafi matsayinka a jerin shekara ba. Wannan burauzar tana adana maɓalli na musamman don sarrafa bayanan da ka aika. Idan ka goge bayanan shafin ko ka rasa damar amfani da burauzar, ƙila ba za ka iya maye gurbin bayanan ko janye su ba.
 
@@ -340,7 +352,7 @@ npm run build
 
 Ka buɗe `http://127.0.0.1:4326/`. Yayin haɓaka manhajar a kwamfutarka, ana gudanar da SQL na Worker da SQLite a ƙwaƙwalwar wucin gadi. Ana komawa yadda aka fara duk lokacin da aka sake kunna shirin. `npm run demo` yana samar da ƙagaggen misali iri ɗaya a kowane lokaci. Yayin gina manhajar, ana tantance Cloudflare Build Output sannan a haɗa shafin jama'a da Worker a cikin ƙunshi ba tare da tura su zuwa sabar ba.
 
-Don [ɗaukar nauyin shafin da kanka](../../worker/README.md), ka sa sunan mai masaukin shafinka kaɗai a matsayin `reportHost` a `public/site.js`, sannan ka saita D1 da yankin sunaye na ƙayyade yawan buƙatu a `cloudflare.config.ts`. Sunayen da aka sa tun farko su ne `modelcost-token-year` na Worker da `modelcost-year-2026` na D1. Ka aiwatar da canje-canje daga `migrations/0001.sql` zuwa `0006.sql` a jere, ka tsallake waɗanda aka riga aka yi. Ka gina manhajar sannan ka wallafa ta da `cf deploy --prebuilt`. Idan ka sauya sunan mai masaukin shafin, sai ka sake ƙirƙirar rahotanni da katunan rabawa. Fayilolin HTML da PNG da ake da su za su ci gaba da kai masu amfani tsohon adireshin.
+Don [ɗaukar nauyin shafin da kanka](../../worker/README.md), ka sa sunan mai masaukin shafinka kaɗai a matsayin `reportHost` a `public/site.js`, sannan ka saita D1 da yankin sunaye na ƙayyade yawan buƙatu a `cloudflare.config.ts`. Sunayen da aka sa tun farko su ne `modelcost-token-year` na Worker da `modelcost-year-2026` na D1. Ka aiwatar da canje-canje daga `migrations/0001.sql` zuwa `0007.sql` a jere, ka tsallake waɗanda aka riga aka yi. Ka gina manhajar sannan ka wallafa ta da `cf deploy --prebuilt`. Idan ka sauya sunan mai masaukin shafin, sai ka sake ƙirƙirar rahotanni da katunan rabawa. Fayilolin HTML da PNG da ake da su za su ci gaba da kai masu amfani tsohon adireshin.
 
 ## Godiya da lasisi
 

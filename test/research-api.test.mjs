@@ -243,3 +243,37 @@ test('容量按净增量计费，超额保留原记录，满额可重试和撤�
   assert.deepEqual(budget(), full);
   assert.deepEqual(await call('GET', other), saved);
 });
+
+test('脱敏文字随研究统计写入、替换与删除，查询和榜单不返回文字', async t => {
+  const { sql, call, post, budget } = setup(t);
+  const key = crypto.randomUUID();
+  const data = summary(10, 'gpt', 2);
+  const text = '目标是保留迁移前的历史记录，调整接口之后，重新核对导入的总数。';
+  const item = { group: 0, text };
+  const full = { ...data, briefs: [item] };
+  const raw = JSON.stringify(full);
+  assert.ok(Buffer.byteLength(raw) > raw.length);
+  assert.deepEqual(await post(key, full), saved);
+  assert.deepEqual(budget(), { records: 1, payload_bytes: Buffer.byteLength(raw) });
+  const stored = () => sql.prepare('SELECT payload FROM research_contributions').get()?.payload;
+  assert.equal(stored(), raw);
+  assert.deepEqual(await call('GET', key), saved);
+  assert.equal(sql.prepare('SELECT count(*) AS n FROM board_2026').get().n, 0);
+  const invalid = { status: 400, code: 'INVALID_DATA' };
+  for (const briefs of [[], null, [item, item], [{ ...item, id: 0 }], [{ group: 1, text }],
+    [{ group: '0', text }], [{ group: -1, text }], [{ group: 0, text: '请按文档修复功能，联系 qa@example.org' }],
+    [{ group: 0, text: '执行测试之后已完成。'.repeat(110) }],
+    Array.from({ length: 11 }, (_, i) => ({ group: 0, text: text + i }))]) {
+    await post(key, { ...data, briefs }, invalid);
+    assert.equal(stored(), raw);
+  }
+  await post(key, { ...summary(), briefs: [item] }, invalid);
+  await post(key, { ...summary(30, 'gpt', 2),
+    briefs: Array.from({ length: 25 }, (_, i) => ({ group: 0, text: text + i })) }, invalid);
+  assert.deepEqual(await post(key, data), saved);
+  assert.equal(stored(), JSON.stringify(data));
+  assert.deepEqual(await post(key, full), saved);
+  assert.deepEqual(await call('DELETE', key), empty);
+  assert.equal(stored(), undefined);
+  assert.deepEqual(budget(), { records: 0, payload_bytes: 0 });
+});

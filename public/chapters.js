@@ -86,11 +86,11 @@ window.yearChapters = ({ $, get, intro, full, fmt, pct, esc, safeModel, arrow, m
       <div class="featureDemo">
        <div><small>${L('01　选范围', '01　Scope', '01　範囲を選ぶ')}</small><b>ModelCost</b>${esc(copy.review)}</div>
        <div><small>${L('02　本机核对', '02　Review locally', '02　端末で確認')}</small><b>${L('比较付出与结果', 'Compare cost and outcome', '費用と成果を比べる')}</b>${L('核对任务类别、交付量、模型、Token 和费用。价格估算和实际账单分开看。', 'Check the category, deliverables, model, tokens and cost. Keep estimates separate from actual bills.', '分類、成果物の量、モデル、トークン数、費用を確認します。見積額と実際の請求額は別々に見ます。')}</div>
-       <div><small>${L('03　你来决定', '03　Your choice', '03　公開範囲を決める')}</small><b>${L('选好再提交', 'Review before sending', '送る前に選ぶ')}</b>${L('可只保存私人记录、参与统计，或允许公开分组摘要。以客户端最终预览为准。', 'Keep a private record, contribute to statistics or allow a public group summary. Check the final client preview.', '非公開で保存するか、統計に参加するか、グループ別の概要を公開するかを選びます。クライアントの最終プレビューで確認してください。')}</div>
+       <div><small>${L('03　你来决定', '03　Your choice', '03　公開範囲を決める')}</small><b>${L('选好再提交', 'Review before sending', '送る前に選ぶ')}</b>${esc(copy.briefNote)}</div>
       </div>
       <h3>${L('分享任务数据前，你会看到什么', 'Sharing work data requires separate consent', '作業データの提供には別途同意が必要です')}</h3>
-      <p>${L('任务摘要需要单独确认。预览里会列出准备提交的内容，可能包括时间范围、随机编号、任务类别、验收结果、代理与轮次、模型、用量和费用。提交前请检查摘要里有没有对话原文、源码、路径、原始账单或密钥。', 'A submission may include dates and times, random IDs, task categories and acceptance results, agents and turns, models and usage, resources and costs. Check each field. Leave out conversations, source code, paths, raw bills and keys.', '送信内容には期間、ランダム ID、タスク分類と検収結果、エージェントとターン数、モデルと使用量、リソースと費用などが含まれる場合があります。各項目を確認し、会話、ソースコード、パス、請求書の原本、鍵は含めないでください。')}</p>
-      <p>${esc(copy.preview)}</p>
+      <p>${esc(copy.preview)} ${esc(copy.studyScope)}</p>
+      <p>${esc(copy.briefPrivacy)}</p>
       <div class="actions">${researchLink()}</div>
       <p class="fine">${L('也可以先用仓库自带的虚构任务离线试跑，不需要登录或提供自己的记录。下方外链不附带年报数据。', 'Try the sample task in the repository offline. No sign-in or personal records needed. The links below carry no report data.', 'リポジトリの架空のタスクをオフラインで試せます。ログインや自分の記録は不要です。下のリンクにレポートのデータは含まれません。')}</p>
       <div class="actions"><a class="portal" href="${collectorGuide}" target="_blank" rel="noopener noreferrer">${L('试跑一份合成任务 ↗', 'Try a sample task ↗', 'サンプルタスクを試す ↗')}</a>

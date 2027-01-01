@@ -1,8 +1,10 @@
-# 任务统计的计算与核对
+# 任务统计与脱敏任务摘要
 
-[字段表](research-fields.csv) · [任务示例](followup-example.json) · [预览分组](https://year.modelcost-ai.com/research/?lang=zh-CN) · [English](#data-sources-and-limits)
+[字段表](research-fields.csv) · [任务示例](followup-example.json) · [预览统计与文字](https://year.modelcost-ai.com/research/?lang=zh-CN) · [English](#data-sources-and-limits)
 
 ModelCost 想回答的是，同样一件事，哪种模型更容易做成，算上失败和重试又要花多少钱。先看工作类型和复杂度，再看执行中花了什么，最后核对交付与验收。没有后续消息的任务，不能直接算作一次通过。
+
+**确认提交后，ModelCost 会收到 789 项分组统计和你在预览中保留的脱敏任务摘要，用于非公开研究。** 文字可选。移除所有摘要后，提交内容就只剩分组统计。生成和预览均不会自动提交。
 
 ## 先在本机生成
 
@@ -58,13 +60,32 @@ node scripts/prepare-stats.mjs --source tasks --input ../ModelCost/.local/goals.
 
 ## 提交前核对
 
-打开年报里的「预览 789 项统计」。可以按字段、类型或公开 API 名称搜索，并展开待发送的完整 JSON。预览只在浏览器中处理。点击确认后才向年报站的 `/api/research` 提交。研究统计与年榜、GitHub 身份和年度对比各自独立。
+1. 在用量或费用年报里打开[研究预览](https://year.modelcost-ai.com/research/?lang=zh-CN)。年报把候选内容传到新开的浏览器页面供你核对。页面为空时，选择同目录的 `modelcost-summary.json`。可按字段、类型或公开 API 名称搜索。
+2. 逐段核对文字和对应的统计组。程序在本机根据可识别的证据选用固定中文词句起草，不摘录对话原文。草稿可能漏掉条件或误判结果。可以用自己的语言修改、删除或补写，说明任务目标、约束、工具使用顺序、失败后怎样修正、由谁按什么标准验收，以及后来是否返工或重开。只写能核实的情况。
+3. 删除人名、客户名、机构和内部项目名，以及能间接识别个人或项目的细节。不要粘贴原文、代码、路径、链接、账号、密钥、精确时间或账单。自动检查可能漏检，即使分组已取整，文字与组别组合起来仍可能暴露身份。拿不准时删除该段。
+4. 展开待发送的完整 JSON。若保留文字，逐段读完后统一勾选一次核对声明，再点「确认提交」。只想分享统计时，先移除所有文字并核对 JSON 中已无 `briefs`。预览中的修改不会改写本机原文件。
 
-- 请求体只有版本、来源和分组。每组只包含类别、事前复杂度、模型族、取整后的条数和按固定字典排列的分档计数。公开型号和 API 对应预设档位。自定义函数名、变量名、项目名、路径、密钥、代码、原文、时间戳、任务标识、逐条用量和逐笔账单均不在其中。
-- 每组至少 10 条，最多 12 组，按需合并小组。组内条数与各档计数向下取整到 5 的倍数，不足 5 的档隐藏。空数组可能是缺少证据，也可能是计数太少。不能把两列的边际计数相乘来推断同一批任务的结果。只有明确交叉的档位支持联合统计。
-- 请求头单独带随机撤回凭据。服务器保存凭据摘要。可以在原浏览器替换或撤回，清除网站数据可能丢失这一能力。提交是自报数据，分组和取整能减少细节，无法证明样本代表所有用户或保证绝对匿名。
+统计和保留的文字作为同一份资料提交到年报站的 `/api/research`，与年榜、GitHub 署名和年度对比相互独立。原浏览器可整份替换或撤回。要删掉已提交的文字并保留统计，可移除全部摘要后重新提交。浏览器在请求头里单独发送随机撤回凭据，服务器只保存该凭据的摘要。清除网站数据或失去该浏览器的访问权限可能导致无法管理这份资料。
 
-可让 Agent 在本机运行 `node --test test/research-*.test.mjs`，再检查 `src/prepare-stats.py`、`src/modelcost_stats/research.py`、`public/research-aggregate.js`、`public/research-schema.js`、`public/research-bridge.js`、`public/research/transport.js` 和 `worker/research.js`。只使用合成数据，检查预览与实际发送的字节一致，测试替换与撤回时使用本地服务。
+### 统计组与文字如何对应
+
+请求体含版本 `version`、来源 `basis` 和统计组 `groups`。旧版 600 列的 v1 文件仍可预览和提交。v2 保留原有 789 列，另有可选的顶层数组 `briefs`。下面是手工编写的虚构示例，仅展示这一部分。
+
+```json
+{"briefs":[{"group":0,"text":"任务要求修复重复导入且保持表格格式。先用测试工具复现问题，再修改去重规则。首次复测遗漏空行，补上检查后由他人验收通过。后续是否重开尚无记录。"}]}
+```
+
+- `group` 是 `groups` 中从 0 开始的下标。示例对应第一组。每段只有组别和文字，没有任务标识，也没有与某条任务对应的指标行、逐次用量或账单。例子有选择偏差，不能据此估算整组的失败率或验收率。
+- 整份 JSON 按 UTF-8 编码后最多 256 KiB（262,144 字节）。一份资料最多 24 段互不重复的代表性任务摘要，每组的段数不得超过该组取整后的 `tasks`。每段限单行纯文字，12 至 900 个 Unicode 码点。没有文字时省略 `briefs`。字符数合规也可能超过整份文件的字节上限。
+- 每组记录类别、事前复杂度、模型族、取整后的条数和分档计数。公开型号和 API 对应预设档位。每组至少 10 条，最多 12 组，按需合并小组。组内条数与各档计数向下取整到 5 的倍数，不足 5 的档隐藏。`columns` 中的空数组可能是缺少证据，也可能是计数太少。不能把两列的边际计数相乘来推断同一批任务的结果。只有明确交叉的档位支持联合统计。
+
+### 让 Agent 核对上传方式
+
+只用合成数据和本地服务。运行 `node --test test/research-*.test.mjs test/brief-privacy.test.mjs test/narrative.test.mjs test/*-story.test.mjs`，检查以下环节。
+
+- 从 `src/prepare-stats.py` 追到 `src/modelcost_stats/` 下的 `research.py`、`context_story.py`、`trajectory_story.py`、`narrative.py` 和 `outcome_story.py`，核对草稿有没有照抄输入。
+- 检查 `public/research-aggregate.js`、`public/brief-privacy.js`、`public/research-schema.js` 和 `public/research-bridge.js`，核对组别、数量、敏感信息筛查、UTF-8 大小和浏览器间传递的内容。
+- 检查 `public/research/study.js`、`public/research/transport.js` 和 `worker/research.js`，分别测试保留文字和全部移除。确认提交前没有发送研究正文，提交的 JSON 与预览一致，替换和撤回同时作用于统计与文字。
 
 ## Data sources and limits
 
@@ -72,4 +93,12 @@ The standard report builds a local, optional contribution from eligible Codex an
 
 The 789 fields have a stable 600-column prefix. Of the full set, 258 describe the request and 531 concern execution or later evidence. The additional fields cover task subtype, code structure, public API calls, process, follow-up and cost versus outcome. Python is parsed statically. JavaScript and TypeScript use approximate lexical rules. Calls in examples and successfully written patches do not prove execution or adoption. Unknown outcomes stay unknown.
 
-Only confirmed, grouped counts can be submitted. The payload has no free text or per-task rows. Groups contain at least ten records. Counts are rounded down in multiples of five. A separate random browser credential lets you replace or withdraw your summary. The leaderboard, peer comparison and research contribution are independent.
+**ModelCost receives the grouped statistics and any redacted task summaries you keep in the preview for private research.** Generating a report or opening the preview does not submit a contribution. Local drafts use fixed Chinese phrases without quoting your messages. You can edit, remove or add examples in your own language. Check the goal, constraints, order of tool use, failures and corrections, acceptance and follow-up against your records.
+
+Remove identifying details, including names, clients and private projects. Do not paste chats, code, paths, links, secrets, account details, timestamps or bills. Filters can miss sensitive information. Even a short description combined with a group label can identify someone. Review the outgoing JSON. If you keep text, check the review box once for all summaries before confirming. To share statistics alone, remove every summary first.
+
+Groups contain at least ten records. Counts are rounded down to multiples of five. Legacy v1 files with 600 columns remain valid. A v2 document has 789 columns and can also include `briefs`, for example `{"briefs":[{"group":0,"text":"The first import test failed. A reviewer accepted the fix after a second test."}]}`. This fragment shows only the optional field. The zero-based index points to a group, with no task ID or individual data row. Examples cannot establish rates for the group.
+
+The entire UTF-8 JSON document must fit within 256 KiB (262,144 bytes). Include at most 24 distinct examples in all and no more than the rounded `tasks` count of each group. Each summary is one line of plain text, 12–900 Unicode code points. Omit `briefs` when empty.
+
+The original browser can replace or withdraw the statistics and text together using a separate random credential. A replacement without summaries removes the previous text. Clearing site data can prevent either operation. Research submissions are independent of the leaderboard, GitHub attribution and peer comparison.

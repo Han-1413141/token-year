@@ -40,19 +40,30 @@ function binIndex(field, value, index) {
   return i;
 }
 
+// Keep only distinct, reviewable examples. Resolve ties independently of
+// session timestamps and input order, and give each published group a turn.
+function remember(briefs, text) {
+  if (!text || briefs.includes(text)) return;
+  briefs.push(text);
+  briefs.sort((a, b) => b.length - a.length || (a < b ? -1 : 1));
+  if (briefs.length > ResearchSchema.maxBriefs) briefs.pop();
+}
+
 function merge(groups) {
   if (groups.length === 1) return groups[0];
   const counts = new Uint32Array(size);
   const labels = groups[0].labels.slice();
   let tasks = 0;
+  const briefs = [];
   for (const group of groups) {
+    for (const text of group.briefs) remember(briefs, text);
     tasks += group.tasks;
     for (let i = 0; i < size; i++) counts[i] += group.counts[i];
     for (let i = 0; i < labels.length; i++) {
       if (group.labels[i] !== labels[i]) labels[i] = 'pooled';
     }
   }
-  return { labels, tasks, counts };
+  return { labels, tasks, counts, briefs };
 }
 
 function bySize(a, b) {
@@ -109,14 +120,32 @@ function pack(groups, basis) {
     if (!unique.has(key)) unique.set(key, []);
     unique.get(key).push(group);
   }
-  return { version: ResearchSchema.version, basis, groups: Array.from(unique.values(), list => publish(merge(list))) };
+  const items = Array.from(unique.values(), merge);
+  const result = { version: ResearchSchema.version, basis, groups: items.map(publish) };
+  const briefs = [];
+  const seen = new Set();
+  let bytes = ResearchSchema.byteSize(result) + ',"briefs":[]'.length;
+  for (let rank = 0; rank < ResearchSchema.maxBriefs; rank++) {
+    for (const [group, item] of items.entries()) {
+      const text = item.briefs[rank];
+      if (!text || seen.has(text) || rank >= result.groups[group].tasks) continue;
+      const example = { group, text };
+      const cost = ResearchSchema.byteSize(example) + (briefs.length ? 1 : 0);
+      if (bytes + cost > ResearchSchema.limit) continue;
+      seen.add(text);
+      briefs.push(example);
+      bytes += cost;
+      if (briefs.length === ResearchSchema.maxBriefs) return { ...result, briefs };
+    }
+  }
+  return briefs.length ? { ...result, briefs } : result;
 }
 
 export function createResearch(basis = 'features') {
   const leaves = new Map();
   const bins = new Int16Array(fields.length);
   let total = 0;
-  function add(row) {
+  function add(row, brief) {
     if (total >= 1000000) throw new Error('统计最多支持 100 万条记录。');
     const width = row && typeof row === 'object' && !Array.isArray(row) && Object.keys(row).length;
     if (width !== fields.length && width !== ResearchSchema.baseCount)
@@ -135,8 +164,9 @@ export function createResearch(basis = 'features') {
     }
     const labels = axes.map(i => fields[i].bins[bins[i]] ?? 'pooled');
     const key = labels.join('/');
-    if (!leaves.has(key)) leaves.set(key, { labels, tasks: 0, counts: new Uint32Array(size) });
+    if (!leaves.has(key)) leaves.set(key, { labels, tasks: 0, counts: new Uint32Array(size), briefs: [] });
     const group = leaves.get(key);
+    if (ResearchSchema.validBrief(brief)) remember(group.briefs, brief);
     group.tasks++;
     total++;
     for (let i = 0; i < bins.length; i++) {
@@ -150,7 +180,7 @@ export function createResearch(basis = 'features') {
     for (let n = Math.min(12, groups.length); n >= 1; n--) {
       const result = pack([...groups.slice(0, n - 1), merge(groups.slice(n - 1))], source);
       if (result.groups.some(g => !g.columns.some(c => c.length))) continue;
-      if (JSON.stringify(result).length > ResearchSchema.limit) continue;
+      if (ResearchSchema.byteSize(result) > ResearchSchema.limit) continue;
       if (!ResearchSchema.valid(result)) throw new Error('统计分组未通过校验。');
       return result;
     }

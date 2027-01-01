@@ -139,7 +139,17 @@ def recorded_result(task, family):
     return row
 
 
-def imported(path, mode, year, skipped, source):
+def prepared(raw, base, briefs):
+    fields = extend_features(raw, base)
+    if not briefs:
+        return fields
+    # Keep local observation records separate from the statistical row. Only
+    # closed-vocabulary prose may accompany the row across the Python/JS pipe.
+    from modelcost_stats.narrative import task_brief
+    return {"fields": fields, "brief": task_brief(raw, fields)}
+
+
+def imported(path, mode, year, skipped, source, *, briefs=False):
     """Only load the specified file. The validator is bundled code, never input code."""
     if not regular(path):
         raise ValueError
@@ -162,7 +172,7 @@ def imported(path, mode, year, skipped, source):
                     row["model_label"] = "mixed"
                 else:
                     row["model_label"] = name if name in PUBLIC else FAMILIES.get(name, "unknown")
-                yield extend_features(None, row)
+                yield prepared(None, row, briefs)
                 continue
             if not isinstance(row, dict) or "_edits" in row or "_codex" in row:
                 raise ValueError
@@ -195,7 +205,7 @@ def imported(path, mode, year, skipped, source):
                 base = features(row)
             else:
                 base = recorded_result(row, "unknown")
-            yield extend_features(row, base)
+            yield prepared(row, base, briefs)
 
 
 def identifier(value):
@@ -404,7 +414,7 @@ def examine(row, source, year, sent):
     return None
 
 
-def session(path, source, sid, year, skipped, sent):
+def session(path, source, sid, year, skipped, sent, *, briefs=False):
     # iter_sessions deliberately hides parsing failures. Keep the skip reason
     # separate and never emit a partial session if we encounter a boundary.
     reason = None
@@ -434,10 +444,10 @@ def session(path, source, sid, year, skipped, sent):
     task["mode"] = "agent"
     row = features(task)
     row["independent_review"] = row["tool_cost_usd"] = None
-    yield extend_features(task, row)
+    yield prepared(task, row, briefs)
 
 
-def sessions(home, codex_home, year, skipped):
+def sessions(home, codex_home, year, skipped, *, briefs=False):
     if not year or not regular(home, directory=True):
         raise ValueError
     index = defaultdict(list)
@@ -483,7 +493,7 @@ def sessions(home, codex_home, year, skipped):
             if reason:
                 skipped[reason] += 1
                 continue
-            yield from session(path, source, sid, year, skipped, sent)
+            yield from session(path, source, sid, year, skipped, sent, briefs=briefs)
         except Exception:
             skipped["unreadable"] += 1
 
@@ -499,9 +509,9 @@ def main():
     path = Path(path)
     year = int(year or 0)
     if mode == "sessions":
-        rows = sessions(path, Path(codex_home), year, skipped)
+        rows = sessions(path, Path(codex_home), year, skipped, briefs=True)
     else:
-        rows = imported(path, mode, year, skipped, source)
+        rows = imported(path, mode, year, skipped, source, briefs=True)
     count = 0
     for row in rows:
         print(json.dumps(row, allow_nan=False, separators=(",", ":")))

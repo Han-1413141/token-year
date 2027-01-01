@@ -137,6 +137,34 @@ dl { display: flex; flex-wrap: wrap; gap: 8px; }
 dl > div { padding: 4px 9px; border-radius: 5px; background: var(--soft); font-family: var(--mono); }
 dt { font-size: .78rem; color: var(--muted); }
 dd { font-size: .92rem; font-weight: 650; }
+#briefs { border: 0; min-width: 0; margin: 32px 0 24px; padding: 0; }
+#briefs legend { padding: 0; font-size: 1.38rem; font-weight: 670; }
+#brief-count { margin-inline-start: 8px; font: .93rem var(--mono); color: var(--muted); }
+#briefs p { margin-block: 6px; }
+#brief-privacy { color: var(--ink); font-weight: 580; }
+#brief-list { background: white; max-height: min(60vh, 610px); overflow-y: auto;
+  border: 1px solid var(--line); border-radius: 10px; margin-block: 18px; }
+#brief-list:empty { display: none; }
+#brief-list > div { padding: 15px 20px; }
+#brief-list > div + div { border-top: 1px solid var(--line); }
+#brief-list > div > div, .brief-actions, .brief-actions label {
+  display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+#brief-list > div > div { justify-content: space-between; font-size: .94rem; font-weight: 600; }
+#brief-list bdi { color: var(--muted); font: .91rem var(--mono); }
+#brief-list button { min-height: 36px; padding: 5px 12px; font-size: .86rem; }
+#brief-list textarea { margin-block: 10px 3px; width: 100%; padding: 12px 15px; resize: vertical;
+  border: 1px solid var(--line); border-radius: 7px; font: inherit; line-height: 1.72; color: var(--ink); }
+#brief-list small { display: block; text-align: end; font: .8rem var(--mono); color: var(--muted); }
+#brief-list [aria-invalid=true] { border-color: #a42f22; background: #fff9f8; }
+#brief-list [aria-invalid=true] + small, #briefs .error { color: #9b2419; }
+.brief-actions { margin-block: 16px 12px; font-size: .94rem; }
+.brief-actions label { min-width: 0; width: fit-content; max-width: 100%; }
+#brief-clear { margin-inline-start: auto; }
+#brief-consent { display: flex; gap: 12px; align-items: flex-start; cursor: pointer;
+  font-weight: 620; padding: 16px; background: var(--soft); border-radius: 8px; margin-top: 14px; }
+#brief-review { width: 20px; height: 20px; min-height: 20px; flex: none; margin: .15em 0 0;
+  padding: 0; accent-color: var(--ink); cursor: pointer; }
+
 #json { margin-block: 12px 30px; }
 #json summary { font-weight: 650; }
 pre { white-space: pre-wrap; max-height: 45vh; overflow: auto; padding: 18px; background: var(--soft); border-radius: 8px; }

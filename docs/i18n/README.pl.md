@@ -83,7 +83,7 @@ Otwórz `my-year/token-year-2026.html` w Chrome lub Edge. Przechodź między roz
 | `cost-year-2026.html` | Szacunkowe koszty roczne · AgentRates · Opcjonalnie (`--outcomes`) · Łączne wydatki · Koszt zaakceptowanego zadania |
 | `token-year-2026.json` | Pełne statystyki i prywatne notatki |
 | `token-year-2026.entry.json` | Wyłącznie roczne sumy i zbiorcze dane o modelach i aktywności, które można zgłosić do opcjonalnego rankingu |
-| `modelcost-summary.json` | 789 pól w 31 sekcjach · Python 3.11+ |
+| `modelcost-summary.json` | 789 pól w 31 sekcjach · Podsumowania zadań bez danych identyfikujących · Python 3.11+ |
 
 **Historia użycia modeli** · Roczne zużycie tokenów + Roczny raport kosztów
 
@@ -106,12 +106,24 @@ Domyślnie skaner korzysta z katalogu domowego, a w przypadku Codex uwzględnia 
 
 Podczas tworzenia podsumowania roku domyślnie powstaje lokalne zestawienie 789 pól statystycznych. Nie trzeba uruchamiać dodatkowego polecenia. Każda kwalifikująca się sesja główna w lokalnych dziennikach Codex i Claude Code liczy się raz. Zestawienie wymaga Pythona w wersji 3.11 lub nowszej i co najmniej 10 takich sesji. Użycie `--no-text` lub `--extra-only` pomija ten krok.
 
-W dowolnym z obu raportów kliknij „[Podgląd 789 pól](https://year.modelcost-ai.com/research/?lang=pl)”. Jeśli podgląd jest pusty, wybierz `modelcost-summary.json` z folderu raportu. Rozwiń „Zleć agentowi audyt wysyłki”, aby skopiować instrukcje audytu. Sprawdź dane JSON. Zestawienie grupowe trafi do ModelCost dopiero po jednokrotnym kliknięciu „Potwierdź i wyślij”.
+W dowolnym z obu raportów kliknij „[Podgląd 789 pól](https://year.modelcost-ai.com/research/?lang=pl)”. Jeśli podgląd jest pusty, wybierz `modelcost-summary.json` z folderu raportu. Rozwiń „Zleć agentowi audyt wysyłki”, aby skopiować instrukcje audytu. Sprawdź dane JSON.
 
-- **Co zostanie wysłane** · Typ danych wejściowych, kategoria zadania, wstępnie oszacowana złożoność i rodzina modeli oraz liczebności w przedziałach dotyczących m.in. wywołań narzędzi, ponownych prób, zużycia, kosztów i akceptacji wyników. Statystyki obejmują też liczebności w przedziałach dla rozpoznanych publicznych identyfikatorów wersji modeli. Statystyki obejmują liczebności w przedziałach dla podtypów zadań, struktur kodu i rozpoznanych nazw publicznych interfejsów API. Nazwy funkcji i zmiennych zdefiniowanych w samym projekcie nie są wysyłane.
-- **Co zostaje na urządzeniu** · Rozmowy, kod, ścieżki plików, klucze API, konta, identyfikatory sesji, dokładne znaczniki czasu, poszczególne pozycje rozliczeń, pojedyncze zadania i pełne podsumowanie roku.
+- **Co zostanie wysłane** · Typ danych wejściowych, kategoria zadania, wstępnie oszacowana złożoność i rodzina modeli oraz liczebności w przedziałach dotyczących m.in. wywołań narzędzi, ponownych prób, zużycia, kosztów i akceptacji wyników. Statystyki obejmują też liczebności w przedziałach dla rozpoznanych publicznych identyfikatorów wersji modeli. Statystyki obejmują liczebności w przedziałach dla podtypów zadań, struktur kodu i rozpoznanych nazw publicznych interfejsów API. Nazwy funkcji i zmiennych zdefiniowanych w samym projekcie nie są wysyłane. **Wysłane zostaną również pozostawione w podglądzie podsumowania zadań bez danych identyfikujących.**
+- **Co zostaje na urządzeniu** · Rozmowy, kod, ścieżki plików, klucze API, konta, identyfikatory sesji, dokładne znaczniki czasu, poszczególne pozycje rozliczeń, pojedyncze zadania i pełne podsumowanie roku. Nie wklejaj rozmów, kodu, tajnych kluczy, ścieżek, linków ani danych kont. Automatyczna kontrola może przeoczyć informacje poufne.
 
 Każda grupa zawiera co najmniej 10 rekordów. Wartości dzielimy na przedziały. Liczebność grup i liczbę rekordów w każdym przedziale zaokrąglamy w dół do wielokrotności 5. Ukrywamy liczebności poniżej 5. Zapis `[]` oznacza brak danych lub nieosiągnięcie progu.
+
+**Podsumowania zadań bez danych identyfikujących** · token-year tworzy szkice na Twoim urządzeniu z gotowych zwrotów w języku chińskim, bez cytowania oryginału. Jednorazowo możesz przesłać podsumowania maksymalnie 24 reprezentatywnych zadań. Są one przypisane wyłącznie do grup statystycznych, bez powiązań z kontami użytkowników, identyfikatorami poszczególnych zadań ani danymi o pojedynczych zadaniach. Możesz je przeredagować we własnym języku.
+
+Opisz cel zadania, ograniczenia, przebieg pracy i wyniki weryfikacji. Podaj kolejność użycia narzędzi, nieudane próby i poprawki, wynik odbioru oraz późniejsze uwagi. Przejrzyj każde podsumowanie i usuń imiona i nazwiska, nazwy klientów i projektów wewnętrznych oraz wszelkie szczegóły pozwalające na identyfikację.
+
+Każde powinno zawierać od 12 do 900 znaków zwykłego tekstu w jednym wierszu. W każdej grupie liczba opisów nie może przekraczać liczby zadań po zaokrągleniu w dół. [v2 `briefs` · JSON (UTF-8) ≤ 256 KiB](../research.md#data-sources-and-limits)
+
+W podglądzie możesz edytować, usuwać lub dodawać podsumowania. Po sprawdzeniu każdego z nich jednym potwierdzeniem wyślesz do ModelCost statystyki grupowe wraz z zachowanymi tekstami do badań niepublicznych.
+
+☐ Po sprawdzeniu wszystkich podsumowań do wysłania potwierdzam, że nie zawierają informacji poufnych. → **Potwierdź i wyślij**
+
+**Usuń wszystkie podsumowania** · Możesz też wysłać tylko pogrupowane statystyki. Po usunięciu wszystkich podsumowań żaden tekst nie zostanie wysłany. Zastąpienie lub wycofanie obejmuje statystyki i opisy łącznie.
 
 Dane podajesz samodzielnie i dobrowolnie. Pozostają poufne i możesz je wycofać. Udział nie wpływa na Twoje miejsce w rankingu rocznym. Ta przeglądarka przechowuje osobny klucz do zarządzania zgłoszeniem. Po wyczyszczeniu danych witryny lub utracie dostępu do tej przeglądarki zastąpienie lub wycofanie zgłoszenia może być niemożliwe.
 
@@ -341,7 +353,7 @@ npm run build
 
 Otwórz `http://127.0.0.1:4326/`. Lokalne środowisko deweloperskie wykonuje kod SQL Workera w bazie SQLite w pamięci i resetuje jej stan przy ponownym uruchomieniu. Polecenie `npm run demo` generuje stały, fikcyjny przykład. Proces kompilacji sprawdza Cloudflare Build Output i pakuje publiczną witrynę oraz Workera bez ich wdrażania.
 
-Aby [uruchomić własną instancję](../../worker/README.md), ustaw `reportHost` w pliku `public/site.js` na samą nazwę hosta i skonfiguruj D1 oraz przestrzeń nazw limitowania żądań w `cloudflare.config.ts`. Domyślne nazwy to `modelcost-token-year` dla Workera i `modelcost-year-2026` dla D1. Zastosuj kolejno migracje od `migrations/0001.sql` do `0006.sql`, pomijając już wykonane. Skompiluj projekt, a następnie opublikuj go poleceniem `cf deploy --prebuilt`. Zmiana nazwy hosta wymaga też ponownego wygenerowania raportów i kart do udostępniania. Istniejące pliki HTML i PNG zachowują poprzedni adres docelowy.
+Aby [uruchomić własną instancję](../../worker/README.md), ustaw `reportHost` w pliku `public/site.js` na samą nazwę hosta i skonfiguruj D1 oraz przestrzeń nazw limitowania żądań w `cloudflare.config.ts`. Domyślne nazwy to `modelcost-token-year` dla Workera i `modelcost-year-2026` dla D1. Zastosuj kolejno migracje od `migrations/0001.sql` do `0007.sql`, pomijając już wykonane. Skompiluj projekt, a następnie opublikuj go poleceniem `cf deploy --prebuilt`. Zmiana nazwy hosta wymaga też ponownego wygenerowania raportów i kart do udostępniania. Istniejące pliki HTML i PNG zachowują poprzedni adres docelowy.
 
 ## Autorzy i licencje
 

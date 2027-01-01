@@ -82,7 +82,7 @@ Apri `my-year/token-year-2026.html` in Chrome o Edge. Usa i tasti freccia o le f
 | `cost-year-2026.html` | Stima dei costi annuali · AgentRates · Facoltativo (`--outcomes`) · Spesa totale · Costo per attività approvata |
 | `token-year-2026.json` | Statistiche complete e note private |
 | `token-year-2026.entry.json` | Solo i totali annuali, per modello e per attività ammessi alla classifica facoltativa |
-| `modelcost-summary.json` | 789 campi in 31 sezioni · Python 3.11+ |
+| `modelcost-summary.json` | 789 campi in 31 sezioni · Riepiloghi delle attività senza dati identificativi · Python 3.11+ |
 
 **Cronologia di utilizzo dei modelli** · Riepilogo annuale dei Token + Rapporto annuale sui costi
 
@@ -105,12 +105,24 @@ Per impostazione predefinita lo scanner usa la tua directory home e rispetta `CO
 
 Per impostazione predefinita, il rapporto annuale genera un riepilogo di 789 campi sul tuo dispositivo. Non serve un altro comando. Ogni sessione principale idonea nei registri locali di Codex e Claude Code viene conteggiata una sola volta. Il riepilogo richiede Python 3.11 o versioni successive e almeno 10 sessioni idonee. Se usi `--no-text` o `--extra-only`, il riepilogo viene omesso.
 
-In uno dei due rapporti, fai clic su «[Anteprima dei 789 campi](https://year.modelcost-ai.com/research/?lang=it)». Se l’anteprima è vuota, seleziona `modelcost-summary.json` nella cartella del rapporto. Espandi «Chiedi a un agente di verificare l’invio» per copiare le istruzioni di verifica. Controlla il JSON. Il riepilogo per gruppi viene inviato a ModelCost solo quando fai clic una volta su «Conferma e invia».
+In uno dei due rapporti, fai clic su «[Anteprima dei 789 campi](https://year.modelcost-ai.com/research/?lang=it)». Se l’anteprima è vuota, seleziona `modelcost-summary.json` nella cartella del rapporto. Espandi «Chiedi a un agente di verificare l’invio» per copiare le istruzioni di verifica. Controlla il JSON.
 
-- **Cosa viene inviato** · Tipo di input, categoria dell’attività, complessità stimata in partenza e famiglia del modello, oltre ai conteggi per intervallo relativi a chiamate agli strumenti, tentativi aggiuntivi, consumi, costi, accettazione e altre misure. Le statistiche includono anche i conteggi per intervallo relativi ai codici pubblici di versione dei modelli che è stato possibile riconoscere. Le statistiche includono i conteggi per intervallo relativi ai sottotipi di attività, alle strutture del codice e ai nomi riconosciuti delle API pubbliche. I nomi delle funzioni e delle variabili definite nel progetto non vengono inviati.
-- **Cosa rimane sul dispositivo** · Conversazioni, codice, percorsi dei file, chiavi API, account, ID di sessione, date e ore esatte, fatture dettagliate, record delle singole attività e rapporto annuale completo.
+- **Cosa viene inviato** · Tipo di input, categoria dell’attività, complessità stimata in partenza e famiglia del modello, oltre ai conteggi per intervallo relativi a chiamate agli strumenti, tentativi aggiuntivi, consumi, costi, accettazione e altre misure. Le statistiche includono anche i conteggi per intervallo relativi ai codici pubblici di versione dei modelli che è stato possibile riconoscere. Le statistiche includono i conteggi per intervallo relativi ai sottotipi di attività, alle strutture del codice e ai nomi riconosciuti delle API pubbliche. I nomi delle funzioni e delle variabili definite nel progetto non vengono inviati. **Verranno inviati anche i riepiloghi delle attività senza dati identificativi che conservi nell’anteprima.**
+- **Cosa rimane sul dispositivo** · Conversazioni, codice, percorsi dei file, chiavi API, account, ID di sessione, date e ore esatte, fatture dettagliate, record delle singole attività e rapporto annuale completo. Non incollare conversazioni, codice, chiavi segrete, percorsi, link o dati degli account. Il controllo automatico potrebbe non rilevare alcune informazioni sensibili.
 
 Ogni gruppo contiene almeno 10 record. I valori sono suddivisi in intervalli. I conteggi per gruppo e per intervallo sono arrotondati per difetto a multipli di 5. I conteggi inferiori a 5 sono nascosti. `[]` indica che i dati mancano o che la soglia non è stata raggiunta.
+
+**Riepiloghi delle attività senza dati identificativi** · token-year prepara le bozze sul tuo dispositivo usando frasi predefinite in cinese, senza citare il testo originale. Ogni invio può includere i riepiloghi di un massimo di 24 attività rappresentative. I riepiloghi sono associati solo ai gruppi statistici, senza collegamenti con gli account utente, gli ID delle singole attività o i dati di ciascuna attività. Puoi riscrivere i riepiloghi nella tua lingua.
+
+Descrivi obiettivo, vincoli, passaggi e risultati delle verifiche. Indica l’ordine di utilizzo degli strumenti, i tentativi falliti e le correzioni, se il risultato è stato accettato e cosa è successo dopo. Rileggi ogni riepilogo ed elimina i nomi di persone, clienti e progetti interni, oltre a qualsiasi dettaglio che permetta di identificarli.
+
+Per ciascuno usa una sola riga di testo semplice da 12 a 900 caratteri. In ogni gruppo il numero di riepiloghi non può superare il numero di attività arrotondato per difetto. [v2 `briefs` · JSON (UTF-8) ≤ 256 KiB](../research.md#data-sources-and-limits)
+
+Nell’anteprima puoi modificare, eliminare o aggiungere riepiloghi. Dopo averli controllati uno per uno, conferma una sola volta per inviare a ModelCost le statistiche raggruppate insieme ai testi che hai mantenuto per scopi di ricerca non pubblica.
+
+☐ Ho controllato tutti i riepiloghi da inviare e confermo che non contengono informazioni sensibili. → **Conferma e invia**
+
+**Rimuovi tutti i riepiloghi** · Puoi anche inviare solo le statistiche raggruppate. Se rimuovi tutti i riepiloghi, non verrà inviato alcun testo. La sostituzione o il ritiro riguarda sia le statistiche sia i riepiloghi.
 
 L’invio dei dati è volontario. I dati restano riservati e puoi ritirarli. La tua posizione nella classifica annuale non cambia. Questo browser conserva una chiave separata per gestire l’invio. Se cancelli i dati del sito o perdi l’accesso a questo browser, potresti non riuscire più a sostituire o ritirare i dati inviati.
 
@@ -340,7 +352,7 @@ npm run build
 
 Apri `http://127.0.0.1:4326/`. In locale, SQLite esegue in memoria le istruzioni SQL del Worker e i dati vengono azzerati al riavvio. `npm run demo` genera un esempio fittizio sempre uguale. La build verifica Cloudflare Build Output e crea il pacchetto del sito pubblico e del Worker senza pubblicarlo.
 
-Per [ospitare il sito autonomamente](../../worker/README.md), imposta `reportHost` in `public/site.js` con il solo nome host e configura D1 e il namespace per la limitazione delle richieste in `cloudflare.config.ts`. I nomi predefiniti sono `modelcost-token-year` per il Worker e `modelcost-year-2026` per D1. Applica in ordine le migrazioni da `migrations/0001.sql` a `0006.sql`, saltando quelle già applicate. Esegui la build e pubblica con `cf deploy --prebuilt`. Se cambi nome host devi anche rigenerare rapporti e schede da condividere. I file HTML e PNG già creati mantengono la destinazione precedente.
+Per [ospitare il sito autonomamente](../../worker/README.md), imposta `reportHost` in `public/site.js` con il solo nome host e configura D1 e il namespace per la limitazione delle richieste in `cloudflare.config.ts`. I nomi predefiniti sono `modelcost-token-year` per il Worker e `modelcost-year-2026` per D1. Applica in ordine le migrazioni da `migrations/0001.sql` a `0007.sql`, saltando quelle già applicate. Esegui la build e pubblica con `cf deploy --prebuilt`. Se cambi nome host devi anche rigenerare rapporti e schede da condividere. I file HTML e PNG già creati mantengono la destinazione precedente.
 
 ## Riconoscimenti e licenze
 

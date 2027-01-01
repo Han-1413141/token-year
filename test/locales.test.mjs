@@ -88,6 +88,8 @@ test('report panels link to the selected language without passing any report dat
       assert.ok(labels.mission[field]?.trim(), code + ' ' + field);
     }
     actions.contributeInfo();
+    assert.ok(body.includes(labels.mission.briefNote) && body.includes(labels.mission.briefPrivacy) &&
+      body.includes(labels.mission.studyScope) && body.includes(labels.mission.preview), code);
     assert.ok(body.includes(labels.mission.story) && body.includes(labels.mission.contribute), code);
     assert.ok(body.includes('https://modelcost-ai.com/?lang=' + code + '#contribute'), code);
     assert.ok(body.includes('https://modelcost-ai.com/rates/?lang=' + code + '#prices'), code);

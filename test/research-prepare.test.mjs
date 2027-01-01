@@ -168,7 +168,7 @@ test('feature import accepts genuine 600-field rows and removes aliases before a
     assert.deepEqual(column(groups[0], name), []);
 });
 
-test('task evidence joins tool events and review outcomes inside a task, then publishes only bins', t => {
+test('task evidence joins tool events and review outcomes inside a task, and keeps supporting narrative separate', t => {
   const { put, success } = fixture(t);
   const rows = repeat(10, i => ({
     ...task(i), status: 'success', evaluation: 'tests', verified: true, duration_ms: 5000,
@@ -243,7 +243,12 @@ test('local code preserves public APIs and structure, without private symbols or
   assert.equal(bin(group, 'code_api_conversion_top', 'JSON.parse'), 10);
   assert.ok(column(group, 'logic_async_function_n').some(Boolean));
   assert.deepEqual(column(group, 'logic_edit_functions'), []);
-  assert.doesNotMatch(readFileSync(out, 'utf8'), /NeverExportMe|JSON\.parse|Promise\.all|function|input/);
+  const raw = readFileSync(out, 'utf8');
+  assert.doesNotMatch(raw, /NeverExportMe|function|input/);
+  const { groups, briefs } = JSON.parse(raw);
+  assert.doesNotMatch(JSON.stringify(groups), /JSON\.parse|Promise\.all/);
+  assert.equal(briefs.length, 1);
+  assert.match(briefs[0].text, /JSON\.parse|Promise\.all/);
 });
 
 test('no automatic scans from invalid flags, no writes below threshold, no private model fallback', t => {
@@ -407,4 +412,26 @@ test('zstd sessions are streamed from both suffixes, or give installation guidan
   const data = JSON.parse(readFileSync(out, 'utf8'));
   assert.equal(data.groups[0].model, 'gpt');
   assert.equal(data.groups[0].tasks, 10);
+});
+
+test('短任务、只要求解释、检查冲突和外部中止均通过真实生成和聚合流程', t => {
+  const { out, put, success } = fixture(t);
+  const requests = ['请修复这个错误。', '我想让你解释下如何迁移旧数据，保留原有配置，不要执行。',
+    '请补充测试并修复程序。', '请编写兼容性测试。', '请总结这份报告。'];
+  const rows = repeat(50, i => ({
+    ...task(i), messages: [{ role: 'user', content: requests[i % requests.length] }],
+    ...(i % 5 === 2 ? { status: 'success', verified: true, evaluation: 'tests', checks_total: 5, checks_passed: 3 }
+      : i % 5 === 3 ? { status: 'failed', verified: true, evaluation: 'tests',
+        progress: { phase: 'ended', reason: 'environment' } } : {}),
+  }));
+  success('--source', 'tasks', '--input', put('short.jsonl', rows));
+  const { briefs } = JSON.parse(readFileSync(out, 'utf8'));
+  const text = briefs.map(b => b.text).join(' ');
+  assert.equal(briefs.length, 5);
+  assert.match(text, /修复软件问题/);
+  assert.match(text, /概括主要内容/);
+  assert.match(text, /说明如何迁移.*避免实际执行/);
+  assert.match(text, /检查记录不一致/);
+  assert.match(text, /外部原因中止/);
+  assert.doesNotMatch(text, /通过了独立测试|未通过独立测试|用户希望迁移/);
 });

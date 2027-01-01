@@ -115,6 +115,24 @@
         <p data-text="pooled" id="pooled"></p>
         <p id="matches" role="status"></p>
         <div id="fields"></div>
+        <fieldset id="briefs" hidden>
+          <legend><span data-brief="title"></span> <b id="brief-count" dir="ltr"></b></legend>
+          <p data-brief="sample"></p>
+          <p data-brief="info"></p>
+          <p data-brief="privacy" id="brief-privacy"></p>
+          <div id="brief-list"></div>
+          <div class="brief-actions">
+            <label><span data-brief="group"></span> <select id="brief-group" dir="ltr"></select></label>
+            <button type="button" id="brief-add" data-brief="add"></button>
+            <button type="button" id="brief-clear" data-brief="removeAll"></button>
+          </div>
+          <p id="brief-problem" role="status" class="error"></p>
+          <p data-brief="note"></p>
+          <label id="brief-consent" hidden>
+            <input type="checkbox" id="brief-review" autocomplete="off">
+            <span data-brief="review"></span>
+          </label>
+        </fieldset>
         <details id="json">
           <summary data-text="json"></summary>
           <pre dir="ltr" tabindex="0"></pre>

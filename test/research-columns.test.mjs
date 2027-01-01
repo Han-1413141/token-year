@@ -241,3 +241,27 @@ for (const version of [1, 2]) {
     }
   });
 }
+
+test('各组轮流选取不同摘要，隐藏未通过检查的文字，保持分组统计不变', () => {
+  const examples = createResearch();
+  const plain = createResearch();
+  for (const model of ['gpt-6.2-sol', 'claude']) {
+    for (let i = 0; i < 30; i++) {
+      const record = { ...row, model_label: model };
+      const action = model === 'claude' ? '数据导出' : '界面显示';
+      const text = i === 0 ? '联系用户 qa@example.org 核实需求。'
+        : '对照已有样例复核' + action + '流程，完成第' + Math.ceil(i / 2) + '个测试。';
+      examples.add(record, text);
+      plain.add(record);
+    }
+  }
+  const { briefs, ...result } = examples.finish();
+  assert.deepEqual(result, plain.finish());
+  assert.equal(briefs.length, 24);
+  assert.equal(new Set(briefs.map(entry => entry.text)).size, 24);
+  assert.equal(briefs.filter(item => item.group === 0).length, 12);
+  for (const { group, text } of briefs) {
+    assert.equal(text.includes('数据导出'), result.groups[group].model === 'claude');
+    assert.doesNotMatch(text, /example/);
+  }
+});

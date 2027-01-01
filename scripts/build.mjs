@@ -1,4 +1,5 @@
 // Build both the Worker and the allow-listed website for cf deploy --prebuilt.
+import { inlineResearchSchema } from '../src/research-inline.mjs';
 import { InputWorkerSchema } from '@cloudflare/config';
 import {
   cleanBuildOutputDir,
@@ -51,7 +52,7 @@ singleModule = singleModule.replace(factImport, () => 'const buildFactBoards = (
   facts.replace('export function buildFactBoards', 'function buildFactBoards') +
   '\nreturn buildFactBoards;\n})();');
 const researchImport = "import { ResearchSchema } from '../public/research-schema.js';";
-const schema = readFileSync(join(root, 'public', 'research-schema.js'), 'utf8');
+const schema = inlineResearchSchema();
 if (!singleModule.includes(researchImport) || !schema.includes('export const ResearchSchema = '))
   throw Error('Missing research schema');
 singleModule = singleModule.replace(researchImport, () => schema.replace('export const ResearchSchema', 'const ResearchSchema'));
@@ -63,6 +64,7 @@ for (const name of [
   'index.html',
   'style.css',
   'research-schema.js',
+  'brief-privacy.js',
   'research-bridge.js',
   'research/index.html',
   'research/strings.js',

@@ -18,7 +18,8 @@ const group = { category: 'pooled', difficulty: 'pooled', model: 'pooled', tasks
 const research = { version: 1, basis: 'tasks-2026', groups: [group] };
 const extension = ResearchSchema.fields.slice(ResearchSchema.baseCount).map(({ key, bins }) =>
   key === 'after_adoption' ? bins.map((_, i) => i ? 0 : 5) : []);
-const current = { ...research, version: 2, groups: [{ ...group, columns: [...columns, ...extension] }] };
+const current = { ...research, version: 2,
+  briefs: [{ group: 0, text: '目标是保留旧版接口。调整后重新运行兼容性测试。' }], groups: [{ ...group, columns: [...columns, ...extension] }] };
 const text = JSON.stringify(research);
 const marker = '<script id="research-bridge">';
 const report = { year: 2026, total: 980211, private: 'PRIVATE_REPORT' };
@@ -41,7 +42,7 @@ function page(url) {
   };
   window.top = window;
   const context = {
-    window, location: new URL(url), onPreview: value => previews.push(value),
+    TextEncoder, window, location: new URL(url), onPreview: value => previews.push(value),
     history: { replaceState: (_, title, path) => { context.location = new URL(path, url); } },
     document: {
       documentElement: { lang: 'zh-CN' },

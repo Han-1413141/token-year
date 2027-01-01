@@ -1,3 +1,5 @@
+import { validBrief } from './brief-privacy.js';
+
 // The Worker and local aggregator use the same closed schema. Regenerate just
 // the marked metadata with python -B scripts/research-schema.py.
 export const ResearchSchema = (() => {
@@ -840,6 +842,8 @@ export const ResearchSchema = (() => {
     name, index: fields.findIndex(f => f.key === (name === 'model' ? 'model_label' : name)),
   }));
   const limit = 262144;
+  const maxBriefs = 24;
+  const byteSize = data => new TextEncoder().encode(JSON.stringify(data)).byteLength;
   function record(value, keys) {
     return value !== null && typeof value === 'object' && !Array.isArray(value) &&
       Object.keys(value).length === keys.length && keys.every(k => Object.hasOwn(value, k));
@@ -897,7 +901,10 @@ export const ResearchSchema = (() => {
   // Session summaries and independently defined tasks must never share a denominator.
   const bases = new Set(['features', 'tasks', 'tasks-2026', 'sessions', 'sessions-2026', 'settlement']);
   function valid(data) {
-    if (!record(data, ['version', 'basis', 'groups']) || ![1, version].includes(data.version) ||
+    const withBriefs = data?.version === 2 && Object.hasOwn(data, 'briefs');
+    const properties = ['version', 'basis', 'groups'];
+    if (withBriefs) properties.push('briefs');
+    if (!record(data, properties) || ![1, version].includes(data.version) ||
         (data.version === 1 && data.basis === 'settlement') ||
         !bases.has(data.basis) || !Array.isArray(data.groups) ||
         data.groups.length < 1 || data.groups.length > 12) return false;
@@ -914,8 +921,20 @@ export const ResearchSchema = (() => {
       if (dimensions.some(({ name }) => exact[name] === 'pooled')) continue;
       if (data.groups.some(group => overlapsExact(group, exact))) return false;
     }
-    // All allowed keys and payload values are ASCII.
-    return JSON.stringify(data).length <= limit;
+    if (withBriefs) {
+      const { briefs, groups } = data;
+      if (!Array.isArray(briefs) || !briefs.length || briefs.length > maxBriefs) return false;
+      const remaining = groups.map(group => group.tasks);
+      const seen = new Set();
+      for (const brief of briefs) {
+        if (!record(brief, ['group', 'text'])) return false;
+        const { group, text } = brief;
+        if (!Number.isInteger(group) || Object.is(group, -0) || group < 0 || group >= groups.length ||
+            --remaining[group] < 0 || !validBrief(text) || seen.has(text)) return false;
+        seen.add(text);
+      }
+    }
+    return byteSize(data) <= limit;
   }
-  return Object.freeze({ fields, models, limit, valid, version, baseCount });
+  return Object.freeze({ fields, models, limit, valid, version, baseCount, byteSize, maxBriefs, validBrief });
 })();

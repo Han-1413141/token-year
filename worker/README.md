@@ -6,9 +6,21 @@ The Worker serves `/api/board`. `GET /api/community?year=2026` reads only the ve
 
 The [comparison service](peers.md) uses its own credential and table. No individual rows are published. Only a contributor can read their relative position, after ten other comparable submissions exist for that metric. Clearing browser storage loses the ability to update or withdraw that entry.
 
-The [research preview](../public/research/index.html) uses a separate, private aggregate table. Generating a report and opening its browser preview do not submit a contribution. After a user confirms, `POST /api/research` replaces that browser's previous summary. Legacy summaries have 600 fixed columns. Version 2 includes additional bucket counts for task types, code structure, recognized public APIs, execution, delivery and cost comparisons. Recognized public model codes may also appear as bucket counts. No custom model labels, text or per-task rows are accepted. `GET` returns a private receipt with counts. `DELETE` withdraws the submission. Each operation uses a separate random withdrawal key sent in the Authorization header. Store only its digest on the server. Clearing browser storage can prevent withdrawal. Keep this endpoint and its data separate from the public leaderboard.
-
 The default display name is anonymous. For [optional GitHub attribution](identity.md) on the official domains, bind the same D1 database as `YEAR_DB` on the ModelCost Worker. Serve `/api/year-identity` there using `modelCostIdentity(request, env, getSession)`, where `getSession` reads the existing ModelCost session server-side. This adapter is separate from the year Worker. A self-hosted installation uses anonymous names. Login alone does not publish a username. Changing a board entry removes its attribution.
+
+## Private research submissions
+
+The [research preview](../public/research/index.html) shows grouped statistics and optional redacted task summaries. Report generation and preview do not submit data. The local generator uses fixed Chinese phrases without quoting source messages. Users can edit, remove or add examples in their own language. Examples can describe goals, constraints, tool order, failures and corrections, acceptance and follow-up. If any remain, the user reviews them and checks one box covering all text before confirming submission. Removing every summary sends statistics alone.
+
+Keep the entire submission private. The database stores the submitted text alongside the statistics in `research_contributions.payload`. Automated checks can miss sensitive details or indirect identifiers. Restrict access to this table and keep request bodies out of logs. The research endpoint is independent of public entries, GitHub names and peer comparisons.
+
+- `POST /api/research` creates or replaces the complete submission for that credential. Send compact UTF-8 JSON up to 256 KiB (262,144 bytes) including all text. A replacement without `briefs` removes previous text.
+- `GET /api/research` returns a private receipt with `saved`, `groups` and `tasks`. The receipt never includes the text or individual records.
+- `DELETE /api/research` withdraws both statistics and text. All three operations use the same random research credential in the `Authorization` header. Only its digest is stored on the server. Clearing site data can prevent replacement or withdrawal.
+
+Legacy v1 summaries have 600 fixed columns. Version 2 has 789, including counts for task subtypes, code structure, recognized public APIs, execution, delivery and cost comparisons. Public model codes may appear as bucket counts. Each document has `version`, `basis` and `groups`. Only v2 permits the optional top-level `briefs` array. A single entry looks like `{"group":0,"text":"A reviewer accepted the import fix after the failed test was rerun."}`. The zero-based index selects a group. There is no task identifier or individual metric row.
+
+Allow at most 24 distinct examples in total, with each group limited to its rounded `tasks` count. Each `text` must be a single line of plain text containing 12–900 Unicode code points and pass the [shared text checks](../public/brief-privacy.js). Omit the array when empty. See the [schema](../public/research-schema.js) and [research guide](../docs/research.md#data-sources-and-limits).
 
 ## Run locally
 
@@ -61,6 +73,8 @@ The browser creates and stores a random UUID v4 when the user confirms a submiss
 D1 stores the SHA-256 digest of the credential, the annual total and any selected model and activity fields. Public results include an alias derived from the digest, the exact total, rank and any selected fields. Exact numbers can identify someone who is known to other participants. The application does not log requests or store IPs. The host still processes network traffic.
 
 ## HTTP API
+
+These limits and examples apply to the public leaderboard. The [research endpoint](#private-research-submissions) has separate rules.
 
 | Request | Result |
 | --- | --- |

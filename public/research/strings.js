@@ -53,11 +53,11 @@ export const strings = {
     "limit": "请求过于频繁，请稍后再试。",
     "busy": "另一个操作正在进行，请稍后重新查询状态。",
     "unit": "年度命令读取本机 Codex 和 Claude Code 日志，每个符合条件的会话算一条。使用 features.jsonl 时，每行算一个任务。",
-    "defaultInfo": "年报默认在本机汇总 789 项统计。至少有 10 条合格记录时，打开年报就能预览。只有点击确认提交才会发送。",
+    "defaultInfo": "年报默认在本机汇总 789 项统计，生成脱敏任务摘要。至少有 10 条合格记录时，可以在年报中预览。核对后点击确认提交才会发送。",
     "included": "提交内容",
-    "shared": "按来源、任务类别、事前复杂度和模型族分组，统计任务细类、代码结构、工具调用、重试、用量、费用和验收结果。能识别的公开模型版本和公开 API 名称也会分档计数。项目自定义函数名和变量名留在本机。",
+    "shared": "按来源、任务类别、事前复杂度和模型族分组，统计任务细类、代码结构、工具调用、重试、用量、费用和验收结果。能识别的公开模型版本和公开 API 名称也会分档计数。你在预览中保留的脱敏文字摘要也会一起提交。",
     "excluded": "保留在本机",
-    "private": "对话、代码、文件路径、API 密钥、账号、会话标识、精确时间、逐笔账单、单条任务记录和完整年报。",
+    "private": "对话、代码、文件路径、API 密钥、账号、会话标识、精确时间、逐笔账单、逐条原始任务记录和完整年报。",
     "audit": "让 Agent 审计上传方式",
     "auditPrompt": "只在本机审计，不提交数据。核对下列文件和请求，检查 789 项统计的分组、隐藏小样本、允许字段、目标地址、请求头和撤回流程。只用合成数据测试，不读取真实对话、密钥或浏览器凭据。分别说明哪些会发送、哪些留在本机、发现的风险和未验证项。",
     "legacy": "600 项统计，分为 25 类",
@@ -94,6 +94,23 @@ export const strings = {
       "task_kind": "任务细分与目标",
       "code_apis": "公开函数与 API",
       "code_logic": "代码结构与逻辑"
+    },
+    "brief": {
+      "title": "脱敏任务摘要",
+      "info": "摘要与分组统计一起提交。可以补充任务背景、目标、约束、处理过程和验证结果。请逐条核对，删去人名、客户名、内部项目名和可识别的细节。",
+      "privacy": "不要粘贴对话、代码、密钥、路径、链接或账号。自动检查可能漏掉敏感信息。",
+      "add": "补充一段任务摘要",
+      "remove": "移除这段",
+      "blocked": "请修改或移除标出的摘要。每段限 12 至 900 个字符，使用单行纯文字。",
+      "review": "我已核对所有待提交的文字摘要，确认不含敏感信息。",
+      "group": "对应任务组",
+      "note": "也可以只提交分组统计。移除全部摘要后，提交内容将不含文字。",
+      "shared": "还会发送你在预览中保留的脱敏任务摘要。",
+      "removeAll": "移除全部摘要",
+      "sample": "本机会从各组中选取最多 24 段不同的任务摘要。自动生成的草稿为中文，可以改用自己的语言。",
+      "duplicate": "请合并或移除重复的摘要。",
+      "size": "文件超过 256 KiB，请缩短或移除部分摘要。",
+      "forAudit": "检查任务摘要如何在本机生成、脱敏和核对，修改和删除后，发送的文字是否与预览一致。"
     }
   },
   "zh-TW": {
@@ -152,7 +169,7 @@ export const strings = {
     "unit": "年度回顧指令會讀取本機的 Codex 和 Claude Code 對話紀錄，每個符合條件的工作階段計為一筆。使用 features.jsonl 時，每列計為一個任務。",
     "defaultInfo": "年度回顧預設會在本機彙整 789 項統計。有至少 10 筆符合條件的紀錄時，開啟年度回顧即可預覽。只有按下「確認提交」才會送出。",
     "included": "提交內容",
-    "shared": "來源類型、任務類型、事前估計的複雜度與模型家族，以及工具呼叫、重試、用量、費用、驗收結果等項目的分級計數。統計也包含可辨識的公開模型版本代號的分級計數。包含任務細分類、程式碼結構及可辨識的公開 API 名稱的分級計數。不會傳送專案自訂的函式名稱或變數名稱。",
+    "shared": "來源類型、任務類型、事前估計的複雜度與模型家族，以及工具呼叫、重試、用量、費用、驗收結果等項目的分級計數。統計也包含可辨識的公開模型版本代號的分級計數。包含任務細分類、程式碼結構及可辨識的公開 API 名稱的分級計數。不會傳送專案自訂的函式名稱或變數名稱。 你在預覽中保留的去識別化任務摘要也會一併送出。",
     "excluded": "留在本機的資料",
     "private": "對話、程式碼、檔案路徑、API 金鑰、帳號、工作階段 ID、精確時間戳記、逐筆帳單、個別任務紀錄及完整年度回顧。",
     "audit": "請 Agent 稽核上傳流程",
@@ -191,6 +208,23 @@ export const strings = {
       "task_kind": "任務細分類與目標",
       "code_apis": "公開函式與 API",
       "code_logic": "程式碼結構與邏輯"
+    },
+    "brief": {
+      "title": "已去識別化的任務摘要",
+      "info": "摘要會和分組統計一起送出。請寫清楚任務目標、限制、處理過程和驗證結果。逐則核對，刪除人名、客戶名稱、內部專案名稱和可辨識身分的細節。",
+      "privacy": "請勿貼上對話、程式碼、金鑰、路徑、連結或帳號。自動檢查可能漏掉敏感資訊。",
+      "add": "新增一則任務摘要",
+      "remove": "移除這則摘要",
+      "blocked": "請修改或移除標示的摘要。每則限 12 至 900 個字元，請使用單行純文字。",
+      "review": "我已核對所有準備送出的文字摘要，確認不含敏感資訊。",
+      "group": "對應的任務群組",
+      "note": "你也可以只送出分組統計。移除所有摘要後，送出的內容將不含文字。",
+      "shared": "你在預覽中保留的去識別化任務摘要也會一併送出。",
+      "removeAll": "移除所有摘要",
+      "sample": "本機會從各組選取最多 24 則不重複的任務摘要。自動產生的草稿為中文，可以改用自己的語言。",
+      "duplicate": "請合併或移除重複的摘要。",
+      "size": "檔案超過 256 KiB，請縮短或移除部分摘要。",
+      "forAudit": "檢查本機如何產生任務摘要、移除識別資訊及核對內容，並確認修改和刪除後送出的文字是否與預覽一致。"
     }
   },
   "en": {
@@ -249,7 +283,7 @@ export const strings = {
     "unit": "The annual command reads local Codex and Claude Code sessions. Each eligible session counts once. A features.jsonl batch uses one task per row.",
     "defaultInfo": "Your report prepares 789 fields locally by default. Preview them from the report with at least 10 eligible records. Nothing is sent until you confirm submission.",
     "included": "What is sent",
-    "shared": "Input type, task category, estimated complexity and model family, with grouped counts for tools, retries, usage, cost, acceptance and other measures. The statistics also include counts by range for recognized public model version IDs. Includes counts grouped by range for task subtypes, code structures and recognized public API names. Names of functions and variables defined in your project are not sent.",
+    "shared": "Input type, task category, estimated complexity and model family, with grouped counts for tools, retries, usage, cost, acceptance and other measures. The statistics also include counts by range for recognized public model version IDs. Includes counts grouped by range for task subtypes, code structures and recognized public API names. Names of functions and variables defined in your project are not sent. Any redacted task summaries you keep in the preview will also be sent.",
     "excluded": "What stays local",
     "private": "Chats, code, paths, API keys, accounts, session IDs, exact timestamps, itemized bills, individual tasks and the full report.",
     "audit": "Ask an agent to audit the upload",
@@ -288,6 +322,23 @@ export const strings = {
       "task_kind": "Task subtypes and goals",
       "code_apis": "Public functions and APIs",
       "code_logic": "Code structure and logic"
+    },
+    "brief": {
+      "title": "Redacted task summaries",
+      "info": "Summaries are submitted with the grouped statistics. Describe the task’s goal, constraints, steps and verification results. Review each summary and remove the names of people, clients and internal projects, along with any identifying details.",
+      "privacy": "Don’t paste conversations, code, secret keys, paths, links or account details. Automated checks can miss sensitive information.",
+      "add": "Add a task summary",
+      "remove": "Remove this summary",
+      "blocked": "Edit or remove the highlighted summaries. Use one line of plain text per summary, 12 to 900 characters long.",
+      "review": "I’ve reviewed all the summaries to be submitted and confirm that they contain no sensitive information.",
+      "group": "Related task group",
+      "note": "You can submit just the grouped statistics. Remove all summaries to submit without any text.",
+      "shared": "Any redacted task summaries you keep in the preview will also be sent.",
+      "removeAll": "Remove all summaries",
+      "sample": "This device selects up to 24 distinct task summaries across all groups. Drafts are generated automatically in Chinese. You can rewrite them in your own language.",
+      "duplicate": "Merge or remove duplicate summaries.",
+      "size": "The file exceeds 256 KiB. Shorten or remove some summaries.",
+      "forAudit": "Check how task summaries are generated, redacted and reviewed on this device. Verify that the text sent after edits and deletions matches the preview."
     }
   },
   "es": {
@@ -346,7 +397,7 @@ export const strings = {
     "unit": "El comando del informe anual lee las sesiones locales de Codex y Claude Code. Cada sesión que cumple los requisitos se cuenta una sola vez. Con features.jsonl, cada línea cuenta como una tarea.",
     "defaultInfo": "Por defecto, el informe anual genera un resumen de 789 campos en tu equipo. Si tienes al menos 10 registros válidos, puedes ver el resumen desde el informe. Solo se envía cuando haces clic en «Confirmar y enviar».",
     "included": "Qué se envía",
-    "shared": "Tipo de entrada, categoría de la tarea, complejidad estimada de antemano y familia del modelo, además de recuentos por intervalos de llamadas a herramientas, reintentos, consumo, coste, aceptación y otras medidas. Las estadísticas también incluyen recuentos por intervalos de los códigos públicos de versión del modelo que se han reconocido. Se incluyen recuentos por intervalos de los subtipos de tareas, las estructuras del código y los nombres de API públicas que se hayan reconocido. No se envían los nombres de funciones ni de variables definidas en el propio proyecto.",
+    "shared": "Tipo de entrada, categoría de la tarea, complejidad estimada de antemano y familia del modelo, además de recuentos por intervalos de llamadas a herramientas, reintentos, consumo, coste, aceptación y otras medidas. Las estadísticas también incluyen recuentos por intervalos de los códigos públicos de versión del modelo que se han reconocido. Se incluyen recuentos por intervalos de los subtipos de tareas, las estructuras del código y los nombres de API públicas que se hayan reconocido. No se envían los nombres de funciones ni de variables definidas en el propio proyecto. También se enviarán los resúmenes de tareas sin datos identificativos que conserves en la vista previa.",
     "excluded": "Qué se queda en tu equipo",
     "private": "Conversaciones, código, rutas de archivos, claves de API, cuentas, identificadores de sesión, marcas de tiempo exactas, facturas desglosadas, registros de tareas individuales y el informe anual completo.",
     "audit": "Pedir a un agente que audite el envío",
@@ -385,6 +436,23 @@ export const strings = {
       "task_kind": "Subtipos de tareas y objetivos",
       "code_apis": "Funciones y API públicas",
       "code_logic": "Estructura y lógica del código"
+    },
+    "brief": {
+      "title": "Resúmenes de tareas sin datos identificativos",
+      "info": "Los resúmenes se enviarán junto con las estadísticas agrupadas. Describe el objetivo, las restricciones, los pasos y los resultados de la verificación. Revisa cada resumen y elimina los nombres de personas, clientes y proyectos internos, así como cualquier detalle que permita identificarlos.",
+      "privacy": "No pegues conversaciones, código, claves secretas, rutas, enlaces ni datos de cuentas. La comprobación automática puede pasar por alto información sensible.",
+      "add": "Añadir un resumen de tarea",
+      "remove": "Quitar este resumen",
+      "blocked": "Modifica o quita los resúmenes marcados. Cada resumen debe tener entre 12 y 900 caracteres en una sola línea de texto sin formato.",
+      "review": "He revisado todos los resúmenes que se van a enviar y confirmo que no contienen información sensible.",
+      "group": "Grupo de tareas correspondiente",
+      "note": "También puedes enviar solo las estadísticas agrupadas. Si quitas todos los resúmenes, no se enviará ningún texto.",
+      "shared": "También se enviarán los resúmenes de tareas sin datos identificativos que conserves en la vista previa.",
+      "removeAll": "Quitar todos los resúmenes",
+      "sample": "Este dispositivo selecciona hasta 24 resúmenes de tareas distintos entre todos los grupos. Los borradores se generan automáticamente en chino. Puedes reescribirlos en tu idioma.",
+      "duplicate": "Combina o quita los resúmenes duplicados.",
+      "size": "El archivo supera los 256 KiB. Acorta o quita algunos resúmenes.",
+      "forAudit": "Comprueba cómo se generan y revisan los resúmenes en este dispositivo y cómo se eliminan los datos identificativos. Verifica que, tras editar o borrar resúmenes, el texto enviado coincida con la vista previa."
     }
   },
   "hi": {
@@ -443,7 +511,7 @@ export const strings = {
     "unit": "सालाना रिपोर्ट की कमांड आपके डिवाइस पर Codex और Claude Code के सत्र पढ़ती है। हर पात्र सत्र एक बार गिना जाता है। features.jsonl की हर पंक्ति एक कार्य मानी जाती है।",
     "defaultInfo": "सालाना रिपोर्ट डिफ़ॉल्ट रूप से आपके डिवाइस पर 789 फ़ील्ड के आँकड़े तैयार करती है। कम से कम 10 पात्र रिकॉर्ड होने पर रिपोर्ट खोलकर पूर्वावलोकन देख सकते हैं। आँकड़े तभी भेजे जाते हैं जब आप पुष्टि करके भेजने का बटन दबाते हैं।",
     "included": "क्या भेजा जाता है",
-    "shared": "इनपुट का प्रकार, कार्य की श्रेणी, पहले से अनुमानित जटिलता और मॉडल परिवार। साथ ही टूल कॉल, दोबारा कोशिशों, उपयोग, लागत, स्वीकृति आदि की अंतरालवार गिनती। आँकड़ों में पहचाने जा सकने वाले सार्वजनिक मॉडल संस्करण कोड की अंतरालवार गिनती भी शामिल है। इसमें कार्य के उपप्रकारों, कोड की संरचना और पहचाने गए सार्वजनिक API के नामों की अंतरालवार गिनती शामिल है। प्रोजेक्ट में खुद परिभाषित फ़ंक्शन या वेरिएबल के नाम नहीं भेजे जाते।",
+    "shared": "इनपुट का प्रकार, कार्य की श्रेणी, पहले से अनुमानित जटिलता और मॉडल परिवार। साथ ही टूल कॉल, दोबारा कोशिशों, उपयोग, लागत, स्वीकृति आदि की अंतरालवार गिनती। आँकड़ों में पहचाने जा सकने वाले सार्वजनिक मॉडल संस्करण कोड की अंतरालवार गिनती भी शामिल है। इसमें कार्य के उपप्रकारों, कोड की संरचना और पहचाने गए सार्वजनिक API के नामों की अंतरालवार गिनती शामिल है। प्रोजेक्ट में खुद परिभाषित फ़ंक्शन या वेरिएबल के नाम नहीं भेजे जाते। पूर्वावलोकन में रखे वे कार्य सारांश भी भेजे जाएँगे जिनसे पहचान संबंधी जानकारी हटा दी गई है।",
     "excluded": "आपके डिवाइस पर क्या रहता है",
     "private": "चैट, कोड, फ़ाइल पथ, API कुंजियाँ, खाते, सत्र आईडी, सटीक समय, हर लेनदेन का बिल, अलग-अलग कार्यों के रिकॉर्ड और पूरी सालाना रिपोर्ट।",
     "audit": "Agent से अपलोड की जाँच कराएँ",
@@ -482,6 +550,23 @@ export const strings = {
       "task_kind": "कार्य के उपप्रकार और लक्ष्य",
       "code_apis": "सार्वजनिक फ़ंक्शन और API",
       "code_logic": "कोड की संरचना और तर्क"
+    },
+    "brief": {
+      "title": "पहचान संबंधी जानकारी हटाकर तैयार किए गए कार्य सारांश",
+      "info": "सारांश समूहवार आँकड़ों के साथ भेजे जाएँगे। कार्य का लक्ष्य, सीमाएँ, अपनाए गए कदम और जाँच के परिणाम स्पष्ट लिखें। हर सारांश पढ़कर लोगों, ग्राहकों और आंतरिक प्रोजेक्ट के नाम और पहचान उजागर करने वाली जानकारी हटा दें।",
+      "privacy": "बातचीत, कोड, गुप्त कुंजियाँ, पाथ, लिंक या खाते की जानकारी पेस्ट न करें। स्वचालित जाँच में कुछ संवेदनशील जानकारी छूट सकती है।",
+      "add": "कार्य का सारांश जोड़ें",
+      "remove": "यह सारांश हटाएँ",
+      "blocked": "चिह्नित सारांशों को सुधारें या हटाएँ। हर सारांश एक ही लाइन में 12 से 900 अक्षरों के सादे टेक्स्ट में लिखें।",
+      "review": "मैंने भेजे जाने वाले सभी सारांशों की जाँच कर ली है और पुष्टि की है कि इनमें कोई संवेदनशील जानकारी नहीं है।",
+      "group": "संबंधित कार्य समूह",
+      "note": "आप सिर्फ़ समूहवार आँकड़े भी भेज सकते हैं। सभी सारांश हटाने पर कोई टेक्स्ट नहीं भेजा जाएगा।",
+      "shared": "पूर्वावलोकन में रखे वे कार्य सारांश भी भेजे जाएँगे जिनसे पहचान संबंधी जानकारी हटा दी गई है।",
+      "removeAll": "सभी सारांश हटाएँ",
+      "sample": "यह डिवाइस सभी समूहों से कुल मिलाकर ज़्यादा से ज़्यादा 24 अलग-अलग कार्य सारांश चुनेगा। मसौदे अपने आप चीनी भाषा में बनते हैं। आप उन्हें अपनी भाषा में दोबारा लिख सकते हैं।",
+      "duplicate": "दोहराए गए सारांशों को मिलाएँ या हटाएँ।",
+      "size": "फ़ाइल 256 KiB से बड़ी है। कुछ सारांश छोटे करें या हटाएँ।",
+      "forAudit": "जाँचें कि इस डिवाइस पर कार्य सारांश कैसे बनाए और जाँचे जाते हैं और उनसे पहचान संबंधी जानकारी कैसे हटाई जाती है। बदलाव करने और सारांश हटाने के बाद देखें कि भेजा गया टेक्स्ट पूर्वावलोकन से मेल खाता है या नहीं।"
     }
   },
   "ar": {
@@ -540,7 +625,7 @@ export const strings = {
     "unit": "يقرأ أمر التقرير السنوي سجلات جلسات Codex وClaude Code على جهازك. تُحتسب كل جلسة مستوفية للشروط مرة واحدة. عند استخدام features.jsonl يُحتسب كل صف كمهمة واحدة.",
     "defaultInfo": "يُعِدّ التقرير السنوي تلقائيًا ملخّصًا من 789 حقل على جهازك. يمكنك معاينته من التقرير عند توفّر 10 سجلات مؤهلة على الأقل. لن يُرسل شيء حتى تضغط على «تأكيد الإرسال».",
     "included": "ما يُرسل",
-    "shared": "نوع المصدر وفئة المهمة وتقدير تعقيدها المسبق وعائلة النموذج، إلى جانب أعداد موزّعة على نطاقات لاستدعاءات الأدوات وإعادة المحاولة والاستخدام والتكلفة والقبول وغيرها. تشمل الإحصاءات أيضًا أعدادًا موزّعة على نطاقات لمعرّفات إصدارات النماذج المعلنة التي أمكن التعرّف عليها. تشمل الإحصاءات أعدادًا موزّعة على نطاقات لفئات المهام الفرعية وبنية الشفرة وأسماء واجهات API العامة التي أمكن التعرّف عليها. لا تُرسل أسماء الدوال أو المتغيرات التي عُرّفت خصيصًا للمشروع.",
+    "shared": "نوع المصدر وفئة المهمة وتقدير تعقيدها المسبق وعائلة النموذج، إلى جانب أعداد موزّعة على نطاقات لاستدعاءات الأدوات وإعادة المحاولة والاستخدام والتكلفة والقبول وغيرها. تشمل الإحصاءات أيضًا أعدادًا موزّعة على نطاقات لمعرّفات إصدارات النماذج المعلنة التي أمكن التعرّف عليها. تشمل الإحصاءات أعدادًا موزّعة على نطاقات لفئات المهام الفرعية وبنية الشفرة وأسماء واجهات API العامة التي أمكن التعرّف عليها. لا تُرسل أسماء الدوال أو المتغيرات التي عُرّفت خصيصًا للمشروع. ستُرسل أيضًا ملخصات المهام التي أزلت منها البيانات التعريفية وأبقيتها في المعاينة.",
     "excluded": "ما يبقى على جهازك",
     "private": "المحادثات والشيفرة ومسارات الملفات ومفاتيح API والحسابات ومعرّفات الجلسات والطوابع الزمنية الدقيقة والفواتير المفصّلة وسجلات المهام الفردية والتقرير السنوي الكامل.",
     "audit": "اطلب من وكيل تدقيق آلية الرفع",
@@ -579,6 +664,23 @@ export const strings = {
       "task_kind": "الفئات الفرعية للمهام وأهدافها",
       "code_apis": "الدوال العامة وواجهات API العامة",
       "code_logic": "بنية الشفرة ومنطقها"
+    },
+    "brief": {
+      "title": "ملخصات المهام بعد إزالة البيانات التعريفية",
+      "info": "ستُرسل الملخصات مع الإحصاءات المجمّعة. وضّح هدف المهمة وقيودها وخطوات تنفيذها ونتائج التحقق. راجع كل ملخص واحذف أسماء الأشخاص والعملاء والمشاريع الداخلية وأي تفاصيل تكشف هويتهم.",
+      "privacy": "لا تلصق محادثات أو شفرات برمجية أو مفاتيح سرية أو مسارات أو روابط أو بيانات حسابات. قد لا يكتشف الفحص الآلي بعض المعلومات الحساسة.",
+      "add": "إضافة ملخص مهمة",
+      "remove": "إزالة هذا الملخص",
+      "blocked": "عدّل الملخصات المميّزة أو أزلها. يجب أن يتألف كل ملخص من 12 إلى 900 حرف من نص عادي في سطر واحد.",
+      "review": "راجعت جميع الملخصات النصية المراد إرسالها وأؤكد خلوّها من المعلومات الحساسة.",
+      "group": "مجموعة المهام المعنية",
+      "note": "يمكنك إرسال الإحصاءات المجمّعة فقط. إذا أزلت جميع الملخصات فلن يُرسل أي نص.",
+      "shared": "ستُرسل أيضًا ملخصات المهام التي أزلت منها البيانات التعريفية وأبقيتها في المعاينة.",
+      "removeAll": "إزالة جميع الملخصات",
+      "sample": "يختار هذا الجهاز ما يصل إلى 24 ملخصًا مختلفًا للمهام من جميع المجموعات إجمالًا. تُنشأ المسودات تلقائيًا بالصينية ويمكنك إعادة كتابتها بلغتك.",
+      "duplicate": "ادمج الملخصات المكررة أو أزلها.",
+      "size": "يتجاوز حجم الملف 256 KiB. اختصر بعض الملخصات أو أزلها.",
+      "forAudit": "تحقّق من كيفية إنشاء ملخصات المهام على هذا الجهاز وإزالة البيانات التعريفية منها ومراجعتها. تأكّد من تطابق النص المُرسل مع المعاينة بعد التعديل والحذف."
     }
   },
   "fr": {
@@ -637,7 +739,7 @@ export const strings = {
     "unit": "La commande du bilan annuel lit les sessions locales de Codex et de Claude Code. Chaque session admissible compte une seule fois. Avec features.jsonl, chaque ligne compte pour une tâche.",
     "defaultInfo": "Par défaut, le bilan annuel prépare un récapitulatif de 789 champs sur votre appareil. Dès 10 enregistrements admissibles, vous pouvez le prévisualiser depuis le bilan. Rien n’est envoyé tant que vous ne cliquez pas sur « Confirmer et envoyer ».",
     "included": "Données transmises",
-    "shared": "Type d’entrée, catégorie de tâche, complexité estimée au départ et famille de modèles, ainsi que les décomptes par tranche pour les appels d’outils, les nouvelles tentatives, la consommation, le coût, l’acceptation et d’autres mesures. Les statistiques incluent aussi les décomptes par tranche pour les identifiants publics de version des modèles qui ont pu être reconnus. Les statistiques comprennent les décomptes par tranche pour les sous-types de tâches, les structures du code et les noms d’API publiques reconnus. Les noms des fonctions et des variables définies dans le projet ne sont pas envoyés.",
+    "shared": "Type d’entrée, catégorie de tâche, complexité estimée au départ et famille de modèles, ainsi que les décomptes par tranche pour les appels d’outils, les nouvelles tentatives, la consommation, le coût, l’acceptation et d’autres mesures. Les statistiques incluent aussi les décomptes par tranche pour les identifiants publics de version des modèles qui ont pu être reconnus. Les statistiques comprennent les décomptes par tranche pour les sous-types de tâches, les structures du code et les noms d’API publiques reconnus. Les noms des fonctions et des variables définies dans le projet ne sont pas envoyés. Les résumés de tâches sans données identifiantes que vous conservez dans l’aperçu seront également envoyés.",
     "excluded": "Données conservées sur votre appareil",
     "private": "Conversations, code, chemins de fichiers, clés d’API, comptes, identifiants de session, horodatages précis, factures détaillées, enregistrements de chaque tâche et bilan annuel complet.",
     "audit": "Demander à un agent d’auditer l’envoi",
@@ -676,6 +778,23 @@ export const strings = {
       "task_kind": "Sous-types de tâches et objectifs",
       "code_apis": "Fonctions et API publiques",
       "code_logic": "Structure et logique du code"
+    },
+    "brief": {
+      "title": "Résumés de tâches sans données identifiantes",
+      "info": "Les résumés seront envoyés avec les statistiques regroupées. Décrivez l’objectif, les contraintes, les étapes et les résultats des vérifications. Relisez chaque résumé et supprimez les noms des personnes, des clients et des projets internes, ainsi que tout détail permettant de les identifier.",
+      "privacy": "Ne collez ni conversations, ni code, ni clés secrètes, ni chemins, ni liens, ni données de compte. La vérification automatique peut laisser passer des informations sensibles.",
+      "add": "Ajouter un résumé de tâche",
+      "remove": "Retirer ce résumé",
+      "blocked": "Modifiez ou retirez les résumés signalés. Chaque résumé doit tenir sur une seule ligne de texte brut de 12 à 900 caractères.",
+      "review": "J’ai relu tous les résumés à envoyer et je confirme qu’ils ne contiennent aucune information sensible.",
+      "group": "Groupe de tâches associé",
+      "note": "Vous pouvez aussi envoyer uniquement les statistiques regroupées. Si vous retirez tous les résumés, aucun texte ne sera envoyé.",
+      "shared": "Les résumés de tâches sans données identifiantes que vous conservez dans l’aperçu seront également envoyés.",
+      "removeAll": "Retirer tous les résumés",
+      "sample": "Cet appareil sélectionne jusqu’à 24 résumés de tâches distincts, tous groupes confondus. Les brouillons sont générés automatiquement en chinois. Vous pouvez les réécrire dans votre langue.",
+      "duplicate": "Fusionnez ou retirez les résumés en double.",
+      "size": "Le fichier dépasse 256 KiB. Raccourcissez ou retirez certains résumés.",
+      "forAudit": "Examinez comment les résumés sont générés et vérifiés sur cet appareil et comment les données identifiantes en sont retirées. Vérifiez que le texte envoyé correspond à l’aperçu après les modifications et les suppressions."
     }
   },
   "bn": {
@@ -734,7 +853,7 @@ export const strings = {
     "unit": "বার্ষিক প্রতিবেদনের কমান্ডটি আপনার ডিভাইসে Codex ও Claude Code-এর সেশন পড়ে। প্রতিটি যোগ্য সেশন একবার গণনা করা হয়। features.jsonl-এর প্রতিটি সারি একটি কাজ হিসেবে গণ্য হয়।",
     "defaultInfo": "ডিফল্ট সেটিংসে বার্ষিক প্রতিবেদন আপনার ডিভাইসে 789টি ফিল্ডের পরিসংখ্যান তৈরি করে। অন্তত 10টি যোগ্য রেকর্ড থাকলে প্রতিবেদন খুলে প্রিভিউ দেখতে পাবেন। আপনি জমা নিশ্চিত করার বোতাম চাপলেই কেবল তথ্য পাঠানো হবে।",
     "included": "যা পাঠানো হয়",
-    "shared": "ইনপুটের ধরন, কাজের বিভাগ, আগে থেকে অনুমান করা জটিলতা ও মডেল পরিবার। সঙ্গে টুল কল, পুনরায় চেষ্টা, ব্যবহার, খরচ, ফলাফল গৃহীত হওয়া ইত্যাদির পরিসরভিত্তিক সংখ্যা। পরিসংখ্যানে শনাক্ত করা যায় এমন মডেল সংস্করণের প্রকাশ্য কোডগুলোর পরিসরভিত্তিক সংখ্যাও রয়েছে। এতে কাজের উপধরন, কোডের গঠন এবং শনাক্ত করা যায় এমন পাবলিক API-এর নামের পরিসরভিত্তিক সংখ্যা রয়েছে। প্রকল্পের জন্য আলাদাভাবে সংজ্ঞায়িত ফাংশন বা ভেরিয়েবলের নাম পাঠানো হয় না।",
+    "shared": "ইনপুটের ধরন, কাজের বিভাগ, আগে থেকে অনুমান করা জটিলতা ও মডেল পরিবার। সঙ্গে টুল কল, পুনরায় চেষ্টা, ব্যবহার, খরচ, ফলাফল গৃহীত হওয়া ইত্যাদির পরিসরভিত্তিক সংখ্যা। পরিসংখ্যানে শনাক্ত করা যায় এমন মডেল সংস্করণের প্রকাশ্য কোডগুলোর পরিসরভিত্তিক সংখ্যাও রয়েছে। এতে কাজের উপধরন, কোডের গঠন এবং শনাক্ত করা যায় এমন পাবলিক API-এর নামের পরিসরভিত্তিক সংখ্যা রয়েছে। প্রকল্পের জন্য আলাদাভাবে সংজ্ঞায়িত ফাংশন বা ভেরিয়েবলের নাম পাঠানো হয় না। প্রিভিউতে রাখা পরিচয়সূচক তথ্যবিহীন কাজের সারাংশগুলোও পাঠানো হবে।",
     "excluded": "যা আপনার ডিভাইসে থাকে",
     "private": "চ্যাট, কোড, ফাইলের পাথ, API কী, অ্যাকাউন্ট, সেশন আইডি, সুনির্দিষ্ট সময়, প্রতিটি লেনদেনের বিল, পৃথক কাজের রেকর্ড ও সম্পূর্ণ বার্ষিক প্রতিবেদন।",
     "audit": "Agent দিয়ে আপলোড পদ্ধতি যাচাই করান",
@@ -773,6 +892,23 @@ export const strings = {
       "task_kind": "কাজের উপধরন ও লক্ষ্য",
       "code_apis": "পাবলিক ফাংশন ও API",
       "code_logic": "কোডের গঠন ও যুক্তি"
+    },
+    "brief": {
+      "title": "পরিচয়সূচক তথ্য বাদ দেওয়া কাজের সারাংশ",
+      "info": "সারাংশগুলো গোষ্ঠীভিত্তিক পরিসংখ্যানের সঙ্গে জমা দেওয়া হবে। কাজের লক্ষ্য, সীমাবদ্ধতা, ধাপ ও যাচাইয়ের ফল স্পষ্ট করে লিখুন। প্রতিটি সারাংশ দেখে ব্যক্তি, গ্রাহক ও অভ্যন্তরীণ প্রকল্পের নাম এবং পরিচয় প্রকাশ করতে পারে এমন সব তথ্য মুছুন।",
+      "privacy": "কথোপকথন, কোড, গোপন কী, পাথ, লিঙ্ক বা অ্যাকাউন্টের তথ্য পেস্ট করবেন না। স্বয়ংক্রিয় পরীক্ষায় কিছু সংবেদনশীল তথ্য ধরা না-ও পড়তে পারে।",
+      "add": "কাজের সারাংশ যোগ করুন",
+      "remove": "এই সারাংশ সরান",
+      "blocked": "চিহ্নিত সারাংশগুলো সংশোধন করুন বা সরান। প্রতিটি সারাংশ এক লাইনে সাধারণ টেক্সটে 12 থেকে 900 অক্ষরের মধ্যে লিখুন।",
+      "review": "জমা দেওয়ার জন্য রাখা সব সারাংশ পড়ে দেখেছি এবং নিশ্চিত করছি যে সেগুলোতে সংবেদনশীল তথ্য নেই।",
+      "group": "সংশ্লিষ্ট কাজের গোষ্ঠী",
+      "note": "শুধু গোষ্ঠীভিত্তিক পরিসংখ্যানও জমা দিতে পারেন। সব সারাংশ সরালে কোনো লেখা জমা দেওয়া হবে না।",
+      "shared": "প্রিভিউতে রাখা পরিচয়সূচক তথ্যবিহীন কাজের সারাংশগুলোও পাঠানো হবে।",
+      "removeAll": "সব সারাংশ সরান",
+      "sample": "এই ডিভাইস সব গোষ্ঠী থেকে মোট 24টি পর্যন্ত আলাদা কাজের সারাংশ বেছে নেবে। স্বয়ংক্রিয় খসড়াগুলো চীনা ভাষায় তৈরি হয়। আপনি নিজের ভাষায় সেগুলো লিখতে পারেন।",
+      "duplicate": "একই সারাংশ একাধিকবার থাকলে সেগুলো একত্র করুন বা সরান।",
+      "size": "ফাইলের আকার 256 KiB ছাড়িয়েছে। কিছু সারাংশ ছোট করুন বা সরান।",
+      "forAudit": "এই ডিভাইসে কীভাবে কাজের সারাংশ তৈরি করা হয়, পরিচয়সূচক তথ্য বাদ দেওয়া হয় এবং সারাংশ যাচাই করা হয় তা পরীক্ষা করুন। সম্পাদনা ও মুছে ফেলার পর পাঠানো লেখা প্রিভিউয়ের সঙ্গে মেলে কি না দেখুন।"
     }
   },
   "pt": {
@@ -831,7 +967,7 @@ export const strings = {
     "unit": "O comando do relatório anual lê as sessões locais do Codex e do Claude Code. Cada sessão que atende aos critérios conta uma única vez. Com features.jsonl, cada linha conta como uma tarefa.",
     "defaultInfo": "Por padrão, o relatório anual gera um resumo de 789 campos no seu dispositivo. Com pelo menos 10 registros válidos, você pode abrir a prévia no relatório. Os dados só são enviados quando você clica em “Confirmar e enviar”.",
     "included": "O que é enviado",
-    "shared": "Tipo de entrada, categoria da tarefa, complexidade estimada no início e família do modelo, além de contagens por faixa de chamadas de ferramentas, novas tentativas, consumo, custo, aceitação e outras métricas. As estatísticas também incluem contagens por faixa dos códigos públicos de versão dos modelos que puderam ser identificados. As estatísticas incluem contagens por faixa dos subtipos de tarefas, das estruturas de código e dos nomes de APIs públicas reconhecidos. Os nomes de funções e variáveis definidas no próprio projeto não são enviados.",
+    "shared": "Tipo de entrada, categoria da tarefa, complexidade estimada no início e família do modelo, além de contagens por faixa de chamadas de ferramentas, novas tentativas, consumo, custo, aceitação e outras métricas. As estatísticas também incluem contagens por faixa dos códigos públicos de versão dos modelos que puderam ser identificados. As estatísticas incluem contagens por faixa dos subtipos de tarefas, das estruturas de código e dos nomes de APIs públicas reconhecidos. Os nomes de funções e variáveis definidas no próprio projeto não são enviados. Os resumos de tarefas sem dados de identificação que você mantiver na prévia também serão enviados.",
     "excluded": "O que fica no dispositivo",
     "private": "Conversas, código, caminhos de arquivos, chaves de API, contas, identificadores de sessão, datas e horários exatos, faturas detalhadas, registros individuais de tarefas e o relatório anual completo.",
     "audit": "Pedir a um agente que audite o envio",
@@ -870,6 +1006,23 @@ export const strings = {
       "task_kind": "Subtipos e objetivos das tarefas",
       "code_apis": "Funções e APIs públicas",
       "code_logic": "Estrutura e lógica do código"
+    },
+    "brief": {
+      "title": "Resumos de tarefas sem dados de identificação",
+      "info": "Os resumos serão enviados com as estatísticas agrupadas. Descreva o objetivo, as restrições, as etapas e os resultados da verificação. Revise cada resumo e remova os nomes de pessoas, clientes e projetos internos, além de qualquer detalhe que permita identificá-los.",
+      "privacy": "Não cole conversas, código, chaves secretas, caminhos de arquivos, links ou dados de contas. A verificação automática pode deixar passar informações confidenciais.",
+      "add": "Adicionar um resumo de tarefa",
+      "remove": "Remover este resumo",
+      "blocked": "Edite ou remova os resumos destacados. Cada resumo deve ter de 12 a 900 caracteres em uma única linha de texto simples.",
+      "review": "Revisei todos os resumos que serão enviados e confirmo que não contêm informações confidenciais.",
+      "group": "Grupo de tarefas correspondente",
+      "note": "Você também pode enviar só as estatísticas agrupadas. Se remover todos os resumos, nenhum texto será enviado.",
+      "shared": "Os resumos de tarefas sem dados de identificação que você mantiver na prévia também serão enviados.",
+      "removeAll": "Remover todos os resumos",
+      "sample": "Este dispositivo seleciona até 24 resumos de tarefas diferentes no total, considerando todos os grupos. Os rascunhos são gerados automaticamente em chinês. Você pode reescrevê-los no seu idioma.",
+      "duplicate": "Combine ou remova os resumos duplicados.",
+      "size": "O arquivo ultrapassa 256 KiB. Encurte ou remova alguns resumos.",
+      "forAudit": "Confira como os resumos são gerados e revisados neste dispositivo e como os dados de identificação são removidos. Verifique se o texto enviado depois das edições e exclusões corresponde à prévia."
     }
   },
   "ru": {
@@ -928,7 +1081,7 @@ export const strings = {
     "unit": "Команда годового обзора считывает локальные сеансы Codex и Claude Code. Каждый подходящий сеанс учитывается один раз. В файле features.jsonl каждая строка соответствует одной задаче.",
     "defaultInfo": "При создании годового обзора на устройстве по умолчанию формируется сводка из 789 показателей. Если условиям соответствуют хотя бы 10 записей, сводку можно просмотреть в обзоре. Данные будут отправлены только после вашего подтверждения.",
     "included": "Что отправляется",
-    "shared": "Тип входных данных, категория задачи, предварительная оценка сложности и семейство моделей, а также число записей по интервалам для вызовов инструментов, повторных попыток, объёма использования, затрат, приёмки результатов и других показателей. В статистику также входят сгруппированные по интервалам данные о числе записей для распознанных публичных кодов версий моделей. В статистику входит число записей по интервалам для подтипов задач, структур кода и распознанных названий публичных API. Имена функций и переменных, определённых в самом проекте, не отправляются.",
+    "shared": "Тип входных данных, категория задачи, предварительная оценка сложности и семейство моделей, а также число записей по интервалам для вызовов инструментов, повторных попыток, объёма использования, затрат, приёмки результатов и других показателей. В статистику также входят сгруппированные по интервалам данные о числе записей для распознанных публичных кодов версий моделей. В статистику входит число записей по интервалам для подтипов задач, структур кода и распознанных названий публичных API. Имена функций и переменных, определённых в самом проекте, не отправляются. Также будут отправлены обезличенные описания задач, которые вы оставите при предварительном просмотре.",
     "excluded": "Что остаётся на устройстве",
     "private": "Чаты, код, пути к файлам, ключи API, учётные записи, идентификаторы сеансов, точные отметки времени, отдельные начисления, записи отдельных задач и полный годовой обзор.",
     "audit": "Поручить агенту проверку отправки",
@@ -967,6 +1120,23 @@ export const strings = {
       "task_kind": "Подтипы и цели задач",
       "code_apis": "Публичные функции и API",
       "code_logic": "Структура и логика кода"
+    },
+    "brief": {
+      "title": "Обезличенные описания задач",
+      "info": "Описания будут отправлены вместе со сгруппированной статистикой. Укажите цель задачи, ограничения, ход работы и результаты проверки. Перечитайте каждое описание и удалите имена людей, названия клиентов и внутренних проектов, а также любые детали, по которым их можно узнать.",
+      "privacy": "Не вставляйте переписку, код, секретные ключи, пути к файлам, ссылки и данные учётных записей. Автоматическая проверка может пропустить конфиденциальные сведения.",
+      "add": "Добавить описание задачи",
+      "remove": "Удалить это описание",
+      "blocked": "Исправьте или удалите отмеченные описания. Каждое описание должно содержать от 12 до 900 символов простого текста без переносов строк.",
+      "review": "Подтверждаю, что все описания перед отправкой проверены мной и не содержат конфиденциальных сведений.",
+      "group": "Соответствующая группа задач",
+      "note": "Можно отправить только сгруппированную статистику. Если удалить все описания, текст отправлен не будет.",
+      "shared": "Также будут отправлены обезличенные описания задач, которые вы оставите при предварительном просмотре.",
+      "removeAll": "Удалить все описания",
+      "sample": "На этом устройстве из всех групп будет выбрано в общей сложности до 24 разных описаний задач. Черновики автоматически составляются на китайском языке. Их можно переписать на своём языке.",
+      "duplicate": "Объедините или удалите повторяющиеся описания.",
+      "size": "Размер файла превышает 256 KiB. Сократите или удалите часть описаний.",
+      "forAudit": "Проверьте, как на этом устройстве создаются, обезличиваются и проверяются описания задач. Убедитесь, что после правок и удалений отправляемый текст совпадает с предварительным просмотром."
     }
   },
   "id": {
@@ -1025,7 +1195,7 @@ export const strings = {
     "unit": "Perintah laporan tahunan membaca sesi Codex dan Claude Code di perangkat ini. Setiap sesi yang memenuhi syarat dihitung sekali. Jika menggunakan features.jsonl, setiap baris dihitung sebagai satu tugas.",
     "defaultInfo": "Secara default, laporan tahunan menyiapkan 789 kolom statistik di perangkat ini. Jika ada minimal 10 entri yang memenuhi syarat, Anda dapat melihat pratinjaunya saat membuka laporan. Data baru dikirim setelah Anda mengonfirmasi pengiriman.",
     "included": "Yang dikirim",
-    "shared": "Jenis masukan, kategori tugas, perkiraan kompleksitas awal, dan keluarga model, serta jumlah per rentang untuk pemanggilan alat, percobaan ulang, penggunaan, biaya, penerimaan hasil, dan ukuran lainnya. Statistik juga mencakup jumlah per rentang untuk kode versi model yang tersedia bagi publik dan dapat dikenali. Statistik mencakup jumlah per rentang untuk subjenis tugas, struktur kode, dan nama API publik yang dikenali. Nama fungsi atau variabel yang didefinisikan sendiri dalam proyek tidak dikirim.",
+    "shared": "Jenis masukan, kategori tugas, perkiraan kompleksitas awal, dan keluarga model, serta jumlah per rentang untuk pemanggilan alat, percobaan ulang, penggunaan, biaya, penerimaan hasil, dan ukuran lainnya. Statistik juga mencakup jumlah per rentang untuk kode versi model yang tersedia bagi publik dan dapat dikenali. Statistik mencakup jumlah per rentang untuk subjenis tugas, struktur kode, dan nama API publik yang dikenali. Nama fungsi atau variabel yang didefinisikan sendiri dalam proyek tidak dikirim. Ringkasan tugas tanpa informasi pengenal yang Anda pertahankan di pratinjau juga akan dikirim.",
     "excluded": "Yang tetap di perangkat",
     "private": "Percakapan, kode, jalur berkas, kunci API, akun, ID sesi, waktu persis, rincian tagihan per transaksi, catatan tiap tugas, dan laporan lengkap.",
     "audit": "Minta agen mengaudit proses unggah",
@@ -1064,6 +1234,23 @@ export const strings = {
       "task_kind": "Subjenis dan tujuan tugas",
       "code_apis": "Fungsi dan API publik",
       "code_logic": "Struktur dan logika kode"
+    },
+    "brief": {
+      "title": "Ringkasan tugas tanpa informasi pengenal",
+      "info": "Ringkasan akan dikirim bersama statistik yang dikelompokkan. Jelaskan tujuan, batasan, langkah pengerjaan, dan hasil verifikasi. Periksa setiap ringkasan dan hapus nama orang, klien, proyek internal, serta detail apa pun yang dapat mengungkap identitas mereka.",
+      "privacy": "Jangan tempelkan percakapan, kode, kunci rahasia, jalur berkas, tautan, atau detail akun. Pemeriksaan otomatis bisa melewatkan informasi sensitif.",
+      "add": "Tambahkan ringkasan tugas",
+      "remove": "Hapus ringkasan ini",
+      "blocked": "Perbaiki atau hapus ringkasan yang ditandai. Gunakan satu baris teks biasa sepanjang 12 hingga 900 karakter untuk setiap ringkasan.",
+      "review": "Saya telah memeriksa semua ringkasan yang akan dikirim dan memastikan tidak ada informasi sensitif di dalamnya.",
+      "group": "Kelompok tugas terkait",
+      "note": "Anda juga dapat mengirim statistik yang dikelompokkan saja. Jika semua ringkasan dihapus, tidak ada teks yang dikirim.",
+      "shared": "Ringkasan tugas tanpa informasi pengenal yang Anda pertahankan di pratinjau juga akan dikirim.",
+      "removeAll": "Hapus semua ringkasan",
+      "sample": "Perangkat ini memilih maksimal 24 ringkasan tugas yang berbeda dari seluruh kelompok. Draf dibuat otomatis dalam bahasa Mandarin. Anda dapat menulis ulang draf dalam bahasa Anda sendiri.",
+      "duplicate": "Gabungkan atau hapus ringkasan duplikat.",
+      "size": "Ukuran berkas melebihi 256 KiB. Persingkat atau hapus beberapa ringkasan.",
+      "forAudit": "Periksa cara ringkasan tugas dibuat dan ditinjau di perangkat ini serta cara informasi pengenal dihapus. Pastikan teks yang dikirim setelah pengeditan dan penghapusan sesuai dengan pratinjau."
     }
   },
   "ur": {
@@ -1122,7 +1309,7 @@ export const strings = {
     "unit": "سالانہ رپورٹ کی کمانڈ آپ کے آلے پر Codex اور Claude Code کے سیشن لاگز پڑھتی ہے۔ شرائط پر پورا اترنے والا ہر سیشن ایک بار گنا جاتا ہے۔ features.jsonl میں ہر سطر ایک کام شمار ہوتی ہے۔",
     "defaultInfo": "سالانہ رپورٹ میں پہلے سے طے شدہ ترتیبات کے مطابق 789 فیلڈز کے اعداد و شمار آپ کے آلے پر تیار ہوتے ہیں۔ کم از کم 10 اہل ریکارڈ ہوں تو رپورٹ میں پیش نظارہ دیکھ سکتے ہیں۔ جب تک آپ «تصدیق کر کے بھیجیں» پر کلک نہیں کرتے، کچھ نہیں بھیجا جاتا۔",
     "included": "کیا بھیجا جاتا ہے",
-    "shared": "ماخذ کی قسم، کام کا زمرہ، پیچیدگی کا ابتدائی تخمینہ اور ماڈل کی فیملی، نیز ٹولز کے استعمال، دوبارہ کوششوں، کھپت، لاگت، نتیجے کی منظوری اور دیگر پیمانوں کے لیے ہر حد میں آنے والے ریکارڈ کی تعداد۔ اعداد و شمار میں ہر حد کے لحاظ سے ماڈل کے ورژن کے ان عوامی کوڈز کی تعداد بھی شامل ہے جن کی شناخت ہو سکی ہے۔ اعداد و شمار میں کام کی ذیلی اقسام، کوڈ کی ساخت اور شناخت کیے جا سکنے والے عوامی API کے ناموں کے لیے ہر حد میں آنے والے ریکارڈ کی تعداد شامل ہے۔ پروجیکٹ میں خود متعین کیے گئے فنکشنز یا متغیرات کے نام نہیں بھیجے جاتے۔",
+    "shared": "ماخذ کی قسم، کام کا زمرہ، پیچیدگی کا ابتدائی تخمینہ اور ماڈل کی فیملی، نیز ٹولز کے استعمال، دوبارہ کوششوں، کھپت، لاگت، نتیجے کی منظوری اور دیگر پیمانوں کے لیے ہر حد میں آنے والے ریکارڈ کی تعداد۔ اعداد و شمار میں ہر حد کے لحاظ سے ماڈل کے ورژن کے ان عوامی کوڈز کی تعداد بھی شامل ہے جن کی شناخت ہو سکی ہے۔ اعداد و شمار میں کام کی ذیلی اقسام، کوڈ کی ساخت اور شناخت کیے جا سکنے والے عوامی API کے ناموں کے لیے ہر حد میں آنے والے ریکارڈ کی تعداد شامل ہے۔ پروجیکٹ میں خود متعین کیے گئے فنکشنز یا متغیرات کے نام نہیں بھیجے جاتے۔ پیش منظر میں رکھے گئے شناختی تفصیلات سے پاک کام کے خلاصے بھی بھیجے جائیں گے۔",
     "excluded": "کیا آپ کے آلے پر رہتا ہے",
     "private": "گفتگو، کوڈ، فائلوں کے راستے، API کلیدیں، اکاؤنٹس، سیشن آئی ڈیز، وقت کی درست تفصیلات، ہر بل کی مدوار تفصیل، انفرادی کاموں کے ریکارڈ اور مکمل سالانہ رپورٹ۔",
     "audit": "ایجنٹ سے اپ لوڈ کے طریقے کا آڈٹ کروائیں",
@@ -1161,6 +1348,23 @@ export const strings = {
       "task_kind": "کام کی ذیلی اقسام اور اہداف",
       "code_apis": "عوامی فنکشنز اور API",
       "code_logic": "کوڈ کی ساخت اور منطق"
+    },
+    "brief": {
+      "title": "شناختی تفصیلات سے پاک کام کے خلاصے",
+      "info": "خلاصے گروپوں میں تقسیم شدہ اعداد و شمار کے ساتھ بھیجے جائیں گے۔ کام کا مقصد، پابندیاں، کیے گئے اقدامات اور جانچ کے نتائج واضح لکھیں۔ ہر خلاصہ پڑھ کر افراد، گاہکوں اور اندرونی پروجیکٹس کے نام اور شناخت ظاہر کرنے والی دیگر تفصیلات ہٹا دیں۔",
+      "privacy": "گفتگو، کوڈ، خفیہ کلیدیں، فائل کے راستے، لنکس یا اکاؤنٹ کی تفصیلات پیسٹ نہ کریں۔ خودکار جانچ میں کچھ حساس معلومات نظر انداز ہو سکتی ہیں۔",
+      "add": "کام کا خلاصہ شامل کریں",
+      "remove": "یہ خلاصہ ہٹائیں",
+      "blocked": "نشان زدہ خلاصوں کو درست کریں یا ہٹا دیں۔ ہر خلاصہ سادہ متن کی ایک ہی سطر میں 12 سے 900 حروف پر مشتمل ہونا چاہیے۔",
+      "review": "میں نے بھیجے جانے والے تمام خلاصے جانچ لیے ہیں اور تصدیق کی ہے کہ ان میں کوئی حساس معلومات نہیں ہیں۔",
+      "group": "متعلقہ کاموں کا گروپ",
+      "note": "آپ صرف گروپوں میں تقسیم شدہ اعداد و شمار بھی بھیج سکتے ہیں۔ تمام خلاصے ہٹانے پر کوئی متن نہیں بھیجا جائے گا۔",
+      "shared": "پیش منظر میں رکھے گئے شناختی تفصیلات سے پاک کام کے خلاصے بھی بھیجے جائیں گے۔",
+      "removeAll": "تمام خلاصے ہٹائیں",
+      "sample": "یہ آلہ تمام گروپوں میں سے مجموعی طور پر زیادہ سے زیادہ 24 مختلف کاموں کے خلاصے منتخب کرے گا۔ مسودے خودکار طور پر چینی زبان میں تیار ہوتے ہیں۔ آپ انہیں اپنی زبان میں دوبارہ لکھ سکتے ہیں۔",
+      "duplicate": "دہرائے گئے خلاصوں کو یکجا کریں یا ہٹا دیں۔",
+      "size": "فائل کا حجم 256 KiB سے زیادہ ہے۔ کچھ خلاصے مختصر کریں یا ہٹا دیں۔",
+      "forAudit": "دیکھیں کہ اس آلے پر کام کے خلاصے کیسے تیار اور جانچے جاتے ہیں اور ان سے شناختی تفصیلات کیسے ہٹائی جاتی ہیں۔ ترمیم اور حذف کرنے کے بعد تصدیق کریں کہ بھیجا جانے والا متن پیش منظر کے مطابق ہے۔"
     }
   },
   "de": {
@@ -1219,7 +1423,7 @@ export const strings = {
     "unit": "Der Befehl für den Jahresrückblick liest lokale Sitzungen von Codex und Claude Code aus. Jede geeignete Sitzung zählt einmal. Bei features.jsonl zählt jede Zeile als eine Aufgabe.",
     "defaultInfo": "Beim Erstellen des Jahresrückblicks werden standardmäßig 789 Statistikfelder lokal aufbereitet. Ab 10 geeigneten Einträgen kannst du sie im Jahresrückblick ansehen. Erst wenn du die Übermittlung bestätigst, werden Daten gesendet.",
     "included": "Was gesendet wird",
-    "shared": "Art der Eingabe, Aufgabenkategorie, vorab geschätzte Komplexität und Modellfamilie sowie gruppierte Häufigkeiten für Werkzeugaufrufe, Wiederholungsversuche, Verbrauch, Kosten, Abnahme und weitere Merkmale. Die Statistik enthält auch nach Intervallen gruppierte Häufigkeiten für erkannte öffentliche Versionskennungen der Modelle. Enthalten sind nach Intervallen gruppierte Häufigkeiten für Aufgabenuntertypen, Codestrukturen und erkannte Namen öffentlicher APIs. Namen von Funktionen oder Variablen, die im Projekt selbst definiert wurden, werden nicht übertragen.",
+    "shared": "Art der Eingabe, Aufgabenkategorie, vorab geschätzte Komplexität und Modellfamilie sowie gruppierte Häufigkeiten für Werkzeugaufrufe, Wiederholungsversuche, Verbrauch, Kosten, Abnahme und weitere Merkmale. Die Statistik enthält auch nach Intervallen gruppierte Häufigkeiten für erkannte öffentliche Versionskennungen der Modelle. Enthalten sind nach Intervallen gruppierte Häufigkeiten für Aufgabenuntertypen, Codestrukturen und erkannte Namen öffentlicher APIs. Namen von Funktionen oder Variablen, die im Projekt selbst definiert wurden, werden nicht übertragen. Auch die Zusammenfassungen ohne identifizierende Angaben, die du in der Vorschau beibehältst, werden übermittelt.",
     "excluded": "Was lokal bleibt",
     "private": "Chats, Code, Dateipfade, API-Schlüssel, Konten, Sitzungs-IDs, genaue Zeitstempel, einzelne Rechnungsposten, einzelne Aufgaben und der vollständige Jahresrückblick.",
     "audit": "Upload von einem Agenten prüfen lassen",
@@ -1258,6 +1462,23 @@ export const strings = {
       "task_kind": "Aufgabenuntertypen und Ziele",
       "code_apis": "Öffentliche Funktionen und APIs",
       "code_logic": "Codestruktur und Logik"
+    },
+    "brief": {
+      "title": "Aufgabenzusammenfassungen ohne identifizierende Angaben",
+      "info": "Die Zusammenfassungen werden zusammen mit den gruppierten Statistiken übermittelt. Beschreibe Ziel, Einschränkungen, Vorgehen und Prüfergebnisse. Prüfe jede Zusammenfassung und entferne Namen von Personen, Kunden und internen Projekten sowie alle Details, die Rückschlüsse auf sie zulassen.",
+      "privacy": "Füge keine Chats, keinen Code, keine geheimen Schlüssel, Pfade, Links oder Kontodaten ein. Die automatische Prüfung kann sensible Angaben übersehen.",
+      "add": "Aufgabenzusammenfassung hinzufügen",
+      "remove": "Diese Zusammenfassung entfernen",
+      "blocked": "Ändere oder entferne die markierten Zusammenfassungen. Verwende je Zusammenfassung 12 bis 900 Zeichen in einer Zeile ohne Formatierung.",
+      "review": "Ich habe alle zu übermittelnden Zusammenfassungen geprüft und bestätige, dass sie keine sensiblen Angaben enthalten.",
+      "group": "Zugehörige Aufgabengruppe",
+      "note": "Du kannst auch nur die gruppierten Statistiken übermitteln. Wenn du alle Zusammenfassungen entfernst, wird kein Text gesendet.",
+      "shared": "Auch die Zusammenfassungen ohne identifizierende Angaben, die du in der Vorschau beibehältst, werden übermittelt.",
+      "removeAll": "Alle Zusammenfassungen entfernen",
+      "sample": "Auf diesem Gerät werden aus allen Gruppen zusammen bis zu 24 unterschiedliche Aufgabenzusammenfassungen ausgewählt. Die automatisch erstellten Entwürfe sind auf Chinesisch. Du kannst sie in deiner Sprache neu formulieren.",
+      "duplicate": "Führe doppelte Zusammenfassungen zusammen oder entferne sie.",
+      "size": "Die Datei ist größer als 256 KiB. Kürze oder entferne einige Zusammenfassungen.",
+      "forAudit": "Prüfe, wie die Aufgabenzusammenfassungen lokal erstellt, von identifizierenden Angaben bereinigt und überprüft werden. Kontrolliere, ob der gesendete Text nach Änderungen und Löschungen mit der Vorschau übereinstimmt."
     }
   },
   "ja": {
@@ -1316,7 +1537,7 @@ export const strings = {
     "unit": "年間レポートのコマンドは端末上の Codex と Claude Code のセッションを読み込み、条件を満たすセッションを 1 件ずつ数えます。features.jsonl を使う場合は 1 行を 1 タスクとして数えます。",
     "defaultInfo": "年間レポートでは、既定で 789 項目の統計を端末上で集計します。条件を満たす記録が 10 件以上あれば、レポートを開いてプレビューできます。「確認して送信」を押すまで送信されません。",
     "included": "送信するデータ",
-    "shared": "入力元の種類、タスクの種類、事前に見積もった複雑さ、モデルの系列と、ツールの呼び出し、再試行、使用量、費用、検収結果などの区分別件数。識別できた公開モデルのバージョンコードについても、区分別の件数が含まれます。タスクの細分類、コードの構造、識別できた公開 API 名の区分別件数が含まれます。プロジェクト独自の関数名や変数名は送信しません。",
+    "shared": "入力元の種類、タスクの種類、事前に見積もった複雑さ、モデルの系列と、ツールの呼び出し、再試行、使用量、費用、検収結果などの区分別件数。識別できた公開モデルのバージョンコードについても、区分別の件数が含まれます。タスクの細分類、コードの構造、識別できた公開 API 名の区分別件数が含まれます。プロジェクト独自の関数名や変数名は送信しません。 プレビューに残した、識別情報を除いたタスクの要約も送信されます。",
     "excluded": "端末に残るデータ",
     "private": "チャット、コード、ファイルパス、API キー、アカウント、セッション ID、正確なタイムスタンプ、請求明細、個別のタスク記録、年間レポートの全文。",
     "audit": "エージェントに送信手順の監査を依頼",
@@ -1355,6 +1576,23 @@ export const strings = {
       "task_kind": "タスクの細分類と目標",
       "code_apis": "公開関数と API",
       "code_logic": "コードの構造とロジック"
+    },
+    "brief": {
+      "title": "識別情報を除いたタスクの要約",
+      "info": "要約はグループ別の統計と一緒に送信されます。タスクの目的、制約、作業手順、検証結果を明記してください。要約を一つずつ確認し、個人名、顧客名、社内プロジェクト名や、特定につながる情報を削除してください。",
+      "privacy": "会話、コード、秘密鍵や API キー、ファイルパス、リンク、アカウント情報は貼り付けないでください。自動チェックでは機密情報を見落とすことがあります。",
+      "add": "タスクの要約を追加",
+      "remove": "この要約を削除",
+      "blocked": "指摘のある要約を修正または削除してください。各要約は 12～900 文字のプレーンテキストで、改行せずに入力してください。",
+      "review": "送信予定の要約をすべて読み、機密情報が含まれていないことを確認しました。",
+      "group": "対応するタスクグループ",
+      "note": "グループ別の統計のみを送信することもできます。要約をすべて削除すると、文章は送信されません。",
+      "shared": "プレビューに残した、識別情報を除いたタスクの要約も送信されます。",
+      "removeAll": "要約をすべて削除",
+      "sample": "この端末で全グループから重複を除いて最大 24 件のタスク要約を選びます。下書きは中国語で自動作成されます。お使いの言語で書き直せます。",
+      "duplicate": "重複する要約をまとめるか削除してください。",
+      "size": "ファイルが 256 KiB を超えています。一部の要約を短くするか削除してください。",
+      "forAudit": "この端末でのタスク要約の作成方法、識別情報の除去方法、内容の確認手順を調べてください。編集や削除の後、送信される文章がプレビューと一致するか確認してください。"
     }
   },
   "pa": {
@@ -1413,7 +1651,7 @@ export const strings = {
     "unit": "ਸਾਲਾਨਾ ਰਿਪੋਰਟ ਦੀ ਕਮਾਂਡ ਤੁਹਾਡੇ ਡੀਵਾਈਸ ’ਤੇ Codex ਅਤੇ Claude Code ਦੇ ਸੈਸ਼ਨ ਪੜ੍ਹਦੀ ਹੈ। ਹਰ ਯੋਗ ਸੈਸ਼ਨ ਇੱਕ ਵਾਰ ਗਿਣਿਆ ਜਾਂਦਾ ਹੈ। features.jsonl ਦੀ ਹਰ ਕਤਾਰ ਇੱਕ ਕੰਮ ਮੰਨੀ ਜਾਂਦੀ ਹੈ।",
     "defaultInfo": "ਸਾਲਾਨਾ ਰਿਪੋਰਟ ਮੂਲ ਸੈਟਿੰਗਾਂ ਨਾਲ ਤੁਹਾਡੇ ਡੀਵਾਈਸ ’ਤੇ 789 ਖੇਤਰਾਂ ਦੇ ਅੰਕੜੇ ਤਿਆਰ ਕਰਦੀ ਹੈ। ਘੱਟੋ-ਘੱਟ 10 ਯੋਗ ਰਿਕਾਰਡ ਹੋਣ ’ਤੇ ਰਿਪੋਰਟ ਖੋਲ੍ਹ ਕੇ ਝਲਕ ਵੇਖ ਸਕਦੇ ਹੋ। ਅੰਕੜੇ ਸਿਰਫ਼ ਉਦੋਂ ਭੇਜੇ ਜਾਂਦੇ ਹਨ ਜਦੋਂ ਤੁਸੀਂ ਜਮ੍ਹਾਂ ਕਰਨ ਦੀ ਪੁਸ਼ਟੀ ਵਾਲਾ ਬਟਨ ਦਬਾਉਂਦੇ ਹੋ।",
     "included": "ਕੀ ਭੇਜਿਆ ਜਾਂਦਾ ਹੈ",
-    "shared": "ਇਨਪੁੱਟ ਦੀ ਕਿਸਮ, ਕੰਮ ਦੀ ਸ਼੍ਰੇਣੀ, ਪਹਿਲਾਂ ਤੋਂ ਅੰਦਾਜ਼ਾ ਲਾਈ ਗਈ ਗੁੰਝਲ ਅਤੇ ਮਾਡਲ ਪਰਿਵਾਰ। ਨਾਲ ਹੀ ਟੂਲ ਕਾਲਾਂ, ਮੁੜ ਕੋਸ਼ਿਸ਼ਾਂ, ਵਰਤੋਂ, ਖ਼ਰਚੇ, ਮਨਜ਼ੂਰੀ ਆਦਿ ਦੀਆਂ ਹੱਦਾਂ ਅਨੁਸਾਰ ਵੰਡੀਆਂ ਗਿਣਤੀਆਂ। ਅੰਕੜਿਆਂ ਵਿੱਚ ਪਛਾਣੇ ਜਾ ਸਕਣ ਵਾਲੇ ਮਾਡਲਾਂ ਦੇ ਜਨਤਕ ਵਰਜਨ ਕੋਡਾਂ ਦੀਆਂ ਹੱਦਾਂ ਅਨੁਸਾਰ ਵੰਡੀਆਂ ਗਿਣਤੀਆਂ ਵੀ ਸ਼ਾਮਲ ਹਨ। ਇਸ ਵਿੱਚ ਕੰਮ ਦੀਆਂ ਉਪ-ਕਿਸਮਾਂ, ਕੋਡ ਦੀ ਬਣਤਰ ਅਤੇ ਪਛਾਣੇ ਜਾ ਸਕਣ ਵਾਲੇ ਜਨਤਕ API ਦੇ ਨਾਵਾਂ ਦੀਆਂ ਹੱਦਾਂ ਅਨੁਸਾਰ ਵੰਡੀਆਂ ਗਿਣਤੀਆਂ ਸ਼ਾਮਲ ਹਨ। ਪ੍ਰੋਜੈਕਟ ਵਿੱਚ ਖ਼ੁਦ ਪਰਿਭਾਸ਼ਿਤ ਕੀਤੇ ਫੰਕਸ਼ਨਾਂ ਜਾਂ ਵੇਰੀਏਬਲਾਂ ਦੇ ਨਾਂ ਨਹੀਂ ਭੇਜੇ ਜਾਂਦੇ।",
+    "shared": "ਇਨਪੁੱਟ ਦੀ ਕਿਸਮ, ਕੰਮ ਦੀ ਸ਼੍ਰੇਣੀ, ਪਹਿਲਾਂ ਤੋਂ ਅੰਦਾਜ਼ਾ ਲਾਈ ਗਈ ਗੁੰਝਲ ਅਤੇ ਮਾਡਲ ਪਰਿਵਾਰ। ਨਾਲ ਹੀ ਟੂਲ ਕਾਲਾਂ, ਮੁੜ ਕੋਸ਼ਿਸ਼ਾਂ, ਵਰਤੋਂ, ਖ਼ਰਚੇ, ਮਨਜ਼ੂਰੀ ਆਦਿ ਦੀਆਂ ਹੱਦਾਂ ਅਨੁਸਾਰ ਵੰਡੀਆਂ ਗਿਣਤੀਆਂ। ਅੰਕੜਿਆਂ ਵਿੱਚ ਪਛਾਣੇ ਜਾ ਸਕਣ ਵਾਲੇ ਮਾਡਲਾਂ ਦੇ ਜਨਤਕ ਵਰਜਨ ਕੋਡਾਂ ਦੀਆਂ ਹੱਦਾਂ ਅਨੁਸਾਰ ਵੰਡੀਆਂ ਗਿਣਤੀਆਂ ਵੀ ਸ਼ਾਮਲ ਹਨ। ਇਸ ਵਿੱਚ ਕੰਮ ਦੀਆਂ ਉਪ-ਕਿਸਮਾਂ, ਕੋਡ ਦੀ ਬਣਤਰ ਅਤੇ ਪਛਾਣੇ ਜਾ ਸਕਣ ਵਾਲੇ ਜਨਤਕ API ਦੇ ਨਾਵਾਂ ਦੀਆਂ ਹੱਦਾਂ ਅਨੁਸਾਰ ਵੰਡੀਆਂ ਗਿਣਤੀਆਂ ਸ਼ਾਮਲ ਹਨ। ਪ੍ਰੋਜੈਕਟ ਵਿੱਚ ਖ਼ੁਦ ਪਰਿਭਾਸ਼ਿਤ ਕੀਤੇ ਫੰਕਸ਼ਨਾਂ ਜਾਂ ਵੇਰੀਏਬਲਾਂ ਦੇ ਨਾਂ ਨਹੀਂ ਭੇਜੇ ਜਾਂਦੇ। ਝਲਕ ਵਿੱਚ ਰੱਖੇ ਕੰਮ ਦੇ ਉਹ ਸਾਰ ਵੀ ਭੇਜੇ ਜਾਣਗੇ ਜਿਨ੍ਹਾਂ ਵਿੱਚੋਂ ਪਛਾਣ ਵਾਲੇ ਵੇਰਵੇ ਹਟਾ ਦਿੱਤੇ ਗਏ ਹਨ।",
     "excluded": "ਤੁਹਾਡੇ ਡੀਵਾਈਸ ’ਤੇ ਕੀ ਰਹਿੰਦਾ ਹੈ",
     "private": "ਚੈਟਾਂ, ਕੋਡ, ਫ਼ਾਈਲਾਂ ਦੇ ਪਾਥ, API ਕੁੰਜੀਆਂ, ਖਾਤੇ, ਸੈਸ਼ਨ ਆਈਡੀ, ਸਹੀ ਸਮਾਂ, ਹਰ ਲੈਣ-ਦੇਣ ਦਾ ਬਿੱਲ, ਵੱਖਰੇ ਕੰਮਾਂ ਦੇ ਰਿਕਾਰਡ ਅਤੇ ਪੂਰੀ ਸਾਲਾਨਾ ਰਿਪੋਰਟ।",
     "audit": "Agent ਤੋਂ ਅੱਪਲੋਡ ਦੇ ਤਰੀਕੇ ਦੀ ਜਾਂਚ ਕਰਵਾਓ",
@@ -1452,6 +1690,23 @@ export const strings = {
       "task_kind": "ਕੰਮ ਦੀਆਂ ਉਪ-ਕਿਸਮਾਂ ਅਤੇ ਟੀਚੇ",
       "code_apis": "ਜਨਤਕ ਫੰਕਸ਼ਨ ਅਤੇ API",
       "code_logic": "ਕੋਡ ਦੀ ਬਣਤਰ ਅਤੇ ਤਰਕ"
+    },
+    "brief": {
+      "title": "ਪਛਾਣ ਵਾਲੇ ਵੇਰਵੇ ਹਟਾ ਕੇ ਬਣਾਏ ਕੰਮ ਦੇ ਸਾਰ",
+      "info": "ਸਾਰ ਸਮੂਹਾਂ ਵਿੱਚ ਵੰਡੇ ਅੰਕੜਿਆਂ ਨਾਲ ਭੇਜੇ ਜਾਣਗੇ। ਕੰਮ ਦਾ ਟੀਚਾ, ਸੀਮਾਵਾਂ, ਅਪਣਾਏ ਕਦਮ ਅਤੇ ਜਾਂਚ ਦੇ ਨਤੀਜੇ ਸਾਫ਼ ਲਿਖੋ। ਹਰ ਸਾਰ ਪੜ੍ਹ ਕੇ ਲੋਕਾਂ, ਗਾਹਕਾਂ ਅਤੇ ਅੰਦਰੂਨੀ ਪ੍ਰੋਜੈਕਟਾਂ ਦੇ ਨਾਂ ਤੇ ਪਛਾਣ ਦੱਸਣ ਵਾਲੇ ਹੋਰ ਵੇਰਵੇ ਹਟਾਓ।",
+      "privacy": "ਗੱਲਬਾਤ, ਕੋਡ, ਗੁਪਤ ਕੁੰਜੀਆਂ, ਫ਼ਾਈਲ ਪਾਥ, ਲਿੰਕ ਜਾਂ ਖਾਤੇ ਦੇ ਵੇਰਵੇ ਪੇਸਟ ਨਾ ਕਰੋ। ਸਵੈਚਲਿਤ ਜਾਂਚ ਵਿੱਚ ਕੁਝ ਸੰਵੇਦਨਸ਼ੀਲ ਜਾਣਕਾਰੀ ਰਹਿ ਸਕਦੀ ਹੈ।",
+      "add": "ਕੰਮ ਦਾ ਸਾਰ ਜੋੜੋ",
+      "remove": "ਇਹ ਸਾਰ ਹਟਾਓ",
+      "blocked": "ਨਿਸ਼ਾਨ ਲੱਗੇ ਸਾਰ ਸੋਧੋ ਜਾਂ ਹਟਾਓ। ਹਰ ਸਾਰ ਇੱਕੋ ਲਾਈਨ ਵਿੱਚ 12 ਤੋਂ 900 ਅੱਖਰਾਂ ਦੇ ਸਾਦੇ ਟੈਕਸਟ ਵਜੋਂ ਲਿਖੋ।",
+      "review": "ਮੈਂ ਭੇਜੇ ਜਾਣ ਵਾਲੇ ਸਾਰੇ ਸਾਰ ਜਾਂਚ ਲਏ ਹਨ ਅਤੇ ਪੁਸ਼ਟੀ ਕੀਤੀ ਹੈ ਕਿ ਉਨ੍ਹਾਂ ਵਿੱਚ ਕੋਈ ਸੰਵੇਦਨਸ਼ੀਲ ਜਾਣਕਾਰੀ ਨਹੀਂ ਹੈ।",
+      "group": "ਸੰਬੰਧਿਤ ਕੰਮਾਂ ਦਾ ਸਮੂਹ",
+      "note": "ਤੁਸੀਂ ਸਿਰਫ਼ ਸਮੂਹਾਂ ਵਿੱਚ ਵੰਡੇ ਅੰਕੜੇ ਵੀ ਭੇਜ ਸਕਦੇ ਹੋ। ਸਾਰੇ ਸਾਰ ਹਟਾਉਣ ’ਤੇ ਕੋਈ ਟੈਕਸਟ ਨਹੀਂ ਭੇਜਿਆ ਜਾਵੇਗਾ।",
+      "shared": "ਝਲਕ ਵਿੱਚ ਰੱਖੇ ਕੰਮ ਦੇ ਉਹ ਸਾਰ ਵੀ ਭੇਜੇ ਜਾਣਗੇ ਜਿਨ੍ਹਾਂ ਵਿੱਚੋਂ ਪਛਾਣ ਵਾਲੇ ਵੇਰਵੇ ਹਟਾ ਦਿੱਤੇ ਗਏ ਹਨ।",
+      "removeAll": "ਸਾਰੇ ਸਾਰ ਹਟਾਓ",
+      "sample": "ਇਹ ਡੀਵਾਈਸ ਸਾਰੇ ਸਮੂਹਾਂ ਵਿੱਚੋਂ ਕੁੱਲ ਵੱਧ ਤੋਂ ਵੱਧ 24 ਵੱਖ-ਵੱਖ ਕੰਮ ਦੇ ਸਾਰ ਚੁਣੇਗਾ। ਖਰੜੇ ਆਪਣੇ ਆਪ ਚੀਨੀ ਭਾਸ਼ਾ ਵਿੱਚ ਤਿਆਰ ਹੁੰਦੇ ਹਨ। ਤੁਸੀਂ ਇਨ੍ਹਾਂ ਨੂੰ ਆਪਣੀ ਭਾਸ਼ਾ ਵਿੱਚ ਦੁਬਾਰਾ ਲਿਖ ਸਕਦੇ ਹੋ।",
+      "duplicate": "ਦੁਹਰਾਏ ਗਏ ਸਾਰ ਮਿਲਾਓ ਜਾਂ ਹਟਾਓ।",
+      "size": "ਫ਼ਾਈਲ ਦਾ ਆਕਾਰ 256 KiB ਤੋਂ ਵੱਧ ਹੈ। ਕੁਝ ਸਾਰ ਛੋਟੇ ਕਰੋ ਜਾਂ ਹਟਾਓ।",
+      "forAudit": "ਜਾਂਚੋ ਕਿ ਇਸ ਡੀਵਾਈਸ ’ਤੇ ਕੰਮ ਦੇ ਸਾਰ ਕਿਵੇਂ ਬਣਾਏ ਤੇ ਜਾਂਚੇ ਜਾਂਦੇ ਹਨ ਅਤੇ ਪਛਾਣ ਵਾਲੇ ਵੇਰਵੇ ਕਿਵੇਂ ਹਟਾਏ ਜਾਂਦੇ ਹਨ। ਸੋਧਾਂ ਅਤੇ ਮਿਟਾਉਣ ਤੋਂ ਬਾਅਦ ਦੇਖੋ ਕਿ ਭੇਜਿਆ ਟੈਕਸਟ ਝਲਕ ਨਾਲ ਮੇਲ ਖਾਂਦਾ ਹੈ ਜਾਂ ਨਹੀਂ।"
     }
   },
   "mr": {
@@ -1510,7 +1765,7 @@ export const strings = {
     "unit": "वार्षिक अहवालाची कमांड तुमच्या डिव्हाइसवरील Codex आणि Claude Code ची सत्रे वाचते. प्रत्येक पात्र सत्र एकदा मोजले जाते. features.jsonl मधील प्रत्येक ओळ एक काम म्हणून मोजली जाते.",
     "defaultInfo": "डीफॉल्ट सेटिंगनुसार वार्षिक अहवाल तुमच्या डिव्हाइसवर 789 फील्डची आकडेवारी तयार करतो. किमान 10 पात्र नोंदी असल्यास अहवाल उघडून पूर्वावलोकन पाहता येते. तुम्ही पाठवण्याच्या पुष्टीचे बटण दाबल्यावरच आकडेवारी पाठवली जाते.",
     "included": "काय पाठवले जाते",
-    "shared": "इनपुटचा प्रकार, कामाचा वर्ग, आधी अंदाजलेली गुंतागुंत आणि मॉडेल कुटुंब. तसेच टूल कॉल, पुन्हा केलेले प्रयत्न, वापर, खर्च, स्वीकृती इत्यादींच्या श्रेणीनुसार मोजलेल्या संख्या. आकडेवारीत ओळखता येणाऱ्या मॉडेलच्या सार्वजनिक आवृत्ती संकेतांकांची श्रेणीनुसार केलेली मोजणीही समाविष्ट आहे. यात कामाचे उपप्रकार, कोडची रचना आणि ओळखता येणाऱ्या सार्वजनिक API च्या नावांची श्रेणीनुसार केलेली मोजणी समाविष्ट आहे. प्रकल्पात स्वतः परिभाषित केलेल्या फंक्शन किंवा व्हेरिएबलची नावे पाठवली जात नाहीत.",
+    "shared": "इनपुटचा प्रकार, कामाचा वर्ग, आधी अंदाजलेली गुंतागुंत आणि मॉडेल कुटुंब. तसेच टूल कॉल, पुन्हा केलेले प्रयत्न, वापर, खर्च, स्वीकृती इत्यादींच्या श्रेणीनुसार मोजलेल्या संख्या. आकडेवारीत ओळखता येणाऱ्या मॉडेलच्या सार्वजनिक आवृत्ती संकेतांकांची श्रेणीनुसार केलेली मोजणीही समाविष्ट आहे. यात कामाचे उपप्रकार, कोडची रचना आणि ओळखता येणाऱ्या सार्वजनिक API च्या नावांची श्रेणीनुसार केलेली मोजणी समाविष्ट आहे. प्रकल्पात स्वतः परिभाषित केलेल्या फंक्शन किंवा व्हेरिएबलची नावे पाठवली जात नाहीत. पूर्वावलोकनात ठेवलेले, ओळख पटवणारी माहिती काढलेले कामाचे सारांशही पाठवले जातील.",
     "excluded": "तुमच्या डिव्हाइसवर काय राहते",
     "private": "चॅट, कोड, फाइलचे पथ, API कळा, खाती, सत्र आयडी, अचूक वेळा, प्रत्येक व्यवहाराचे बिल, वैयक्तिक कामांच्या नोंदी आणि संपूर्ण वार्षिक अहवाल.",
     "audit": "Agent कडून अपलोड पद्धत तपासून घ्या",
@@ -1549,6 +1804,23 @@ export const strings = {
       "task_kind": "कामाचे उपप्रकार आणि उद्दिष्टे",
       "code_apis": "सार्वजनिक फंक्शन आणि API",
       "code_logic": "कोडची रचना आणि तर्क"
+    },
+    "brief": {
+      "title": "ओळख पटवणारी माहिती काढलेले कामाचे सारांश",
+      "info": "सारांश गटवार आकडेवारीसोबत पाठवले जातील. कामाचे उद्दिष्ट, मर्यादा, केलेली कार्यवाही आणि पडताळणीचे निकाल स्पष्ट लिहा. प्रत्येक सारांश तपासून व्यक्ती, ग्राहक व अंतर्गत प्रकल्पांची नावे आणि ओळख पटवणारे तपशील काढून टाका.",
+      "privacy": "संवाद, कोड, गुप्त की, फाइलचे मार्ग, दुवे किंवा खात्याचे तपशील पेस्ट करू नका. स्वयंचलित तपासणीत काही संवेदनशील माहिती सुटू शकते.",
+      "add": "कामाचा सारांश जोडा",
+      "remove": "हा सारांश काढा",
+      "blocked": "खूण केलेले सारांश दुरुस्त करा किंवा काढा. प्रत्येक सारांश एका ओळीत 12 ते 900 अक्षरांच्या साध्या मजकुरात लिहा.",
+      "review": "मी पाठवायचे सर्व सारांश तपासले आहेत आणि त्यांत संवेदनशील माहिती नसल्याची खात्री केली आहे.",
+      "group": "संबंधित कामांचा गट",
+      "note": "तुम्ही फक्त गटवार आकडेवारीही पाठवू शकता. सर्व सारांश काढल्यास कोणताही मजकूर पाठवला जाणार नाही.",
+      "shared": "पूर्वावलोकनात ठेवलेले, ओळख पटवणारी माहिती काढलेले कामाचे सारांशही पाठवले जातील.",
+      "removeAll": "सर्व सारांश काढा",
+      "sample": "हे डिव्हाइस सर्व गटांमधून एकूण जास्तीत जास्त 24 वेगवेगळे कामाचे सारांश निवडेल. मसुदे आपोआप चिनी भाषेत तयार होतात. तुम्ही ते तुमच्या भाषेत पुन्हा लिहू शकता.",
+      "duplicate": "एकसारखे सारांश एकत्र करा किंवा काढा.",
+      "size": "फाइलचा आकार 256 KiB पेक्षा जास्त आहे. काही सारांश लहान करा किंवा काढा.",
+      "forAudit": "या डिव्हाइसवर कामाचे सारांश कसे तयार केले जातात, ओळख पटवणारी माहिती कशी काढली जाते आणि सारांश कसे तपासले जातात हे पाहा. बदल केल्यानंतर आणि सारांश काढल्यानंतर पाठवला जाणारा मजकूर पूर्वावलोकनाशी जुळतो का ते तपासा."
     }
   },
   "te": {
@@ -1607,7 +1879,7 @@ export const strings = {
     "unit": "వార్షిక నివేదిక కమాండ్ ఈ పరికరంలోని Codex, Claude Code సెషన్‌లను చదువుతుంది. అర్హత ఉన్న ప్రతి సెషన్‌ను ఒక్కసారి లెక్కిస్తాం. features.jsonl వాడినప్పుడు ప్రతి వరుసను ఒక పనిగా లెక్కిస్తాం.",
     "defaultInfo": "వార్షిక నివేదిక డిఫాల్ట్‌గా ఈ పరికరంలో 789 ఫీల్డ్‌ల గణాంకాలను సిద్ధం చేస్తుంది. కనీసం 10 అర్హమైన రికార్డులు ఉంటే నివేదికలో ప్రివ్యూ చూడవచ్చు. మీరు సమర్పణను నిర్ధారించిన తర్వాతే వివరాలు పంపుతాం.",
     "included": "పంపే వివరాలు",
-    "shared": "ఇన్‌పుట్ రకం, పని వర్గం, ముందుగా అంచనా వేసిన సంక్లిష్టత, మోడల్ కుటుంబం, అలాగే టూల్ కాల్స్, మళ్లీ చేసిన ప్రయత్నాలు, వినియోగం, ఖర్చు, ఆమోదం వంటి అంశాల పరిధుల వారీ లెక్కలు. గుర్తించగలిగిన, బహిరంగంగా ప్రకటించిన మోడల్ వెర్షన్ కోడ్‌ల పరిధుల వారీ లెక్కలు కూడా ఈ గణాంకాల్లో ఉంటాయి. ఇందులో పని ఉపరకాలు, కోడ్ నిర్మాణం, గుర్తించగలిగే పబ్లిక్ API పేర్లకు సంబంధించిన పరిధుల వారీ లెక్కలు ఉంటాయి. ప్రాజెక్ట్‌లో స్వయంగా నిర్వచించిన ఫంక్షన్‌లు లేదా వేరియబుల్స్ పేర్లను పంపరు.",
+    "shared": "ఇన్‌పుట్ రకం, పని వర్గం, ముందుగా అంచనా వేసిన సంక్లిష్టత, మోడల్ కుటుంబం, అలాగే టూల్ కాల్స్, మళ్లీ చేసిన ప్రయత్నాలు, వినియోగం, ఖర్చు, ఆమోదం వంటి అంశాల పరిధుల వారీ లెక్కలు. గుర్తించగలిగిన, బహిరంగంగా ప్రకటించిన మోడల్ వెర్షన్ కోడ్‌ల పరిధుల వారీ లెక్కలు కూడా ఈ గణాంకాల్లో ఉంటాయి. ఇందులో పని ఉపరకాలు, కోడ్ నిర్మాణం, గుర్తించగలిగే పబ్లిక్ API పేర్లకు సంబంధించిన పరిధుల వారీ లెక్కలు ఉంటాయి. ప్రాజెక్ట్‌లో స్వయంగా నిర్వచించిన ఫంక్షన్‌లు లేదా వేరియబుల్స్ పేర్లను పంపరు. గుర్తింపు వివరాలు తీసివేసి ప్రివ్యూలో ఉంచిన పని సారాంశాలు కూడా పంపబడతాయి.",
     "excluded": "పరికరంలోనే ఉండే వివరాలు",
     "private": "చాట్‌లు, కోడ్, ఫైల్ పాత్‌లు, API కీలు, ఖాతాలు, సెషన్ IDలు, ఖచ్చితమైన సమయాలు, విడివిడి బిల్లులు, ఒక్కో పని రికార్డు, పూర్తి వార్షిక నివేదిక.",
     "audit": "అప్‌లోడ్ విధానాన్ని ఆడిట్ చేయమని Agentని అడగండి",
@@ -1646,6 +1918,23 @@ export const strings = {
       "task_kind": "పని ఉపరకాలు, లక్ష్యాలు",
       "code_apis": "పబ్లిక్ ఫంక్షన్‌లు, APIలు",
       "code_logic": "కోడ్ నిర్మాణం, తర్కం"
+    },
+    "brief": {
+      "title": "గుర్తింపు వివరాలు తీసివేసిన పని సారాంశాలు",
+      "info": "సారాంశాలు గ్రూపుల వారీ గణాంకాలతో పాటు పంపబడతాయి. పని లక్ష్యం, పరిమితులు, చేపట్టిన చర్యలు, ధృవీకరణ ఫలితాలను స్పష్టంగా రాయండి. ప్రతి సారాంశాన్ని పరిశీలించి వ్యక్తులు, క్లయింట్లు, అంతర్గత ప్రాజెక్ట్‌ల పేర్లతో పాటు వారిని గుర్తించగలిగే వివరాలను తీసివేయండి.",
+      "privacy": "సంభాషణలు, కోడ్, రహస్య కీలు, ఫైల్ పాత్‌లు, లింక్‌లు లేదా ఖాతా వివరాలను పేస్ట్ చేయవద్దు. ఆటోమేటిక్ తనిఖీలో కొంత సున్నితమైన సమాచారం గుర్తించబడకపోవచ్చు.",
+      "add": "పని సారాంశాన్ని జోడించండి",
+      "remove": "ఈ సారాంశాన్ని తీసివేయండి",
+      "blocked": "గుర్తు పెట్టిన సారాంశాలను సవరించండి లేదా తీసివేయండి. ప్రతి సారాంశాన్ని 12 నుంచి 900 అక్షరాల మధ్య ఒకే లైన్‌లో సాదా టెక్స్ట్‌గా రాయండి.",
+      "review": "పంపబోయే అన్ని సారాంశాలను తనిఖీ చేశాను. వాటిలో సున్నితమైన సమాచారం లేదని నిర్ధారిస్తున్నాను.",
+      "group": "సంబంధిత పనుల గ్రూప్",
+      "note": "గ్రూపుల వారీ గణాంకాలను మాత్రమే పంపవచ్చు. అన్ని సారాంశాలను తీసివేస్తే ఎలాంటి టెక్స్ట్ పంపబడదు.",
+      "shared": "గుర్తింపు వివరాలు తీసివేసి ప్రివ్యూలో ఉంచిన పని సారాంశాలు కూడా పంపబడతాయి.",
+      "removeAll": "అన్ని సారాంశాలను తీసివేయండి",
+      "sample": "ఈ పరికరం అన్ని గ్రూపుల నుంచి మొత్తం గరిష్ఠంగా 24 వేర్వేరు పని సారాంశాలను ఎంచుకుంటుంది. ముసాయిదాలు చైనీస్ భాషలో స్వయంచాలకంగా తయారవుతాయి. వాటిని మీ భాషలో తిరిగి రాయవచ్చు.",
+      "duplicate": "ఒకేలా ఉన్న సారాంశాలను విలీనం చేయండి లేదా తీసివేయండి.",
+      "size": "ఫైల్ పరిమాణం 256 KiB దాటింది. కొన్ని సారాంశాలను కుదించండి లేదా తీసివేయండి.",
+      "forAudit": "ఈ పరికరంలో పని సారాంశాలను ఎలా రూపొందిస్తారు, గుర్తింపు వివరాలను ఎలా తొలగిస్తారు, సారాంశాలను ఎలా తనిఖీ చేస్తారు అనేవి పరిశీలించండి. సవరణలు, తొలగింపుల తర్వాత పంపే టెక్స్ట్ ప్రివ్యూతో సరిపోతుందో లేదో తనిఖీ చేయండి."
     }
   },
   "tr": {
@@ -1704,7 +1993,7 @@ export const strings = {
     "unit": "Yıllık özet komutu cihazındaki Codex ve Claude Code oturum kayıtlarını okur. Koşulları sağlayan her oturum bir kez sayılır. features.jsonl dosyasında her satır bir görev sayılır.",
     "defaultInfo": "Yıllık rapor varsayılan olarak 789 alanın özetini cihazında hazırlar. Koşulları sağlayan en az 10 kayıt varsa özeti raporda önizleyebilirsin. “Onayla ve gönder” düğmesine basana kadar hiçbir şey gönderilmez.",
     "included": "Gönderilenler",
-    "shared": "Kaynak türü, görev kategorisi, önceden tahmin edilen karmaşıklık ve model ailesi ile araç çağrıları, yeniden denemeler, kullanım, maliyet, sonuçların kabulü ve diğer ölçütler için aralıklara göre kayıt sayıları. İstatistikler, tanınabilen ve kamuya açık olan model sürüm kodlarına ait aralıklara göre gruplandırılmış sayıları da içerir. İstatistikler, görev alt türleri, kod yapıları ve tanınabilen herkese açık API adları için aralıklara göre gruplandırılmış sayıları içerir. Projede özel olarak tanımlanan işlevlerin veya değişkenlerin adları gönderilmez.",
+    "shared": "Kaynak türü, görev kategorisi, önceden tahmin edilen karmaşıklık ve model ailesi ile araç çağrıları, yeniden denemeler, kullanım, maliyet, sonuçların kabulü ve diğer ölçütler için aralıklara göre kayıt sayıları. İstatistikler, tanınabilen ve kamuya açık olan model sürüm kodlarına ait aralıklara göre gruplandırılmış sayıları da içerir. İstatistikler, görev alt türleri, kod yapıları ve tanınabilen herkese açık API adları için aralıklara göre gruplandırılmış sayıları içerir. Projede özel olarak tanımlanan işlevlerin veya değişkenlerin adları gönderilmez. Önizlemede bıraktığın, kimlik bilgileri çıkarılmış görev özetleri de gönderilir.",
     "excluded": "Cihazında kalanlar",
     "private": "Sohbetler, kod, dosya yolları, API anahtarları, hesaplar, oturum kimlikleri, kesin zaman damgaları, ayrıntılı faturalar, tek tek görev kayıtları ve yıllık raporun tamamı.",
     "audit": "Bir yapay zekâ aracısından yükleme sürecini denetlemesini iste",
@@ -1743,6 +2032,23 @@ export const strings = {
       "task_kind": "Görev alt türleri ve hedefleri",
       "code_apis": "Herkese açık işlevler ve API’ler",
       "code_logic": "Kod yapısı ve mantığı"
+    },
+    "brief": {
+      "title": "Kimlik bilgileri çıkarılmış görev özetleri",
+      "info": "Özetler gruplandırılmış istatistiklerle birlikte gönderilir. Görevin amacını, kısıtları, izlediğin adımları ve doğrulama sonuçlarını açıkça yaz. Her özeti gözden geçir. Kişi, müşteri ve kurum içi proje adlarını ve bunların tanınmasını sağlayabilecek ayrıntıları kaldır.",
+      "privacy": "Yazışma, kod, gizli anahtar, dosya yolu, bağlantı veya hesap bilgisi yapıştırma. Otomatik denetim bazı hassas bilgileri gözden kaçırabilir.",
+      "add": "Görev özeti ekle",
+      "remove": "Bu özeti kaldır",
+      "blocked": "İşaretli özetleri düzenle veya kaldır. Her özeti 12 ila 900 karakterlik tek satır düz metin olarak yaz.",
+      "review": "Gönderilecek tüm özetleri gözden geçirdim ve hassas bilgi içermediklerini onaylıyorum.",
+      "group": "İlgili görev grubu",
+      "note": "Yalnızca gruplandırılmış istatistikleri de gönderebilirsin. Tüm özetleri kaldırırsan hiç metin gönderilmez.",
+      "shared": "Önizlemede bıraktığın, kimlik bilgileri çıkarılmış görev özetleri de gönderilir.",
+      "removeAll": "Tüm özetleri kaldır",
+      "sample": "Bu cihaz tüm gruplardan toplam en fazla 24 farklı görev özeti seçer. Taslaklar otomatik olarak Çince oluşturulur. Bunları kendi dilinde yeniden yazabilirsin.",
+      "duplicate": "Yinelenen özetleri birleştir veya kaldır.",
+      "size": "Dosya boyutu 256 KiB değerini aşıyor. Bazı özetleri kısalt veya kaldır.",
+      "forAudit": "Bu cihazda görev özetlerinin nasıl oluşturulduğunu, kimlik bilgilerinin nasıl çıkarıldığını ve özetlerin nasıl gözden geçirildiğini incele. Düzenleme ve silme işlemlerinden sonra gönderilen metnin önizlemeyle eşleştiğini doğrula."
     }
   },
   "ta": {
@@ -1801,7 +2107,7 @@ export const strings = {
     "unit": "ஆண்டறிக்கைக் கட்டளை இந்தச் சாதனத்தில் உள்ள Codex மற்றும் Claude Code அமர்வுகளைப் படிக்கும். தகுதியுள்ள ஒவ்வொரு அமர்வும் ஒருமுறை கணக்கிடப்படும். features.jsonl கோப்பில் ஒவ்வொரு வரியும் ஒரு பணியாகக் கணக்கிடப்படும்.",
     "defaultInfo": "இயல்பாகவே ஆண்டறிக்கை இந்தச் சாதனத்தில் 789 புலங்களின் புள்ளிவிவரங்களைத் தயாரிக்கும். தகுதியுள்ள பதிவுகள் குறைந்தது 10 இருந்தால் அறிக்கையில் முன்னோட்டம் பார்க்கலாம். சமர்ப்பிப்பை நீங்கள் உறுதிப்படுத்திய பிறகே தகவல்கள் அனுப்பப்படும்.",
     "included": "அனுப்பப்படும் விவரங்கள்",
-    "shared": "உள்ளீட்டு வகை, பணி வகை, முன்கூட்டியே மதிப்பிட்ட சிக்கல்நிலை, மாதிரிக் குடும்பம் மற்றும் கருவி அழைப்புகள், மறுமுயற்சிகள், பயன்பாடு, செலவு, பணி ஏற்பு போன்றவற்றின் வரம்புவாரியான எண்ணிக்கைகள். அடையாளம் காணக்கூடிய, பொதுவில் வெளியிடப்பட்ட மாதிரிப் பதிப்புக் குறியீடுகளின் வரம்புவாரியான எண்ணிக்கைகளும் புள்ளிவிவரங்களில் அடங்கும். பணியின் துணைவகைகள், நிரல்குறியின் அமைப்பு, அடையாளம் காணக்கூடிய பொது API பெயர்கள் ஆகியவற்றின் வரம்புவாரியான எண்ணிக்கைகள் இதில் அடங்கும். திட்டத்தில் தனியாக வரையறுக்கப்பட்ட செயல்கூறுகள் அல்லது மாறிகளின் பெயர்கள் அனுப்பப்படாது.",
+    "shared": "உள்ளீட்டு வகை, பணி வகை, முன்கூட்டியே மதிப்பிட்ட சிக்கல்நிலை, மாதிரிக் குடும்பம் மற்றும் கருவி அழைப்புகள், மறுமுயற்சிகள், பயன்பாடு, செலவு, பணி ஏற்பு போன்றவற்றின் வரம்புவாரியான எண்ணிக்கைகள். அடையாளம் காணக்கூடிய, பொதுவில் வெளியிடப்பட்ட மாதிரிப் பதிப்புக் குறியீடுகளின் வரம்புவாரியான எண்ணிக்கைகளும் புள்ளிவிவரங்களில் அடங்கும். பணியின் துணைவகைகள், நிரல்குறியின் அமைப்பு, அடையாளம் காணக்கூடிய பொது API பெயர்கள் ஆகியவற்றின் வரம்புவாரியான எண்ணிக்கைகள் இதில் அடங்கும். திட்டத்தில் தனியாக வரையறுக்கப்பட்ட செயல்கூறுகள் அல்லது மாறிகளின் பெயர்கள் அனுப்பப்படாது. முன்னோட்டத்தில் நீங்கள் வைத்திருக்கும், அடையாளத் தகவல்கள் நீக்கப்பட்ட பணிச் சுருக்கங்களும் அனுப்பப்படும்.",
     "excluded": "சாதனத்திலேயே இருக்கும் விவரங்கள்",
     "private": "உரையாடல்கள், நிரல் குறியீடு, கோப்புப் பாதைகள், API விசைகள், கணக்குகள், அமர்வு அடையாளங்கள், துல்லியமான நேரப் பதிவுகள், தனித்தனி கட்டண விவரங்கள், தனிப்பட்ட பணிப் பதிவுகள் மற்றும் முழு ஆண்டறிக்கை.",
     "audit": "பதிவேற்ற முறையைத் தணிக்கை செய்ய Agent-ஐக் கேளுங்கள்",
@@ -1840,6 +2146,23 @@ export const strings = {
       "task_kind": "பணியின் துணைவகைகளும் இலக்குகளும்",
       "code_apis": "பொதுச் செயல்கூறுகளும் APIகளும்",
       "code_logic": "நிரல்குறியின் அமைப்பும் தர்க்கமும்"
+    },
+    "brief": {
+      "title": "அடையாளத் தகவல்கள் நீக்கப்பட்ட பணிச் சுருக்கங்கள்",
+      "info": "சுருக்கங்கள் தொகுக்கப்பட்ட புள்ளிவிவரங்களுடன் அனுப்பப்படும். பணியின் இலக்கு, கட்டுப்பாடுகள், மேற்கொண்ட படிகள், சரிபார்ப்பு முடிவுகள் ஆகியவற்றைத் தெளிவாக எழுதவும். ஒவ்வொரு சுருக்கத்தையும் படித்து நபர்கள், வாடிக்கையாளர்கள், உள் திட்டங்களின் பெயர்களையும் அடையாளம் காட்டக்கூடிய விவரங்களையும் நீக்கவும்.",
+      "privacy": "உரையாடல்கள், நிரல்குறி, ரகசிய விசைகள், கோப்புப் பாதைகள், இணைப்புகள் அல்லது கணக்கு விவரங்களை ஒட்ட வேண்டாம். தானியங்கிச் சோதனையில் சில முக்கியத் தகவல்கள் விடுபடலாம்.",
+      "add": "பணிச் சுருக்கத்தைச் சேர்",
+      "remove": "இந்தச் சுருக்கத்தை நீக்கு",
+      "blocked": "குறியிட்ட சுருக்கங்களைத் திருத்தவும் அல்லது நீக்கவும். ஒவ்வொரு சுருக்கத்தையும் 12 முதல் 900 எழுத்துகள் வரை ஒரே வரியில் வடிவமைப்பில்லாத உரையாக எழுதவும்.",
+      "review": "அனுப்பவுள்ள எல்லாச் சுருக்கங்களையும் சரிபார்த்தேன். அவற்றில் ரகசியத் தகவல்கள் ஏதும் இல்லை என்பதை உறுதிப்படுத்துகிறேன்.",
+      "group": "தொடர்புடைய பணிக் குழு",
+      "note": "தொகுக்கப்பட்ட புள்ளிவிவரங்களை மட்டும் சமர்ப்பிக்கலாம். எல்லாச் சுருக்கங்களையும் நீக்கினால் உரை எதுவும் அனுப்பப்படாது.",
+      "shared": "முன்னோட்டத்தில் நீங்கள் வைத்திருக்கும், அடையாளத் தகவல்கள் நீக்கப்பட்ட பணிச் சுருக்கங்களும் அனுப்பப்படும்.",
+      "removeAll": "எல்லாச் சுருக்கங்களையும் நீக்கு",
+      "sample": "இந்தச் சாதனம் எல்லாக் குழுக்களிலிருந்தும் மொத்தம் 24 வெவ்வேறு பணிச் சுருக்கங்கள் வரை தேர்ந்தெடுக்கும். வரைவுகள் சீன மொழியில் தானாக உருவாகும். அவற்றை உங்கள் மொழியில் மாற்றி எழுதலாம்.",
+      "duplicate": "ஒரே மாதிரியான சுருக்கங்களை ஒன்றிணைக்கவும் அல்லது நீக்கவும்.",
+      "size": "கோப்பின் அளவு 256 KiB ஐத் தாண்டியுள்ளது. சில சுருக்கங்களின் நீளத்தைக் குறைக்கவும் அல்லது அவற்றை நீக்கவும்.",
+      "forAudit": "இந்தச் சாதனத்தில் பணிச் சுருக்கங்கள் எப்படி உருவாக்கப்படுகின்றன, அடையாளத் தகவல்கள் எப்படி நீக்கப்படுகின்றன, சுருக்கங்கள் எப்படிச் சரிபார்க்கப்படுகின்றன என ஆய்வு செய்யவும். திருத்தங்கள் மற்றும் நீக்கங்களுக்குப் பிறகு அனுப்பப்படும் உரை முன்னோட்டத்துடன் பொருந்துகிறதா எனச் சரிபார்க்கவும்."
     }
   },
   "vi": {
@@ -1898,7 +2221,7 @@ export const strings = {
     "unit": "Lệnh tổng kết năm đọc các phiên Codex và Claude Code trên máy. Mỗi phiên đủ điều kiện được tính một lần. Khi dùng features.jsonl, mỗi dòng được tính là một tác vụ.",
     "defaultInfo": "Theo mặc định, báo cáo năm tổng hợp 789 trường trên máy. Nếu có ít nhất 10 bản ghi đủ điều kiện, bạn có thể xem trước số liệu khi mở báo cáo. Dữ liệu chỉ được gửi khi bạn nhấn “Xác nhận và gửi”.",
     "included": "Dữ liệu được gửi",
-    "shared": "Loại nguồn đầu vào, loại tác vụ, độ phức tạp ước tính trước và họ mô hình, cùng số liệu phân theo khoảng về lượt gọi công cụ, lần thử lại, mức sử dụng, chi phí, kết quả nghiệm thu và các chỉ số khác. Số liệu thống kê cũng bao gồm số đếm theo khoảng cho các mã phiên bản mô hình đã công bố mà hệ thống nhận diện được. Thống kê bao gồm số liệu phân theo khoảng cho các loại tác vụ chi tiết, cấu trúc mã và tên API công khai nhận diện được. Tên hàm và tên biến do dự án tự định nghĩa sẽ không được gửi.",
+    "shared": "Loại nguồn đầu vào, loại tác vụ, độ phức tạp ước tính trước và họ mô hình, cùng số liệu phân theo khoảng về lượt gọi công cụ, lần thử lại, mức sử dụng, chi phí, kết quả nghiệm thu và các chỉ số khác. Số liệu thống kê cũng bao gồm số đếm theo khoảng cho các mã phiên bản mô hình đã công bố mà hệ thống nhận diện được. Thống kê bao gồm số liệu phân theo khoảng cho các loại tác vụ chi tiết, cấu trúc mã và tên API công khai nhận diện được. Tên hàm và tên biến do dự án tự định nghĩa sẽ không được gửi. Các bản tóm tắt tác vụ đã loại bỏ thông tin nhận dạng mà bạn giữ lại trong phần xem trước cũng sẽ được gửi.",
     "excluded": "Dữ liệu chỉ lưu trên máy",
     "private": "Nội dung trò chuyện, mã nguồn, đường dẫn tệp, khóa API, tài khoản, ID phiên, dấu thời gian chính xác, chi tiết từng khoản phí, bản ghi từng tác vụ và toàn bộ báo cáo năm.",
     "audit": "Nhờ tác nhân AI kiểm tra cách gửi dữ liệu",
@@ -1937,6 +2260,23 @@ export const strings = {
       "task_kind": "Phân loại chi tiết và mục tiêu tác vụ",
       "code_apis": "Hàm và API công khai",
       "code_logic": "Cấu trúc và logic của mã"
+    },
+    "brief": {
+      "title": "Tóm tắt tác vụ đã loại bỏ thông tin nhận dạng",
+      "info": "Bản tóm tắt sẽ được gửi cùng số liệu thống kê theo nhóm. Hãy nêu rõ mục tiêu, ràng buộc, các bước thực hiện và kết quả kiểm chứng. Đọc lại từng bản và xóa tên người, khách hàng, dự án nội bộ cùng mọi chi tiết có thể dùng để nhận dạng.",
+      "privacy": "Không dán nội dung trò chuyện, mã nguồn, khóa bí mật, đường dẫn, liên kết hoặc thông tin tài khoản. Quy trình kiểm tra tự động có thể bỏ sót thông tin nhạy cảm.",
+      "add": "Thêm bản tóm tắt tác vụ",
+      "remove": "Xóa bản tóm tắt này",
+      "blocked": "Hãy sửa hoặc xóa các bản tóm tắt được đánh dấu. Mỗi bản phải là một dòng văn bản thuần túy dài từ 12 đến 900 ký tự.",
+      "review": "Tôi đã kiểm tra tất cả bản tóm tắt sắp gửi và xác nhận không có thông tin nhạy cảm.",
+      "group": "Nhóm tác vụ tương ứng",
+      "note": "Bạn có thể chỉ gửi số liệu thống kê theo nhóm. Nếu xóa hết các bản tóm tắt, bạn sẽ không gửi kèm văn bản nào.",
+      "shared": "Các bản tóm tắt tác vụ đã loại bỏ thông tin nhận dạng mà bạn giữ lại trong phần xem trước cũng sẽ được gửi.",
+      "removeAll": "Xóa tất cả bản tóm tắt",
+      "sample": "Thiết bị này sẽ chọn tổng cộng tối đa 24 bản tóm tắt tác vụ không trùng nhau từ tất cả các nhóm. Bản nháp được tạo tự động bằng tiếng Trung. Bạn có thể viết lại bằng ngôn ngữ của mình.",
+      "duplicate": "Hãy gộp hoặc xóa các bản tóm tắt trùng nhau.",
+      "size": "Tệp vượt quá 256 KiB. Hãy rút ngắn hoặc xóa bớt một số bản tóm tắt.",
+      "forAudit": "Kiểm tra cách tạo bản tóm tắt tác vụ, loại bỏ thông tin nhận dạng và rà soát nội dung trên thiết bị này. Sau khi chỉnh sửa và xóa, hãy kiểm tra xem văn bản gửi đi có khớp với bản xem trước hay không."
     }
   },
   "ko": {
@@ -1995,7 +2335,7 @@ export const strings = {
     "unit": "연간 결산 명령어는 내 기기의 Codex 및 Claude Code 세션을 읽고 조건에 맞는 세션을 각각 한 건으로 집계합니다. features.jsonl을 사용할 때는 한 줄을 작업 한 건으로 집계합니다.",
     "defaultInfo": "기본 설정에서는 연간 결산 보고서를 만들 때 내 기기에서 789개 항목을 집계합니다. 조건에 맞는 기록이 10건 이상이면 보고서에서 통계를 미리 볼 수 있습니다. ‘확인 후 제출’을 눌러야 전송됩니다.",
     "included": "전송되는 데이터",
-    "shared": "입력 출처 유형, 작업 유형, 사전에 추정한 복잡도, 모델 계열과 도구 호출, 재시도, 사용량, 비용, 검수 결과 등의 구간별 건수. 식별 가능한 공개 모델 버전 코드의 구간별 건수도 통계에 포함됩니다. 작업 세부 유형, 코드 구조, 식별 가능한 공개 API 이름의 구간별 건수가 포함됩니다. 프로젝트에서 직접 정의한 함수나 변수의 이름은 전송하지 않습니다.",
+    "shared": "입력 출처 유형, 작업 유형, 사전에 추정한 복잡도, 모델 계열과 도구 호출, 재시도, 사용량, 비용, 검수 결과 등의 구간별 건수. 식별 가능한 공개 모델 버전 코드의 구간별 건수도 통계에 포함됩니다. 작업 세부 유형, 코드 구조, 식별 가능한 공개 API 이름의 구간별 건수가 포함됩니다. 프로젝트에서 직접 정의한 함수나 변수의 이름은 전송하지 않습니다. 식별 정보를 제거한 작업 요약 중 미리 보기에 남겨 둔 내용도 전송됩니다.",
     "excluded": "내 기기에만 남는 데이터",
     "private": "채팅, 코드, 파일 경로, API 키, 계정, 세션 ID, 정확한 타임스탬프, 개별 청구 내역, 개별 작업 기록, 연간 결산 보고서 전체.",
     "audit": "에이전트에 업로드 절차 감사 요청",
@@ -2034,6 +2374,23 @@ export const strings = {
       "task_kind": "작업 세부 유형과 목표",
       "code_apis": "공개 함수 및 API",
       "code_logic": "코드 구조 및 로직"
+    },
+    "brief": {
+      "title": "식별 정보를 제거한 작업 요약",
+      "info": "요약은 그룹별 통계와 함께 제출됩니다. 작업 목표, 제약 조건, 진행 과정과 검증 결과를 명확히 작성하세요. 요약을 하나씩 검토하고 사람 이름, 고객명, 내부 프로젝트명 등 대상을 식별할 수 있는 세부 정보를 삭제하세요.",
+      "privacy": "대화, 코드, 비밀 키, 경로, 링크, 계정 정보는 붙여넣지 마세요. 자동 검사에서 일부 민감한 정보를 놓칠 수 있습니다.",
+      "add": "작업 요약 추가",
+      "remove": "이 요약 삭제",
+      "blocked": "표시된 요약을 수정하거나 삭제하세요. 요약은 서식 없이 한 줄에 12자 이상 900자 이하로 작성하세요.",
+      "review": "제출할 요약을 모두 검토했으며 민감한 정보가 없음을 확인합니다.",
+      "group": "해당 작업 그룹",
+      "note": "그룹별 통계만 제출할 수도 있습니다. 요약을 모두 삭제하면 텍스트는 전송되지 않습니다.",
+      "shared": "식별 정보를 제거한 작업 요약 중 미리 보기에 남겨 둔 내용도 전송됩니다.",
+      "removeAll": "요약 모두 삭제",
+      "sample": "이 기기에서 모든 그룹을 통틀어 중복 없이 작업 요약을 최대 24개 선택합니다. 초안은 중국어로 자동 생성되며 원하는 언어로 다시 작성할 수 있습니다.",
+      "duplicate": "중복된 요약을 합치거나 삭제하세요.",
+      "size": "파일 크기가 256 KiB를 초과합니다. 일부 요약을 줄이거나 삭제하세요.",
+      "forAudit": "이 기기에서 작업 요약을 생성하고 식별 정보를 제거한 뒤 내용을 검토하는 과정을 확인하세요. 수정 및 삭제 후 실제로 전송되는 텍스트가 미리 보기와 일치하는지 확인하세요."
     }
   },
   "it": {
@@ -2092,7 +2449,7 @@ export const strings = {
     "unit": "Il comando del rapporto annuale legge le sessioni locali di Codex e Claude Code. Ogni sessione idonea viene conteggiata una sola volta. Con features.jsonl, ogni riga conta come un’attività.",
     "defaultInfo": "Per impostazione predefinita, il rapporto annuale genera un riepilogo di 789 campi sul tuo dispositivo. Con almeno 10 record idonei puoi aprire l’anteprima dal rapporto. I dati vengono inviati solo quando fai clic su «Conferma e invia».",
     "included": "Cosa viene inviato",
-    "shared": "Tipo di input, categoria dell’attività, complessità stimata in partenza e famiglia del modello, oltre ai conteggi per intervallo relativi a chiamate agli strumenti, tentativi aggiuntivi, consumi, costi, accettazione e altre misure. Le statistiche includono anche i conteggi per intervallo relativi ai codici pubblici di versione dei modelli che è stato possibile riconoscere. Le statistiche includono i conteggi per intervallo relativi ai sottotipi di attività, alle strutture del codice e ai nomi riconosciuti delle API pubbliche. I nomi delle funzioni e delle variabili definite nel progetto non vengono inviati.",
+    "shared": "Tipo di input, categoria dell’attività, complessità stimata in partenza e famiglia del modello, oltre ai conteggi per intervallo relativi a chiamate agli strumenti, tentativi aggiuntivi, consumi, costi, accettazione e altre misure. Le statistiche includono anche i conteggi per intervallo relativi ai codici pubblici di versione dei modelli che è stato possibile riconoscere. Le statistiche includono i conteggi per intervallo relativi ai sottotipi di attività, alle strutture del codice e ai nomi riconosciuti delle API pubbliche. I nomi delle funzioni e delle variabili definite nel progetto non vengono inviati. Verranno inviati anche i riepiloghi delle attività senza dati identificativi che conservi nell’anteprima.",
     "excluded": "Cosa rimane sul dispositivo",
     "private": "Conversazioni, codice, percorsi dei file, chiavi API, account, ID di sessione, date e ore esatte, fatture dettagliate, record delle singole attività e rapporto annuale completo.",
     "audit": "Chiedi a un agente di verificare l’invio",
@@ -2131,6 +2488,23 @@ export const strings = {
       "task_kind": "Sottotipi di attività e obiettivi",
       "code_apis": "Funzioni e API pubbliche",
       "code_logic": "Struttura e logica del codice"
+    },
+    "brief": {
+      "title": "Riepiloghi delle attività senza dati identificativi",
+      "info": "I riepiloghi verranno inviati insieme alle statistiche raggruppate. Descrivi obiettivo, vincoli, passaggi e risultati delle verifiche. Rileggi ogni riepilogo ed elimina i nomi di persone, clienti e progetti interni, oltre a qualsiasi dettaglio che permetta di identificarli.",
+      "privacy": "Non incollare conversazioni, codice, chiavi segrete, percorsi, link o dati degli account. Il controllo automatico potrebbe non rilevare alcune informazioni sensibili.",
+      "add": "Aggiungi un riepilogo dell’attività",
+      "remove": "Rimuovi questo riepilogo",
+      "blocked": "Modifica o rimuovi i riepiloghi segnalati. Per ciascuno usa una sola riga di testo semplice da 12 a 900 caratteri.",
+      "review": "Ho controllato tutti i riepiloghi da inviare e confermo che non contengono informazioni sensibili.",
+      "group": "Gruppo di attività associato",
+      "note": "Puoi anche inviare solo le statistiche raggruppate. Se rimuovi tutti i riepiloghi, non verrà inviato alcun testo.",
+      "shared": "Verranno inviati anche i riepiloghi delle attività senza dati identificativi che conservi nell’anteprima.",
+      "removeAll": "Rimuovi tutti i riepiloghi",
+      "sample": "Questo dispositivo seleziona fino a 24 riepiloghi distinti in totale tra tutti i gruppi. Le bozze vengono generate automaticamente in cinese. Puoi riscriverle nella tua lingua.",
+      "duplicate": "Unisci o rimuovi i riepiloghi duplicati.",
+      "size": "Il file supera 256 KiB. Accorcia o rimuovi alcuni riepiloghi.",
+      "forAudit": "Controlla come vengono generati e verificati i riepiloghi su questo dispositivo e come vengono rimossi i dati identificativi. Dopo modifiche ed eliminazioni, verifica che il testo inviato corrisponda all’anteprima."
     }
   },
   "fa": {
@@ -2189,7 +2563,7 @@ export const strings = {
     "unit": "دستور گزارش سالانه، سوابق جلسه‌های Codex و Claude Code را از روی دستگاه می‌خواند. هر جلسهٔ واجد شرایط یک بار شمرده می‌شود. در فایل features.jsonl هر ردیف یک فعالیت محسوب می‌شود.",
     "defaultInfo": "گزارش سالانه به‌طور پیش‌فرض آمار 789 فیلد را روی دستگاه شما آماده می‌کند. اگر دست‌کم 10 رکورد واجد شرایط دارید، پیش‌نمایش در گزارش در دسترس است. تا روی «تأیید و ارسال» کلیک نکنید، چیزی ارسال نمی‌شود.",
     "included": "آنچه ارسال می‌شود",
-    "shared": "نوع منبع، دستهٔ فعالیت، برآورد اولیهٔ پیچیدگی و خانوادهٔ مدل، همراه با تعداد رکوردهای هر بازه برای فراخوانی ابزار، تلاش‌های مجدد، میزان مصرف، هزینه، پذیرش نتیجه و سایر شاخص‌ها. آمار شامل شمارش بازه‌ای شناسه‌های عمومی نسخهٔ مدل‌ها که قابل تشخیص‌اند نیز می‌شود. آمار شامل تعداد موارد در هر بازه برای زیرگروه‌های فعالیت، ساختار کد و نام‌های شناسایی‌شدهٔ APIهای عمومی است. نام توابع و متغیرهایی که در خود پروژه تعریف شده‌اند ارسال نمی‌شود.",
+    "shared": "نوع منبع، دستهٔ فعالیت، برآورد اولیهٔ پیچیدگی و خانوادهٔ مدل، همراه با تعداد رکوردهای هر بازه برای فراخوانی ابزار، تلاش‌های مجدد، میزان مصرف، هزینه، پذیرش نتیجه و سایر شاخص‌ها. آمار شامل شمارش بازه‌ای شناسه‌های عمومی نسخهٔ مدل‌ها که قابل تشخیص‌اند نیز می‌شود. آمار شامل تعداد موارد در هر بازه برای زیرگروه‌های فعالیت، ساختار کد و نام‌های شناسایی‌شدهٔ APIهای عمومی است. نام توابع و متغیرهایی که در خود پروژه تعریف شده‌اند ارسال نمی‌شود. خلاصه‌های بدون اطلاعات شناسایی‌کننده که در پیش‌نمایش نگه می‌دارید نیز ارسال می‌شوند.",
     "excluded": "آنچه روی دستگاه می‌ماند",
     "private": "گفتگوها، کد، مسیر فایل‌ها، کلیدهای API، حساب‌ها، شناسهٔ جلسه‌ها، زمان‌های دقیق، ریز صورت‌حساب‌ها، سوابق تک‌تک فعالیت‌ها و گزارش کامل سالانه.",
     "audit": "بررسی نحوهٔ بارگذاری توسط عامل هوش مصنوعی",
@@ -2228,6 +2602,23 @@ export const strings = {
       "task_kind": "زیرگروه‌ها و اهداف فعالیت",
       "code_apis": "توابع و APIهای عمومی",
       "code_logic": "ساختار و منطق کد"
+    },
+    "brief": {
+      "title": "خلاصهٔ فعالیت‌ها بدون اطلاعات شناسایی‌کننده",
+      "info": "خلاصه‌ها همراه با آمار گروه‌بندی‌شده ارسال می‌شوند. هدف فعالیت، محدودیت‌ها، مراحل انجام کار و نتایج بررسی را روشن بنویسید. هر خلاصه را بازبینی کنید و نام افراد، مشتریان و پروژه‌های داخلی و هر جزئیات شناسایی‌کننده را حذف کنید.",
+      "privacy": "گفت‌وگو، کد، کلید محرمانه، مسیر، پیوند یا اطلاعات حساب را اینجا جای‌گذاری نکنید. ممکن است بررسی خودکار برخی اطلاعات حساس را تشخیص ندهد.",
+      "add": "افزودن خلاصهٔ فعالیت",
+      "remove": "حذف این خلاصه",
+      "blocked": "خلاصه‌های مشخص‌شده را ویرایش یا حذف کنید. هر خلاصه باید یک خط متن ساده با 12 تا 900 نویسه باشد.",
+      "review": "همهٔ خلاصه‌های آمادهٔ ارسال را بررسی کرده‌ام و تأیید می‌کنم که حاوی اطلاعات حساس نیستند.",
+      "group": "گروه فعالیت مربوط",
+      "note": "می‌توانید فقط آمار گروه‌بندی‌شده را ارسال کنید. اگر همهٔ خلاصه‌ها را حذف کنید، متنی ارسال نمی‌شود.",
+      "shared": "خلاصه‌های بدون اطلاعات شناسایی‌کننده که در پیش‌نمایش نگه می‌دارید نیز ارسال می‌شوند.",
+      "removeAll": "حذف همهٔ خلاصه‌ها",
+      "sample": "این دستگاه از میان همهٔ گروه‌ها در مجموع تا 24 خلاصهٔ متفاوت انتخاب می‌کند. پیش‌نویس‌ها خودکار به زبان چینی تهیه می‌شوند. می‌توانید آن‌ها را به زبان خودتان بازنویسی کنید.",
+      "duplicate": "خلاصه‌های تکراری را ادغام یا حذف کنید.",
+      "size": "حجم فایل بیشتر از 256 KiB است. برخی خلاصه‌ها را کوتاه یا حذف کنید.",
+      "forAudit": "بررسی کنید خلاصه‌ها چگونه روی این دستگاه تولید و بازبینی می‌شوند و اطلاعات شناسایی‌کننده چگونه از آن‌ها حذف می‌شود. پس از ویرایش و حذف، مطابقت متن ارسالی با پیش‌نمایش را بررسی کنید."
     }
   },
   "sw": {
@@ -2286,7 +2677,7 @@ export const strings = {
     "unit": "Amri ya ripoti ya mwaka husoma rekodi za vipindi vya Codex na Claude Code kwenye kifaa chako. Kila kipindi kinachotimiza masharti huhesabiwa mara moja. Katika features.jsonl, kila mstari huhesabiwa kama kazi moja.",
     "defaultInfo": "Kwa chaguomsingi, ripoti ya mwaka huandaa takwimu za vipengele 789 kwenye kifaa chako. Ukipata angalau rekodi 10 zinazotimiza masharti, fungua ripoti ili uhakiki takwimu. Zitatumwa tu ukibofya kitufe cha kuthibitisha utumaji.",
     "included": "Kinachotumwa",
-    "shared": "Aina ya ingizo, aina ya kazi, makadirio ya awali ya ugumu na familia ya modeli, pamoja na hesabu za makundi za matumizi ya zana, majaribio ya kurudia, matumizi ya rasilimali, gharama, kukubalika kwa matokeo na vipimo vingine. Takwimu pia zinajumuisha hesabu kwa kila fungu la misimbo ya matoleo ya modeli iliyotangazwa hadharani na inayoweza kutambuliwa. Takwimu zinajumuisha hesabu kwa kila fungu la aina ndogo za kazi, miundo ya msimbo na majina ya API za umma yanayoweza kutambuliwa. Majina ya vitendakazi au vigeu vilivyofafanuliwa ndani ya mradi wenyewe hayatumwi.",
+    "shared": "Aina ya ingizo, aina ya kazi, makadirio ya awali ya ugumu na familia ya modeli, pamoja na hesabu za makundi za matumizi ya zana, majaribio ya kurudia, matumizi ya rasilimali, gharama, kukubalika kwa matokeo na vipimo vingine. Takwimu pia zinajumuisha hesabu kwa kila fungu la misimbo ya matoleo ya modeli iliyotangazwa hadharani na inayoweza kutambuliwa. Takwimu zinajumuisha hesabu kwa kila fungu la aina ndogo za kazi, miundo ya msimbo na majina ya API za umma yanayoweza kutambuliwa. Majina ya vitendakazi au vigeu vilivyofafanuliwa ndani ya mradi wenyewe hayatumwi. Mihtasari ya kazi isiyo na taarifa za utambulisho utakayoacha kwenye onyesho la kukagua itatumwa pia.",
     "excluded": "Kinachobaki kwenye kifaa chako",
     "private": "Mazungumzo, msimbo, njia za faili, funguo za API, akaunti, vitambulisho vya vipindi, nyakati kamili, bili za kila muamala, rekodi za kazi moja moja na ripoti kamili ya mwaka.",
     "audit": "Mwombe wakala wa AI akague upakiaji",
@@ -2325,6 +2716,23 @@ export const strings = {
       "task_kind": "Aina ndogo za kazi na malengo",
       "code_apis": "Vitendakazi na API za umma",
       "code_logic": "Muundo na mantiki ya msimbo"
+    },
+    "brief": {
+      "title": "Muhtasari wa kazi usio na taarifa za utambulisho",
+      "info": "Mihtasari itatumwa pamoja na takwimu zilizopangwa katika makundi. Eleza wazi lengo, vikwazo, hatua ulizofuata na matokeo ya uhakiki. Pitia kila muhtasari na uondoe majina ya watu, wateja na miradi ya ndani pamoja na maelezo yoyote yanayoweza kuwatambulisha.",
+      "privacy": "Usibandike mazungumzo, msimbo, funguo za siri, njia za faili, viungo au taarifa za akaunti. Ukaguzi wa kiotomatiki unaweza kukosa baadhi ya taarifa nyeti.",
+      "add": "Ongeza muhtasari wa kazi",
+      "remove": "Ondoa muhtasari huu",
+      "blocked": "Rekebisha au uondoe mihtasari iliyowekewa alama. Andika kila muhtasari katika mstari mmoja wa maandishi ya kawaida yenye herufi 12 hadi 900.",
+      "review": "Nimekagua mihtasari yote itakayotumwa na ninathibitisha kuwa haina taarifa nyeti.",
+      "group": "Kundi la kazi linalohusika",
+      "note": "Unaweza kutuma takwimu zilizopangwa katika makundi pekee. Ukiondoa mihtasari yote, hakuna maandishi yatakayotumwa.",
+      "shared": "Mihtasari ya kazi isiyo na taarifa za utambulisho utakayoacha kwenye onyesho la kukagua itatumwa pia.",
+      "removeAll": "Ondoa mihtasari yote",
+      "sample": "Kifaa hiki huchagua jumla ya mihtasari tofauti ya kazi isiyozidi 24 kutoka makundi yote. Rasimu hutengenezwa kiotomatiki kwa Kichina. Unaweza kuziandika upya kwa lugha yako.",
+      "duplicate": "Unganisha au uondoe mihtasari inayojirudia.",
+      "size": "Faili inazidi 256 KiB. Fupisha au uondoe baadhi ya mihtasari.",
+      "forAudit": "Kagua jinsi mihtasari ya kazi inavyotengenezwa na kuhakikiwa kwenye kifaa hiki na jinsi taarifa za utambulisho zinavyoondolewa. Hakikisha kuwa baada ya kuhariri na kufuta, maandishi yanayotumwa yanafanana na yaliyo kwenye onyesho la kukagua."
     }
   },
   "gu": {
@@ -2383,7 +2791,7 @@ export const strings = {
     "unit": "વાર્ષિક અહેવાલનો કમાન્ડ આ ઉપકરણ પરનાં Codex અને Claude Code સત્રો વાંચે છે. દરેક પાત્ર સત્ર એક વાર ગણાય છે. features.jsonl વાપરતી વખતે દરેક પંક્તિ એક કાર્ય ગણાય છે.",
     "defaultInfo": "વાર્ષિક અહેવાલમાં ડિફૉલ્ટ રૂપે આ ઉપકરણ પર 789 ફીલ્ડના આંકડા તૈયાર થાય છે. ઓછામાં ઓછી 10 પાત્ર નોંધો હોય તો અહેવાલમાં પૂર્વદર્શન જોઈ શકો છો. તમે મોકલવાની પુષ્ટિ કરો પછી જ માહિતી મોકલાશે.",
     "included": "શું મોકલાશે",
-    "shared": "ઇનપુટનો પ્રકાર, કાર્યની શ્રેણી, અગાઉથી અંદાજેલી જટિલતા અને મૉડલ પરિવાર, ઉપરાંત ટૂલ કૉલ, ફરી કરેલા પ્રયાસો, વપરાશ, ખર્ચ અને સ્વીકૃતિ જેવી બાબતોની શ્રેણીવાર ગણતરીઓ. આ આંકડામાં ઓળખી શકાય તેવા મૉડલનાં જાહેર વર્ઝન કોડની શ્રેણીવાર ગણતરીઓ પણ સામેલ છે. કાર્યના પેટાપ્રકારો, કોડની રચના અને ઓળખી શકાય તેવાં જાહેર APIનાં નામોની શ્રેણીવાર ગણતરીઓ સામેલ છે. પ્રોજેક્ટમાં જાતે વ્યાખ્યાયિત કરેલાં ફંક્શન કે વેરિયેબલનાં નામ મોકલાતાં નથી.",
+    "shared": "ઇનપુટનો પ્રકાર, કાર્યની શ્રેણી, અગાઉથી અંદાજેલી જટિલતા અને મૉડલ પરિવાર, ઉપરાંત ટૂલ કૉલ, ફરી કરેલા પ્રયાસો, વપરાશ, ખર્ચ અને સ્વીકૃતિ જેવી બાબતોની શ્રેણીવાર ગણતરીઓ. આ આંકડામાં ઓળખી શકાય તેવા મૉડલનાં જાહેર વર્ઝન કોડની શ્રેણીવાર ગણતરીઓ પણ સામેલ છે. કાર્યના પેટાપ્રકારો, કોડની રચના અને ઓળખી શકાય તેવાં જાહેર APIનાં નામોની શ્રેણીવાર ગણતરીઓ સામેલ છે. પ્રોજેક્ટમાં જાતે વ્યાખ્યાયિત કરેલાં ફંક્શન કે વેરિયેબલનાં નામ મોકલાતાં નથી. પ્રીવ્યૂમાં રાખેલા, ઓળખની વિગતો કાઢેલા કાર્યસારાંશ પણ મોકલાશે.",
     "excluded": "ઉપકરણ પર જ શું રહેશે",
     "private": "ચેટ, કોડ, ફાઇલ પાથ, API કીઓ, ખાતાં, સત્રના ID, ચોક્કસ સમયની નોંધો, દરેક વ્યવહારનાં બિલ, દરેક કાર્યની અલગ નોંધ અને આખો વાર્ષિક અહેવાલ.",
     "audit": "Agentને અપલોડ પ્રક્રિયાનું ઑડિટ કરવા કહો",
@@ -2422,6 +2830,23 @@ export const strings = {
       "task_kind": "કાર્યના પેટાપ્રકારો અને લક્ષ્યો",
       "code_apis": "જાહેર ફંક્શન અને API",
       "code_logic": "કોડની રચના અને તર્ક"
+    },
+    "brief": {
+      "title": "ઓળખની વિગતો કાઢેલા કાર્યસારાંશ",
+      "info": "સારાંશ જૂથવાર આંકડા સાથે મોકલાશે. કાર્યનો હેતુ, મર્યાદાઓ, લીધેલાં પગલાં અને ચકાસણીનાં પરિણામો સ્પષ્ટ લખો. દરેક સારાંશ તપાસીને લોકો, ગ્રાહકો અને આંતરિક પ્રોજેક્ટનાં નામ તથા ઓળખ છતી કરતી વિગતો કાઢી નાખો.",
+      "privacy": "વાતચીત, કોડ, ગુપ્ત કી, પાથ, લિંક કે ખાતાની વિગતો પેસ્ટ કરશો નહીં. આપમેળે થતી તપાસમાં સંવેદનશીલ માહિતી રહી જઈ શકે છે.",
+      "add": "કાર્યનો સારાંશ ઉમેરો",
+      "remove": "આ સારાંશ કાઢો",
+      "blocked": "ચિહ્નિત સારાંશ સુધારો અથવા કાઢી નાખો. દરેક સારાંશમાં એક જ લીટીમાં 12 થી 900 અક્ષરનું સાદું લખાણ વાપરો.",
+      "review": "મેં મોકલવાના બધા સારાંશ તપાસ્યા છે અને ખાતરી આપું છું કે તેમાં સંવેદનશીલ માહિતી નથી.",
+      "group": "સંબંધિત કાર્યજૂથ",
+      "note": "તમે ફક્ત જૂથવાર આંકડા પણ મોકલી શકો છો. બધા સારાંશ કાઢી નાખશો તો કોઈ લખાણ મોકલાશે નહીં.",
+      "shared": "પ્રીવ્યૂમાં રાખેલા, ઓળખની વિગતો કાઢેલા કાર્યસારાંશ પણ મોકલાશે.",
+      "removeAll": "બધા સારાંશ કાઢો",
+      "sample": "આ ઉપકરણ બધા જૂથોમાંથી કુલ વધુમાં વધુ 24 અલગ અલગ કાર્યસારાંશ પસંદ કરશે. આપમેળે તૈયાર થયેલા મુસદ્દા ચીની ભાષામાં છે. તમે તેમને તમારી ભાષામાં ફરી લખી શકો છો.",
+      "duplicate": "એકસરખા સારાંશ ભેગા કરો અથવા કાઢી નાખો.",
+      "size": "ફાઇલનું કદ 256 KiB કરતાં વધુ છે. કેટલાક સારાંશ ટૂંકાવો અથવા કાઢી નાખો.",
+      "forAudit": "આ ઉપકરણ પર કાર્યસારાંશ કેવી રીતે બને છે, ઓળખની વિગતો કેવી રીતે દૂર થાય છે અને સારાંશ કેવી રીતે ચકાસાય છે તે તપાસો. ફેરફાર અને કાઢી નાખવાની ક્રિયા પછી મોકલાતું લખાણ પ્રીવ્યૂ સાથે મેળ ખાય છે કે નહીં તે ચકાસો."
     }
   },
   "th": {
@@ -2480,7 +2905,7 @@ export const strings = {
     "unit": "คำสั่งสรุปประจำปีจะอ่านเซสชัน Codex และ Claude Code ในเครื่อง โดยนับแต่ละเซสชันที่เข้าเกณฑ์เพียงครั้งเดียว หากใช้ features.jsonl จะนับแต่ละบรรทัดเป็นหนึ่งงาน",
     "defaultInfo": "ตามค่าเริ่มต้น รายงานประจำปีจะสรุปสถิติ 789 รายการในเครื่อง หากมีข้อมูลที่เข้าเกณฑ์อย่างน้อย 10 รายการ คุณจะดูตัวอย่างได้เมื่อเปิดรายงาน ระบบจะส่งข้อมูลเมื่อคุณกด “ยืนยันและส่ง” เท่านั้น",
     "included": "ข้อมูลที่ส่ง",
-    "shared": "ประเภทแหล่งข้อมูล ประเภทงาน ความซับซ้อนที่ประเมินไว้ล่วงหน้า และตระกูลโมเดล รวมถึงจำนวนที่แยกตามช่วงสำหรับการเรียกใช้เครื่องมือ การลองใหม่ ปริมาณการใช้งาน ค่าใช้จ่าย ผลการตรวจรับงาน และตัวชี้วัดอื่น ๆ สถิติยังรวมจำนวนที่แยกตามช่วงสำหรับรหัสเวอร์ชันโมเดลที่เผยแพร่ต่อสาธารณะและระบบระบุได้ สถิติรวมจำนวนที่แยกตามช่วงสำหรับประเภทย่อยของงาน โครงสร้างโค้ด และชื่อ API สาธารณะที่ระบบระบุได้ ระบบจะไม่ส่งชื่อฟังก์ชันหรือตัวแปรที่กำหนดขึ้นเองในโปรเจกต์",
+    "shared": "ประเภทแหล่งข้อมูล ประเภทงาน ความซับซ้อนที่ประเมินไว้ล่วงหน้า และตระกูลโมเดล รวมถึงจำนวนที่แยกตามช่วงสำหรับการเรียกใช้เครื่องมือ การลองใหม่ ปริมาณการใช้งาน ค่าใช้จ่าย ผลการตรวจรับงาน และตัวชี้วัดอื่น ๆ สถิติยังรวมจำนวนที่แยกตามช่วงสำหรับรหัสเวอร์ชันโมเดลที่เผยแพร่ต่อสาธารณะและระบบระบุได้ สถิติรวมจำนวนที่แยกตามช่วงสำหรับประเภทย่อยของงาน โครงสร้างโค้ด และชื่อ API สาธารณะที่ระบบระบุได้ ระบบจะไม่ส่งชื่อฟังก์ชันหรือตัวแปรที่กำหนดขึ้นเองในโปรเจกต์ ระบบจะส่งสรุปงานที่ลบข้อมูลระบุตัวตนแล้วซึ่งคุณเก็บไว้ในหน้าตัวอย่างด้วย",
     "excluded": "ข้อมูลที่เก็บไว้ในเครื่องเท่านั้น",
     "private": "แชต โค้ด เส้นทางไฟล์ คีย์ API บัญชี รหัสเซสชัน วันเวลาที่บันทึกโดยละเอียด รายละเอียดค่าใช้จ่ายแต่ละรายการ บันทึกแต่ละงาน และรายงานประจำปีฉบับเต็ม",
     "audit": "ให้ Agent ตรวจสอบวิธีอัปโหลด",
@@ -2519,6 +2944,23 @@ export const strings = {
       "task_kind": "ประเภทย่อยและเป้าหมายของงาน",
       "code_apis": "ฟังก์ชันและ API สาธารณะ",
       "code_logic": "โครงสร้างและตรรกะของโค้ด"
+    },
+    "brief": {
+      "title": "สรุปงานที่ลบข้อมูลระบุตัวตนแล้ว",
+      "info": "ระบบจะส่งสรุปงานพร้อมสถิติที่จัดกลุ่มไว้ โปรดอธิบายเป้าหมาย ข้อจำกัด ขั้นตอนการทำงาน และผลการตรวจสอบให้ชัดเจน ตรวจทานทีละรายการแล้วลบชื่อบุคคล ชื่อลูกค้า ชื่อโครงการภายใน และรายละเอียดที่อาจระบุตัวตนได้",
+      "privacy": "อย่าวางบทสนทนา โค้ด คีย์ลับ พาธไฟล์ ลิงก์ หรือข้อมูลบัญชี การตรวจสอบอัตโนมัติอาจตรวจไม่พบข้อมูลที่ละเอียดอ่อนบางส่วน",
+      "add": "เพิ่มสรุปงาน",
+      "remove": "ลบสรุปนี้",
+      "blocked": "โปรดแก้ไขหรือลบสรุปที่มีเครื่องหมายกำกับ แต่ละรายการต้องเป็นข้อความธรรมดาบรรทัดเดียว ความยาว 12 ถึง 900 อักขระ",
+      "review": "ฉันได้ตรวจทานสรุปทั้งหมดที่จะส่งและยืนยันว่าไม่มีข้อมูลที่ละเอียดอ่อน",
+      "group": "กลุ่มงานที่เกี่ยวข้อง",
+      "note": "คุณเลือกส่งเฉพาะสถิติที่จัดกลุ่มไว้ได้ หากลบสรุปทั้งหมด ระบบจะไม่ส่งข้อความใด ๆ",
+      "shared": "ระบบจะส่งสรุปงานที่ลบข้อมูลระบุตัวตนแล้วซึ่งคุณเก็บไว้ในหน้าตัวอย่างด้วย",
+      "removeAll": "ลบสรุปทั้งหมด",
+      "sample": "อุปกรณ์นี้จะเลือกสรุปงานที่ไม่ซ้ำกันจากทุกกลุ่มรวมกันไม่เกิน 24 รายการ ระบบจะสร้างฉบับร่างเป็นภาษาจีนโดยอัตโนมัติ คุณเขียนใหม่เป็นภาษาของคุณได้",
+      "duplicate": "โปรดรวมหรือลบสรุปที่ซ้ำกัน",
+      "size": "ไฟล์มีขนาดเกิน 256 KiB โปรดย่อหรือลบสรุปบางรายการ",
+      "forAudit": "ตรวจสอบวิธีสร้างสรุปงาน ลบข้อมูลระบุตัวตน และตรวจทานสรุปบนอุปกรณ์นี้ หลังจากแก้ไขและลบรายการแล้ว ให้ตรวจว่าข้อความที่ส่งตรงกับที่แสดงในหน้าตัวอย่างหรือไม่"
     }
   },
   "pl": {
@@ -2577,7 +3019,7 @@ export const strings = {
     "unit": "Polecenie tworzące podsumowanie roku odczytuje lokalne sesje Codex i Claude Code. Każda sesja spełniająca kryteria liczy się raz. W pliku features.jsonl każdy wiersz odpowiada jednemu zadaniu.",
     "defaultInfo": "Podczas tworzenia podsumowania roku domyślnie przygotowujemy lokalnie 789 pól statystycznych. Jeśli co najmniej 10 rekordów spełnia kryteria, możesz zobaczyć podgląd w raporcie. Dane zostaną wysłane dopiero po potwierdzeniu przez Ciebie wysyłki.",
     "included": "Co zostanie wysłane",
-    "shared": "Typ danych wejściowych, kategoria zadania, wstępnie oszacowana złożoność i rodzina modeli oraz liczebności w przedziałach dotyczących m.in. wywołań narzędzi, ponownych prób, zużycia, kosztów i akceptacji wyników. Statystyki obejmują też liczebności w przedziałach dla rozpoznanych publicznych identyfikatorów wersji modeli. Statystyki obejmują liczebności w przedziałach dla podtypów zadań, struktur kodu i rozpoznanych nazw publicznych interfejsów API. Nazwy funkcji i zmiennych zdefiniowanych w samym projekcie nie są wysyłane.",
+    "shared": "Typ danych wejściowych, kategoria zadania, wstępnie oszacowana złożoność i rodzina modeli oraz liczebności w przedziałach dotyczących m.in. wywołań narzędzi, ponownych prób, zużycia, kosztów i akceptacji wyników. Statystyki obejmują też liczebności w przedziałach dla rozpoznanych publicznych identyfikatorów wersji modeli. Statystyki obejmują liczebności w przedziałach dla podtypów zadań, struktur kodu i rozpoznanych nazw publicznych interfejsów API. Nazwy funkcji i zmiennych zdefiniowanych w samym projekcie nie są wysyłane. Wysłane zostaną również pozostawione w podglądzie podsumowania zadań bez danych identyfikujących.",
     "excluded": "Co zostaje na urządzeniu",
     "private": "Rozmowy, kod, ścieżki plików, klucze API, konta, identyfikatory sesji, dokładne znaczniki czasu, poszczególne pozycje rozliczeń, pojedyncze zadania i pełne podsumowanie roku.",
     "audit": "Zleć agentowi audyt wysyłki",
@@ -2616,6 +3058,23 @@ export const strings = {
       "task_kind": "Podtypy i cele zadań",
       "code_apis": "Publiczne funkcje i interfejsy API",
       "code_logic": "Struktura i logika kodu"
+    },
+    "brief": {
+      "title": "Podsumowania zadań bez danych identyfikujących",
+      "info": "Podsumowania zostaną wysłane razem z pogrupowanymi statystykami. Opisz cel zadania, ograniczenia, przebieg pracy i wyniki weryfikacji. Przejrzyj każde podsumowanie i usuń imiona i nazwiska, nazwy klientów i projektów wewnętrznych oraz wszelkie szczegóły pozwalające na identyfikację.",
+      "privacy": "Nie wklejaj rozmów, kodu, tajnych kluczy, ścieżek, linków ani danych kont. Automatyczna kontrola może przeoczyć informacje poufne.",
+      "add": "Dodaj podsumowanie zadania",
+      "remove": "Usuń to podsumowanie",
+      "blocked": "Popraw lub usuń zaznaczone podsumowania. Każde powinno zawierać od 12 do 900 znaków zwykłego tekstu w jednym wierszu.",
+      "review": "Po sprawdzeniu wszystkich podsumowań do wysłania potwierdzam, że nie zawierają informacji poufnych.",
+      "group": "Powiązana grupa zadań",
+      "note": "Możesz też wysłać tylko pogrupowane statystyki. Po usunięciu wszystkich podsumowań żaden tekst nie zostanie wysłany.",
+      "shared": "Wysłane zostaną również pozostawione w podglądzie podsumowania zadań bez danych identyfikujących.",
+      "removeAll": "Usuń wszystkie podsumowania",
+      "sample": "Na tym urządzeniu ze wszystkich grup wybierane są łącznie maksymalnie 24 różne podsumowania zadań. Automatyczne wersje robocze powstają po chińsku. Możesz je przeredagować we własnym języku.",
+      "duplicate": "Połącz lub usuń powtarzające się podsumowania.",
+      "size": "Plik przekracza 256 KiB. Skróć lub usuń część podsumowań.",
+      "forAudit": "Sprawdź, jak na tym urządzeniu powstają podsumowania zadań, jak są weryfikowane i jak usuwa się z nich dane identyfikujące. Sprawdź, czy po edycji i usunięciu treści wysyłany tekst jest zgodny z podglądem."
     }
   },
   "uk": {
@@ -2674,7 +3133,7 @@ export const strings = {
     "unit": "Команда річного огляду зчитує локальні сеанси Codex і Claude Code. Кожен сеанс, що відповідає критеріям, враховується один раз. У файлі features.jsonl кожен рядок відповідає одному завданню.",
     "defaultInfo": "Під час створення річного огляду за замовчуванням локально формується зведення з 789 показників. Якщо критеріям відповідають щонайменше 10 записів, зведення можна переглянути в огляді. Дані буде надіслано лише після вашого підтвердження.",
     "included": "Що надсилається",
-    "shared": "Тип вхідних даних, категорія завдання, попередня оцінка складності й сімейство моделей, а також кількість записів за інтервалами для викликів інструментів, повторних спроб, обсягів використання, витрат, прийняття результатів та інших показників. Статистика також містить кількість записів за інтервалами для розпізнаних публічних кодів версій моделей. Статистика містить кількість записів за інтервалами для підтипів завдань, структур коду й розпізнаних назв публічних API. Імена функцій і змінних, визначених у самому проєкті, не надсилаються.",
+    "shared": "Тип вхідних даних, категорія завдання, попередня оцінка складності й сімейство моделей, а також кількість записів за інтервалами для викликів інструментів, повторних спроб, обсягів використання, витрат, прийняття результатів та інших показників. Статистика також містить кількість записів за інтервалами для розпізнаних публічних кодів версій моделей. Статистика містить кількість записів за інтервалами для підтипів завдань, структур коду й розпізнаних назв публічних API. Імена функцій і змінних, визначених у самому проєкті, не надсилаються. Також буде надіслано знеособлені описи завдань, які ви залишите під час попереднього перегляду.",
     "excluded": "Що залишається на пристрої",
     "private": "Чати, код, шляхи до файлів, ключі API, облікові записи, ідентифікатори сеансів, точні часові позначки, окремі нарахування, записи окремих завдань і повний річний огляд.",
     "audit": "Доручити агенту перевірку надсилання",
@@ -2713,6 +3172,23 @@ export const strings = {
       "task_kind": "Підтипи й цілі завдань",
       "code_apis": "Публічні функції та API",
       "code_logic": "Структура й логіка коду"
+    },
+    "brief": {
+      "title": "Знеособлені описи завдань",
+      "info": "Описи буде надіслано разом зі згрупованою статистикою. Чітко вкажіть мету, обмеження, перебіг роботи й результати перевірки. Перечитайте кожен опис і видаліть імена людей, назви клієнтів і внутрішніх проєктів та будь-які подробиці, за якими їх можна впізнати.",
+      "privacy": "Не вставляйте листування, код, секретні ключі, шляхи до файлів, посилання чи дані облікових записів. Автоматична перевірка може пропустити конфіденційну інформацію.",
+      "add": "Додати опис завдання",
+      "remove": "Видалити цей опис",
+      "blocked": "Виправте або видаліть позначені описи. Кожен опис має містити від 12 до 900 символів звичайного тексту в одному рядку.",
+      "review": "Підтверджую, що всі описи для надсилання перевірено мною і вони не містять конфіденційної інформації.",
+      "group": "Відповідна група завдань",
+      "note": "Можна надіслати лише згруповану статистику. Якщо видалити всі описи, текст не надсилатиметься.",
+      "shared": "Також буде надіслано знеособлені описи завдань, які ви залишите під час попереднього перегляду.",
+      "removeAll": "Видалити всі описи",
+      "sample": "На цьому пристрої з усіх груп разом буде вибрано щонайбільше 24 різні описи завдань. Чернетки автоматично створюються китайською. Ви можете переписати їх своєю мовою.",
+      "duplicate": "Об’єднайте або видаліть повторювані описи.",
+      "size": "Розмір файлу перевищує 256 KiB. Скоротіть або видаліть частину описів.",
+      "forAudit": "Перевірте, як на цьому пристрої створюються, знеособлюються й перевіряються описи завдань. Переконайтеся, що після редагування та видалення текст, який надсилається, відповідає попередньому перегляду."
     }
   },
   "ms": {
@@ -2771,7 +3247,7 @@ export const strings = {
     "unit": "Perintah laporan tahunan membaca sesi Codex dan Claude Code pada peranti ini. Setiap sesi yang layak dikira sekali. Jika menggunakan features.jsonl, setiap baris dikira sebagai satu tugasan.",
     "defaultInfo": "Secara lalai, laporan tahunan menyediakan 789 medan statistik pada peranti ini. Jika terdapat sekurang-kurangnya 10 rekod yang layak, anda boleh melihat pratonton apabila membuka laporan. Data hanya dihantar selepas anda mengesahkan penghantaran.",
     "included": "Yang dihantar",
-    "shared": "Jenis input, kategori tugasan, anggaran awal kerumitan dan keluarga model, serta bilangan mengikut julat bagi panggilan alat, percubaan semula, penggunaan, kos, penerimaan hasil dan ukuran lain. Statistik turut merangkumi bilangan mengikut julat bagi kod versi model yang tersedia kepada umum dan dapat dikenal pasti. Statistik merangkumi bilangan mengikut julat bagi subjenis tugasan, struktur kod dan nama API awam yang dapat dikenal pasti. Nama fungsi atau pemboleh ubah yang ditakrifkan sendiri dalam projek tidak dihantar.",
+    "shared": "Jenis input, kategori tugasan, anggaran awal kerumitan dan keluarga model, serta bilangan mengikut julat bagi panggilan alat, percubaan semula, penggunaan, kos, penerimaan hasil dan ukuran lain. Statistik turut merangkumi bilangan mengikut julat bagi kod versi model yang tersedia kepada umum dan dapat dikenal pasti. Statistik merangkumi bilangan mengikut julat bagi subjenis tugasan, struktur kod dan nama API awam yang dapat dikenal pasti. Nama fungsi atau pemboleh ubah yang ditakrifkan sendiri dalam projek tidak dihantar. Ringkasan tugasan tanpa maklumat pengenalan yang anda kekalkan dalam pratonton juga akan dihantar.",
     "excluded": "Yang kekal pada peranti",
     "private": "Perbualan, kod, laluan fail, kunci API, akaun, ID sesi, cap masa tepat, butiran bil setiap transaksi, rekod setiap tugasan dan laporan penuh.",
     "audit": "Minta ejen mengaudit proses muat naik",
@@ -2810,6 +3286,23 @@ export const strings = {
       "task_kind": "Subjenis dan matlamat tugasan",
       "code_apis": "Fungsi dan API awam",
       "code_logic": "Struktur dan logik kod"
+    },
+    "brief": {
+      "title": "Ringkasan tugasan tanpa maklumat pengenalan",
+      "info": "Ringkasan akan dihantar bersama statistik mengikut kumpulan. Nyatakan matlamat tugasan, kekangan, langkah yang diambil dan hasil pengesahan dengan jelas. Semak setiap ringkasan dan buang nama individu, pelanggan serta projek dalaman dan sebarang butiran yang boleh mendedahkan identiti mereka.",
+      "privacy": "Jangan tampal perbualan, kod, kunci rahsia, laluan fail, pautan atau butiran akaun. Semakan automatik mungkin terlepas maklumat sensitif.",
+      "add": "Tambah ringkasan tugasan",
+      "remove": "Buang ringkasan ini",
+      "blocked": "Edit atau buang ringkasan yang ditandai. Gunakan satu baris teks biasa sepanjang 12 hingga 900 aksara bagi setiap ringkasan.",
+      "review": "Saya telah menyemak semua ringkasan yang akan dihantar dan mengesahkan bahawa tiada maklumat sensitif di dalamnya.",
+      "group": "Kumpulan tugasan berkaitan",
+      "note": "Anda juga boleh menghantar statistik mengikut kumpulan sahaja. Jika semua ringkasan dibuang, tiada teks akan dihantar.",
+      "shared": "Ringkasan tugasan tanpa maklumat pengenalan yang anda kekalkan dalam pratonton juga akan dihantar.",
+      "removeAll": "Buang semua ringkasan",
+      "sample": "Peranti ini memilih sehingga 24 ringkasan tugasan yang berbeza daripada semua kumpulan secara keseluruhan. Draf dijana secara automatik dalam bahasa Cina. Anda boleh menulisnya semula dalam bahasa anda sendiri.",
+      "duplicate": "Gabungkan atau buang ringkasan yang berulang.",
+      "size": "Saiz fail melebihi 256 KiB. Pendekkan atau buang beberapa ringkasan.",
+      "forAudit": "Semak cara ringkasan tugasan dijana dan disemak pada peranti ini serta cara maklumat pengenalan dibuang. Pastikan teks yang dihantar selepas suntingan dan pemadaman sepadan dengan pratonton."
     }
   },
   "fil": {
@@ -2868,7 +3361,7 @@ export const strings = {
     "unit": "Binabasa ng command para sa taunang ulat ang mga session ng Codex at Claude Code sa device na ito. Isang beses lang binibilang ang bawat kwalipikadong session. Sa features.jsonl, isang gawain ang katumbas ng bawat linya.",
     "defaultInfo": "Awtomatikong inihahanda sa device na ito ang 789 field ng taunang ulat. Kung may 10 o higit pang kwalipikadong tala, makikita mo ang preview sa pagbukas ng ulat. Walang ipapadala hangga’t hindi mo kinukumpirma ang pagpasa.",
     "included": "Mga ipapadala",
-    "shared": "Uri ng input, kategorya ng gawain, paunang tantiya sa pagiging kumplikado at pamilya ng modelo, pati mga bilang ayon sa saklaw para sa pagtawag sa mga tool, muling pagsubok, paggamit, gastos, pagtanggap sa resulta at iba pang sukatan. Kasama rin sa estadistika ang mga bilang ayon sa saklaw para sa mga natukoy na pampublikong kodigo ng bersiyon ng modelo. Kasama ang mga bilang ayon sa saklaw para sa mga subkategorya ng gawain, estruktura ng code at mga natukoy na pangalan ng pampublikong API. Hindi ipinapadala ang mga pangalan ng function o variable na tinukoy sa mismong proyekto.",
+    "shared": "Uri ng input, kategorya ng gawain, paunang tantiya sa pagiging kumplikado at pamilya ng modelo, pati mga bilang ayon sa saklaw para sa pagtawag sa mga tool, muling pagsubok, paggamit, gastos, pagtanggap sa resulta at iba pang sukatan. Kasama rin sa estadistika ang mga bilang ayon sa saklaw para sa mga natukoy na pampublikong kodigo ng bersiyon ng modelo. Kasama ang mga bilang ayon sa saklaw para sa mga subkategorya ng gawain, estruktura ng code at mga natukoy na pangalan ng pampublikong API. Hindi ipinapadala ang mga pangalan ng function o variable na tinukoy sa mismong proyekto. Ipapadala rin ang mga buod ng gawain na inalisan ng pagkakakilanlan at pinili mong panatilihin sa preview.",
     "excluded": "Mga mananatili sa device",
     "private": "Mga chat, code, path ng file, API key, account, session ID, eksaktong oras at petsa, detalyadong singil kada transaksyon, tala ng bawat gawain at ang buong ulat.",
     "audit": "Ipa-audit sa agent ang pag-upload",
@@ -2907,6 +3400,23 @@ export const strings = {
       "task_kind": "Mga subkategorya at layunin ng gawain",
       "code_apis": "Mga pampublikong function at API",
       "code_logic": "Estruktura at lohika ng code"
+    },
+    "brief": {
+      "title": "Mga buod ng gawain na inalisan ng pagkakakilanlan",
+      "info": "Isusumite ang mga buod kasama ng pinangkat na estadistika. Linawin ang layunin, mga limitasyon, mga hakbang at resulta ng pagsusuri. Suriin ang bawat buod at alisin ang mga pangalan ng tao, kliyente at panloob na proyekto, pati ang mga detalyeng makapagpapakilala sa kanila.",
+      "privacy": "Huwag mag-paste ng usapan, code, sikretong key, path, link o detalye ng account. Maaaring may sensitibong impormasyong hindi matukoy ng awtomatikong pagsusuri.",
+      "add": "Magdagdag ng buod ng gawain",
+      "remove": "Alisin ang buod na ito",
+      "blocked": "Iwasto o alisin ang mga minarkahang buod. Gumamit ng isang linya ng tekstong walang format na may 12 hanggang 900 karakter sa bawat buod.",
+      "review": "Nasuri ko na ang lahat ng buod na isusumite at kinukumpirma kong walang sensitibong impormasyon sa mga ito.",
+      "group": "Kaugnay na pangkat ng gawain",
+      "note": "Puwede ring pinangkat na estadistika lang ang isumite. Kapag inalis mo ang lahat ng buod, walang tekstong ipapadala.",
+      "shared": "Ipapadala rin ang mga buod ng gawain na inalisan ng pagkakakilanlan at pinili mong panatilihin sa preview.",
+      "removeAll": "Alisin ang lahat ng buod",
+      "sample": "Pipili ang device na ito ng hanggang 24 na magkakaibang buod ng gawain mula sa lahat ng pangkat. Nasa wikang Tsino ang mga awtomatikong ginawang burador. Puwede mong isulat muli ang mga ito sa sarili mong wika.",
+      "duplicate": "Pagsamahin o alisin ang mga nauulit na buod.",
+      "size": "Lampas 256 KiB ang file. Paikliin o alisin ang ilang buod.",
+      "forAudit": "Suriin kung paano ginagawa at sinusuri sa device ang mga buod ng gawain at kung paano inaalis ang mga detalyeng makapagpapakilala. Tiyaking tugma sa preview ang tekstong ipinapadala matapos mag-edit at magtanggal."
     }
   },
   "nl": {
@@ -2965,7 +3475,7 @@ export const strings = {
     "unit": "De opdracht voor het jaaroverzicht leest lokale sessies van Codex en Claude Code. Elke sessie die aan de voorwaarden voldoet, telt één keer mee. Bij features.jsonl telt elke regel als één taak.",
     "defaultInfo": "Bij het maken van je jaaroverzicht worden standaard 789 statistiekvelden lokaal voorbereid. Vanaf 10 geschikte records kun je ze in het jaaroverzicht bekijken. Er wordt pas iets verzonden als je de inzending bevestigt.",
     "included": "Wat wordt verzonden",
-    "shared": "Het type invoer, de taakcategorie, de vooraf geschatte complexiteit en de modelfamilie, plus gegroepeerde aantallen voor toolaanroepen, nieuwe pogingen, verbruik, kosten, acceptatie en andere kenmerken. De statistieken bevatten ook aantallen per interval voor herkende openbare versiecodes van modellen. De statistieken bevatten aantallen per interval voor taaksubtypen, codestructuren en herkende namen van openbare API’s. Namen van functies en variabelen die in het project zelf zijn gedefinieerd, worden niet verstuurd.",
+    "shared": "Het type invoer, de taakcategorie, de vooraf geschatte complexiteit en de modelfamilie, plus gegroepeerde aantallen voor toolaanroepen, nieuwe pogingen, verbruik, kosten, acceptatie en andere kenmerken. De statistieken bevatten ook aantallen per interval voor herkende openbare versiecodes van modellen. De statistieken bevatten aantallen per interval voor taaksubtypen, codestructuren en herkende namen van openbare API’s. Namen van functies en variabelen die in het project zelf zijn gedefinieerd, worden niet verstuurd. De taaksamenvattingen zonder herleidbare gegevens die je in het voorbeeld laat staan, worden ook verstuurd.",
     "excluded": "Wat lokaal blijft",
     "private": "Chats, code, bestandspaden, API-sleutels, accounts, sessie-ID’s, exacte tijdstippen, afzonderlijke factuurposten, individuele taken en het volledige jaaroverzicht.",
     "audit": "Laat een agent de upload controleren",
@@ -3004,6 +3514,23 @@ export const strings = {
       "task_kind": "Taaksubtypen en doelen",
       "code_apis": "Openbare functies en API’s",
       "code_logic": "Codestructuur en logica"
+    },
+    "brief": {
+      "title": "Taaksamenvattingen zonder herleidbare gegevens",
+      "info": "De samenvattingen worden samen met de gegroepeerde statistieken verstuurd. Beschrijf het doel, de beperkingen, de werkwijze en de resultaten van de controles. Lees elke samenvatting na en verwijder namen van personen, klanten en interne projecten en alle andere herleidbare details.",
+      "privacy": "Plak geen gesprekken, code, geheime sleutels, bestandspaden, links of accountgegevens. De automatische controle kan gevoelige informatie missen.",
+      "add": "Taaksamenvatting toevoegen",
+      "remove": "Deze samenvatting verwijderen",
+      "blocked": "Wijzig of verwijder de gemarkeerde samenvattingen. Gebruik per samenvatting één regel platte tekst van 12 tot 900 tekens.",
+      "review": "Ik heb alle te versturen samenvattingen gecontroleerd en bevestig dat ze geen gevoelige informatie bevatten.",
+      "group": "Bijbehorende taakgroep",
+      "note": "Je kunt ook alleen de gegroepeerde statistieken versturen. Als je alle samenvattingen verwijdert, wordt er geen tekst verstuurd.",
+      "shared": "De taaksamenvattingen zonder herleidbare gegevens die je in het voorbeeld laat staan, worden ook verstuurd.",
+      "removeAll": "Alle samenvattingen verwijderen",
+      "sample": "Dit apparaat selecteert in totaal maximaal 24 verschillende taaksamenvattingen uit alle groepen. De concepten worden automatisch in het Chinees opgesteld. Je kunt ze in je eigen taal herschrijven.",
+      "duplicate": "Voeg dubbele samenvattingen samen of verwijder ze.",
+      "size": "Het bestand is groter dan 256 KiB. Kort enkele samenvattingen in of verwijder ze.",
+      "forAudit": "Controleer hoe taaksamenvattingen op dit apparaat worden gemaakt en nagekeken en hoe herleidbare gegevens worden verwijderd. Ga na of de verstuurde tekst na bewerkingen en verwijderingen overeenkomt met het voorbeeld."
     }
   },
   "he": {
@@ -3062,7 +3589,7 @@ export const strings = {
     "unit": "פקודת הסיכום השנתי קוראת את יומני השיחות של Codex ושל Claude Code במכשיר. כל שיחה שעומדת בתנאים נספרת פעם אחת. בקובץ features.jsonl כל שורה נספרת כמשימה אחת.",
     "defaultInfo": "כברירת מחדל, הסיכום השנתי מכין במכשיר שלך נתונים עבור 789 שדות. אם יש לפחות 10 רשומות שעומדות בתנאים, אפשר לצפות בנתונים מתוך הסיכום. שום דבר לא יישלח עד ללחיצה על ״אישור ושליחה״.",
     "included": "מה נשלח",
-    "shared": "סוג המקור, קטגוריית המשימה, הערכת המורכבות מראש ומשפחת המודל, לצד ספירות לפי טווחים של קריאות לכלים, ניסיונות חוזרים, שימוש, עלות, אישור התוצאה ומדדים נוספים. הנתונים כוללים גם ספירות לפי טווחים של מזהי גרסאות מודל שפורסמו לציבור וניתן לזהותם. הנתונים כוללים ספירות לפי טווחים של סוגי משנה של משימות, מבני קוד ושמות מזוהים של ממשקי API ציבוריים. שמות של פונקציות ומשתנים שהוגדרו בפרויקט עצמו לא נשלחים.",
+    "shared": "סוג המקור, קטגוריית המשימה, הערכת המורכבות מראש ומשפחת המודל, לצד ספירות לפי טווחים של קריאות לכלים, ניסיונות חוזרים, שימוש, עלות, אישור התוצאה ומדדים נוספים. הנתונים כוללים גם ספירות לפי טווחים של מזהי גרסאות מודל שפורסמו לציבור וניתן לזהותם. הנתונים כוללים ספירות לפי טווחים של סוגי משנה של משימות, מבני קוד ושמות מזוהים של ממשקי API ציבוריים. שמות של פונקציות ומשתנים שהוגדרו בפרויקט עצמו לא נשלחים. יישלחו גם סיכומי המשימות ללא פרטים מזהים שבחרת להשאיר בתצוגה המקדימה.",
     "excluded": "מה נשאר במכשיר",
     "private": "שיחות, קוד, נתיבי קבצים, מפתחות API, חשבונות, מזהי שיחות, חותמות זמן מדויקות, פירוט חיובים, רשומות של משימות בודדות והסיכום השנתי המלא.",
     "audit": "בקשת בדיקה של תהליך ההעלאה מסוכן AI",
@@ -3101,6 +3628,23 @@ export const strings = {
       "task_kind": "סוגי משנה של משימות ויעדים",
       "code_apis": "פונקציות וממשקי API ציבוריים",
       "code_logic": "מבנה הקוד והלוגיקה שלו"
+    },
+    "brief": {
+      "title": "סיכומי משימות ללא פרטים מזהים",
+      "info": "הסיכומים יישלחו עם הנתונים המקובצים. יש לתאר בבירור את מטרת המשימה, המגבלות, שלבי העבודה ותוצאות הבדיקה. יש לעבור על כל סיכום ולהסיר שמות של אנשים, לקוחות ופרויקטים פנימיים וכל פרט שעשוי לזהות אותם.",
+      "privacy": "אין להדביק שיחות, קוד, מפתחות סודיים, נתיבים, קישורים או פרטי חשבון. הבדיקה האוטומטית עלולה להחמיץ מידע רגיש.",
+      "add": "הוספת סיכום משימה",
+      "remove": "הסרת הסיכום הזה",
+      "blocked": "יש לתקן או להסיר את הסיכומים המסומנים. כל סיכום חייב לכלול בין 12 ל־900 תווים בשורה אחת של טקסט פשוט.",
+      "review": "עברתי על כל הסיכומים המיועדים לשליחה ווידאתי שאין בהם מידע רגיש.",
+      "group": "קבוצת המשימות המתאימה",
+      "note": "אפשר לשלוח רק את הנתונים המקובצים. אם יוסרו כל הסיכומים, לא יישלח טקסט.",
+      "shared": "יישלחו גם סיכומי המשימות ללא פרטים מזהים שבחרת להשאיר בתצוגה המקדימה.",
+      "removeAll": "הסרת כל הסיכומים",
+      "sample": "במכשיר הזה ייבחרו עד 24 סיכומי משימות שונים מכל הקבוצות יחד. הטיוטות נוצרות אוטומטית בסינית ואפשר לנסח אותן מחדש בשפתך.",
+      "duplicate": "יש לאחד או להסיר סיכומים כפולים.",
+      "size": "גודל הקובץ עולה על 256 KiB. יש לקצר או להסיר חלק מהסיכומים.",
+      "forAudit": "יש לבדוק כיצד סיכומי המשימות נוצרים ונבדקים במכשיר וכיצד מוסרים מהם פרטים מזהים. לאחר עריכות ומחיקות יש לוודא שהטקסט שנשלח תואם לתצוגה המקדימה."
     }
   },
   "ha": {
@@ -3159,7 +3703,7 @@ export const strings = {
     "unit": "Umarnin rahoton shekara yana karanta bayanan zaman Codex da Claude Code a na'urarka. Ana ƙirga kowane zaman da ya cika sharuɗɗa sau ɗaya. A features.jsonl, kowane layi aiki ɗaya ne.",
     "defaultInfo": "A saitin asali, rahoton shekara yana shirya ƙididdigar filaye 789 a na'urarka kai tsaye. Idan aƙalla bayanai 10 sun cika sharuɗɗa, buɗe rahoton ka duba samfoti. Ba za a aika komai ba sai ka danna maɓallin tabbatar da aikawa.",
     "included": "Abin da za a aika",
-    "shared": "Nau'in bayanan da aka shigar, rukunin aiki, ƙiyasin wahala kafin fara aiki da dangin samfurin AI, tare da ƙididdiga bisa rukunai na kiran kayan aiki, sake gwadawa, amfani da albarkatu, kuɗi, amincewa da sakamako da sauran ma'aunai. Ƙididdigar ta kuma haɗa da adadin da aka rarraba bisa rukuni don lambobin sigar samfurin AI da aka bayyana a fili kuma aka iya ganewa. An haɗa ƙididdiga bisa rukunai na ƙananan nau’o’in aiki, tsarin lambar shiri da sunayen API na jama’a da aka iya ganewa. Ba a aika sunayen ayyukan lamba ko masu canji da aka ayyana a cikin aikin ba.",
+    "shared": "Nau'in bayanan da aka shigar, rukunin aiki, ƙiyasin wahala kafin fara aiki da dangin samfurin AI, tare da ƙididdiga bisa rukunai na kiran kayan aiki, sake gwadawa, amfani da albarkatu, kuɗi, amincewa da sakamako da sauran ma'aunai. Ƙididdigar ta kuma haɗa da adadin da aka rarraba bisa rukuni don lambobin sigar samfurin AI da aka bayyana a fili kuma aka iya ganewa. An haɗa ƙididdiga bisa rukunai na ƙananan nau’o’in aiki, tsarin lambar shiri da sunayen API na jama’a da aka iya ganewa. Ba a aika sunayen ayyukan lamba ko masu canji da aka ayyana a cikin aikin ba. Za a kuma aika taƙaitattun bayanan aiki da aka cire bayanan ganewa waɗanda ka bari a samfotin.",
     "excluded": "Abin da zai zauna a na'urarka",
     "private": "Tattaunawa, lambar shiri, hanyoyin fayiloli, maɓallan API, asusu, lambobin shaidar zama, ainihin lokuta, bayanan kowane caji, bayanan kowane aiki da cikakken rahoton shekara.",
     "audit": "Nemi wakilin AI ya binciki yadda ake aikawa",
@@ -3198,6 +3742,23 @@ export const strings = {
       "task_kind": "Ƙananan rukunin aiki da manufofi",
       "code_apis": "Ayyukan lamba da API na jama’a",
       "code_logic": "Tsari da dabarun lambar shiri"
+    },
+    "brief": {
+      "title": "Taƙaitattun bayanan aiki da aka cire bayanan ganewa",
+      "info": "Za a aika taƙaitattun bayanan tare da ƙididdigar da aka rarraba bisa rukuni. Bayyana manufar aikin, iyakoki, matakan da aka bi da sakamakon tantancewa. Duba kowane taƙaitaccen bayani ka cire sunayen mutane, abokan ciniki da ayyukan cikin gida, da duk wani bayani da zai sa a gane su.",
+      "privacy": "Kada ka liƙa tattaunawa, lambar shiri, maɓallan sirri, hanyoyin fayiloli, mahaɗai ko bayanan asusu. Binciken atomatik na iya kasa gano wasu bayanai masu muhimmanci da ya kamata a ɓoye.",
+      "add": "Ƙara taƙaitaccen bayanin aiki",
+      "remove": "Cire wannan bayanin",
+      "blocked": "Gyara ko cire taƙaitattun bayanan da aka yi wa alama. Kowane bayani ya kasance rubutu marar ado a layi ɗaya mai haruffa 12 zuwa 900.",
+      "review": "Na duba duk taƙaitattun bayanan da za a aika kuma na tabbatar babu bayanan sirri a cikinsu.",
+      "group": "Rukunin aikin da ya dace",
+      "note": "Za ka iya aika ƙididdigar da aka rarraba bisa rukuni kawai. Idan ka cire duk taƙaitattun bayanan, ba za a aika wani rubutu ba.",
+      "shared": "Za a kuma aika taƙaitattun bayanan aiki da aka cire bayanan ganewa waɗanda ka bari a samfotin.",
+      "removeAll": "Cire duk taƙaitattun bayanai",
+      "sample": "Wannan na’urar za ta zaɓi taƙaitattun bayanan aiki daban-daban har 24 daga dukkan rukunai gaba ɗaya. Ana samar da daftarin farko ta atomatik a harshen Sinanci. Kana iya sake rubuta shi da harshenka.",
+      "duplicate": "Haɗa ko cire taƙaitattun bayanan da aka maimaita.",
+      "size": "Girman fayil ɗin ya wuce 256 KiB. Rage tsawon wasu bayanai ko cire su.",
+      "forAudit": "Duba yadda ake samar da taƙaitattun bayanan aiki a wannan na’urar, yadda ake cire bayanan ganewa da yadda ake tantance su. Tabbatar cewa rubutun da aka aika bayan gyare-gyare da sharewa ya yi daidai da abin da aka nuna a samfoti."
     }
   },
   "kn": {
@@ -3256,7 +3817,7 @@ export const strings = {
     "unit": "ವಾರ್ಷಿಕ ವರದಿಯ ಕಮಾಂಡ್ ಈ ಸಾಧನದಲ್ಲಿನ Codex ಮತ್ತು Claude Code ಸೆಷನ್‌ಗಳನ್ನು ಓದುತ್ತದೆ. ಅರ್ಹವಾದ ಪ್ರತಿ ಸೆಷನ್ ಅನ್ನು ಒಮ್ಮೆ ಎಣಿಸಲಾಗುತ್ತದೆ. features.jsonl ಬಳಸಿದಾಗ ಪ್ರತಿ ಸಾಲನ್ನು ಒಂದು ಕಾರ್ಯವೆಂದು ಎಣಿಸಲಾಗುತ್ತದೆ.",
     "defaultInfo": "ವಾರ್ಷಿಕ ವರದಿಯು ಪೂರ್ವನಿಯೋಜಿತವಾಗಿ ಈ ಸಾಧನದಲ್ಲಿ 789 ಕ್ಷೇತ್ರಗಳ ಅಂಕಿಅಂಶಗಳನ್ನು ಸಿದ್ಧಪಡಿಸುತ್ತದೆ. ಕನಿಷ್ಠ 10 ಅರ್ಹ ದಾಖಲೆಗಳಿದ್ದರೆ ವರದಿಯಲ್ಲಿ ಮುನ್ನೋಟ ನೋಡಬಹುದು. ನೀವು ಸಲ್ಲಿಕೆಯನ್ನು ಖಚಿತಪಡಿಸಿದ ನಂತರವೇ ಮಾಹಿತಿ ಕಳುಹಿಸಲಾಗುತ್ತದೆ.",
     "included": "ಕಳುಹಿಸುವ ಮಾಹಿತಿ",
-    "shared": "ಇನ್‌ಪುಟ್ ಪ್ರಕಾರ, ಕಾರ್ಯದ ವರ್ಗ, ಮುಂಚಿತವಾಗಿ ಅಂದಾಜಿಸಿದ ಸಂಕೀರ್ಣತೆ ಮತ್ತು ಮಾದರಿಯ ಕುಟುಂಬ, ಜೊತೆಗೆ ಟೂಲ್ ಕರೆಗಳು, ಮರುಪ್ರಯತ್ನಗಳು, ಬಳಕೆ, ವೆಚ್ಚ, ಸ್ವೀಕೃತಿ ಮುಂತಾದವುಗಳ ವ್ಯಾಪ್ತಿವಾರು ಎಣಿಕೆಗಳು. ಗುರುತಿಸಬಹುದಾದ ಸಾರ್ವಜನಿಕ ಮಾದರಿ ಆವೃತ್ತಿ ಕೋಡ್‌ಗಳ ವ್ಯಾಪ್ತಿವಾರು ಎಣಿಕೆಗಳೂ ಅಂಕಿಅಂಶಗಳಲ್ಲಿ ಸೇರಿವೆ. ಕಾರ್ಯದ ಉಪಪ್ರಕಾರಗಳು, ಕೋಡ್ ರಚನೆ ಮತ್ತು ಗುರುತಿಸಬಹುದಾದ ಸಾರ್ವಜನಿಕ API ಹೆಸರುಗಳ ವ್ಯಾಪ್ತಿವಾರು ಎಣಿಕೆಗಳು ಇದರಲ್ಲಿ ಸೇರಿವೆ. ಯೋಜನೆಯಲ್ಲಿ ಸ್ವತಃ ವ್ಯಾಖ್ಯಾನಿಸಿದ ಫಂಕ್ಷನ್‌ಗಳ ಅಥವಾ ವೇರಿಯೇಬಲ್‌ಗಳ ಹೆಸರುಗಳನ್ನು ಕಳುಹಿಸಲಾಗುವುದಿಲ್ಲ.",
+    "shared": "ಇನ್‌ಪುಟ್ ಪ್ರಕಾರ, ಕಾರ್ಯದ ವರ್ಗ, ಮುಂಚಿತವಾಗಿ ಅಂದಾಜಿಸಿದ ಸಂಕೀರ್ಣತೆ ಮತ್ತು ಮಾದರಿಯ ಕುಟುಂಬ, ಜೊತೆಗೆ ಟೂಲ್ ಕರೆಗಳು, ಮರುಪ್ರಯತ್ನಗಳು, ಬಳಕೆ, ವೆಚ್ಚ, ಸ್ವೀಕೃತಿ ಮುಂತಾದವುಗಳ ವ್ಯಾಪ್ತಿವಾರು ಎಣಿಕೆಗಳು. ಗುರುತಿಸಬಹುದಾದ ಸಾರ್ವಜನಿಕ ಮಾದರಿ ಆವೃತ್ತಿ ಕೋಡ್‌ಗಳ ವ್ಯಾಪ್ತಿವಾರು ಎಣಿಕೆಗಳೂ ಅಂಕಿಅಂಶಗಳಲ್ಲಿ ಸೇರಿವೆ. ಕಾರ್ಯದ ಉಪಪ್ರಕಾರಗಳು, ಕೋಡ್ ರಚನೆ ಮತ್ತು ಗುರುತಿಸಬಹುದಾದ ಸಾರ್ವಜನಿಕ API ಹೆಸರುಗಳ ವ್ಯಾಪ್ತಿವಾರು ಎಣಿಕೆಗಳು ಇದರಲ್ಲಿ ಸೇರಿವೆ. ಯೋಜನೆಯಲ್ಲಿ ಸ್ವತಃ ವ್ಯಾಖ್ಯಾನಿಸಿದ ಫಂಕ್ಷನ್‌ಗಳ ಅಥವಾ ವೇರಿಯೇಬಲ್‌ಗಳ ಹೆಸರುಗಳನ್ನು ಕಳುಹಿಸಲಾಗುವುದಿಲ್ಲ. ಮುನ್ನೋಟದಲ್ಲಿ ನೀವು ಉಳಿಸಿದ, ಗುರುತಿನ ಮಾಹಿತಿ ತೆಗೆದ ಕಾರ್ಯ ಸಾರಾಂಶಗಳನ್ನೂ ಕಳುಹಿಸಲಾಗುತ್ತದೆ.",
     "excluded": "ಸಾಧನದಲ್ಲೇ ಉಳಿಯುವ ಮಾಹಿತಿ",
     "private": "ಚಾಟ್‌ಗಳು, ಕೋಡ್, ಫೈಲ್ ಪಾತ್‌ಗಳು, API ಕೀಗಳು, ಖಾತೆಗಳು, ಸೆಷನ್ IDಗಳು, ನಿಖರ ಸಮಯದ ದಾಖಲೆಗಳು, ಪ್ರತಿ ವಹಿವಾಟಿನ ಬಿಲ್‌ಗಳು, ಪ್ರತ್ಯೇಕ ಕಾರ್ಯಗಳ ದಾಖಲೆಗಳು ಮತ್ತು ಸಂಪೂರ್ಣ ವಾರ್ಷಿಕ ವರದಿ.",
     "audit": "ಅಪ್‌ಲೋಡ್ ವಿಧಾನವನ್ನು ಪರಿಶೀಲಿಸಲು Agentಗೆ ಕೇಳಿ",
@@ -3295,6 +3856,23 @@ export const strings = {
       "task_kind": "ಕಾರ್ಯದ ಉಪಪ್ರಕಾರಗಳು ಮತ್ತು ಗುರಿಗಳು",
       "code_apis": "ಸಾರ್ವಜನಿಕ ಫಂಕ್ಷನ್‌ಗಳು ಮತ್ತು APIಗಳು",
       "code_logic": "ಕೋಡ್ ರಚನೆ ಮತ್ತು ತರ್ಕ"
+    },
+    "brief": {
+      "title": "ಗುರುತಿನ ಮಾಹಿತಿ ತೆಗೆದ ಕಾರ್ಯ ಸಾರಾಂಶಗಳು",
+      "info": "ಸಾರಾಂಶಗಳನ್ನು ಗುಂಪುವಾರು ಅಂಕಿಅಂಶಗಳೊಂದಿಗೆ ಸಲ್ಲಿಸಲಾಗುತ್ತದೆ. ಕಾರ್ಯದ ಗುರಿ, ಮಿತಿಗಳು, ಅನುಸರಿಸಿದ ಕ್ರಮಗಳು ಮತ್ತು ಪರಿಶೀಲನೆಯ ಫಲಿತಾಂಶಗಳನ್ನು ಸ್ಪಷ್ಟವಾಗಿ ಬರೆಯಿರಿ. ಪ್ರತಿಯೊಂದು ಸಾರಾಂಶವನ್ನು ಪರಿಶೀಲಿಸಿ ವ್ಯಕ್ತಿಗಳು, ಗ್ರಾಹಕರು ಮತ್ತು ಆಂತರಿಕ ಯೋಜನೆಗಳ ಹೆಸರುಗಳ ಜೊತೆಗೆ ಗುರುತು ಬಹಿರಂಗಪಡಿಸುವ ವಿವರಗಳನ್ನು ತೆಗೆದುಹಾಕಿ.",
+      "privacy": "ಸಂಭಾಷಣೆಗಳು, ಕೋಡ್, ರಹಸ್ಯ ಕೀಗಳು, ಫೈಲ್ ಮಾರ್ಗಗಳು, ಲಿಂಕ್‌ಗಳು ಅಥವಾ ಖಾತೆಯ ವಿವರಗಳನ್ನು ಅಂಟಿಸಬೇಡಿ. ಸ್ವಯಂಚಾಲಿತ ಪರಿಶೀಲನೆಯಲ್ಲಿ ಕೆಲವು ಸೂಕ್ಷ್ಮ ಮಾಹಿತಿ ಪತ್ತೆಯಾಗದೇ ಇರಬಹುದು.",
+      "add": "ಕಾರ್ಯದ ಸಾರಾಂಶ ಸೇರಿಸಿ",
+      "remove": "ಈ ಸಾರಾಂಶ ತೆಗೆದುಹಾಕಿ",
+      "blocked": "ಗುರುತಿಸಿದ ಸಾರಾಂಶಗಳನ್ನು ತಿದ್ದಿ ಅಥವಾ ತೆಗೆದುಹಾಕಿ. ಪ್ರತಿ ಸಾರಾಂಶವನ್ನು ಒಂದೇ ಸಾಲಿನಲ್ಲಿ 12 ರಿಂದ 900 ಅಕ್ಷರಗಳ ಸರಳ ಪಠ್ಯದಲ್ಲಿ ಬರೆಯಿರಿ.",
+      "review": "ಸಲ್ಲಿಸಬೇಕಾದ ಎಲ್ಲ ಸಾರಾಂಶಗಳನ್ನು ಪರಿಶೀಲಿಸಿ ಅವುಗಳಲ್ಲಿ ಸೂಕ್ಷ್ಮ ಮಾಹಿತಿ ಇಲ್ಲವೆಂದು ದೃಢಪಡಿಸಿದ್ದೇನೆ.",
+      "group": "ಸಂಬಂಧಿತ ಕಾರ್ಯ ಗುಂಪು",
+      "note": "ಗುಂಪುವಾರು ಅಂಕಿಅಂಶಗಳನ್ನು ಮಾತ್ರವೂ ಸಲ್ಲಿಸಬಹುದು. ಎಲ್ಲ ಸಾರಾಂಶಗಳನ್ನು ತೆಗೆದುಹಾಕಿದರೆ ಯಾವುದೇ ಪಠ್ಯವನ್ನು ಕಳುಹಿಸಲಾಗುವುದಿಲ್ಲ.",
+      "shared": "ಮುನ್ನೋಟದಲ್ಲಿ ನೀವು ಉಳಿಸಿದ, ಗುರುತಿನ ಮಾಹಿತಿ ತೆಗೆದ ಕಾರ್ಯ ಸಾರಾಂಶಗಳನ್ನೂ ಕಳುಹಿಸಲಾಗುತ್ತದೆ.",
+      "removeAll": "ಎಲ್ಲಾ ಸಾರಾಂಶಗಳನ್ನು ತೆಗೆದುಹಾಕಿ",
+      "sample": "ಈ ಸಾಧನವು ಎಲ್ಲ ಗುಂಪುಗಳಿಂದ ಒಟ್ಟು ಗರಿಷ್ಠ 24 ವಿಭಿನ್ನ ಕಾರ್ಯ ಸಾರಾಂಶಗಳನ್ನು ಆಯ್ಕೆ ಮಾಡುತ್ತದೆ. ಕರಡುಗಳು ಚೀನೀ ಭಾಷೆಯಲ್ಲಿ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಸಿದ್ಧವಾಗುತ್ತವೆ. ಅವುಗಳನ್ನು ನಿಮ್ಮ ಭಾಷೆಯಲ್ಲಿ ಪುನಃ ಬರೆಯಬಹುದು.",
+      "duplicate": "ಪುನರಾವರ್ತಿತ ಸಾರಾಂಶಗಳನ್ನು ವಿಲೀನಗೊಳಿಸಿ ಅಥವಾ ತೆಗೆದುಹಾಕಿ.",
+      "size": "ಫೈಲ್ ಗಾತ್ರ 256 KiB ಮೀರಿದೆ. ಕೆಲವು ಸಾರಾಂಶಗಳನ್ನು ಚಿಕ್ಕದಾಗಿಸಿ ಅಥವಾ ತೆಗೆದುಹಾಕಿ.",
+      "forAudit": "ಈ ಸಾಧನದಲ್ಲಿ ಕಾರ್ಯ ಸಾರಾಂಶಗಳನ್ನು ಹೇಗೆ ರಚಿಸಲಾಗುತ್ತದೆ, ಗುರುತಿನ ಮಾಹಿತಿಯನ್ನು ಹೇಗೆ ತೆಗೆದುಹಾಕಲಾಗುತ್ತದೆ ಮತ್ತು ಸಾರಾಂಶಗಳನ್ನು ಹೇಗೆ ಪರಿಶೀಲಿಸಲಾಗುತ್ತದೆ ಎಂಬುದನ್ನು ನೋಡಿ. ತಿದ್ದುಪಡಿ ಮತ್ತು ಅಳಿಸುವಿಕೆಯ ನಂತರ ಕಳುಹಿಸುವ ಪಠ್ಯವು ಮುನ್ನೋಟಕ್ಕೆ ಹೊಂದಿಕೆಯಾಗುತ್ತದೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸಿ."
     }
   },
   "ml": {
@@ -3353,7 +3931,7 @@ export const strings = {
     "unit": "വാർഷിക റിപ്പോർട്ടിനുള്ള കമാൻഡ് ഈ ഉപകരണത്തിലെ Codex, Claude Code സെഷനുകൾ വായിക്കുന്നു. യോഗ്യമായ ഓരോ സെഷനും ഒരിക്കൽ വീതം എണ്ണും. features.jsonl ഉപയോഗിക്കുമ്പോൾ ഓരോ വരിയും ഓരോ ജോലിയായി കണക്കാക്കും.",
     "defaultInfo": "വാർഷിക റിപ്പോർട്ട് സ്വതവേ ഈ ഉപകരണത്തിൽ 789 ഫീൽഡുകളുടെ കണക്കുകൾ തയ്യാറാക്കും. യോഗ്യമായ 10 രേഖകളെങ്കിലും ഉണ്ടെങ്കിൽ റിപ്പോർട്ടിൽ പ്രിവ്യൂ കാണാം. നിങ്ങൾ സമർപ്പണം സ്ഥിരീകരിച്ചാൽ മാത്രമേ വിവരങ്ങൾ അയയ്ക്കൂ.",
     "included": "അയയ്ക്കുന്ന വിവരങ്ങൾ",
-    "shared": "ഇൻപുട്ടിന്റെ തരം, ജോലിയുടെ വിഭാഗം, മുൻകൂട്ടി കണക്കാക്കിയ സങ്കീർണത, മോഡൽ കുടുംബം എന്നിവയും ടൂൾ കോളുകൾ, ആവർത്തിച്ചുള്ള ശ്രമങ്ങൾ, ഉപയോഗം, ചെലവ്, അംഗീകാരം തുടങ്ങിയവയുടെ പരിധി തിരിച്ചുള്ള കണക്കുകളും. തിരിച്ചറിയാനാകുന്ന പൊതുവായ മോഡൽ പതിപ്പ് കോഡുകളുടെ പരിധി തിരിച്ചുള്ള കണക്കുകളും ഈ സ്ഥിതിവിവരക്കണക്കുകളിൽ ഉൾപ്പെടുന്നു. ജോലിയുടെ ഉപവിഭാഗങ്ങൾ, കോഡിന്റെ ഘടന, തിരിച്ചറിയാനാകുന്ന പൊതു API പേരുകൾ എന്നിവയുടെ പരിധി തിരിച്ചുള്ള കണക്കുകൾ ഇതിൽ ഉൾപ്പെടുന്നു. പ്രോജക്റ്റിൽ സ്വന്തമായി നിർവചിച്ച ഫങ്ഷനുകളുടെയോ വേരിയബിളുകളുടെയോ പേരുകൾ അയയ്ക്കില്ല.",
+    "shared": "ഇൻപുട്ടിന്റെ തരം, ജോലിയുടെ വിഭാഗം, മുൻകൂട്ടി കണക്കാക്കിയ സങ്കീർണത, മോഡൽ കുടുംബം എന്നിവയും ടൂൾ കോളുകൾ, ആവർത്തിച്ചുള്ള ശ്രമങ്ങൾ, ഉപയോഗം, ചെലവ്, അംഗീകാരം തുടങ്ങിയവയുടെ പരിധി തിരിച്ചുള്ള കണക്കുകളും. തിരിച്ചറിയാനാകുന്ന പൊതുവായ മോഡൽ പതിപ്പ് കോഡുകളുടെ പരിധി തിരിച്ചുള്ള കണക്കുകളും ഈ സ്ഥിതിവിവരക്കണക്കുകളിൽ ഉൾപ്പെടുന്നു. ജോലിയുടെ ഉപവിഭാഗങ്ങൾ, കോഡിന്റെ ഘടന, തിരിച്ചറിയാനാകുന്ന പൊതു API പേരുകൾ എന്നിവയുടെ പരിധി തിരിച്ചുള്ള കണക്കുകൾ ഇതിൽ ഉൾപ്പെടുന്നു. പ്രോജക്റ്റിൽ സ്വന്തമായി നിർവചിച്ച ഫങ്ഷനുകളുടെയോ വേരിയബിളുകളുടെയോ പേരുകൾ അയയ്ക്കില്ല. പ്രിവ്യൂവിൽ നിങ്ങൾ നിലനിർത്തിയ, തിരിച്ചറിയൽ വിവരങ്ങൾ നീക്കിയ ജോലിസംഗ്രഹങ്ങളും അയയ്ക്കും.",
     "excluded": "ഉപകരണത്തിൽ മാത്രം സൂക്ഷിക്കുന്ന വിവരങ്ങൾ",
     "private": "ചാറ്റുകൾ, കോഡ്, ഫയൽ പാതകൾ, API കീകൾ, അക്കൗണ്ടുകൾ, സെഷൻ ID-കൾ, കൃത്യമായ സമയരേഖകൾ, ഓരോ ഇടപാടിന്റെയും ബില്ലുകൾ, ഓരോ ജോലിയുടെയും രേഖകൾ, പൂർണമായ വാർഷിക റിപ്പോർട്ട്.",
     "audit": "അപ്‌ലോഡ് രീതി ഓഡിറ്റ് ചെയ്യാൻ Agent-നോട് ആവശ്യപ്പെടുക",
@@ -3392,6 +3970,23 @@ export const strings = {
       "task_kind": "ജോലിയുടെ ഉപവിഭാഗങ്ങളും ലക്ഷ്യങ്ങളും",
       "code_apis": "പൊതുവായി ലഭ്യമായ ഫങ്ഷനുകളും APIകളും",
       "code_logic": "കോഡിന്റെ ഘടനയും യുക്തിയും"
+    },
+    "brief": {
+      "title": "തിരിച്ചറിയൽ വിവരങ്ങൾ നീക്കിയ ജോലിസംഗ്രഹങ്ങൾ",
+      "info": "സംഗ്രഹങ്ങൾ ഗ്രൂപ്പുകളായി തിരിച്ച കണക്കുകൾക്കൊപ്പം സമർപ്പിക്കും. ജോലിയുടെ ലക്ഷ്യം, പരിമിതികൾ, സ്വീകരിച്ച നടപടികൾ, പരിശോധനാഫലം എന്നിവ വ്യക്തമായി എഴുതുക. ഓരോ സംഗ്രഹവും പരിശോധിച്ച് വ്യക്തികളുടെയും ക്ലയന്റുകളുടെയും ആഭ്യന്തര പ്രോജക്റ്റുകളുടെയും പേരുകളും അവരെ തിരിച്ചറിയാൻ സഹായിക്കുന്ന വിവരങ്ങളും നീക്കുക.",
+      "privacy": "സംഭാഷണങ്ങൾ, കോഡ്, രഹസ്യ കീകൾ, ഫയൽ പാതകൾ, ലിങ്കുകൾ, അക്കൗണ്ട് വിവരങ്ങൾ എന്നിവ ഒട്ടിക്കരുത്. സ്വയമേവയുള്ള പരിശോധനയിൽ ചില രഹസ്യ വിവരങ്ങൾ കണ്ടെത്താനാകാതെ വരാം.",
+      "add": "ജോലിയുടെ സംഗ്രഹം ചേർക്കുക",
+      "remove": "ഈ സംഗ്രഹം നീക്കുക",
+      "blocked": "അടയാളപ്പെടുത്തിയ സംഗ്രഹങ്ങൾ തിരുത്തുകയോ നീക്കുകയോ ചെയ്യുക. ഓരോ സംഗ്രഹവും ഒറ്റ വരിയിൽ 12 മുതൽ 900 വരെ അക്ഷരങ്ങളുള്ള സാധാരണ ടെക്സ്റ്റായി എഴുതുക.",
+      "review": "സമർപ്പിക്കാനുള്ള എല്ലാ സംഗ്രഹങ്ങളും ഞാൻ പരിശോധിച്ചു. അവയിൽ രഹസ്യ വിവരങ്ങളില്ലെന്ന് സ്ഥിരീകരിക്കുന്നു.",
+      "group": "ബന്ധപ്പെട്ട ജോലികളുടെ ഗ്രൂപ്പ്",
+      "note": "ഗ്രൂപ്പുകളായി തിരിച്ച കണക്കുകൾ മാത്രം സമർപ്പിക്കാം. എല്ലാ സംഗ്രഹങ്ങളും നീക്കിയാൽ എഴുത്തൊന്നും അയയ്ക്കില്ല.",
+      "shared": "പ്രിവ്യൂവിൽ നിങ്ങൾ നിലനിർത്തിയ, തിരിച്ചറിയൽ വിവരങ്ങൾ നീക്കിയ ജോലിസംഗ്രഹങ്ങളും അയയ്ക്കും.",
+      "removeAll": "എല്ലാ സംഗ്രഹങ്ങളും നീക്കുക",
+      "sample": "ഈ ഉപകരണം എല്ലാ ഗ്രൂപ്പുകളിൽ നിന്നുമായി പരമാവധി 24 വ്യത്യസ്ത ജോലിസംഗ്രഹങ്ങൾ തിരഞ്ഞെടുക്കും. കരടുകൾ ചൈനീസ് ഭാഷയിൽ സ്വയമേവ തയ്യാറാക്കും. അവ നിങ്ങളുടെ ഭാഷയിൽ മാറ്റിയെഴുതാം.",
+      "duplicate": "ആവർത്തിക്കുന്ന സംഗ്രഹങ്ങൾ ഒന്നിപ്പിക്കുകയോ നീക്കുകയോ ചെയ്യുക.",
+      "size": "ഫയലിന്റെ വലുപ്പം 256 KiB കവിഞ്ഞു. ചില സംഗ്രഹങ്ങൾ ചുരുക്കുകയോ നീക്കുകയോ ചെയ്യുക.",
+      "forAudit": "ഈ ഉപകരണത്തിൽ ജോലിസംഗ്രഹങ്ങൾ തയ്യാറാക്കുന്നതും തിരിച്ചറിയൽ വിവരങ്ങൾ നീക്കുന്നതും സംഗ്രഹങ്ങൾ പരിശോധിക്കുന്നതും എങ്ങനെയെന്ന് നോക്കുക. തിരുത്തലുകളും നീക്കം ചെയ്യലുകളും കഴിഞ്ഞ് അയയ്ക്കുന്ന ടെക്സ്റ്റ് പ്രിവ്യൂവുമായി പൊരുത്തപ്പെടുന്നുണ്ടോ എന്ന് പരിശോധിക്കുക."
     }
   },
   "am": {
@@ -3450,7 +4045,7 @@ export const strings = {
     "unit": "የዓመታዊ ሪፖርቱ ትዕዛዝ በመሣሪያዎ ላይ ያሉትን የCodex እና የClaude Code የውይይት መዝገቦች ያነባል። መስፈርቱን የሚያሟላ እያንዳንዱ ውይይት አንድ ጊዜ ይቆጠራል። በfeatures.jsonl ውስጥ እያንዳንዱ መስመር እንደ አንድ ተግባር ይቆጠራል።",
     "defaultInfo": "በነባሪ ቅንብር ዓመታዊ ሪፖርቱ የ789 መስኮችን ስታቲስቲክስ በመሣሪያዎ ላይ ያዘጋጃል። ቢያንስ 10 መዝገቦች መስፈርቱን ካሟሉ ሪፖርቱን ከፍተው ቅድመ ዕይታውን ማየት ይችላሉ። የመላኪያ ማረጋገጫ አዝራሩን ሲጫኑ ብቻ መረጃው ይላካል።",
     "included": "የሚላከው መረጃ",
-    "shared": "የግብዓት ዓይነት፣ የተግባር ምድብ፣ የውስብስብነት ቅድመ ግምትና የሞዴል ቤተሰብ፣ እንዲሁም የመሣሪያ ጥሪዎች፣ የድጋሚ ሙከራዎች፣ የሀብት አጠቃቀም፣ የወጪ፣ የውጤት ተቀባይነትና የሌሎች መለኪያዎች ቆጠራዎች በቡድን ተጠቃለው ይላካሉ። ለሕዝብ ይፋ የሆኑና ሊለዩ የሚችሉ የሞዴል ስሪት መለያዎች በየክልላቸው ተቆጥረው በስታቲስቲክሱ ውስጥ ይካተታሉ። ለተግባር ንዑስ ምድቦች፣ ለኮድ መዋቅርና ሊለዩ ለሚችሉ ይፋዊ የAPI ስሞች በየክልላቸው የተከፋፈሉ ቆጠራዎችን ያካትታል። በፕሮጀክቱ ውስጥ የተሰየሙ የፋንክሽን ወይም የተለዋዋጭ ስሞች አይላኩም።",
+    "shared": "የግብዓት ዓይነት፣ የተግባር ምድብ፣ የውስብስብነት ቅድመ ግምትና የሞዴል ቤተሰብ፣ እንዲሁም የመሣሪያ ጥሪዎች፣ የድጋሚ ሙከራዎች፣ የሀብት አጠቃቀም፣ የወጪ፣ የውጤት ተቀባይነትና የሌሎች መለኪያዎች ቆጠራዎች በቡድን ተጠቃለው ይላካሉ። ለሕዝብ ይፋ የሆኑና ሊለዩ የሚችሉ የሞዴል ስሪት መለያዎች በየክልላቸው ተቆጥረው በስታቲስቲክሱ ውስጥ ይካተታሉ። ለተግባር ንዑስ ምድቦች፣ ለኮድ መዋቅርና ሊለዩ ለሚችሉ ይፋዊ የAPI ስሞች በየክልላቸው የተከፋፈሉ ቆጠራዎችን ያካትታል። በፕሮጀክቱ ውስጥ የተሰየሙ የፋንክሽን ወይም የተለዋዋጭ ስሞች አይላኩም። በቅድመ ዕይታው ያስቀሯቸው መለያ መረጃ የተወገደባቸው የተግባር ማጠቃለያዎችም ይላካሉ።",
     "excluded": "በመሣሪያዎ ላይ የሚቀረው መረጃ",
     "private": "ውይይቶች፣ ኮድ፣ የፋይል ዱካዎች፣ የAPI ቁልፎች፣ መለያዎች፣ የውይይት መለያ ቁጥሮች፣ ትክክለኛ የጊዜ ምልክቶች፣ የእያንዳንዱ ክፍያ ዝርዝር፣ የነጠላ ተግባራት መዝገቦችና ሙሉው ዓመታዊ ሪፖርት።",
     "audit": "የAI ወኪል የአሰቃቀል ሂደቱን እንዲመረምር ይጠይቁ",
@@ -3489,6 +4084,23 @@ export const strings = {
       "task_kind": "የተግባር ንዑስ ምድቦችና ግቦች",
       "code_apis": "ይፋዊ ፋንክሽኖችና APIዎች",
       "code_logic": "የኮድ መዋቅርና አመክንዮ"
+    },
+    "brief": {
+      "title": "መለያ መረጃ የተወገደባቸው የተግባር ማጠቃለያዎች",
+      "info": "ማጠቃለያዎቹ ከተቧደነው ስታቲስቲክስ ጋር ይላካሉ። የተግባሩን ግብ፣ ገደቦች፣ የተከተሉትን ሂደትና የማረጋገጫ ውጤቶች በግልጽ ይጻፉ። እያንዳንዱን በመመርመር የሰዎችን፣ የደንበኞችንና የውስጥ ፕሮጀክቶችን ስሞች እንዲሁም ማንነትን የሚያሳዩ ዝርዝሮችን ያስወግዱ።",
+      "privacy": "ውይይቶችን፣ ኮድ፣ ምስጢራዊ ቁልፎችን፣ የፋይል ዱካዎችን፣ አገናኞችን ወይም የመለያ መረጃን አይለጥፉ። ራስ-ሰር ፍተሻው አንዳንድ ስሱ መረጃዎችን ላያገኝ ይችላል።",
+      "add": "የተግባር ማጠቃለያ ያክሉ",
+      "remove": "ይህን ማጠቃለያ ያስወግዱ",
+      "blocked": "ምልክት የተደረገባቸውን ማጠቃለያዎች ያርሙ ወይም ያስወግዱ። እያንዳንዱ ከ12 እስከ 900 ቁምፊዎች ያሉት ባለአንድ መስመር ተራ ጽሑፍ መሆን አለበት።",
+      "review": "ለመላክ የተዘጋጁትን ማጠቃለያዎች በሙሉ መርምሬያለሁ። ስሱ መረጃ እንደሌለባቸው አረጋግጣለሁ።",
+      "group": "ተዛማጅ የተግባር ቡድን",
+      "note": "የተቧደነውን ስታቲስቲክስ ብቻ መላክ ይችላሉ። ሁሉንም ማጠቃለያዎች ካስወገዱ ምንም ጽሑፍ አይላክም።",
+      "shared": "በቅድመ ዕይታው ያስቀሯቸው መለያ መረጃ የተወገደባቸው የተግባር ማጠቃለያዎችም ይላካሉ።",
+      "removeAll": "ሁሉንም ማጠቃለያዎች ያስወግዱ",
+      "sample": "ይህ መሣሪያ ከሁሉም ቡድኖች በድምሩ እስከ 24 የተለያዩ የተግባር ማጠቃለያዎችን ይመርጣል። በራስ-ሰር የሚዘጋጁት ረቂቆች በቻይንኛ ናቸው። በራስዎ ቋንቋ እንደገና ሊጽፏቸው ይችላሉ።",
+      "duplicate": "የተደጋገሙ ማጠቃለያዎችን ያዋህዱ ወይም ያስወግዱ።",
+      "size": "ፋይሉ ከ256 KiB በላይ ነው። አንዳንድ ማጠቃለያዎችን ያሳጥሩ ወይም ያስወግዱ።",
+      "forAudit": "የተግባር ማጠቃለያዎች በመሣሪያው ላይ እንዴት እንደሚዘጋጁ፣ መለያ መረጃ እንዴት እንደሚወገድና ማጠቃለያዎቹ እንዴት እንደሚመረመሩ ያጣሩ። ከማረምና ከመሰረዝ በኋላ የሚላከው ጽሑፍ ከቅድመ ዕይታው ጋር መዛመዱን ያረጋግጡ።"
     }
   },
   "ro": {
@@ -3547,7 +4159,7 @@ export const strings = {
     "unit": "Comanda pentru raportul anual citește sesiunile locale din Codex și Claude Code. Fiecare sesiune eligibilă este numărată o singură dată. În features.jsonl, fiecare rând reprezintă o sarcină.",
     "defaultInfo": "În mod implicit, raportul anual generează pe dispozitivul tău un rezumat cu 789 de câmpuri. Dacă ai cel puțin 10 înregistrări eligibile, poți deschide previzualizarea din raport. Datele se trimit doar când apeși pe „Confirmă și trimite”.",
     "included": "Ce se trimite",
-    "shared": "Tipul datelor de intrare, categoria sarcinii, complexitatea estimată inițial și familia modelului, precum și totaluri pe intervale pentru apelurile de instrumente, reîncercări, consum, cost, acceptare și alți indicatori. Statisticile includ și totaluri pe intervale pentru codurile publice de versiune ale modelelor care au putut fi identificate. Statisticile includ totaluri pe intervale pentru subtipurile de sarcini, structurile de cod și denumirile recunoscute ale API-urilor publice. Numele funcțiilor și ale variabilelor definite în proiect nu sunt trimise.",
+    "shared": "Tipul datelor de intrare, categoria sarcinii, complexitatea estimată inițial și familia modelului, precum și totaluri pe intervale pentru apelurile de instrumente, reîncercări, consum, cost, acceptare și alți indicatori. Statisticile includ și totaluri pe intervale pentru codurile publice de versiune ale modelelor care au putut fi identificate. Statisticile includ totaluri pe intervale pentru subtipurile de sarcini, structurile de cod și denumirile recunoscute ale API-urilor publice. Numele funcțiilor și ale variabilelor definite în proiect nu sunt trimise. Vor fi trimise și rezumatele fără date de identificare pe care le păstrezi în previzualizare.",
     "excluded": "Ce rămâne pe dispozitiv",
     "private": "Conversațiile, codul, căile către fișiere, cheile API, conturile, identificatorii de sesiune, datele și orele exacte, facturile detaliate, înregistrările individuale ale sarcinilor și raportul anual complet.",
     "audit": "Cere unui agent să verifice trimiterea datelor",
@@ -3586,6 +4198,23 @@ export const strings = {
       "task_kind": "Subtipuri de sarcini și obiective",
       "code_apis": "Funcții și API-uri publice",
       "code_logic": "Structura și logica codului"
+    },
+    "brief": {
+      "title": "Rezumate ale sarcinilor fără date de identificare",
+      "info": "Rezumatele vor fi trimise împreună cu statisticile grupate. Descrie clar obiectivul sarcinii, constrângerile, pașii urmați și rezultatele verificării. Recitește fiecare rezumat și elimină numele persoanelor, clienților și proiectelor interne, precum și detaliile care ar putea permite identificarea acestora.",
+      "privacy": "Nu lipi conversații, cod, chei secrete, căi de fișiere, linkuri sau date de cont. Verificarea automată poate omite informații sensibile.",
+      "add": "Adaugă un rezumat al sarcinii",
+      "remove": "Elimină acest rezumat",
+      "blocked": "Modifică sau elimină rezumatele marcate. Fiecare rezumat trebuie să aibă între 12 și 900 de caractere de text simplu, pe un singur rând.",
+      "review": "Am verificat toate rezumatele care urmează să fie trimise și confirm că nu conțin informații sensibile.",
+      "group": "Grupul de sarcini asociat",
+      "note": "Poți trimite și doar statisticile grupate. Dacă elimini toate rezumatele, nu se va trimite niciun text.",
+      "shared": "Vor fi trimise și rezumatele fără date de identificare pe care le păstrezi în previzualizare.",
+      "removeAll": "Elimină toate rezumatele",
+      "sample": "Dispozitivul selectează în total cel mult 24 de rezumate distincte din toate grupurile. Schițele sunt generate automat în chineză. Le poți rescrie în limba ta.",
+      "duplicate": "Combină sau elimină rezumatele duplicate.",
+      "size": "Fișierul depășește 256 KiB. Scurtează sau elimină câteva rezumate.",
+      "forAudit": "Verifică modul în care rezumatele sunt generate și revizuite pe acest dispozitiv și cum se elimină datele de identificare. După modificări și ștergeri, verifică dacă textul trimis corespunde previzualizării."
     }
   },
   "my": {
@@ -3644,7 +4273,7 @@ export const strings = {
     "unit": "နှစ်ပတ်လည်အစီရင်ခံစာအတွက် ကွန်မန်းသည် ဤစက်ရှိ Codex နှင့် Claude Code အသုံးပြုမှုမှတ်တမ်းများကို ဖတ်ပါသည်။ သတ်မှတ်ချက်နှင့်ကိုက်ညီသော စက်ရှင်တစ်ခုကို တစ်ကြိမ်သာ ရေတွက်ပါသည်။ features.jsonl ကို သုံးလျှင် တစ်ကြောင်းကို လုပ်ငန်းတစ်ခုအဖြစ် ရေတွက်ပါသည်။",
     "defaultInfo": "မူလသတ်မှတ်ချက်အရ နှစ်ပတ်လည်အစီရင်ခံစာအတွက် စာရင်းအင်းအချက် 789 ကို ဤစက်တွင် စုစည်းပေးပါသည်။ သတ်မှတ်ချက်နှင့်ကိုက်ညီသော မှတ်တမ်း အနည်းဆုံး 10 ခုရှိလျှင် အစီရင်ခံစာဖွင့်ချိန်တွင် ကြိုကြည့်နိုင်ပါသည်။ သင်က ပေးပို့ရန် အတည်ပြုမှသာ ပေးပို့ပါမည်။",
     "included": "ပေးပို့မည့်အချက်များ",
-    "shared": "ထည့်သွင်းချက်အမျိုးအစား၊ လုပ်ငန်းအမျိုးအစား၊ ကြိုတင်ခန့်မှန်းထားသော ရှုပ်ထွေးမှုအဆင့်၊ မော်ဒယ်အုပ်စုတို့အပြင် ကိရိယာခေါ်သုံးမှု၊ ပြန်လည်ကြိုးစားမှု၊ သုံးစွဲမှုပမာဏ၊ ကုန်ကျစရိတ်၊ ရလဒ်လက်ခံမှု စသည်တို့၏ အပိုင်းအခြားအလိုက် အရေအတွက်များ။ ခွဲခြားသိရှိနိုင်သည့် အများပြည်သူသို့ ထုတ်ပြန်ထားသော မော်ဒယ်ဗားရှင်းကုဒ်များ၏ အပိုင်းအခြားအလိုက် အရေအတွက်များလည်း စာရင်းအင်းတွင် ပါဝင်သည်။ လုပ်ငန်းအမျိုးအစားခွဲများ၊ ကုဒ်ဖွဲ့စည်းပုံနှင့် ခွဲခြားသိရှိနိုင်သည့် အများသုံး API အမည်များအတွက် အပိုင်းအခြားအလိုက် အရေအတွက်များ ပါဝင်သည်။ ပရောဂျက်တွင် ကိုယ်တိုင်သတ်မှတ်ထားသည့် ဖန်ရှင် သို့မဟုတ် ကိန်းရှင်အမည်များကို ပေးပို့မည်မဟုတ်ပါ။",
+    "shared": "ထည့်သွင်းချက်အမျိုးအစား၊ လုပ်ငန်းအမျိုးအစား၊ ကြိုတင်ခန့်မှန်းထားသော ရှုပ်ထွေးမှုအဆင့်၊ မော်ဒယ်အုပ်စုတို့အပြင် ကိရိယာခေါ်သုံးမှု၊ ပြန်လည်ကြိုးစားမှု၊ သုံးစွဲမှုပမာဏ၊ ကုန်ကျစရိတ်၊ ရလဒ်လက်ခံမှု စသည်တို့၏ အပိုင်းအခြားအလိုက် အရေအတွက်များ။ ခွဲခြားသိရှိနိုင်သည့် အများပြည်သူသို့ ထုတ်ပြန်ထားသော မော်ဒယ်ဗားရှင်းကုဒ်များ၏ အပိုင်းအခြားအလိုက် အရေအတွက်များလည်း စာရင်းအင်းတွင် ပါဝင်သည်။ လုပ်ငန်းအမျိုးအစားခွဲများ၊ ကုဒ်ဖွဲ့စည်းပုံနှင့် ခွဲခြားသိရှိနိုင်သည့် အများသုံး API အမည်များအတွက် အပိုင်းအခြားအလိုက် အရေအတွက်များ ပါဝင်သည်။ ပရောဂျက်တွင် ကိုယ်တိုင်သတ်မှတ်ထားသည့် ဖန်ရှင် သို့မဟုတ် ကိန်းရှင်အမည်များကို ပေးပို့မည်မဟုတ်ပါ။ အကြိုကြည့်ရှုမှုတွင် ချန်ထားသည့် မည်သူမည်ဝါဖြစ်ကြောင်း ဖော်ထုတ်နိုင်သော အချက်များ ဖယ်ထားပြီးသား လုပ်ငန်းအကျဉ်းချုပ်များကိုလည်း ပေးပို့မည်။",
     "excluded": "စက်ထဲတွင်သာ ထားမည့်အချက်များ",
     "private": "စကားပြောမှတ်တမ်းများ၊ ကုဒ်၊ ဖိုင်လမ်းကြောင်းများ၊ API ကီးများ၊ အကောင့်များ၊ စက်ရှင် ID များ၊ အချိန်အတိအကျ၊ တစ်ကြိမ်ချင်းစီ၏ ငွေတောင်းခံလွှာအသေးစိတ်၊ လုပ်ငန်းတစ်ခုချင်းစီ၏ မှတ်တမ်းနှင့် အစီရင်ခံစာအပြည့်အစုံ။",
     "audit": "အပ်လုဒ်လုပ်ပုံကို Agent အား စစ်ဆေးခိုင်းရန်",
@@ -3683,6 +4312,23 @@ export const strings = {
       "task_kind": "လုပ်ငန်းအမျိုးအစားခွဲများနှင့် ရည်မှန်းချက်များ",
       "code_apis": "အများသုံး ဖန်ရှင်များနှင့် API များ",
       "code_logic": "ကုဒ်ဖွဲ့စည်းပုံနှင့် ယုတ္တိစနစ်"
+    },
+    "brief": {
+      "title": "မည်သူမည်ဝါဖြစ်ကြောင်း ဖော်ထုတ်နိုင်သည့် အချက်များ ဖယ်ထားသော လုပ်ငန်းအကျဉ်းချုပ်များ",
+      "info": "အကျဉ်းချုပ်များကို အုပ်စုခွဲထားသော စာရင်းအင်းများနှင့်အတူ ပေးပို့မည်။ လုပ်ငန်းရည်မှန်းချက်၊ ကန့်သတ်ချက်များ၊ ဆောင်ရွက်ပုံနှင့် စစ်ဆေးအတည်ပြုချက်ရလဒ်တို့ကို ရှင်းလင်းစွာ ရေးပါ။ တစ်ခုချင်းစီ ပြန်စစ်ပြီး လူအမည်၊ ဖောက်သည်အမည်၊ အဖွဲ့တွင်း ပရောဂျက်အမည်နှင့် မည်သူမည်ဝါဖြစ်ကြောင်း သိနိုင်သည့် အသေးစိတ်အချက်များကို ဖယ်ပါ။",
+      "privacy": "စကားပြောမှတ်တမ်း၊ ကုဒ်၊ လျှို့ဝှက်ကီး၊ ဖိုင်လမ်းကြောင်း၊ လင့်ခ် သို့မဟုတ် အကောင့်အချက်အလက် မကူးထည့်ပါနှင့်။ အလိုအလျောက် စစ်ဆေးရာတွင် အရေးကြီးသော ကိုယ်ရေးအချက်အလက်အချို့ လွတ်သွားနိုင်သည်။",
+      "add": "လုပ်ငန်းအကျဉ်းချုပ် ထည့်ရန်",
+      "remove": "ဤအကျဉ်းချုပ်ကို ဖယ်ရန်",
+      "blocked": "အမှတ်အသားပြထားသော အကျဉ်းချုပ်များကို ပြင်ပါ သို့မဟုတ် ဖယ်ပါ။ တစ်ခုလျှင် စာလုံးရေ 12 မှ 900 အထိ ရိုးရိုးစာသား တစ်ကြောင်းတည်းဖြင့် ရေးပါ။",
+      "review": "ပေးပို့မည့် အကျဉ်းချုပ်အားလုံးကို စစ်ဆေးပြီး အရေးကြီးသော လျှို့ဝှက်အချက်အလက်များ မပါဝင်ကြောင်း အတည်ပြုပါသည်။",
+      "group": "သက်ဆိုင်ရာ လုပ်ငန်းအုပ်စု",
+      "note": "အုပ်စုခွဲထားသော စာရင်းအင်းများကိုသာ ပေးပို့နိုင်သည်။ အကျဉ်းချုပ်အားလုံးကို ဖယ်လိုက်လျှင် စာသားပေးပို့မည် မဟုတ်ပါ။",
+      "shared": "အကြိုကြည့်ရှုမှုတွင် ချန်ထားသည့် မည်သူမည်ဝါဖြစ်ကြောင်း ဖော်ထုတ်နိုင်သော အချက်များ ဖယ်ထားပြီးသား လုပ်ငန်းအကျဉ်းချုပ်များကိုလည်း ပေးပို့မည်။",
+      "removeAll": "အကျဉ်းချုပ်အားလုံး ဖယ်ရန်",
+      "sample": "ဤစက်သည် အုပ်စုအားလုံးမှ မတူညီသော လုပ်ငန်းအကျဉ်းချုပ် စုစုပေါင်း 24 ခုအထိ ရွေးချယ်ပါမည်။ မူကြမ်းများကို တရုတ်ဘာသာဖြင့် အလိုအလျောက် ရေးသားပေးသည်။ သင့်ဘာသာစကားဖြင့် ပြန်ရေးနိုင်သည်။",
+      "duplicate": "ထပ်နေသော အကျဉ်းချုပ်များကို ပေါင်းစည်းပါ သို့မဟုတ် ဖယ်ပါ။",
+      "size": "ဖိုင်အရွယ်အစားသည် 256 KiB ကျော်နေသည်။ အကျဉ်းချုပ်အချို့ကို တိုအောင်ပြင်ပါ သို့မဟုတ် ဖယ်ပါ။",
+      "forAudit": "ဤစက်တွင် လုပ်ငန်းအကျဉ်းချုပ်များကို ပြုစုခြင်း၊ မည်သူမည်ဝါဖြစ်ကြောင်း သိနိုင်သော အချက်များ ဖယ်ရှားခြင်းနှင့် ပြန်လည်စစ်ဆေးခြင်းတို့ကို မည်သို့လုပ်ဆောင်သည်ကို စစ်ဆေးပါ။ ပြင်ဆင်ခြင်းနှင့် ဖျက်ခြင်းတို့ ပြုလုပ်ပြီးနောက် ပေးပို့သည့်စာသားသည် အကြိုကြည့်ရှုမှုနှင့် ကိုက်ညီကြောင်း စစ်ဆေးပါ။"
     }
   },
   "ne": {
@@ -3741,7 +4387,7 @@ export const strings = {
     "unit": "वार्षिक प्रतिवेदनको कमान्डले तपाईंको डिभाइसमा रहेका Codex र Claude Code का सत्रहरू पढ्छ। हरेक योग्य सत्र एक पटक गनिन्छ। features.jsonl को हरेक पङ्क्तिलाई एउटा कार्य मानिन्छ।",
     "defaultInfo": "पूर्वनिर्धारित सेटिङअनुसार वार्षिक प्रतिवेदनले तपाईंको डिभाइसमा 789 फिल्डका तथ्याङ्क तयार गर्छ। कम्तीमा 10 योग्य रेकर्ड भए प्रतिवेदन खोलेर पूर्वावलोकन हेर्न सक्नुहुन्छ। तपाईंले पठाउने पुष्टि गर्ने बटन थिचेपछि मात्र तथ्याङ्क पठाइन्छ।",
     "included": "के पठाइन्छ",
-    "shared": "इनपुटको प्रकार, कार्यको वर्ग, पहिले नै अनुमान गरिएको जटिलता र मोडेल परिवार। साथै टुल कल, पुनः प्रयास, प्रयोग, लागत, स्वीकृति लगायतका दायराअनुसार छुट्याइएका सङ्ख्या। तथ्याङ्कमा पहिचान गर्न सकिने मोडेलका सार्वजनिक संस्करण कोडहरूको दायराअनुसार छुट्याइएको सङ्ख्या पनि समावेश छ। यसमा कार्यका उपप्रकार, कोडको संरचना र पहिचान गर्न सकिने सार्वजनिक API का नामहरूको दायराअनुसार छुट्याइएको सङ्ख्या समावेश छ। परियोजनामा आफैँले परिभाषित गरेका फङ्सन वा भेरिएबलका नाम पठाइँदैनन्।",
+    "shared": "इनपुटको प्रकार, कार्यको वर्ग, पहिले नै अनुमान गरिएको जटिलता र मोडेल परिवार। साथै टुल कल, पुनः प्रयास, प्रयोग, लागत, स्वीकृति लगायतका दायराअनुसार छुट्याइएका सङ्ख्या। तथ्याङ्कमा पहिचान गर्न सकिने मोडेलका सार्वजनिक संस्करण कोडहरूको दायराअनुसार छुट्याइएको सङ्ख्या पनि समावेश छ। यसमा कार्यका उपप्रकार, कोडको संरचना र पहिचान गर्न सकिने सार्वजनिक API का नामहरूको दायराअनुसार छुट्याइएको सङ्ख्या समावेश छ। परियोजनामा आफैँले परिभाषित गरेका फङ्सन वा भेरिएबलका नाम पठाइँदैनन्। पूर्वावलोकनमा राखिएका पहिचान खुल्ने विवरण हटाइएका कार्य सारांश पनि पठाइनेछन्।",
     "excluded": "तपाईंको डिभाइसमा के रहन्छ",
     "private": "च्याट, कोड, फाइलका पथ, API कुञ्जी, खाता, सत्र आईडी, ठ्याक्कै समय, प्रत्येक कारोबारको बिल, छुट्टाछुट्टै कार्यका रेकर्ड र पूरा वार्षिक प्रतिवेदन।",
     "audit": "Agent लाई अपलोड विधि जाँच्न लगाउनुहोस्",
@@ -3780,6 +4426,23 @@ export const strings = {
       "task_kind": "कार्यका उपप्रकार र लक्ष्य",
       "code_apis": "सार्वजनिक फङ्सन र API",
       "code_logic": "कोडको संरचना र तर्क"
+    },
+    "brief": {
+      "title": "पहिचान खुल्ने विवरण हटाइएका कार्य सारांश",
+      "info": "सारांशहरू समूहगत तथ्याङ्कसँगै पठाइनेछन्। कार्यको लक्ष्य, सीमाहरू, अपनाइएका चरण र जाँचका नतिजा स्पष्ट लेख्नुहोस्। प्रत्येक सारांश पढेर व्यक्ति, ग्राहक र आन्तरिक परियोजनाका नाम तथा पहिचान खुल्ने अन्य विवरण हटाउनुहोस्।",
+      "privacy": "कुराकानी, कोड, गोप्य कुञ्जी, फाइल पथ, लिङ्क वा खाताको विवरण पेस्ट नगर्नुहोस्। स्वचालित जाँचमा केही संवेदनशील जानकारी छुट्न सक्छ।",
+      "add": "कार्यको सारांश थप्नुहोस्",
+      "remove": "यो सारांश हटाउनुहोस्",
+      "blocked": "चिनो लगाइएका सारांश सच्याउनुहोस् वा हटाउनुहोस्। हरेक सारांश 12 देखि 900 अक्षरको सादा पाठमा एउटै लाइनमा लेख्नुहोस्।",
+      "review": "मैले पठाउन लागिएका सबै सारांश जाँचेको छु र तिनमा संवेदनशील जानकारी नभएको पुष्टि गर्छु।",
+      "group": "सम्बन्धित कार्य समूह",
+      "note": "तपाईंले समूहगत तथ्याङ्क मात्र पनि पठाउन सक्नुहुन्छ। सबै सारांश हटाउँदा कुनै पाठ पठाइने छैन।",
+      "shared": "पूर्वावलोकनमा राखिएका पहिचान खुल्ने विवरण हटाइएका कार्य सारांश पनि पठाइनेछन्।",
+      "removeAll": "सबै सारांश हटाउनुहोस्",
+      "sample": "यस डिभाइसले सबै समूहबाट जम्मा बढीमा 24 फरक कार्य सारांश छान्नेछ। मस्यौदाहरू चिनियाँ भाषामा स्वतः तयार हुन्छन्। तपाईंले तिनलाई आफ्नै भाषामा फेरि लेख्न सक्नुहुन्छ।",
+      "duplicate": "दोहोरिएका सारांश गाभ्नुहोस् वा हटाउनुहोस्।",
+      "size": "फाइलको आकार 256 KiB भन्दा बढी छ। केही सारांश छोट्याउनुहोस् वा हटाउनुहोस्।",
+      "forAudit": "यस डिभाइसमा कार्य सारांश कसरी तयार गरिन्छ, पहिचान खुल्ने विवरण कसरी हटाइन्छ र सारांश कसरी जाँचिन्छ हेर्नुहोस्। सम्पादन र मेटाउने कामपछि पठाइने पाठ पूर्वावलोकनसँग मिल्छ कि मिल्दैन जाँच्नुहोस्।"
     }
   }
 };
