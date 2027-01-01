@@ -325,7 +325,7 @@ function yearMoments({
           : ''
       }
       <div class="dailyColumns"><div><h3>${L('模型用量', 'By model', 'モデル別の使用量')}</h3>${ranking(models, total, safeModel)}</div>
-      <div><h3>${L('工具用量', 'By tool', 'ツール別の使用量')}</h3>${ranking(clients, total, (s) => esc(client(s)))}</div></div>
+      <div><h3>${L('工具用量', 'By tool', 'ツール別の使用量')}</h3>${ranking(clients, total, (s) => window.ModelReel.mark(s, true) + esc(client(s)))}</div></div>
       <div class="momentLinks">${Object.keys(data.dates).length > 1 ? `<button class="minor" data-act="topDays">${L('用量最高的几天', 'Your busiest days', '使用量が多かった日')} ↗</button>` : ''}<button class="footlink" data-act="dismiss">${L('返回年报', 'Back to report', '年次レポートに戻る')}</button></div>`,
       'dailyDialog',
     );

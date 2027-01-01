@@ -45,20 +45,18 @@ I totali comprendono i consumi registrati per input, output e cache, anche per l
 
 La stima dei costi API può differire dall’importo in fattura.
 
-### Privacy
+### Classifica
 
-Mantieni privati entrambi i file HTML e il JSON completo. Se decidi di partecipare alla classifica, controlla e invia solo `my-year/token-year-2026.entry.json`.
+`my-year/token-year-2026.entry.json` · Solo i totali annuali, per modello e per attività ammessi alla classifica facoltativa
 
-### Prompt per un assistente IA locale
-
-Usa un assistente che mantenga sul tuo computer il contenuto dei file e l’output del terminale. Altrimenti esegui i comandi in autonomia.
+### Prompt per un assistente IA
 
 ```text
 Segui la guida disponibile su https://github.com/Han-1413141/token-year per generare in locale il mio resoconto Token Year del 2026.
 Verifica le dipendenze, analizza offline le sessioni locali supportate e apri il file token-year-2026.html.
 Riassumi il totale dei token, il giorno di maggiore attività, il modello più usato e le eventuali lacune nei dati.
-Non inviare i miei dati a nessuno e non iscrivermi alla classifica.
-Genera token-year-2026.html e cost-year-2026.html con una sola scansione. Forniscimi i link locali cliccabili per aprire entrambi i rapporti senza caricare nulla online.
+Genera token-year-2026.html e cost-year-2026.html con una sola scansione. Forniscimi i link locali cliccabili per aprire entrambi i rapporti.
+Deciderò io se partecipare alla classifica.
 ```
 
 </details>
@@ -73,8 +71,6 @@ npm start
 ```
 
 Apri `my-year/token-year-2026.html` in Chrome o Edge. Usa i tasti freccia o le fermate in basso per passare da un capitolo all’altro. Fai clic su un conteggio di token per vedere il numero esatto. Porta il focus sulla mappa di calore e usa le frecce per spostarti tra le date. Fai clic su un giorno con attività o premi Invio per vedere i dettagli, quindi passa il puntatore sul grafico o usa le frecce sinistra e destra per esplorare le singole ore.
-
-Conserva tutti e quattro i file sul computer e tienili fuori dai repository pubblici.
 
 | File in `my-year/` | Contenuto |
 | --- | --- |
@@ -98,11 +94,9 @@ node cli.mjs --home /path/to/profile --out ./my-year/another
 
 Per impostazione predefinita lo scanner usa la tua directory home e rispetta `CODEX_HOME` per Codex. Usa `--home` per selezionare un profilo esistente. Con `--no-text` puoi saltare l’analisi dei messaggi, compresi il conteggio dei caratteri, le espressioni, le categorie delle prime richieste e le relative metriche del diario. Per contare i token occorre comunque analizzare gli eventi delle sessioni.
 
-### Copia questo prompt in un assistente IA locale
+### Copia questo prompt in un assistente IA
 
-Usa un assistente che possa mantenere i dati privati sul tuo computer. Se invia il contenuto dei file o l’output del terminale a un servizio cloud, esegui tu i comandi precedenti.
-
-> Genera su questo computer il mio rapporto Token Year 2026 usando https://github.com/Han-1413141/token-year. Esamina il codice e le dipendenze, verifica Node.js 24 ed eventualmente Python 3.11+, poi segui il README. Analizza offline tutti gli strumenti di IA locali supportati, comprese le sessioni compresse e archiviate, ed elimina i duplicati dove possibile. Genera prima entrambi i file HTML, il JSON completo e il file separato token-year-2026.entry.json. Usa le marche temporali e gli strumenti per verificare quale messaggio ho inviato più tardi nella notte e quali erano le attività principali nel giorno di maggior consumo. Per i brevi messaggi successivi, consulta solo il contesto precedente della stessa conversazione. Escludi dai miei messaggi i passaggi di consegne, le esecuzioni programmate e le prosecuzioni in background. Se puoi verificare i dettagli, usa --memories e una nuova directory di destinazione per descrivere con parole tue le attività e i momenti decisivi. Mantieni i passaggi di consegne e le esecuzioni programmate nella sezione dedicata alle attività in background. Apri il file token-year-2026.html in italiano. Riepiloga i token annuali, la data, l’ora e l’attività di quel messaggio, il giorno più intenso con il modello più usato e le ore di punta, il picco di ieri, il modello più usato in assoluto e la copertura dei dati. Stima il costo equivalente via API in CNY, distinguendo per modello, input, cache e output. Indica la copertura dei prezzi e la loro data di riferimento. Analizza localmente le espressioni, le prime richieste, i riepiloghi delle attività, il livello di ragionamento, le modalità di collaborazione e il VBTI. Tralascia tutto ciò che non ha riscontri. Non inviare mai altrove registri, conversazioni, rapporti o informazioni personali. Non iscrivermi alla classifica. Genera token-year-2026.html e cost-year-2026.html con una sola scansione. Forniscimi i link locali cliccabili per aprire entrambi i rapporti senza caricare nulla online.
+> Usa https://github.com/Han-1413141/token-year per generare i miei resoconti annuali sui token e sui costi del 2026. Segui il README per configurare Node.js 24 e, facoltativamente, Python 3.11+. Esegui node cli.mjs, raccogli le sessioni e gli archivi di tutti gli strumenti di IA disponibili ed elimina i duplicati. Salva i due resoconti in HTML, le statistiche in JSON e il file token-year-2026.entry.json. Riassumi il mio consumo totale, come è cambiato nel tempo il mio utilizzo dei modelli e quali piani risultano dai dati. Mostrami le attività e il modello più usato nella giornata più intensa, oltre al picco di ieri. Indicami la data e l’ora del messaggio che ho inviato personalmente più tardi nell’arco della giornata e dimmi a cosa stavo lavorando in quel momento. Elenca a parte i passaggi di consegne tra assistenti e le attività pianificate. In base al contesto, usa --memories e una nuova cartella per aggiungere brevi note sulle attività. Analizza anche le espressioni che uso spesso, come formulo la prima domanda, l’intensità del ragionamento e il mio profilo VBTI. Stima i costi in yuan cinesi in base alle tariffe pubbliche di AgentRates. Apri entrambi i resoconti e dammi i link locali a token-year-2026.html e cost-year-2026.html. Deciderò io se entrare in classifica.
 
 ## Cosa può rilevare lo scanner
 
@@ -123,6 +117,7 @@ Per stimare il costo, aggiungi `tokens` con voci che non si sovrappongano e la c
   "timestamp": "2026-12-30T21:20:00+08:00",
   "client": "My CLI",
   "model": "gpt-6.3-astra",
+  "subscriptionPlan": "Pro",
   "total": 182900,
   "tokens": {
     "input": 10000,
@@ -185,15 +180,15 @@ Riutilizza le eventuali opzioni originali `--home` e `--extra`. La CLI si interr
 
 - `minute` indica i minuti trascorsi dalla mezzanotte locale. Riserva `latest` ai messaggi diretti dell’utente e `background` agli eventi `relay` o `schedule`. Ricontrolla le vecchie note che contengono `relayed`, elimina quel campo e riclassificale. Nessuna delle due cronologie può proseguire oltre il rispettivo evento. Per gli eventi precedenti alle 05:00, indica gli orari della sera precedente dalle 18:00 in poi usando esattamente il prefisso mostrato in `前晚 22:40`.
 - I titoli ammettono fino a 24 caratteri e i riepiloghi fino a 110. Il campo facoltativo `steps` accetta 1–4 voci in ordine temporale strettamente crescente, di massimo 124 caratteri ciascuna. Un picco con passaggi può includere fino a tre gruppi disgiunti in `groups`, con nomi univoci di massimo 20 caratteri. Elimina prima le risposte duplicate, poi riconduci le sottoattività dello stesso giorno alle conversazioni di origine. Lascia senza assegnazione i consumi incerti. La convalida controlla il formato e il totale. Verifica i fatti nei registri originali.
-- Le note restano nei file HTML e JSON completi. Ometti citazioni, percorsi, nomi, account e credenziali. Le schede, le voci della classifica e i diari VBTI di un solo giorno escludono le note.
+- Le note restano nei file HTML e JSON completi. Le schede, le voci della classifica e i diari VBTI di un solo giorno escludono le note.
 
 ## Come leggere i numeri
 
 1 bilione equivale a 1.000 B. B, M e K indicano rispettivamente miliardi, milioni e migliaia. Le classifiche usano i numeri interi esatti.
 
 - **Date**. Si usa il fuso orario del computer. Il rapporto copre il 2026. Ieri indica il giorno precedente alla generazione. Le attività dalle 22:00 alle 04:59 appartengono alla stessa notte, attribuita alla data di inizio. I totali dei token seguono le date di calendario anche a cavallo dell’anno.
-- **Modelli**. L’ordine dipende dal numero di token. I nomi identificano le famiglie dei fornitori. La prima e l’ultima versione seguono le date registrate. Se ci sono solo dati giornalieri, non si deduce l’ordine all’interno della giornata. I piani Codex derivano dalle etichette dei registri. I giorni con più etichette possono sovrapporsi tra i piani. Apri i dettagli del piano per vedere date e versioni. La costellazione cambia a seconda del modello e alcuni modelli condividono la stessa illustrazione. La galleria in alto a destra copre 14 famiglie e include il ritratto classico di DeepSeek con abito bianco e blu e coda di balena sulla destra. Anche i modelli non riconosciuti rientrano nel conteggio.
-- **Testo**. L’analisi usa i messaggi attribuibili all’utente nei sette client citati sopra. I filtri cercano di escludere strumenti, istruzioni inserite automaticamente e agenti. Possono sfuggire ai filtri i contenuti incollati e le automazioni prive di contrassegni. Il rapporto privato conserva il carattere Han più frequente e l’espressione ricorrente composta solo da caratteri Han, con i rispettivi conteggi. Le espressioni comprendono 2–18 caratteri in messaggi di massimo 1.000 caratteri e contano una sola volta per messaggio. Nomi o dettagli sensibili possono superare i filtri. Usa `--no-text` per saltare questa analisi.
+- **Modelli**. L’ordine dipende dal numero di token. I nomi identificano le famiglie dei fornitori. La prima e l’ultima versione seguono le date registrate. Se ci sono solo dati giornalieri, non si deduce l’ordine all’interno della giornata. I piani vengono conteggiati separatamente per ogni strumento in base alle etichette dei registri. I giorni con più etichette possono sovrapporsi tra i piani. Apri i dettagli del piano per vedere date e versioni. La costellazione cambia a seconda del modello e alcuni modelli condividono la stessa illustrazione. La galleria in alto a destra copre 14 famiglie e include il ritratto classico di DeepSeek con abito bianco e blu e coda di balena sulla destra. Anche i modelli non riconosciuti rientrano nel conteggio.
+- **Testo**. L’analisi usa i messaggi attribuibili all’utente nei sette client citati sopra. I filtri cercano di escludere strumenti, istruzioni inserite automaticamente e agenti. Possono sfuggire ai filtri i contenuti incollati e le automazioni prive di contrassegni. Il rapporto privato conserva il carattere Han più frequente e l’espressione ricorrente composta solo da caratteri Han, con i rispettivi conteggi. Le espressioni comprendono 2–18 caratteri in messaggi di massimo 1.000 caratteri e contano una sola volta per messaggio. Usa `--no-text` per saltare questa analisi.
 - **Attività**. Lo scanner le deduce dal primo messaggio riconoscibile in ogni conversazione principale di Codex. Le categorie descrivono l’intento. Per identificare il livello di ragionamento e le modalità di collaborazione servono indicatori espliciti nei turni principali. Le chiamate agli strumenti e i sottoagenti contrassegnati vengono conteggiati separatamente.
 - **Messaggi a tarda notte**. L’ordine va dalle 05:00 alle 04:59 del mattino successivo. A parità di orario prevale la data più recente. Sono ammessi solo i messaggi diretti inviati nel 2026 con data e ora registrate. Il rapporto mostra la data effettiva e conta le date di calendario distinte con messaggi tra le 00:00 e le 04:59. Un modello Codex compare solo se i riscontri dello stesso turno concordano. Se manca un messaggio idoneo o si usa `--no-text`, la pagina viene saltata. Gli orari dei consumi non sostituiscono mai quelli dei messaggi.
 - **Attività in background**. Questa sezione mostra l’ultimo passaggio di consegne o avvio programmato identificabile. Lo scanner controlla gli indicatori di conversazione, origine e automazione ed esclude dai messaggi diretti le esecuzioni non interattive di Codex exec, quelle senza interfaccia e i sottoagenti. Alcuni strumenti contrassegnano le istruzioni in arrivo come messaggi dell’utente. Lo scanner abbina in memoria le istruzioni inviate da Codex ai messaggi ricevuti in base al client, agli ID di sessione disponibili, all’ordine e a una finestra di dieci minuti. Confronta anche gli argomenti per i messaggi brevi o il testo completo normalizzato per quelli più lunghi. Ogni corrispondenza viene usata una sola volta. Gli ID RPC da soli non bastano. Passaggi di consegne brevi, registri mancanti e altri script possono impedire il rilevamento. Un avvio indica che il lavoro è iniziato, senza garantirne il completamento.
@@ -201,7 +196,7 @@ Riutilizza le eventuali opzioni originali `--home` e `--extra`. La CLI si interr
 
 ## Stima del costo equivalente via API in CNY
 
-Entrambi i rapporti stimano i costi alla tariffa base standard delle API usando il catalogo offline di [AgentRates](https://rates.modelcost-ai.com/) (`agentrates@0.3.0`, `2026-12-28.20`) e le componenti di utilizzo registrate. Le scritture in cache seguono la tariffa di breve durata. Il rapporto sui costi distingue mese, giorno, modello, strumento e voce di spesa. L’utilizzo con dati insufficienti o canale di fatturazione incerto compare a parte. I dati aggregati non indicano le condizioni delle singole richieste, quindi si escludono le tariffe per contesti lunghi, fasce orarie e modalità accelerate. Non si sommano gli importi comunicati dagli strumenti né gli abbonamenti. Per gli addebiti effettivi consulta la fattura.
+Entrambi i rapporti stimano i costi alla tariffa base standard delle API usando il catalogo offline di [AgentRates](https://rates.modelcost-ai.com/) (`agentrates@0.3.0`, `2026-12-28.20`) e le componenti di utilizzo registrate. Le scritture in cache seguono la tariffa di breve durata. Il rapporto sui costi distingue mese, giorno, modello, strumento e voce di spesa. Il totale annuo comprende tutto l’utilizzo registrato. Il costo totale include solo l’utilizzo per cui i dati consentono di calcolare il prezzo. I dati aggregati non indicano le condizioni delle singole richieste, quindi si escludono le tariffe per contesti lunghi, fasce orarie e modalità accelerate. Non si sommano gli importi comunicati dagli strumenti né gli abbonamenti. Per gli addebiti effettivi consulta la fattura.
 
 [tasso centrale USD/CNY](https://www1.xinhuanet.com/fortune/20261231/84274289c8bb42bdbfc99fe53ad90667/c.html) · 2026-12-31 · 1 USD = 6.6988 CNY
 
@@ -217,7 +212,7 @@ Il sottoinsieme di codice in `src/modelcost_stats/`, distribuito con [licenza MI
 
 Le [regole VBTI](https://github.com/Han-1413141/ModelCost/blob/main/docs/vbti.md) locali utilizzano gli indicatori disponibili su agenti, turni, profondità e strumenti. Per la valutazione completa, visita [VBTI](https://modelcost-ai.com/vbti/test/?lang=it).
 
-Per ricevere un riscontro privato, scegli un giorno e controlla il diario prima di esportarlo. Contiene la data, il fuso orario e le metriche aggregate delle attività di Codex. Le categorie di attività verificate sono facoltative e disattivate per impostazione predefinita. Sono esclusi conversazioni, percorsi, account, ID di sessione, conteggi dei token e importi. Convalida il JSON in locale con `journal-prepare` nel [client ModelCost](https://github.com/Han-1413141/ModelCost/blob/main/docs/i18n/README.it.md#contribute). Invia i dati separatamente solo dopo aver confermato l’anteprima e quali dati saranno conservati. Tieni riservate ricevute e credenziali. La procedura è indipendente dalla classifica.
+Per ricevere un riscontro privato, scegli un giorno e controlla il diario prima di esportarlo. Contiene la data, il fuso orario e le metriche aggregate delle attività di Codex. Le categorie di attività verificate sono facoltative e disattivate per impostazione predefinita. Sono esclusi conversazioni, percorsi, account, ID di sessione, conteggi dei token e importi. Convalida il JSON in locale con `journal-prepare` nel [client ModelCost](https://github.com/Han-1413141/ModelCost/blob/main/docs/i18n/README.it.md#contribute). Invia i dati separatamente solo dopo aver confermato l’anteprima e quali dati saranno conservati. La procedura è indipendente dalla classifica.
 
 ## Condividi una scheda o partecipa alla classifica
 
@@ -229,7 +224,7 @@ Il file HTML incorpora script e immagini e blocca le richieste di dati in rete. 
 
 Per impostazione predefinita sono selezionati il totale annuale esatto dei token, il singolo modello più usato e i relativi token, i giorni di attività e gli eventuali minuti registrati dei turni principali di Codex. I minuti includono le attese e conteggiano separatamente i turni paralleli. Compaiono solo nomi pubblici di modelli o famiglie riconoscibili. Deseleziona modello e attività per condividere solo il totale. Gli aggiornamenti mantengono le scelte precedenti. Date, chat, frasi, prezzi, analisi delle attività, caratteristiche di ModelCost e account restano fuori dalla classifica.
 
-La classifica ordina le partecipazioni volontarie per token annuali. Uno pseudonimo pubblico e i totali esatti possono renderti riconoscibile. Il gestore dell’hosting tratta il traffico di rete e l’applicazione non conserva gli indirizzi IP. Non è possibile verificare l’unicità delle iscrizioni per persona o l’esattezza della fatturazione. Usa lo stesso browser per aggiornare o ritirare la tua iscrizione. Cancellando i dati del sito rischi di perdere la credenziale di gestione. Vedi la [guida alla classifica](../../worker/README.md).
+La classifica ordina le partecipazioni volontarie per token annuali. La classifica mostra il tuo pseudonimo e il totale annuo esatto. Il gestore dell’hosting tratta il traffico di rete e l’applicazione non conserva gli indirizzi IP. Non è possibile verificare l’unicità delle iscrizioni per persona o l’esattezza della fatturazione. Usa lo stesso browser per aggiornare o ritirare la tua iscrizione. Cancellando i dati del sito rischi di perdere la credenziale di gestione. Vedi la [guida alla classifica](../../worker/README.md).
 
 ## Sviluppo
 

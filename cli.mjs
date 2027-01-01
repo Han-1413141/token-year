@@ -9,6 +9,7 @@ import { costOffline } from './src/cost-offline.mjs';
 import { scanCodex } from './src/codex.mjs';
 import { scanDsh } from './src/dsh.mjs';
 import { scanExtra } from './src/extra.mjs';
+import { attachPlans } from './src/plans.mjs';
 import { activity } from './src/activity.mjs';
 import { requestStats } from './src/request-stats.mjs';
 import { YearEntry } from './public/entry.js';
@@ -87,6 +88,7 @@ async function main() {
     );
     args.mixedSnapshots = codex.mixedSnapshots;
     const extra = await scanExtra(home, YEAR, !v['no-text'], yesterday, profile);
+    attachPlans(args.daily, extra.planUsage);
     const dsh = v['no-text'] ? { errors: 0, chars: {} } : await scanDsh(home, YEAR, profile);
     args.activity = profile.finish();
     const stats = await requestStats(requests, log);
@@ -113,7 +115,7 @@ async function main() {
   console.log(html);
   console.log(costFile);
   log('两个 HTML 分别是 Token 年报和费用年报。费用按 AgentRates 标价估算，未计入实付账单。');
-  log('没有上传任何数据。请将两份 HTML 和完整统计留在本机。仅 entry.json 可供自愿上榜。');
+  log('想参加年度榜单？打开年报，点「直接上榜」即可预览要分享的数据。');
 }
 main().catch((e) => {
   log(e.code || e instanceof SyntaxError ? '读取或写入失败，请检查文件格式、权限和剩余空间。' : e.message);

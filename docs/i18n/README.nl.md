@@ -45,20 +45,18 @@ De totalen omvatten het geregistreerde verbruik voor invoer, uitvoer en cache, o
 
 De geschatte API-kosten kunnen afwijken van je factuur.
 
-### Privacy
+### Ranglijst
 
-Houd beide HTML-bestanden en het volledige JSON-bestand privé. Wil je meedoen aan de ranglijst, controleer dan alleen `my-year/token-year-2026.entry.json` en dien uitsluitend dat bestand in.
+`my-year/token-year-2026.entry.json` · Alleen de jaar-, model- en activiteitstotalen die je desgewenst op de ranglijst kunt delen
 
-### Prompt voor een lokale AI-assistent
-
-Gebruik een assistent die de inhoud van bestanden en de uitvoer van de terminal op je computer houdt. Voer anders de opdrachten zelf uit.
+### Prompt voor een AI-assistent
 
 ```text
 Volg de handleiding op https://github.com/Han-1413141/token-year om mijn Token Year-rapport over 2026 lokaal te maken.
 Controleer de benodigde pakketten, scan ondersteunde lokale sessies offline en open het bestand token-year-2026.html.
 Geef een overzicht van het totale aantal tokens, mijn drukste dag, mijn meest gebruikte model en eventuele hiaten in de gegevens.
-Stuur mijn gegevens nergens heen en meld me niet aan voor de ranglijst.
-Maak token-year-2026.html en cost-year-2026.html in één scan. Geef me aanklikbare lokale links naar beide rapporten zonder iets te uploaden.
+Maak token-year-2026.html en cost-year-2026.html in één scan. Geef me aanklikbare lokale links naar beide rapporten.
+Ik beslis zelf of ik aan de ranglijst deelneem.
 ```
 
 </details>
@@ -73,8 +71,6 @@ npm start
 ```
 
 Open `my-year/token-year-2026.html` in Chrome of Edge. Ga met de pijltjestoetsen of de haltes onderaan van hoofdstuk naar hoofdstuk. Klik op een tokenaantal voor het exacte getal. Geef de heatmap de focus en navigeer met de pijltjestoetsen tussen datums. Klik op een actieve dag of druk op Enter voor details. Beweeg daarna de aanwijzer over de grafiek of gebruik de pijltjes naar links en rechts om afzonderlijke uren te bekijken.
-
-Bewaar alle vier de bestanden op je computer en houd ze buiten openbare repository’s.
 
 | Bestand in `my-year/` | Inhoud |
 | --- | --- |
@@ -98,11 +94,9 @@ node cli.mjs --home /path/to/profile --out ./my-year/another
 
 De scanner gebruikt standaard je persoonlijke map en houdt voor Codex rekening met `CODEX_HOME`. Kies een bestaand profiel met `--home`. Gebruik `--no-text` om berichtanalyse over te slaan, inclusief het tellen van tekens, woordgroepen, categorieën van eerste verzoeken en bijbehorende dagboekstatistieken. Om tokens te tellen moet de scanner nog steeds sessiegebeurtenissen uitlezen.
 
-### Kopieer deze prompt naar een lokale AI-assistent
+### Kopieer deze prompt naar een AI-assistent
 
-Gebruik een assistent die privégegevens op je computer kan houden. Als de assistent bestandsinhoud of terminaluitvoer naar een clouddienst stuurt, voer dan zelf de bovenstaande opdrachten uit.
-
-> Maak op deze computer mijn Token Year-rapport voor 2026 met https://github.com/Han-1413141/token-year. Beoordeel de code en afhankelijkheden, controleer Node.js 24 en eventueel Python 3.11+ en volg daarna de README. Scan alle ondersteunde lokale AI-tools offline, inclusief gecomprimeerde en gearchiveerde sessies, en verwijder waar mogelijk dubbeltellingen. Maak eerst beide HTML-bestanden, het volledige JSON-bestand en het afzonderlijke bestand token-year-2026.entry.json. Controleer aan de hand van tijdstempels en tools welk bericht ik het laatst in de nacht verstuurde en wat de belangrijkste taken waren op de dag met het hoogste gebruik. Kijk voor korte vervolgberichten alleen terug in hetzelfde gesprek. Reken overdrachten, geplande uitvoeringen en voortzettingen op de achtergrond niet tot mijn eigen berichten. Als je de details kunt verifiëren, gebruik dan --memories en een nieuwe uitvoermap om de taken en keerpunten in je eigen woorden te beschrijven. Laat overdrachten en geplande uitvoeringen in het onderdeel over achtergrondwerk staan. Open het bestand token-year-2026.html in het Nederlands. Geef een overzicht van het jaarlijkse tokengebruik, de datum, het tijdstip en de taak van dat bericht, de drukste dag met het meest gebruikte model en de piekuren, de piek van gisteren, het meest gebruikte model van het jaar en de gegevensdekking. Schat de overeenkomstige API-kosten in CNY per model, uitgesplitst naar invoer, cache en uitvoer. Vermeld voor welk deel prijzen beschikbaar zijn en van welke datum die prijzen zijn. Analyseer woordgroepen, eerste verzoeken, taaksamenvattingen, redeneerinspanning, samenwerkingsmodi en VBTI lokaal. Sla alles over waarvoor bewijs ontbreekt. Stuur nooit logboeken, gesprekken, rapporten of persoonsgegevens naar elders. Meld me niet aan voor de ranglijst. Maak token-year-2026.html en cost-year-2026.html in één scan. Geef me aanklikbare lokale links naar beide rapporten zonder iets te uploaden.
+> Maak met https://github.com/Han-1413141/token-year mijn jaaroverzichten van tokenverbruik en kosten voor 2026. Installeer volgens de README Node.js 24 en eventueel Python 3.11+. Voer node cli.mjs uit, voeg de sessies en archieven van alle beschikbare AI-tools samen en verwijder dubbele gegevens. Sla beide HTML-overzichten, de statistieken in JSON-formaat en token-year-2026.entry.json op. Laat me zien hoeveel tokens ik in totaal heb verbruikt, hoe mijn modelgebruik is veranderd en welke abonnementen zijn geregistreerd. Waar werkte ik op mijn drukste dag aan en welk model gebruikte ik toen het meest? Wanneer piekte mijn gebruik gisteren? Op welke datum en hoe laat stuurde ik zelf het bericht dat het laatst op de dag viel, en waar was ik toen mee bezig? Vermeld overdrachten door assistenten en geplande taken apart. Gebruik --memories en een nieuwe map om op basis van de context korte notities over de taken toe te voegen. Analyseer ook mijn veelgebruikte uitdrukkingen, wat opvalt aan mijn openingsvragen, de redeneerintensiteit en mijn VBTI-profiel. Schat de kosten in Chinese yuan op basis van de openbare tarieven van AgentRates. Open beide jaaroverzichten en geef me lokale links naar token-year-2026.html en cost-year-2026.html. Ik beslis zelf of ik op de ranglijst kom.
 
 ## Wat de scanner kan zien
 
@@ -123,6 +117,7 @@ Voeg `tokens` toe voor een kostenraming. De onderdelen mogen niet overlappen en 
   "timestamp": "2026-12-30T21:20:00+08:00",
   "client": "My CLI",
   "model": "gpt-6.3-astra",
+  "subscriptionPlan": "Pro",
   "total": 182900,
   "tokens": {
     "input": 10000,
@@ -185,15 +180,15 @@ Gebruik de oorspronkelijke opties `--home` en `--extra` opnieuw als je die had o
 
 - `minute` geeft het aantal minuten sinds lokale middernacht aan. Gebruik `latest` alleen voor directe gebruikersinvoer en `background` voor een gebeurtenis van het type `relay` of `schedule`. Controleer oudere notities met `relayed` opnieuw, verwijder dat veld en deel de notities opnieuw in. Geen van beide tijdlijnen mag voorbij het tijdstip van de bijbehorende gebeurtenis lopen. Gebruik bij gebeurtenissen vóór 05:00 het letterlijke voorvoegsel uit `前晚 22:40` voor tijdstippen vanaf 18:00 op de vorige avond.
 - Titels mogen 24 tekens bevatten en samenvattingen 110. Het optionele veld `steps` bevat 1–4 items in strikt oplopende tijdsvolgorde, elk van maximaal 124 tekens. Een piek met stappen mag maximaal drie niet-overlappende `groups` bevatten met unieke namen van maximaal 20 tekens. Verwijder eerst dubbele antwoorden en koppel daarna deeltaken van dezelfde dag aan hun bovenliggende gesprekken. Laat onzeker gebruik zonder toewijzing. De validatie controleert het formaat en het totaal. Controleer de feiten aan de hand van de oorspronkelijke gegevens.
-- Notities blijven in de volledige HTML- en JSON-bestanden. Laat citaten, paden, namen, accounts en toegangsgegevens weg. Kaarten, ranglijstvermeldingen en VBTI-dagboeken voor één dag bevatten geen notities.
+- Notities blijven in de volledige HTML- en JSON-bestanden. Kaarten, ranglijstvermeldingen en VBTI-dagboeken voor één dag bevatten geen notities.
 
 ## De cijfers lezen
 
 1 biljoen is gelijk aan 1.000 B. B, M en K staan voor miljard, miljoen en duizend. De rangschikking gebruikt de exacte gehele getallen.
 
 - **Datums** volgen de tijdzone van je computer. Het rapport gaat over 2026. Gisteren is de dag vóór de aanmaakdatum van het rapport. Activiteit van 22:00 tot en met 04:59 telt als één nacht en hoort bij de datum waarop die nacht begon. Tokentotalen volgen de kalenderdatums, ook rond de jaarwisseling.
-- **Modellen** staan op volgorde van het aantal tokens. De naam bepaalt bij welke aanbiedersfamilie een model hoort. De eerste en laatste versie volgen uit de geregistreerde datums. Op basis van alleen daggegevens wordt geen volgorde binnen een dag bepaald. De Codex-abonnementen zijn afgeleid van labels in de logboeken. Dagen met meerdere labels kunnen bij verschillende abonnementen meetellen. Open de abonnementsdetails voor de datums en versies. Het sterrenbeeld verschilt per model. Sommige modellen delen dezelfde illustratie. De galerij rechtsboven toont 14 families, waaronder het klassieke DeepSeek-portret met een blauwwitte jurk en rechts een walvisstaart. Ook niet-herkende modellen tellen mee.
-- **Tekstanalyse** gebruikt herkenbare gebruikersberichten uit de zeven hierboven genoemde clients. Filters proberen berichten van tools en agenten en ingevoegde instructies uit te sluiten. Geplakte tekst en ongemarkeerde automatisering kunnen erdoorheen glippen. Het privérapport bewaart het meest voorkomende Han-teken en de meest voorkomende herhaalde woordgroep die uitsluitend uit Han-tekens bestaat, met de bijbehorende aantallen. Woordgroepen zijn 2–18 tekens lang, komen uit berichten van maximaal 1.000 tekens en tellen één keer per bericht mee. Namen of gevoelige details kunnen na filtering nog zichtbaar zijn. Gebruik `--no-text` om deze analyse over te slaan.
+- **Modellen** staan op volgorde van het aantal tokens. De naam bepaalt bij welke aanbiedersfamilie een model hoort. De eerste en laatste versie volgen uit de geregistreerde datums. Op basis van alleen daggegevens wordt geen volgorde binnen een dag bepaald. Abonnementen worden per hulpmiddel geteld op basis van de labels in de logboeken. Dagen met meerdere labels kunnen bij verschillende abonnementen meetellen. Open de abonnementsdetails voor de datums en versies. Het sterrenbeeld verschilt per model. Sommige modellen delen dezelfde illustratie. De galerij rechtsboven toont 14 families, waaronder het klassieke DeepSeek-portret met een blauwwitte jurk en rechts een walvisstaart. Ook niet-herkende modellen tellen mee.
+- **Tekstanalyse** gebruikt herkenbare gebruikersberichten uit de zeven hierboven genoemde clients. Filters proberen berichten van tools en agenten en ingevoegde instructies uit te sluiten. Geplakte tekst en ongemarkeerde automatisering kunnen erdoorheen glippen. Het privérapport bewaart het meest voorkomende Han-teken en de meest voorkomende herhaalde woordgroep die uitsluitend uit Han-tekens bestaat, met de bijbehorende aantallen. Woordgroepen zijn 2–18 tekens lang, komen uit berichten van maximaal 1.000 tekens en tellen één keer per bericht mee. Gebruik `--no-text` om deze analyse over te slaan.
 - **Taken** worden afgeleid uit het eerste herkenbare bericht in elk hoofdgesprek in Codex. De categorieën geven aan wat je wilde bereiken. Voor redeneerinspanning en samenwerkingsmodi zijn expliciete aanduidingen bij de beurt in het hoofdgesprek nodig. Aanroepen van tools en als zodanig gemarkeerde subagenten worden apart geteld.
 - **Nachtelijke berichten** worden gerangschikt van 05:00 tot en met 04:59 de volgende ochtend. Bij gelijke tijdstippen krijgt de recentste datum voorrang. Alleen rechtstreeks in 2026 verstuurde berichten met een tijdstempel komen in aanmerking. Het rapport toont de werkelijke datum en telt het aantal afzonderlijke kalenderdagen met berichten tussen 00:00 en 04:59. Een Codex-model verschijnt alleen als de gegevens binnen de beurt overeenstemmen. Zonder passend bericht of met `--no-text` wordt deze pagina overgeslagen. Tijdstempels van gebruiksgegevens worden nooit als vervanging voor berichten gebruikt.
 - **Achtergrondwerk** toont de laatste herkenbare overdracht of geplande start. De scanner controleert aanduidingen voor het gesprek, de herkomst en de automatisering. Niet-interactieve uitvoeringen van Codex exec, uitvoeringen zonder gebruikersinterface en subagenten tellen niet mee als directe invoer. Sommige tools markeren binnenkomende instructies als gebruikersberichten. De scanner koppelt uitgaande Codex-instructies in het geheugen aan ontvangen berichten op basis van de client, beschikbare sessie-ID’s, de volgorde en een tijdvenster van tien minuten. Bij korte berichten moeten de argumenten overeenkomen, bij langere de volledige genormaliseerde tekst. Elke overeenkomst wordt maar één keer gebruikt. RPC-ID’s alleen volstaan niet. Korte overdrachten, ontbrekende logboeken en andere scripts kunnen ervoor zorgen dat de scanner een overdracht mist. Een startsignaal geeft aan dat het werk is begonnen. Het garandeert niet dat het is voltooid.
@@ -201,7 +196,7 @@ Gebruik de oorspronkelijke opties `--home` en `--extra` opnieuw als je die had o
 
 ## Geschatte API-waarde in CNY
 
-Beide rapporten schatten de kosten tegen het standaardbasistarief van de API met de offline catalogus van [AgentRates](https://rates.modelcost-ai.com/) (`agentrates@0.3.0`, `2026-12-28.20`) en de vastgelegde gebruiksgegevens per onderdeel. Voor schrijfbewerkingen in de cache geldt het kortetermijntarief. Het kostenrapport toont bedragen per maand, dag, model, hulpmiddel en kostensoort. Gebruik met ontbrekende gegevens of een onduidelijk factureringskanaal staat apart. Totalen tonen niet de omstandigheden van elk verzoek. Tarieven voor lange contexten, tijdvakken en versnelde verwerking blijven daarom buiten beschouwing. Bedragen van tools en abonnementskosten worden niet opgeteld. Raadpleeg je factuur voor de werkelijke kosten.
+Beide rapporten schatten de kosten tegen het standaardbasistarief van de API met de offline catalogus van [AgentRates](https://rates.modelcost-ai.com/) (`agentrates@0.3.0`, `2026-12-28.20`) en de vastgelegde gebruiksgegevens per onderdeel. Voor schrijfbewerkingen in de cache geldt het kortetermijntarief. Het kostenrapport toont bedragen per maand, dag, model, hulpmiddel en kostensoort. Al het geregistreerde gebruik telt mee voor het jaartotaal. De totale kosten omvatten alleen het gebruik waarvoor voldoende gegevens zijn om de prijs te berekenen. Totalen tonen niet de omstandigheden van elk verzoek. Tarieven voor lange contexten, tijdvakken en versnelde verwerking blijven daarom buiten beschouwing. Bedragen van tools en abonnementskosten worden niet opgeteld. Raadpleeg je factuur voor de werkelijke kosten.
 
 [middenkoers van USD/CNY](https://www1.xinhuanet.com/fortune/20261231/84274289c8bb42bdbfc99fe53ad90667/c.html) · 2026-12-31 · 1 USD = 6.6988 CNY
 
@@ -217,7 +212,7 @@ De [onder de MIT-licentie uitgebrachte](../../public/opencost.LICENSE.txt) onder
 
 De lokale [VBTI-regels](https://github.com/Han-1413141/ModelCost/blob/main/docs/vbti.md) gebruiken beschikbare gegevens over agenten, beurten, diepgang en tools. Ga voor de volledige beoordeling naar [VBTI](https://modelcost-ai.com/vbti/test/?lang=nl).
 
-Kies voor privéfeedback één dag en controleer het dagboek voordat je het exporteert. Het bevat de datum, de tijdzone en samengevoegde statistieken over je activiteit in Codex. Geverifieerde taakcategorieën zijn optioneel en staan standaard uit. Gesprekken, paden, accounts, sessie-ID’s, tokenaantallen en bedragen worden weggelaten. Valideer het JSON-bestand lokaal met `journal-prepare` in de [ModelCost-client](https://github.com/Han-1413141/ModelCost/blob/main/docs/i18n/README.nl.md#contribute). Dien het pas in een aparte stap in nadat je het voorbeeld hebt gecontroleerd en hebt bevestigd welke gegevens mogen worden opgeslagen. Houd ontvangstbewijzen en inloggegevens privé. Deze procedure staat los van de ranglijst.
+Kies voor privéfeedback één dag en controleer het dagboek voordat je het exporteert. Het bevat de datum, de tijdzone en samengevoegde statistieken over je activiteit in Codex. Geverifieerde taakcategorieën zijn optioneel en staan standaard uit. Gesprekken, paden, accounts, sessie-ID’s, tokenaantallen en bedragen worden weggelaten. Valideer het JSON-bestand lokaal met `journal-prepare` in de [ModelCost-client](https://github.com/Han-1413141/ModelCost/blob/main/docs/i18n/README.nl.md#contribute). Dien het pas in een aparte stap in nadat je het voorbeeld hebt gecontroleerd en hebt bevestigd welke gegevens mogen worden opgeslagen. Deze procedure staat los van de ranglijst.
 
 ## Een kaart delen of meedoen aan de ranglijst
 
@@ -229,7 +224,7 @@ Het HTML-bestand bevat alle scripts en afbeeldingen en blokkeert gegevensverzoek
 
 Standaard deel je het exacte aantal tokens voor het hele jaar, je meest gebruikte afzonderlijke model en het bijbehorende aantal tokens, het aantal actieve dagen en de eventueel geregistreerde minuten van beurten in Codex-hoofdgesprekken. Wachttijd telt mee en gelijktijdige beurten tellen afzonderlijk. Alleen openbare modelnamen of herkenbare families worden weergegeven. Schakel model en activiteit uit om alleen het totaal te delen. Bij updates blijven je keuzes bewaard. Datums, chats, woordgroepen, prijzen, taakanalyses, ModelCost-kenmerken en accounts verschijnen niet op de ranglijst.
 
-De ranglijst rangschikt vrijwillige inzendingen op het jaarlijkse aantal tokens. Een openbare schuilnaam en exacte totalen kunnen je herkenbaar maken. De hostingprovider handelt het netwerkverkeer af. De toepassing slaat geen IP-adressen op. Het is niet mogelijk om te controleren of iedereen maar één keer meedoet en of de cijfers kloppen met de facturen. Gebruik dezelfde browser om je inzending te wijzigen of in te trekken. Als je de sitegegevens wist, kun je de toegang tot het beheer van je inzending verliezen. Zie de [handleiding voor de ranglijst](../../worker/README.md).
+De ranglijst rangschikt vrijwillige inzendingen op het jaarlijkse aantal tokens. De ranglijst toont je alias en het exacte jaartotaal. De hostingprovider handelt het netwerkverkeer af. De toepassing slaat geen IP-adressen op. Het is niet mogelijk om te controleren of iedereen maar één keer meedoet en of de cijfers kloppen met de facturen. Gebruik dezelfde browser om je inzending te wijzigen of in te trekken. Als je de sitegegevens wist, kun je de toegang tot het beheer van je inzending verliezen. Zie de [handleiding voor de ranglijst](../../worker/README.md).
 
 ## Ontwikkeling
 

@@ -1,8 +1,3 @@
-
-/* The same chronological model ledger appears in both reports. */
-dialog.historyDialog { width: min(1230px, 94vw); padding: 28px 32px; }
-.historyDialog #close { z-index: 1; }
-.historyBlock { grid-column: 1 / -1; scroll-margin-top: 20px; }
 #modelLog { --sub: #adc1d9; --edge-color: #ffffff18; font-variant-numeric: tabular-nums; }
 #modelLog .historyTop { display: flex; align-items: center; gap: 14px; margin: 12px 0 15px; }
 #modelLog .historyIntro { flex: 1; color: var(--sub); font-size: 13px; line-height: 1.6; }
@@ -13,8 +8,7 @@ dialog.historyDialog { width: min(1230px, 94vw); padding: 28px 32px; }
 }
 #modelLog input::placeholder { color: var(--sub); }
 #modelLog output { position: static; opacity: 1; transform: none; background: transparent; color: #8ddbd3; font-size: 13px; }
-#modelLog .historyList { max-height: 420px; border-radius: 12px; overflow: auto; scrollbar-width: thin; scrollbar-color: #546d86 #091831; }
-.historyDialog #modelLog .historyList { max-height: 54vh; }
+#modelLog .historyList { min-height: 140px; flex: 1; border-radius: 12px; overflow: auto; scrollbar-width: thin; scrollbar-color: #546d86 #091831; }
 #modelLog table { width: 100%; margin: 0; text-align: start; min-width: 845px; border-collapse: separate; border-spacing: 0; }
 #modelLog th, #modelLog td {
   font-size: 14px; line-height: 1.45; text-align: start; padding: 11px 10px;
@@ -30,77 +24,306 @@ dialog.historyDialog { width: min(1230px, 94vw); padding: 28px 32px; }
 #modelLog tr:hover td { background: #ffffff07; }
 #modelLog small { display: block; margin-top: 1px; font-size: 12px; font-weight: 420; color: var(--sub); }
 #modelLog .historyAxis { display: flex; justify-content: space-between; font-size: 11px; gap: 3px; color: var(--sub); }
-#modelLog svg { width: 100%; display: block; height: 16px; background: repeating-linear-gradient(90deg,#ffffff0b 0 calc(100% / 12 - 1px),#90bad338 calc(100% / 12 - 1px) calc(100% / 12)); border-radius: 3px; }
+#modelLog svg:not(.modelMark) { width: 100%; display: block; height: 16px; background: repeating-linear-gradient(90deg,#ffffff0b 0 calc(100% / 12 - 1px),#90bad338 calc(100% / 12 - 1px) calc(100% / 12)); border-radius: 3px; }
+svg.modelMark {
+  width: 1.04em; height: 1.04em; display: inline-block; vertical-align: -.16em;
+  margin-inline-end: .36em; pointer-events: none; color: inherit;
+}
+svg.modelMark:not([data-icon="guide"]) { fill: currentColor; stroke: none; }
+svg.modelMark[data-icon="guide"] { fill: none; stroke: currentColor; stroke-width: 1.7; }
+.reelCopy h2 .modelMark, h2.model .modelMark {
+  width: .84em; height: .84em; vertical-align: -.06em; margin-inline-end: .24em;
+  color: var(--reel-accent, var(--accent, currentColor));
+}
+.starStop .modelMark { color: var(--star-color); margin-inline-end: .28em; }
+.planItem .modelMark { color: var(--plan-accent, #ffdc9e); }
+.planItem small .modelMark { color: #cee1f9; width: 1.25em; height: 1.25em; vertical-align: -.26em; }
+.planItem > div:first-child .modelMark { width: 1.24em; height: 1.24em; vertical-align: -.22em; }
+.tile .modelMark { width: .95em; height: .95em; margin-inline-end: .24em; }
+.ico .modelMark { margin: 0; }
 #modelLog .historyEmpty { padding: 3rem; text-align: center; color: var(--sub); font-size: 15px; }
 #modelLog input:focus-visible, #modelLog .historyList:focus-visible { outline: 2px solid #ffc267; outline-offset: 2px; }
 
-/* The playhead moves in first-use order, independent of the UI direction. */
-#modelLog .flight {
-  margin: 17px 0;
-  border-radius: 16px;
-  border: 1px solid #abcdff33;
-  overflow: hidden;
-  background: #04162b;
-}
-#modelLog .flightSky { height: 260px; isolation: isolate; position: relative; overflow: hidden; }
-#modelLog .flightSky::before {
-  content: ""; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(90deg,#05172faf, #0b204662 65%, #261f3970),linear-gradient(0deg,#05142abd,transparent 62%,#09152b22);
-}
-#modelLog .flightArt {
-  position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover;
-  object-position: 64% 40%; opacity: .85; pointer-events: none;
-}
-#modelLog .flight canvas, #modelLog .flightRail {
-  display: block; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
-}
-#modelLog .flight button {
-  font: inherit; box-sizing: border-box; cursor: pointer; min-width: 0;
-  margin: 0; white-space: nowrap; letter-spacing: 0; text-align: center; line-height: 1.2;
-}
-#modelLog button.flightCard {
-  position: absolute; left: 0; top: 0; width: 256px; height: 94px; text-align: left;
-  pointer-events: auto; border: 1px solid #a7c6f54f; border-radius: 13px;
-  background: linear-gradient(110deg,#122e4af7,#081832ec);
-  box-shadow: 0 5px 12px #01112444; color: white;
-  padding: 11px 15px; overflow: hidden; will-change: transform, opacity;
-}
-#modelLog .flightCard::after {
-  content: ""; position: absolute; left: 15px; top: 0; width: 50px; height: 2px;
-  background: var(--light); box-shadow: 0 0 12px var(--light);
-}
-#modelLog .flightCard:is(.current,:hover,:focus-visible) {
-  border-color: var(--light); box-shadow: 0 0 17px #74c4fe40; background: linear-gradient(105deg,#173e60f7,#132c48f7);
-}
-#modelLog .flightCard > time { font-size: 12px; line-height: 15px; color: #c7d6eb; display: block; }
-#modelLog .flightCard > bdi { display: block; font-weight: 650; font-size: 17px; margin: 4px 0 6px; line-height: 22px; }
-#modelLog .flightCard > span { display: flex; font-size: 13px; gap: 8px; justify-content: space-between; color: var(--light); }
-#modelLog .flightCard > span bdi:last-child { color: #ffdc9a; }
-#modelLog .flightCard bdi { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-#modelLog .flightControls {
-  background: #091a30; display: flex; align-items: center; gap: 12px; padding: 10px 16px; color: #d9ecff;
-  border-top: 1px solid #ffffff15;
-}
-#modelLog .flightControls button {
-  height: 32px; width: 34px; padding: 0 5px; border: 1px solid #ffffff29; border-radius: 9px;
-  background: #132941; color: white; font: 21px/1 "Segoe UI",system-ui,sans-serif;
-}
-#modelLog .flightControls .flightToggle { font-family: inherit; font-size: 13px; font-weight: 600; min-width: 86px; width: auto; padding: 0 16px; color: #162539; background: #ffda91; }
-#modelLog .flightControls button:hover { filter: brightness(1.18); }
-#modelLog .flightControls button:disabled { cursor: default; opacity: .4; }
-#modelLog .flightControls input[type="range"] {
-  appearance: auto; flex: 1; width: auto; padding: 0; border: 0; background: transparent;
-  min-height: 16px; height: 16px; margin: 0; cursor: pointer; accent-color: #ffda91;
-}
-#modelLog .flightCount { min-width: 55px; text-align: center; font-size: 13px; color: #c1d5ee; }
-#modelLog .flight [hidden],#modelLog .flight[hidden] { display: none !important; }
-#modelLog tr.chosen td { background: #ffcf8517; color: #ffda91; }
-#modelLog .flight button:focus-visible { outline: 2px solid #ffda91; outline-offset: 2px; }
-dialog.historyDialog #modelLog .historyList { max-height: clamp(190px, calc(86dvh - 516px), 425px); }
-dialog.historyDialog #panel h2 { margin-bottom: 0; font-size: 28px; }
-dialog.historyDialog #close { z-index: 3; }
 
-.pairTitles { display: flex; align-items: center; justify-content: center; gap: 16px; color: #ffda91; background: #132e4b; border: 1px solid #ffffff1c; border-radius: 13px; padding: 15px; margin: 16px 0; }
-.pairTitles b { font-size: 15px; text-align: center; font-weight: 550; }
-.pairTitles b:first-child { color: #91e2dc; }
-.pairTitles span { color: #bfcee0; }
+/* Both reports use a full page for the screening and a separate view for its ledger. */
+body.watchingHistory { overflow: hidden; min-width: 0; }
+body.watchingHistory > :is(#journey, header, main.wrap, footer, #tripTrain, #toast) { display: none !important; }
+#modelRecap {
+  --gutter: clamp(32px, 5.2vw, 130px);
+  --film-text: #fffaf2;
+  --reel-nav: clamp(68px, 10.5vh, 110px);
+  --reel-serif: Georgia, "Times New Roman", "STKaiti", KaiTi, "Songti SC", serif;
+  --reel-ui: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  position: relative; isolation: isolate; width: 100%; height: 100vh; height: 100dvh; overflow: hidden;
+  background: #071324; color: var(--film-text); font: 16px/1.5 var(--reel-ui);
+}
+#modelRecap [hidden] { display: none !important; }
+#modelRecap button { background: none; color: inherit; padding: 0; border: none; margin: 0; line-height: 1.3; cursor: pointer; font-size: inherit; }
+#modelRecap button:focus-visible, #modelRecap summary:focus-visible, #modelRecap input:focus-visible {
+  outline: 2px solid #ffda91; outline-offset: 3px;
+}
+#modelRecap .reelNav {
+  position: absolute; top: 0; left: 0; width: 100%; padding: 0 var(--gutter); min-height: var(--reel-nav); z-index: 3;
+  display: flex; align-items: center; gap: 1.8vw; font-size: clamp(14px, 1.05vw, 20px); text-shadow: 0 1px 8px #020915;
+}
+.reelBack::before { content: "←"; margin-inline-end: .65em; }
+[dir=rtl] .reelBack::before { content: "→"; }
+.reelTitle { opacity: .84; white-space: pre-wrap; }
+.reelBack { flex-shrink: 0; }
+#modelRecap .reelTools { display: flex; align-items: center; gap: .3vw; }
+#modelRecap .reelTools button {
+  display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #04091555;
+}
+#modelRecap .reelTools svg {
+  height: 1.2em; width: 1.2em; fill: none; stroke: currentColor; stroke-linejoin: round; stroke-linecap: round; stroke-width: 1.8;
+}
+#modelRecap .reelTools .reelToggle { background: #ffffff17; border: 1px solid #ffffff85; }
+#modelRecap .reelTools button:hover { background: #ffffff42; }
+#modelRecap .reelTools button:disabled { opacity: .38; cursor: default; }
+#modelRecap .reelList { display: flex; align-items: center; gap: .65em; flex-shrink: 0; }
+#modelRecap .reelList::before { content: ""; height: 1px; width: 1em; background: currentColor; box-shadow: 0 .32em, 0 -.32em; }
+#modelRecap button:not(:disabled):hover { color: #ffdf9f; }
+
+.reelStage, .reelWorld, .reelFrame, .reelLand, .reelWorld canvas, .reelWorld::after {
+  position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden;
+}
+.reelStage { isolation: isolate; }
+.reelWorld { pointer-events: none; user-select: none; }
+.reelFrame { background: var(--reel-shadow); transform: translateZ(0); }
+.reelLand { object-fit: cover; object-position: var(--focus) 48%; filter: hue-rotate(var(--angle)); animation: reelPan 9s ease-out both; }
+.reelFrame::before, .reelFrame::after { content: ""; position: absolute; inset: 0; }
+.reelFrame::before {
+  z-index: 1;
+  background: radial-gradient(ellipse 35% 55% at 74% 43%, color-mix(in srgb, var(--reel-accent) 36%, transparent), transparent),
+    linear-gradient(90deg, var(--reel-shadow) 0%, color-mix(in srgb, var(--reel-shadow) 77%, transparent) 30%, transparent 74%);
+}
+.reelFrame::after {
+  z-index: 4; background: linear-gradient(0deg, #030d20d9, transparent 22%);
+}
+.reelWorld::after { content: ""; background: linear-gradient(180deg,#000714be 0%,#030a1e22 12%,transparent 20%); }
+.reelOrbit {
+  position: absolute; z-index: 2; width: min(52vw, 92vh); aspect-ratio: 1; top: 48%; left: 75%;
+  border: 1px solid #fff3bdac; border-radius: 50%; box-shadow: 0 0 28px #ffd39527, inset 0 0 28px #ffd39537;
+  color: var(--reel-accent); opacity: .78; animation: reelOrbit 90s linear infinite;
+}
+.reelOrbit::before {
+  content: ""; position: absolute; inset: 3%; border-radius: 50%; border: 1px dashed currentColor;
+  background: repeating-conic-gradient(currentColor 0deg .16deg,transparent .16deg 3deg);
+  mask-image: radial-gradient(circle,transparent 68%,black 68.2%);
+}
+.reelOrbit::after {
+  content: "✦"; color: #fffbe0; position: absolute; top: 50%; left: 0; transform: translate(-50%,-50%);
+  font: 32px/1 Georgia,serif; text-shadow: 0 0 16px currentColor;
+}
+.reelFrame[data-motif=moon] .reelOrbit { box-shadow: inset 25px 0 12px #faeaff90, 0 0 60px #bba8ff77; }
+.reelFrame[data-motif=embers] .reelOrbit { box-shadow: 0 0 36px #fb713376, inset 0 -6px 25px #ffae4193; }
+.reelActor {
+  position: absolute; z-index: 3; top: max(9.8%, 61px); left: 75%; height: 99%; width: auto; max-width: 59vw;
+  object-fit: contain; object-position: center bottom;
+  filter: drop-shadow(0 14px 26px #04051b69);
+  animation: reelArrive .95s cubic-bezier(.21,.7,.16,1) both;
+}
+.reelFrame[data-actor=deepseek] .reelActor { height: 113%; left: 76%; }
+.reelFrame:not(:first-child) { animation: reelReveal .88s cubic-bezier(.32,.23,.21,1) both; }
+.reelWorld .reelFrame.reelDepart { animation: reelExit .94s linear forwards; }
+.reelDepart .reelActor { animation: reelFarewell .66s ease-in forwards; }
+.reelCopy {
+  position: absolute; left: 8.25vw; width: 45vw; top: 46%; transform: translateY(-50%); max-height: 66vh;
+  overflow: auto; padding: 1rem 0; scrollbar-width: thin; text-shadow: 0 3px 18px #01061783;
+  font-variant-numeric: tabular-nums;
+}
+.reelKicker {
+  display: flex; align-items: center; gap: .85em; color: var(--reel-accent);
+  font: 500 clamp(18px,1.55vw,36px)/1.4 var(--reel-serif);
+}
+.reelKicker::before { content: "✦"; font-size: 1.12em; }
+.reelKicker::after { content: ""; height: 1px; width: 4.4em; background: linear-gradient(90deg,currentColor,transparent); }
+#modelRecap .reelCopy h2 {
+  font: 500 clamp(34px,min(5.28vw,9vh),134px)/1.12 var(--reel-serif);
+  letter-spacing: -.036em; padding: 0; margin: 2.4vh 0 4.7vh; overflow-wrap: anywhere; text-wrap: balance;
+}
+#modelRecap .reelCopy h2.reelLong { font-size: clamp(31px,min(4.25vw,7.3vh),106px); }
+#modelRecap .reelCopy h2.reelVeryLong { font-size: clamp(24px,min(3.1vw,6vh),83px); }
+.reelDates, .reelStats { display: flex; align-items: center; gap: 1.7vw; }
+.reelDates { width: fit-content; max-width: 100%; }
+.reelDates span,.reelStats span { display: block; color: #e1e5f1; font-size: clamp(13px,1vw,21px); margin-bottom: .42em; }
+.reelDates time { font: 500 clamp(20px,1.88vw,42px)/1.35 var(--reel-serif); white-space: nowrap; }
+.reelDates bdi { font: 400 .64em var(--reel-ui); margin-inline-start: .6em; opacity: .95; }
+.reelDates i {
+  position: relative; width: min(6vw, 116px); height: 1px; background: linear-gradient(90deg,#fff5,var(--reel-accent));
+  align-self: end; margin-bottom: clamp(13px,1.21vw,26px); animation: reelLine .9s .24s both; transform-origin: left;
+}
+.reelDates i::after { content:"✧"; position: absolute; right: -5px; top: 0; transform: translateY(-52%); color: var(--reel-accent); }
+.reelStats { align-items: start; margin-top: 4.8vh; }
+.reelStats > div { min-width: 0; overflow-wrap: anywhere; }
+.reelStats > div + div { padding-inline-start: 1.7vw; border-inline-start: 1px solid #ffffff47; }
+.reelStats bdi { font: 500 clamp(19px,2.05vw,48px)/1.23 var(--reel-ui); letter-spacing: -.02em; }
+.reelStats > div:first-child bdi { color: var(--reel-accent); }
+.reelStats small { display: block; color: #fbdda7; margin-top: .4em; }
+.reelCopy > * { animation: reelWrite .62s ease-out both; }
+.reelCopy h2 { animation-delay: .1s; }
+.reelDates { animation-delay: .26s; }
+.reelStats { animation-delay: .42s; }
+#modelRecap .reelEnd {
+  position: absolute; inset: auto var(--gutter) 4vh; display: flex; align-items: center; gap: 1.6vw;
+  text-shadow: 0 2px 7px #030918; font-size: clamp(14px, 1.16vw, 24px);
+}
+#modelRecap .reelAgain { color: #052135; background: #ffda96; border-radius: 6em; padding: .66em 1.5em; }
+#modelRecap .reelAgain:hover { color: #052135; background: #ffedc7; }
+#modelRecap .reelEnd input { margin: 0; flex: 1; height: 20px; accent-color: #ffda96; cursor: pointer; }
+#modelRecap .reelEnd output { font: inherit; color: #fff; position: static; transform: none; opacity: 1; background: none; }
+
+#modelLog {
+  overflow: auto; height: 100%; padding: var(--reel-nav) var(--gutter) 3vh;
+  background: radial-gradient(ellipse at top right,#152940,#071324 72%);
+  display: flex; flex-direction: column;
+}
+#modelLog tr.chosen td { background: #ffcf8517; color: #ffda91; }
+#modelLog td button { text-align: start; overflow-wrap: anywhere; }
+#modelLog .reelSources { font: 14px/1.6 var(--reel-ui); padding-top: 2vh; color: #c3d5e4; }
+#modelLog .reelSources summary { cursor: pointer; width: fit-content; }
+#modelLog .reelSources pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; max-height: 28vh; overflow: auto; }
+
+@keyframes reelPan { from { transform: scale(1.055) translateX(-1%); } to { transform: scale(1.14) translateX(1.2%); } }
+@keyframes reelOrbit { from { transform: translate(-50%,-50%) rotate(-32deg); } to { transform: translate(-50%,-50%) rotate(328deg); } }
+@keyframes reelReveal { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes reelExit { from { opacity: 1; } 90% { opacity: 1; } to { opacity: 0; } }
+@keyframes reelArrive { from { opacity: 0; transform: translate(-38%,2%); } to { opacity: 1; transform: translate(-50%,0); } }
+@keyframes reelFarewell { from { transform: translateX(-50%); } to { transform: translateX(-56%); opacity: 0; } }
+@keyframes reelWrite { from { opacity: 0; transform: translateX(-3vw); } to { opacity: 1; transform: translateX(0); } }
+@keyframes reelLine { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (max-height: 720px) {
+  #modelRecap .reelCopy h2 { margin-block: 1.4vh 3.5vh; }
+  .reelStats { margin-top: 3.5vh; }
+}
+#modelRecap.reelHeld .reelStage:not(.fastCut) *,
+#modelRecap.reelHeld .reelStage:not(.fastCut) *::before,
+#modelRecap.reelHeld .reelStage:not(.fastCut) *::after { animation-play-state: paused; }
+#modelRecap .reelStage.fastCut *, #modelRecap.isStill .reelStage * { animation-duration: 0s !important; animation-delay: 0s !important; }
+#modelRecap .reelStage.fastCut .reelDepart, #modelRecap.isStill .reelDepart { display: none; }
+#modelRecap .reelActor { transform: translateX(-50%); }
+#modelRecap .reelOrbit { transform: translate(-50%,-50%); }
+
+/* The star map is part of the scene, not the playback scrubber. */
+#modelRecap .reelNav .reelTitle { margin-inline-end: auto; border-inline-start: 1px solid #fff5; border-radius: 0; padding-inline-start: 1.8vw; }
+.wideShot .reelFrame::before {
+  background: linear-gradient(180deg,#08142c52,#03142dc4 43%,#04152dd6 68%,#05102552);
+}
+.wideShot .reelLand { object-position: 55% 52%; }
+.wideShot .reelOrbit, .wideShot .reelActor { display: none; }
+.routeHeading { position: absolute; top: 13%; text-align: center; width: 100%; text-shadow: 0 3px 19px #020515; animation: reelWrite .74s both; }
+.routeHeading > span { color: #ffda99; letter-spacing: .12em; font: 500 clamp(14px,1.1vw,24px) var(--reel-ui); }
+#modelRecap .routeHeading h2 { font: 500 clamp(36px,min(4.4vw,7.6vh),110px)/1.26 var(--reel-serif); color: #fff9ea; margin: 1.1vh 0; }
+.routeHeading > div { color: #dce7fa; font-size: clamp(15px,1.2vw,27px); }
+.routeHeading > div span { color: #a6bdd5; }
+.starRoute { position: absolute; inset: 0; pointer-events: none; }
+#modelRecap .starStop {
+  position: absolute; width: var(--hit); height: 28px; transform: translate(-50%,-50%); padding: 0;
+  display: flex; align-items: center; justify-content: center; pointer-events: auto; border-radius: 50%;
+  transition: left .78s cubic-bezier(.2,.7,.22,1), top .65s ease;
+}
+.starStop::before {
+  content: ""; width: 7px; height: 7px; background: var(--star-color); border-radius: 100%;
+  box-shadow: 0 0 10px 2px var(--star-color); animation: reelSpark .55s var(--cue) both;
+}
+.starStop.lit::before, .starStop:hover::before, .starStop:focus-visible::before {
+  width: 16px; height: 16px; border: 1px solid white; background: transparent; box-shadow: 0 0 16px #ffd690;
+}
+.starStop > span {
+  position: absolute; top: calc(100% + 3px); width: var(--star-width); padding: 0 .25em; text-align: center;
+  font-size: clamp(13px,1.03vw,23px); text-shadow: 0 1px 6px #020718, 0 2px 12px #000918;
+  color: #eeeef6; animation: reelSpark .46s var(--cue) both;
+}
+.starStop > span > * { display: block; }
+.starStop time, .starStop small { color: var(--star-color); font-size: .88em; font-weight: 500; }
+.starStop bdi { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; margin-block: .17em; }
+.starStop small { display: none; }
+.wideShot .starStop small { display: block; }
+.wideShot .starStop > span { top: calc(100% + 1.7vh); font-size: clamp(14px,min(1.19vw,2.1vh),25px); }
+.wideShot .starStop > span::before {
+  content: ""; position: absolute; left: 50%; height: 1.9vh; bottom: calc(100% + .4vh); background: var(--star-color); width: 1px;
+}
+.wideShot .starStop.upper > span { bottom: calc(100% + 1.7vh); top: auto; }
+.wideShot .starStop.upper > span::before { top: calc(100% + .4vh); }
+.starStop.unlabelled > span { visibility: hidden; }
+.starStop.unlabelled:is(:hover,:focus-visible) > span {
+  visibility: visible; top: -110px; border-radius: 12px; background: #091932f7; padding: .8rem;
+}
+.starStop:is(:hover,:focus-visible) { z-index: 2; }
+.starStop.unlabelled:is(:hover,:focus-visible) > span::before { display: none; }
+.starStop:is(:hover,:focus-visible) bdi,.starStop.lit bdi { color: #ffda97; font-weight: 670; }
+.reelStage:not(.wideShot) .reelFrame::after { background: linear-gradient(0deg,#020d1cf7 2%,#051328be 11%,transparent 29%); }
+.reelStage:not(.wideShot) .starStop:not(.lit) > span { opacity: .8; }
+.reelStage:not(.wideShot) .starStop.lit > span { color: #ffdc92; }
+.reelStage:not(.wideShot):has(.reelEnd:not([hidden])) .starRoute { display: none; }
+#modelRecap.isStill .starStop, #modelRecap .fastCut .starStop { transition: none; }
+#modelRecap :is(.isStill,.fastCut) .starStop::before, #modelRecap.isStill .starStop::before { animation: none; }
+@keyframes reelSpark { from { opacity: 0; } to { opacity: 1; } }
+.planSheet { color: #fff9ef; }
+#modelRecap > .planSheet {
+  padding: calc(var(--reel-nav) + 3vh) max(6vw, (100vw - 1150px) / 2) 5vh; height: 100%; overflow: auto;
+  background: radial-gradient(ellipse at top right,#203956,#071324 80%);
+}
+#modelRecap .planSheet h2 { font: 500 clamp(32px,3.5vw,62px)/1.25 var(--reel-serif); outline: none; }
+.planSheet > p, #modelRecap .planSheet > p { color: #c2d6e7; margin: 1em 0 1.6em; font-size: 15px; line-height: 1.7; }
+.planRows { display: grid; gap: 3px; }
+.planItem {
+  --sticker: clamp(78px,10.6vh,108px);
+  display: grid; align-items: center; grid-template-columns: minmax(236px,1.6fr) .95fr 1fr 2.4fr; column-gap: 1.2em;
+  border-block-start: 1px solid #ddebff25; padding: .36em .45em .36em 0; font-size: clamp(16px,1.24vw,22px);
+}
+.planIdentity { position: relative; min-height: var(--sticker); display: flex; align-items: center; }
+.travelFriend {
+  display: inline-block; flex: none; pointer-events: none; vertical-align: middle;
+  background-size: 300% 200%; background-repeat: no-repeat;
+  filter: drop-shadow(0 4px 5px #030c2444);
+}
+.planFriend {
+  position: absolute; z-index: 1; inset-inline-start: 0; top: calc(50% - var(--sticker) / 2);
+  width: var(--sticker); height: var(--sticker); transform-origin: 84% 84%;
+}
+[dir=rtl] .travelFriend { scale: -1 1; transform-origin: center; }
+.historyFriend { position: relative; z-index: 1; margin-inline-end: -25px; pointer-events: none; }
+.historyFriend .travelFriend { height: 58px; width: 58px; }
+@media (prefers-reduced-motion:no-preference) {
+  .historyFriend .travelFriend { animation: friendArrive .22s ease-out; }
+}
+@keyframes friendArrive { from { opacity: .2; translate: 0 4px; } }
+.planPass {
+  flex: 1; min-width: 0; border-radius: 8px 16px 16px 8px; margin-block-start: .75em;
+  padding: .25em .75em .48em 1em; margin-inline-start: calc(var(--grip, 0) * var(--sticker));
+  border: 1px solid color-mix(in srgb, var(--plan-accent) 28%, transparent);
+  border-inline-start: 2px solid var(--plan-accent);
+  background: linear-gradient(100deg,color-mix(in srgb, var(--plan-accent) 15%, #122137),#182b4414);
+}
+.planPass > bdi { display: flex; align-items: center; line-height: 1.35; }
+.planPass > small { font-size: .79em; letter-spacing: .045em; }
+.planItem > div:last-child small bdi { display: inline-block; }
+@media (prefers-reduced-motion:no-preference) {
+  .planIdentity { transition: transform .28s ease; }
+  .planItem:hover .planIdentity { transform: translateY(-2px); }
+  .planItem:hover .planFriend { animation: planHello .58s ease-in-out; }
+}
+@keyframes planHello { 30% { rotate: -6deg; } 63% { rotate: 3deg; } }
+.planItem > div { overflow-wrap: anywhere; }
+.planItem > div:first-child bdi { color: var(--plan-accent); font-size: 1.16em; font-weight: 600; }
+.planItem > div:nth-child(2) bdi { color: #94e2db; }
+.planItem small { display: block; margin-block: .26em; color: #b8cce2; font-size: .83em; }
+.planItem > div:last-child { font-size: .94em; }
+.wideShot .starStop small { text-wrap: balance; }
+@media (max-width: 850px) {
+  .planItem { grid-template-columns: 1fr 1fr; gap: .75em; }
+  .planIdentity, .planItem > div:last-child { grid-column: 1 / -1; }
+  .planPass { max-width: 220px; }
+  #modelRecap { --gutter: 3vw; --reel-nav: 106px; }
+  #modelRecap .reelNav { flex-wrap: wrap; align-content: center; justify-content: space-between; gap: 7px; font-size: 13px; }
+  #modelRecap .reelTitle { display: none; }
+  #modelRecap .reelTools { order: 3; flex-basis: 100%; justify-content: center; gap: 14px; }
+  #modelRecap .reelNav button { flex-shrink: 1; }
+  #modelRecap .reelCopy { left: 5vw; width: 67vw; max-height: 55vh; }
+  #modelRecap .reelDates, #modelRecap .reelStats { flex-wrap: wrap; }
+  #modelRecap .reelDates time { white-space: normal; }
+  #modelRecap .reelDates bdi { display: block; margin: 0; }
+  .routeHeading { top: max(15%,108px); }
+  .reelActor { left: 80%; }
+}

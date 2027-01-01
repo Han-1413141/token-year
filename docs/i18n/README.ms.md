@@ -45,20 +45,18 @@ Jumlah merangkumi penggunaan input, output dan cache yang direkodkan, termasuk k
 
 Anggaran kos API mungkin berbeza daripada bil anda.
 
-### Privasi
+### Papan kedudukan
 
-Rahsiakan kedua-dua fail HTML dan JSON penuh. Jika anda memilih untuk menyertai papan kedudukan, semak dan hantar `my-year/token-year-2026.entry.json` sahaja.
+`my-year/token-year-2026.entry.json` · Hanya jumlah tahunan, jumlah mengikut model dan jumlah aktiviti yang layak untuk penyertaan sukarela dalam papan kedudukan
 
-### Arahan untuk pembantu AI setempat
-
-Gunakan pembantu yang menyimpan kandungan fail dan output terminal hanya pada komputer anda. Jika tidak, jalankan perintah sendiri.
+### Arahan untuk pembantu AI
 
 ```text
 Ikut panduan di https://github.com/Han-1413141/token-year untuk menjana laporan Token Year 2026 saya pada komputer ini.
 Semak kebergantungan, imbas sesi setempat yang disokong secara luar talian dan buka fail token-year-2026.html.
 Ringkaskan jumlah token, hari paling sibuk saya, model paling kerap digunakan dan data yang tidak diliputi.
-Jangan hantar data saya ke mana-mana atau sertai papan kedudukan.
-Jana token-year-2026.html dan cost-year-2026.html dalam satu imbasan. Beri saya pautan setempat yang boleh diklik untuk membuka kedua-dua laporan tanpa memuat naik apa-apa.
+Jana token-year-2026.html dan cost-year-2026.html dalam satu imbasan. Beri saya pautan setempat yang boleh diklik untuk membuka kedua-dua laporan.
+Saya sendiri akan memutuskan sama ada mahu menyertai papan kedudukan.
 ```
 
 </details>
@@ -73,8 +71,6 @@ npm start
 ```
 
 Buka `my-year/token-year-2026.html` dalam Chrome atau Edge. Gunakan kekunci anak panah atau hentian di bahagian bawah untuk beralih antara bab. Klik bilangan token untuk melihat angka tepat. Alihkan fokus ke peta haba dan gunakan kekunci anak panah untuk beralih antara tarikh. Klik hari aktif atau tekan Enter untuk melihat butiran, kemudian halakan penuding ke carta atau gunakan anak panah kiri dan kanan untuk meneliti setiap jam.
-
-Simpan keempat-empat fail pada komputer anda dan jangan masukkannya ke dalam repositori awam.
 
 | Fail dalam `my-year/` | Kandungan |
 | --- | --- |
@@ -98,11 +94,9 @@ node cli.mjs --home /path/to/profile --out ./my-year/another
 
 Secara lalai, pengimbas menggunakan direktori utama anda dan mengikut tetapan `CODEX_HOME` untuk Codex. Gunakan `--home` untuk memilih profil sedia ada. Gunakan `--no-text` untuk melangkau analisis mesej, termasuk bilangan aksara, frasa, kategori permintaan pertama dan metrik jurnal yang berkaitan. Pengiraan token masih memerlukan penghuraian peristiwa sesi.
 
-### Salin arahan ini ke dalam pembantu AI setempat
+### Salin arahan ini ke dalam pembantu AI
 
-Gunakan pembantu yang boleh memastikan data peribadi kekal pada komputer anda. Jika pembantu menghantar kandungan fail atau output terminal ke perkhidmatan awan, jalankan sendiri perintah di atas.
-
-> Jana laporan Token Year 2026 saya pada komputer ini menggunakan https://github.com/Han-1413141/token-year. Semak kod dan kebergantungan, periksa Node.js 24 dan Python 3.11+ yang bersifat pilihan, kemudian ikut README. Imbas semua alat AI setempat yang disokong secara luar talian, termasuk sesi yang dimampatkan dan diarkibkan, serta singkirkan rekod pendua jika boleh. Jana kedua-dua fail HTML, JSON penuh dan fail token-year-2026.entry.json yang berasingan terlebih dahulu. Gunakan cap masa dan alat untuk mengesahkan mesej yang saya hantar paling lewat pada waktu malam serta tugas utama pada hari penggunaan tertinggi saya. Untuk mesej susulan ringkas, rujuk hanya mesej terdahulu dalam perbualan yang sama. Asingkan serahan tugas, pelaksanaan berjadual dan sambungan kerja di latar belakang daripada mesej saya sendiri. Jika butiran dapat disahkan, gunakan --memories dan direktori output baharu untuk menerangkan tugas dan titik perubahan dengan kata-kata sendiri. Kekalkan serahan tugas dan pelaksanaan berjadual dalam bahagian latar belakang. Buka token-year-2026.html dalam bahasa Melayu. Ringkaskan jumlah token tahunan, tarikh, waktu dan tugas bagi mesej tersebut, hari paling sibuk serta model utama dan waktu puncaknya, puncak semalam, model teratas dan liputan data. Anggarkan kos API yang setara dalam CNY mengikut model, input, cache dan output. Sertakan liputan harga dan tarikh harga. Analisis frasa, permintaan pertama, ringkasan tugas, tahap penaakulan, mod kerjasama dan VBTI secara setempat. Langkau apa-apa yang tiada bukti. Jangan sekali-kali menghantar log, perbualan, laporan atau maklumat peribadi ke tempat lain. Jangan daftarkan saya pada papan kedudukan. Jana token-year-2026.html dan cost-year-2026.html dalam satu imbasan. Beri saya pautan setempat yang boleh diklik untuk membuka kedua-dua laporan tanpa memuat naik apa-apa.
+> Gunakan https://github.com/Han-1413141/token-year untuk menjana laporan tahunan penggunaan token dan kos saya bagi tahun 2026. Ikut arahan dalam README untuk menyediakan Node.js 24 dan, jika perlu, Python 3.11+. Jalankan node cli.mjs, kumpulkan sesi dan arkib daripada semua alat AI yang tersedia, kemudian buang rekod pendua. Simpan dua laporan HTML, statistik dalam format JSON dan token-year-2026.entry.json. Ringkaskan jumlah penggunaan saya, sejarah penggunaan model, pelan langganan yang direkodkan, tugas dan model utama pada hari paling sibuk serta waktu puncak penggunaan semalam. Kenal pasti juga tarikh dan waktu saya sendiri menghantar mesej paling lewat pada waktu malam dan perkara yang sedang saya lakukan ketika itu. Senaraikan penyerahan tugas oleh pembantu dan tugas berjadual secara berasingan. Berdasarkan konteks, gunakan --memories dan direktori baharu untuk menambah catatan ringkas tentang tugas saya. Teliti juga ungkapan yang kerap saya gunakan, ciri soalan pembuka saya, tahap penaakulan dan VBTI. Anggarkan kos dalam yuan China berdasarkan harga yang diterbitkan oleh AgentRates. Buka kedua-dua laporan dan berikan pautan setempat ke token-year-2026.html dan cost-year-2026.html. Saya sendiri akan memutuskan sama ada mahu menyertai senarai kedudukan.
 
 ## Apa yang boleh dikesan oleh pengimbas
 
@@ -123,6 +117,7 @@ Untuk menganggarkan kos, sertakan `tokens` dengan komponen yang tidak bertindih 
   "timestamp": "2026-12-30T21:20:00+08:00",
   "client": "My CLI",
   "model": "gpt-6.3-astra",
+  "subscriptionPlan": "Pro",
   "total": 182900,
   "tokens": {
     "input": 10000,
@@ -185,15 +180,15 @@ Gunakan semula pilihan asal `--home` dan `--extra` jika ada. CLI berhenti jika t
 
 - `minute` mengira minit sejak tengah malam mengikut waktu tempatan. Gunakan `latest` hanya untuk input langsung pengguna dan `background` untuk peristiwa `relay` atau `schedule`. Semak semula catatan lama yang mengandungi `relayed`, buang medan itu dan kelaskan semula catatan. Kedua-dua garis masa tidak boleh melangkaui waktu peristiwa masing-masing. Bagi peristiwa sebelum 05:00, gunakan awalan tepat seperti dalam `前晚 22:40` untuk waktu mulai 18:00 pada petang sebelumnya.
 - Tajuk dihadkan kepada 24 aksara dan ringkasan kepada 110 aksara. Jika anda menyertakan `steps`, masukkan 1–4 entri mengikut urutan masa. Setiap entri mesti lebih lewat daripada entri sebelumnya dan tidak melebihi 124 aksara. Rekod puncak yang mempunyai langkah boleh menyertakan sehingga tiga kumpulan dalam `groups`. Kumpulan ini tidak boleh bertindih dan setiap satunya mesti mempunyai nama unik sepanjang maksimum 20 aksara. Singkirkan respons pendua dahulu, kemudian jejaki setiap subtugas pada hari yang sama hingga ke urutan perbualan induknya. Biarkan penggunaan yang tidak pasti tanpa kumpulan. Proses pengesahan menyemak format dan jumlah. Semak fakta berdasarkan rekod asal.
-- Catatan kekal dalam HTML dan JSON penuh. Jangan sertakan petikan, laluan fail, nama, akaun atau bukti kelayakan. Kad, penyertaan papan kedudukan dan jurnal VBTI sehari tidak mengandungi catatan.
+- Catatan kekal dalam HTML dan JSON penuh. Kad, penyertaan papan kedudukan dan jurnal VBTI sehari tidak mengandungi catatan.
 
 ## Cara membaca angka
 
 1 trilion bersamaan dengan 1,000 B. B, M dan K masing-masing bermaksud bilion, juta dan ribu. Kedudukan ditentukan berdasarkan nilai integer yang tepat.
 
 - **Tarikh** mengikut zon waktu komputer anda. Laporan meliputi tahun 2026. Semalam merujuk kepada hari sebelum laporan dijana. Aktiviti dari 22:00 hingga 04:59 dikira sebagai satu malam mengikut tarikh malam itu bermula. Jumlah token mengikut tarikh kalendar walaupun merentasi tahun.
-- **Model** disusun mengikut bilangan token. Nama model menentukan keluarga penyedianya. Versi pertama dan terakhir ditentukan berdasarkan tarikh yang direkodkan. Rekod harian sahaja tidak digunakan untuk menentukan urutan versi dalam hari yang sama. Pelan Codex dikenal pasti melalui label log. Hari dengan beberapa label boleh dikira dalam lebih daripada satu pelan. Buka butiran pelan untuk melihat tarikh dan versi. Buruj berubah mengikut model dan sesetengah model berkongsi ilustrasi yang sama. Galeri di penjuru kanan atas merangkumi 14 keluarga model, termasuk potret klasik DeepSeek yang mengenakan gaun biru putih dengan ekor paus di sebelah kanan. Model yang tidak dikenali tetap dikira.
-- Analisis **teks** menggunakan mesej pengguna yang dapat dikenal pasti daripada tujuh klien di atas. Penapis cuba mengecualikan kandungan daripada alat dan ejen serta arahan yang disisipkan. Bahan yang ditampal dan automasi tanpa penanda mungkin terlepas daripada tapisan. Laporan peribadi menyimpan aksara Han yang paling kerap digunakan dan frasa berulang yang hanya mengandungi aksara Han, berserta bilangan kemunculan masing-masing. Frasa sepanjang 2–18 aksara diambil daripada mesej yang tidak melebihi 1,000 aksara dan setiap frasa dikira sekali bagi setiap mesej. Nama atau butiran sensitif mungkin masih ada selepas tapisan. Gunakan `--no-text` untuk melangkau analisis ini.
+- **Model** disusun mengikut bilangan token. Nama model menentukan keluarga penyedianya. Versi pertama dan terakhir ditentukan berdasarkan tarikh yang direkodkan. Rekod harian sahaja tidak digunakan untuk menentukan urutan versi dalam hari yang sama. Pelan dikira secara berasingan bagi setiap alat berdasarkan label log. Hari dengan beberapa label boleh dikira dalam lebih daripada satu pelan. Buka butiran pelan untuk melihat tarikh dan versi. Buruj berubah mengikut model dan sesetengah model berkongsi ilustrasi yang sama. Galeri di penjuru kanan atas merangkumi 14 keluarga model, termasuk potret klasik DeepSeek yang mengenakan gaun biru putih dengan ekor paus di sebelah kanan. Model yang tidak dikenali tetap dikira.
+- Analisis **teks** menggunakan mesej pengguna yang dapat dikenal pasti daripada tujuh klien di atas. Penapis cuba mengecualikan kandungan daripada alat dan ejen serta arahan yang disisipkan. Bahan yang ditampal dan automasi tanpa penanda mungkin terlepas daripada tapisan. Laporan peribadi menyimpan aksara Han yang paling kerap digunakan dan frasa berulang yang hanya mengandungi aksara Han, berserta bilangan kemunculan masing-masing. Frasa sepanjang 2–18 aksara diambil daripada mesej yang tidak melebihi 1,000 aksara dan setiap frasa dikira sekali bagi setiap mesej. Gunakan `--no-text` untuk melangkau analisis ini.
 - **Tugas** dikenal pasti berdasarkan mesej pertama yang dapat dikenali dalam setiap urutan perbualan utama Codex. Kategori menerangkan tujuan permintaan. Tahap penaakulan dan mod kerjasama memerlukan penanda yang jelas pada giliran utama. Panggilan alat dan subejen yang ditandakan dikira secara berasingan.
 - **Mesej lewat malam** disusun mengikut waktu dari 05:00 hingga 04:59 keesokan paginya. Jika waktunya sama, tarikh yang lebih baharu diutamakan. Hanya mesej bercap masa yang dihantar sendiri oleh pengguna pada tahun 2026 layak dikira. Laporan memaparkan tarikh sebenar dan mengira bilangan tarikh kalendar berbeza yang mempunyai mesej antara 00:00 hingga 04:59. Model Codex hanya dipaparkan jika bukti dalam giliran itu sepadan. Halaman ini dilangkau jika tiada mesej yang sepadan atau jika anda menggunakan `--no-text`. Cap masa penggunaan tidak pernah digunakan sebagai ganti mesej.
 - **Kerja latar belakang** memaparkan serahan tugas atau pencetus berjadual paling lewat yang dapat dikenal pasti. Pengimbas menyemak penanda urutan perbualan, asal dan automasi serta mengecualikan Codex exec bukan interaktif, pelaksanaan tanpa antara muka dan subejen daripada input langsung. Sesetengah alat menandakan arahan yang diterima sebagai mesej pengguna. Dalam memori, pengimbas memadankan arahan keluar Codex dengan mesej yang diterima berdasarkan klien, ID sesi yang tersedia, urutan dan selang masa sepuluh minit. Bagi mesej ringkas, argumen mesti sepadan. Bagi mesej yang lebih panjang, teks penuh yang telah dinormalkan mesti sepadan. Setiap padanan hanya digunakan sekali. ID RPC sahaja tidak mencukupi. Serahan tugas ringkas, log yang hilang dan skrip lain boleh menyebabkan serahan tugas tidak dikesan. Pencetus menunjukkan bahawa kerja telah bermula tanpa menjamin kerja itu selesai.
@@ -201,7 +196,7 @@ Gunakan semula pilihan asal `--home` dan `--extra` jika ada. CLI berhenti jika t
 
 ## Anggaran kos API yang setara dalam CNY
 
-Kedua-dua laporan menggunakan katalog luar talian [AgentRates](https://rates.modelcost-ai.com/) (`agentrates@0.3.0`, `2026-12-28.20`) dan pecahan penggunaan yang direkodkan untuk menganggarkan kos pada kadar asas standard API. Penulisan cache menggunakan kadar jangka pendek. Laporan kos menunjukkan kos mengikut bulan, hari, model, alat dan jenis caj. Penggunaan dengan data tidak cukup atau saluran pengebilan yang tidak jelas disenaraikan berasingan. Jumlah terkumpul tidak menunjukkan keadaan setiap permintaan, jadi kadar konteks panjang, mengikut waktu dan pemprosesan dipercepat tidak digunakan. Amaun daripada alat dan yuran langganan tidak ditambah. Semak bil untuk caj sebenar.
+Kedua-dua laporan menggunakan katalog luar talian [AgentRates](https://rates.modelcost-ai.com/) (`agentrates@0.3.0`, `2026-12-28.20`) dan pecahan penggunaan yang direkodkan untuk menganggarkan kos pada kadar asas standard API. Penulisan cache menggunakan kadar jangka pendek. Laporan kos menunjukkan kos mengikut bulan, hari, model, alat dan jenis caj. Semua penggunaan yang direkodkan dikira dalam jumlah tahunan. Jumlah kos hanya meliputi penggunaan yang mempunyai maklumat mencukupi untuk menentukan harga. Jumlah terkumpul tidak menunjukkan keadaan setiap permintaan, jadi kadar konteks panjang, mengikut waktu dan pemprosesan dipercepat tidak digunakan. Amaun daripada alat dan yuran langganan tidak ditambah. Semak bil untuk caj sebenar.
 
 [kadar pertengahan USD/CNY](https://www1.xinhuanet.com/fortune/20261231/84274289c8bb42bdbfc99fe53ad90667/c.html) · 2026-12-31 · 1 USD = 6.6988 CNY
 
@@ -217,7 +212,7 @@ Sebahagian kod di bawah [lesen MIT](../../public/opencost.LICENSE.txt) dalam `sr
 
 [Peraturan VBTI](https://github.com/Han-1413141/ModelCost/blob/main/docs/vbti.md) setempat menggunakan petunjuk yang tersedia tentang ejen, giliran, kedalaman dan alat. Untuk penilaian penuh, lawati [VBTI](https://modelcost-ai.com/vbti/test/?lang=ms).
 
-Untuk maklum balas peribadi, pilih satu hari dan semak jurnal sebelum mengeksportnya. Jurnal mengandungi tarikh, zon waktu dan metrik agregat aktiviti Codex. Anda boleh menyertakan kategori tugas yang disahkan. Pilihan ini dimatikan secara lalai. Perbualan, laluan fail, akaun, ID sesi, bilangan token dan amaun tidak disertakan. Sahkan JSON secara setempat menggunakan `journal-prepare` dalam [klien ModelCost](https://github.com/Han-1413141/ModelCost/blob/main/docs/i18n/README.ms.md#contribute). Hantar jurnal secara berasingan hanya selepas mengesahkan pratonton dan skop penyimpanan. Rahsiakan resit dan bukti kelayakan. Aliran kerja ini berasingan daripada papan kedudukan.
+Untuk maklum balas peribadi, pilih satu hari dan semak jurnal sebelum mengeksportnya. Jurnal mengandungi tarikh, zon waktu dan metrik agregat aktiviti Codex. Anda boleh menyertakan kategori tugas yang disahkan. Pilihan ini dimatikan secara lalai. Perbualan, laluan fail, akaun, ID sesi, bilangan token dan amaun tidak disertakan. Sahkan JSON secara setempat menggunakan `journal-prepare` dalam [klien ModelCost](https://github.com/Han-1413141/ModelCost/blob/main/docs/i18n/README.ms.md#contribute). Hantar jurnal secara berasingan hanya selepas mengesahkan pratonton dan skop penyimpanan. Aliran kerja ini berasingan daripada papan kedudukan.
 
 ## Kongsi kad atau sertai papan kedudukan
 
@@ -229,7 +224,7 @@ Skrip dan imej dibenamkan dalam HTML yang menyekat permintaan data melalui rangk
 
 Pilihan lalai merangkumi jumlah token tahunan yang tepat, satu model teratas anda berserta bilangan tokennya, bilangan hari aktif dan tempoh giliran utama Codex dalam minit jika direkodkan. Tempoh ini termasuk masa menunggu dan setiap giliran yang berjalan serentak dikira secara berasingan. Hanya nama model yang diketahui umum atau keluarga model yang dapat dikenal pasti dipaparkan. Nyahpilih model dan aktiviti untuk berkongsi jumlah keseluruhan sahaja. Pilihan anda dikekalkan semasa kemas kini. Tarikh, perbualan, frasa, harga, analisis tugas, ciri ModelCost dan akaun tidak dipaparkan pada papan kedudukan.
 
-Papan kedudukan menyusun penyertaan sukarela mengikut jumlah token tahunan. Nama samaran yang dipaparkan kepada umum dan jumlah yang tepat boleh mendedahkan identiti anda. Penyedia pengehosan mengendalikan trafik rangkaian dan aplikasi tidak menyimpan alamat IP. Tiada cara untuk mengesahkan bahawa setiap orang hanya mempunyai satu penyertaan atau bahawa angka tersebut sepadan dengan bil sebenar. Gunakan pelayar yang sama untuk mengemas kini atau menarik balik penyertaan. Jika anda mengosongkan data laman web, anda mungkin kehilangan bukti kelayakan untuk mengurus penyertaan. Lihat [panduan papan kedudukan](../../worker/README.md).
+Papan kedudukan menyusun penyertaan sukarela mengikut jumlah token tahunan. Nama samaran dan jumlah tahunan yang tepat dipaparkan kepada umum. Penyedia pengehosan mengendalikan trafik rangkaian dan aplikasi tidak menyimpan alamat IP. Tiada cara untuk mengesahkan bahawa setiap orang hanya mempunyai satu penyertaan atau bahawa angka tersebut sepadan dengan bil sebenar. Gunakan pelayar yang sama untuk mengemas kini atau menarik balik penyertaan. Jika anda mengosongkan data laman web, anda mungkin kehilangan bukti kelayakan untuk mengurus penyertaan. Lihat [panduan papan kedudukan](../../worker/README.md).
 
 ## Pembangunan
 

@@ -59,7 +59,7 @@ window.yearChapters = ({ $, get, intro, full, fmt, pct, esc, safeModel, arrow, m
        }
        ${action('features', d?.activity?.requestStats ? L('查看我的首问统计', 'My opening prompts', '最初の依頼を集計') : L('了解 600 项本地统计', 'Explore 600 local metrics', '端末で集計する600項目'))}
        <button class="portal" data-act="contributeInfo">${L('怎样用 ModelCost 比较成本？', 'How does ModelCost compare costs?', 'ModelCost で費用を比べるには？')}</button></div>
-       <p class="fine">${L('正式提交时，客户端另带 ModelCost 访问凭据。站点能看到连接 IP，也能关联同一身份的记录。若已绑定 GitHub，日记可归入该账号。日记不参与公开排名或共享统计。日期和数字仍可能让人认出你，请保管好私人链接。', 'When you submit, the client sends ModelCost credentials separately. The site can see your IP address and link records from the same identity. If GitHub is linked, the entry may be associated with that account. Journals stay off public leaderboards and out of shared statistics. Dates and counts can still identify you. Keep private links to yourself.', '送信時にはクライアントが ModelCost の認証情報を別途送ります。サイトは接続元の IP アドレスを確認し、同一利用者の記録を関連付けられます。GitHub と連携済みの場合、日記がそのアカウントに紐づくことがあります。日記は公開ランキングや共有統計の対象外です。日付や数値で個人が特定される可能性があるため、非公開リンクは共有しないでください。')}</p>
+       <p class="fine">${L('ModelCost 会保存你提交的私人日记。绑定 GitHub 后，日记可关联到该账号。日记不参与公开排名或共享统计。', 'ModelCost saves the private journals you submit. Entries can be associated with a linked GitHub account. Journals are excluded from public rankings and shared statistics.', '送信した日記は ModelCost に非公開で保存されます。GitHub と連携すると日記をそのアカウントに紐付けられます。公開ランキングや共有統計には含まれません。')}</p>
       </div>`,
       'summaryGuide',
     );
@@ -441,7 +441,7 @@ window.yearChapters = ({ $, get, intro, full, fmt, pct, esc, safeModel, arrow, m
       ),
       `<p class="fine">${L('你可以选择一天的 Codex 计量。选择日期只更新本地预览，导出也不会上传。', 'Choose one day of Codex counts. Changing the date only updates the local preview. Exporting won’t upload anything.', 'Codex の集計値を1日分選べます。日付を変えると端末のプレビューだけが更新されます。エクスポートしても送信されません。')}</p>
     <label for="whichDay">${L('记录日期', 'Date', '記録日')} · ${esc(entries[0].timeZone)}</label><select id="whichDay">${entries.map((x, i) => `<option value="${i}">${esc(x.date)}　${turns(x.userTurns)}</option>`).join('')}</select>
-    <div id="journalContent"></div><p class="fine">${L('只含单日区间、随机编号、来源标记、计数和你勾选的分类。无对话、文件名、身份、型号、账单或年度数据。日期与计数仍可能被关联识别。', 'The file includes a one-day time range, random ID, source tags, counts and selected categories. It excludes chats, filenames, identity, model names, bills and yearly data. Someone could still link dates and counts to you.', '記録するのは1日分の期間、ランダム ID、出典を示すタグ、集計値、選んだ分類だけです。会話、ファイル名、個人情報、モデル名、請求書、年間データは含みません。日付と数値の組み合わせから個人が特定される可能性はあります。')}</p>
+    <div id="journalContent"></div><p class="fine">${L('文件包含当天的时间范围、随机编号、来源、统计数字和你选的类别，不含聊天内容、文件名、身份信息、模型名、账单或全年数据。', 'The file includes the day’s time range, a random ID, source tags, counts and selected categories. It excludes conversations, filenames, identity, model names, bills and yearly data.', 'ファイルにはその日の時間帯、ランダムな ID、出典、集計値、選択した分類が入ります。会話、ファイル名、個人情報、モデル名、請求書、年間データは含みません。')}</p>
     <div class="actions tight">${action('prepareJournal', L('核对将导出的字段', 'Review export fields', '書き出す項目を確認'))}${summaryLink()}</div>`,
     );
     const select = $('#whichDay');
@@ -469,9 +469,9 @@ window.yearChapters = ({ $, get, intro, full, fmt, pct, esc, safeModel, arrow, m
       L('核对单日脱敏摘要', 'Review your redacted daily summary', '匿名化した1日分の概要を確認'),
       `<p>${esc(result.day)} · Codex　/　${labels.length ? esc(labels.map((name) => translate(name)).join(L('、', ', ', '、'))) : L('仅计量', 'Counts only', '集計値のみ')}</p>
       <pre class="payload">${esc(text)}</pre>
-      <p class="fine">${L('先保存 JSON。在本机助手里指定这个文件的本地路径，再使用接入提示词。请勿把文件传给在线聊天。ModelCost 客户端会生成私人存储预览，等你确认后才提交。提交后可以通过私人回执查看 VBTI 反馈，样本不足时可能没有完整画像。', 'Save the JSON first. Give your local assistant the file path, then use the setup prompt. Never attach the file to an online chat. The ModelCost client previews what it would store privately and waits for your confirmation before submitting. After submission, use your private receipt to see VBTI feedback. Small samples may yield an incomplete profile.', 'まず JSON を保存し、端末のアシスタントにファイルのローカルパスを指定してから、連携用プロンプトを使います。オンラインチャットにファイルを送らないでください。ModelCost クライアントは非公開で保存する内容をプレビューし、承認後に送信します。送信後、非公開の受領記録から VBTI のフィードバックを確認できます。記録が少ない場合、一部の結果が出ないことがあります。')}</p>
+      <p class="fine">${L('先保存 JSON，把文件路径和接入提示词发给 AI 助手。确认预览后，便可提交日记并通过回执查看 VBTI 反馈。', 'Save the JSON and give your AI assistant the file path and setup prompt. Confirm the preview to submit your journal, then open the receipt to see your VBTI feedback.', 'JSON を保存し、ファイルのパスと連携用の指示を AI アシスタントに渡します。プレビューを確認して日記を送信すると、受領記録から VBTI のフィードバックを確認できます。')}</p>
       <div class="actions tight"><button id="downloadJournal" class="primary">${L('保存单日 JSON', 'Save daily JSON', '1日分の JSON を保存')}</button><button class="textbtn" id="journalPrompt">${L('复制接入提示词', 'Copy setup prompt', '連携用プロンプトをコピー')}</button><button data-act="journal" class="textbtn">${L('重新选择', 'Choose again', '選び直す')}</button></div>
-      <p class="fine">${L('提交时客户端会另带站点访问凭据。已绑定 GitHub 的记录可归入同一账号。私人日记不上榜，请勿转发日记、回执或私人链接。', 'The client sends site credentials separately at submission. Entries linked to GitHub may be grouped under the same account. Private journals stay off the leaderboard. Keep entries, receipts and private links to yourself.', '送信時にクライアントがサイトの認証情報を別途送ります。GitHub と連携済みの記録は同じアカウントに紐づく場合があります。非公開日記はランキング対象外です。日記、受領記録、非公開リンクは共有しないでください。')}</p>`,
+      <p class="fine">${L('日记不会上榜。绑定 GitHub 后，记录可关联到同一账号。', 'Journals stay off the leaderboard. Entries can be associated with a linked GitHub account.', '日記はランキングに載りません。GitHub と連携すると記録を同じアカウントに紐付けられます。')}</p>`,
     );
     $('#downloadJournal').onclick = () => {
       const a = document.createElement('a');
@@ -482,9 +482,9 @@ window.yearChapters = ({ $, get, intro, full, fmt, pct, esc, safeModel, arrow, m
     };
     const prepare = `npm run contribute -- journal-prepare --input "${file}" --out "${result.day}-preview.json"`;
     const prompt = L(
-      `请使用 ModelCost 官方客户端 https://github.com/Han-1413141/ModelCost ，仅处理我提供的 ${file}，不要读取其他记录，也不要上传年度报告。先在本机用 ${prepare} 验证，向我展示完整预览、日期、字段与私人存储范围。此时停止并等我明确确认。确认后方可按官方流程使用 journal-submit、相同预览及确认摘要提交到 https://modelcost-ai.com。保持 statistics 和 publicSummary 关闭，不开启自动上传。提交时仅由本机子进程捕获标准输出与错误流。把回执存进仅本人可读的本地文件，从中在本机打开 VBTI 私人反馈。不要将提交输出、凭证或私人地址回显至终端日志、助手、聊天或年报。`,
-      window.YearLocale.msg`Use the official ModelCost client at https://github.com/Han-1413141/ModelCost to process only the ${file} I provide. Do not read other records or upload my annual report. First run ${prepare} locally to validate the file. Show me the complete preview, date, fields and scope of private storage. Stop here and wait for my explicit confirmation. Only after I confirm, follow the official journal-submit process to submit the same preview and confirmation digest to https://modelcost-ai.com. Keep statistics and publicSummary off. Do not enable automatic uploads. Capture submission stdout and stderr only in a local subprocess. Save the receipt to a local file readable only by me and use it to open the private VBTI feedback locally. Never echo submission output, credentials or private URLs to terminal logs, an assistant, a chat or my annual report.`,
-      `ModelCost 公式クライアント https://github.com/Han-1413141/ModelCost を使い、私が渡した ${file} だけを処理してください。他の記録を読んだり、年次レポートを送信したりしないでください。まず端末で ${prepare} を実行して検証し、プレビューの全文、日付、項目、非公開で保存する範囲を見せてください。ここで停止し、私が明示的に承認するまで待ってください。承認後に限り、公式の手順に従い journal-submit で同じプレビューと確認用ダイジェストを https://modelcost-ai.com に送信してください。statistics と publicSummary はオフのままにし、自動送信は有効にしないでください。送信時の標準出力と標準エラーは端末内の子プロセスだけで取得してください。受領記録を私だけが読めるローカルファイルに保存し、そこから端末で非公開の VBTI フィードバックを開いてください。送信結果、認証情報、非公開 URL は端末ログ、アシスタント、チャット、年次レポートに一切出力しないでください。`,
+      `请用 ModelCost 官方客户端 https://github.com/Han-1413141/ModelCost 处理 ${file}。运行 ${prepare}，让我预览日期和提交内容。等我确认后，用 journal-submit 将同一份预览和确认摘要提交到 https://modelcost-ai.com，保持 statistics 和 publicSummary 关闭。将回执保存在本机，打开我的私人 VBTI 反馈。`,
+      window.YearLocale.msg`Use the official ModelCost client at https://github.com/Han-1413141/ModelCost to process ${file}. Run ${prepare} and show me the date and submission preview. After I confirm, use journal-submit to send that preview and its confirmation digest to https://modelcost-ai.com with statistics and publicSummary off. Save the receipt locally and open my private VBTI feedback.`,
+      `ModelCost 公式クライアント https://github.com/Han-1413141/ModelCost を使って ${file} を処理してください。${prepare} を実行して、日付と送信内容をプレビューさせてください。私が確認したら、statistics と publicSummary はオフのまま、journal-submit で同じプレビューと確認用ダイジェストを https://modelcost-ai.com に送信してください。受領記録をこのパソコンに保存し、非公開の VBTI フィードバックを開いてください。`,
     );
     $('#journalPrompt').onclick = async () => {
       try {
@@ -519,12 +519,11 @@ window.yearChapters = ({ $, get, intro, full, fmt, pct, esc, safeModel, arrow, m
       : cny(n);
   function costs() {
     const { equivalent: c, total, billing } = get();
-    const unpriced = total - c.covered;
     return (
       intro(9, L('算一笔账', 'The cost of your year', '今年の費用')) +
       (c.covered
         ? `<h2>${L(`按 API 价格折算，<br>约合 <em>${yuan(c.cny)}</em>。`, window.YearLocale.msg`At API rates, that’s about<br><em>${yuan(c.cny)}</em>.`, `API 料金に換算すると<br>約 <em>${yuan(c.cny)}</em>。`)}</h2>
-      <p>${L(`已计价 ${fmt(c.covered)} Token，占全年 <strong>${pct(c.covered, total)}</strong>。`, window.YearLocale.msg`Prices were available for ${fmt(c.covered)} tokens, <strong>${pct(c.covered, total)}</strong> of your yearly total.`, `価格がわかったのは ${fmt(c.covered)} トークン。年間の <strong>${pct(c.covered, total)}</strong> です。`)}<br>${unpriced ? L(`另有 ${fmt(unpriced)} 未计价。`, window.YearLocale.msg`Another ${fmt(unpriced)} tokens had no price. `, `ほかに ${fmt(unpriced)} トークンの価格が不明です。`) : ''}${L('金额仅供参考，实际支出以账单为准。', 'This is an estimate. Check your bills for actual spending.', '金額は目安です。実際の支払額は請求書でご確認ください。')}</p>
+      <p>${L(`已计价 ${fmt(c.covered)} Token，占全年 <strong>${pct(c.covered, total)}</strong>。`, window.YearLocale.msg`Prices were available for ${fmt(c.covered)} tokens, <strong>${pct(c.covered, total)}</strong> of your yearly total.`, `価格がわかったのは ${fmt(c.covered)} トークン。年間の <strong>${pct(c.covered, total)}</strong> です。`)}<br>${L('金额仅供参考，实际支出以账单为准。', 'This is an estimate. Check your bills for actual spending.', '金額は目安です。実際の支払額は請求書でご確認ください。')}</p>
       ${strip([
         [cny(c.cny), L('人民币等值', 'Equivalent in CNY', '人民元換算')],
         [dollars(c.cny / c.fx), L('折合美元', 'Equivalent in USD', '米ドル換算')],
@@ -543,7 +542,7 @@ window.yearChapters = ({ $, get, intro, full, fmt, pct, esc, safeModel, arrow, m
     modal(
       L('按单个模型试算', 'Estimate costs for one model', 'モデルを1つ選んで試算'),
       `<p class="fine">${L('只取能对上输入、缓存和输出的 Codex 记录。按每百万 Token 的美元单价填写，修改后立即重算，关闭窗口就清空。', 'Only Codex records with matching input, cache and output counts are included. Enter USD rates per million tokens. Estimates update as you type. Closing this window clears your entries.', '入力、キャッシュ、出力の内訳がそろった Codex の記録のみを使います。100万トークンあたりの単価を米ドルで入力してください。変更するとすぐに再計算し、閉じると入力値を消去します。')}</p>
-    <label for="whichModel">${L('选择模型', 'Choose a model', 'モデルを選択')}</label><select id="whichModel">${bills.map((b, i) => `<option value="${i}">${safeModel(b.model)}　${fmt(b.input + b.output)}</option>`).join('')}</select>
+    <label for="whichModel"><span id="whichModelMark"></span>${L('选择模型', 'Choose a model', 'モデルを選択')}</label><select id="whichModel">${bills.map((b, i) => `<option value="${i}">${safeModel(b.model, false)}　${fmt(b.input + b.output)}</option>`).join('')}</select>
     <div class="tariffs">${[L('未缓存输入', 'Uncached input', '通常入力'), L('缓存命中', 'Cache hits', 'キャッシュヒット'), L('输出（含推理）', 'Output incl. reasoning', '出力（推論を含む）')].map((l, i) => `<label>${l}<input id="fee${i}" inputmode="decimal" type="number" step="any" min="0" placeholder="${L('美元 / M', 'USD / M', '米ドル / 100万')}"></label>`).join('')}</div>
     <p id="formula"></p><div class="myRank" id="totalFee" role="status"></div>
     <p class="fine">${L('仅比较该模型在固定单价下的 API 等价费用，未叠加上方参考费用。阶梯价、套餐折扣和其他费用需另计。', 'This standalone estimate uses flat API rates for the selected model. It excludes tiered rates, plan discounts and other charges.', '選んだモデルを一律の API 単価で試算し、上の参考額には加算しません。段階料金、プラン割引、その他の費用は別途計算してください。')}</p>
@@ -551,6 +550,7 @@ window.yearChapters = ({ $, get, intro, full, fmt, pct, esc, safeModel, arrow, m
     );
     const rates = [0, 1, 2].map((i) => $('#fee' + i));
     function refresh() {
+      $('#whichModelMark').innerHTML = window.ModelReel.mark(bills[+$('#whichModel').value].model);
       const b = bills[+$('#whichModel').value],
         n = [b.input - b.cached, b.cached, b.output];
       $('#formula').textContent = n.map((x) => fmt(x)).join('　 /　 ');

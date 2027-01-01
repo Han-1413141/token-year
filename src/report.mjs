@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url';
 
 import { insights } from './insights.mjs';
 import { memories } from './memories.mjs';
+import { planName, subscriptionPlan } from './plans.mjs';
 
 export const YEAR = 2026;
 const pad = (n) => String(n).padStart(2, '0');
@@ -63,7 +64,8 @@ export function readClients({ year = YEAR, home, asOf, log = () => {} }) {
       c.client,
       c.modelId,
       total(c.tokens),
-      { cost: c.cost, source: c.costProvenance?.kind, tokens: c.tokens },
+      { cost: c.cost, source: c.costProvenance?.kind, tokens: c.tokens,
+        subscriptionPlan: subscriptionPlan(c, c.tokens) || undefined },
     ]),
   );
   log('校验分时记录…');
@@ -93,8 +95,8 @@ export function family(name) {
   return groups.find(([pattern]) => pattern.test(lower))?.[1] || '其他模型';
 }
 
-function track(map, name, date, value, model, first, last) {
-  let r = map.get(name);
+function track(map, name, date, value, model, first, last, key = name) {
+  let r = map.get(key);
   if (!r) {
     r = {
       name,
@@ -107,7 +109,7 @@ function track(map, name, date, value, model, first, last) {
       min: first,
       max: last,
     };
-    map.set(name, r);
+    map.set(key, r);
   }
   r.total = count(r.total + value);
   r.days.add(date);
@@ -121,6 +123,7 @@ function track(map, name, date, value, model, first, last) {
     r.last = date;
     r.to = model;
   }
+  return r;
 }
 
 const publicStats = (map) => sorted(map).map(({ min, max, days, ...s }) => ({ ...s, days: days.size }));
@@ -168,7 +171,29 @@ export function summarize({
   function addTotal(map, name, n) {
     map.set(name, { name, total: count((map.get(name)?.total || 0) + n) });
   }
-  function add(date, client, model, n, plan, first, last) {
+  function addPlan(date, client, model, { tier, total, first, last }) {
+    const name = planName(tier);
+    if (!name || !count(total)) return;
+    const key = JSON.stringify([client, name]);
+    const begin = first ?? +new Date(date + 'T12:00:00');
+    const prior = plans.get(key);
+    // Day totals have no reliable order. Don't let input order pick a version.
+    const fromTied = prior && date === prior.first && prior.from !== model &&
+      (prior.firstUnordered || first == null || first === prior.min);
+    const toTied = prior && date === prior.last && prior.to !== model &&
+      (prior.lastUnordered || last == null || last === prior.max);
+    const firstUnordered = !prior || date < prior.first ? first == null
+      : prior.firstUnordered || (date === prior.first && first == null);
+    const lastUnordered = !prior || date > prior.last ? last == null
+      : prior.lastUnordered || (date === prior.last && last == null);
+    const item = track(plans, name, date, total, model, begin, last ?? begin, key);
+    item.client = client;
+    item.firstUnordered = firstUnordered;
+    item.lastUnordered = lastUnordered;
+    if (fromTied) item.from = null;
+    if (toTied) item.to = null;
+  }
+  function add(date, client, model, n, plan, first, last, planParts) {
     if (!validDay(date)) throw Error('无效的日期');
     if (!date.startsWith(YEAR + '-') || date > asOf || !count(n)) return;
     model = model || 'unknown';
@@ -187,19 +212,24 @@ export function summarize({
     if (date === latest?.date && client === latest.client) addTotal(messageDayModels, model, n);
     track(models, model, date, n, model, begin, end);
     track(brands, family(model), date, n, model, begin, end);
-    if (plan && /^[\w -]{1,32}$/.test(plan)) track(plans, plan, date, n, model, begin, end);
+    if (plan) addPlan(date, client, model, { tier: plan, total: n, first, last });
+    else if (planParts?.length && planParts.reduce((sum, x) => sum + x.total, 0) === n)
+      for (const part of planParts) addPlan(date, client, model, part);
   }
   function addHour(key, n) {
     const h = key.slice(0, 13);
     if (!validDay(h.slice(0, 10)) || !/^ [01]\d$|^ 2[0-3]$/.test(h.slice(10))) throw Error('无效的小时');
     if (count(n)) hours.set(h, count((hours.get(h) || 0) + n));
   }
-  for (const [date, client, model, n] of daily) add(date, client, model, n);
+  for (const [date, client, model, n, meta] of daily)
+    add(date, client, model, n, subscriptionPlan(meta), undefined, undefined, meta?.planParts);
   for (const [h, n] of hourly) addHour(h, n);
   for (const r of rows) {
     const d = new Date(r.hour),
       date = dayKey(d);
-    add(date, r.client || 'codex', r.model, r.total, r.plan, r.first, r.last);
+    const client = r.client || 'codex';
+    const tier = client === 'codex' && r.plan ? r.plan : subscriptionPlan(r);
+    add(date, client, r.model, r.total, tier, r.first, r.last);
     const hourKey = keyTime(date, d.getHours());
     addHour(hourKey, r.total);
     // Several tools contribute only an hourly total. Keep the coverage of each finer statistic.
@@ -317,7 +347,7 @@ export function summarize({
     timeZone,
     models: publicStats(models).map((m) => ({ ...m, brand: family(m.name), ...history(models.get(m.name)) })),
     brands: publicStats(brands),
-    plans: publicStats(plans),
+    plans: publicStats(plans).map(({ firstUnordered, lastUnordered, ...plan }) => plan),
     clients: sorted(clients),
     word,
     warnings,
@@ -332,7 +362,8 @@ export function summarize({
 export function customRows(text) {
   const input = JSON.parse(text);
   if (!Array.isArray(input)) throw Error('补充数据应为数组');
-  return input.map(({ timestamp, client, model, total, tokens }) => {
+  return input.map((record) => {
+    const { timestamp, client, model, total, tokens } = record;
     const d = new Date(timestamp);
     if (
       typeof timestamp !== 'string' ||
@@ -346,6 +377,8 @@ export function customRows(text) {
     )
       throw Error('请核对补充记录中的时间、工具和模型');
     const row = { hour: +d, first: +d, last: +d, client, model, total: count(total) };
+    const tier = subscriptionPlan(record);
+    if (tier) row.subscriptionPlan = tier;
     if (tokens !== undefined) {
       const keys = ['input', 'cacheRead', 'cacheWrite', 'output', 'reasoning'];
       if (!tokens || typeof tokens !== 'object' || Array.isArray(tokens) ||

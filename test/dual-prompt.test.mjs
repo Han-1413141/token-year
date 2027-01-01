@@ -10,7 +10,7 @@ const locale = read('locale.js');
 const app = read('app.js');
 
 test('each website language requests both local reports in the copied prompt', () => {
-  // Evaluate the same localized expression used by the dialog and the clipboard.
+  // Evaluate the same localized expression used by the page and the clipboard.
   const expression = app.match(/const localPrompt\s*=\s*(L\([\s\S]*?\));/)[1];
   assert.ok(app.includes('esc(localPrompt)'));
   assert.ok(app.includes('navigator.clipboard.writeText(localPrompt)'));
@@ -47,6 +47,7 @@ test('each website language requests both local reports in the copied prompt', (
   for (const code of languages) {
     const text = code === 'en' ? english : prompt(code);
     unique.add(text);
+    assert.ok(text.indexOf('https://github.com/') < 100, code + ' should start with the task');
     for (const term of [
       'node cli.mjs',
       'token-year-2026.html',
@@ -59,10 +60,10 @@ test('each website language requests both local reports in the copied prompt', (
     ])
       assert.ok(text.includes(term), code + ' missing ' + term);
     if (code === 'zh-CN') {
-      assert.match(text, /不读取日志或报告/);
-      assert.match(text, /本机直接打开.*链接/);
-      assert.match(text, /首问特征.*只在本机分析/);
-      assert.match(text, /不要发送日志.*不要替我上榜/);
+      assert.match(text, /打开两份年报.*本地链接/);
+      assert.match(text, /首问特征.*思考强度/);
+      assert.match(text, /是否上榜由我自己决定/);
+      assert.doesNotMatch(text, /无法保证|不读取日志或报告|终端输出|只在本机分析/);
     }
   }
   assert.equal(unique.size, languages.size, 'no locale should fall back to another prompt');

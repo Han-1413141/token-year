@@ -22,7 +22,7 @@
     </div>
     <h1>2026 <span data-text="title"></span></h1>
     <div class="controls">
-      <a id="historyLink" href="#modelHistory"></a>
+      <button type="button" id="historyLink"></button>
       <a id="usage"><span data-text="usage"></span> <span aria-hidden="true">↗</span></a>
       <select id="language" data-label="language"></select>
       <select id="currency" data-label="currency" dir="ltr"><option> CNY </option><option> USD </option></select>
@@ -71,10 +71,7 @@
       <div id="map"></div>
       <div id="mapNote" aria-live="polite"></div>
     </section>
-    <section class="historyBlock" id="modelHistory">
-      <h2 id="historyTitle"></h2>
-      <div id="modelLog"></div>
-    </section>
+    <section id="subscription" hidden></section>
     <section class="details" id="details">
       <div class="section-top">
         <h2 data-text="details"></h2>
@@ -100,11 +97,11 @@
       <section>
         <h2 data-text="coverage"></h2>
         <div id="scope"></div>
-        <details id="scan" hidden><summary data-text="check"></summary></details>
       </section>
     </div>
   </div>
   <section class="method">
+    <details id="scan" hidden><summary data-text="check"></summary></details>
     <div class="section-top">
       <h2 data-text="method"></h2>
       <a target="_blank" rel="noreferrer noopener" href="https://rates.modelcost-ai.com/">AgentRates · <span data-text="catalog"></span> ↗</a>

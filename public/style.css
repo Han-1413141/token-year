@@ -73,6 +73,7 @@ body.quiet *::after {
   height: 100vh;
   height: 100dvh;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto minmax(0, 1fr) auto;
   isolation: isolate;
 }
@@ -214,6 +215,7 @@ nav button:hover,
   margin-right: 8px;
 }
 #pages {
+  min-width: 0;
   min-height: 0;
   overflow: auto;
   scrollbar-width: thin;
@@ -829,6 +831,7 @@ footer {
   padding-bottom: 5px;
 }
 .ticket {
+  position: relative;
   margin-top: 30px;
   background: #ffefce;
   color: #1f3049;
@@ -841,6 +844,11 @@ footer {
 .ticket strong {
   color: #132342;
 }
+.ticket .travelFriend {
+  position: absolute; width: 118px; height: 118px; inset-inline-end: -89px; top: 36%;
+  scale: -1 1; transform-origin: center;
+}
+[dir=rtl] .ticket .travelFriend { scale: 1 1; }
 .strip,
 .stub,
 .pair {
@@ -3242,4 +3250,386 @@ html[dir='rtl'] #close {
 }
 html[dir='rtl'] #panel h2 {
   margin-inline: 0 40px;
+}
+
+/* Report creation shares the full journey canvas, without a modal or a second page. */
+.creatingReport :is(#badge, #cast, #ranking, .mascot, #journey > footer) {
+  display: none;
+}
+.creatingReport #stage #shade {
+  background:
+    linear-gradient(180deg, #03132b5e, #06173288 52%, #020f23e6),
+    linear-gradient(95deg, #02112cd9 15%, #052147a3 58%, #06173355);
+}
+#generateBack {
+  display: flex;
+  align-items: center;
+  margin-inline-end: auto;
+  gap: 9px;
+  padding: 10px 0 10px clamp(10px, 2vw, 30px);
+  color: var(--soft);
+  font-size: 14px;
+}
+#generateBack svg {
+  transform: rotate(180deg);
+  flex: none;
+}
+#generateBack:hover {
+  color: var(--accent);
+}
+.creatingReport #pages {
+  padding-block: clamp(14px, 4vh, 48px) max(env(safe-area-inset-bottom), clamp(24px, 6vh, 80px));
+}
+#generateReport {
+  display: grid;
+  width: min(100%, 1470px);
+  margin: auto;
+  grid-template-columns: minmax(0, 0.81fr) minmax(0, 1.19fr);
+  align-items: center;
+  column-gap: clamp(28px, 5vw, 90px);
+  row-gap: clamp(16px, 2.25vh, 28px);
+  overflow-wrap: anywhere;
+  animation: enter 0.45s both;
+}
+#generateReport p {
+  font-size: clamp(16px, 1.19vw, 20px);
+  line-height: 1.83;
+  text-wrap: pretty;
+}
+#generateReport code {
+  white-space: nowrap;
+  color: #fff2cc;
+  font: 0.95em/1.65 Consolas, ui-monospace, monospace;
+  unicode-bidi: isolate;
+  direction: ltr;
+}
+#generateTitle {
+  font-size: clamp(32px, min(3.67vw, 6.4vh), 60px);
+  line-height: 1.24;
+  letter-spacing: 0;
+  text-wrap: balance;
+  margin: 0.34em 0 0.52em;
+  outline: none;
+}
+.makePair,
+.makeLinks,
+.makeBar,
+.makeFinish {
+  display: flex;
+  align-items: center;
+}
+.makePair {
+  gap: 12px;
+  font-size: clamp(14px, 1.13vw, 18px);
+  color: var(--accent);
+  font-weight: 500;
+}
+.makePair span:first-child {
+  color: #9ae4de;
+}
+.makePair i {
+  color: #d3e6f1;
+  font-style: normal;
+}
+#generateReport .makePrivacy {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: clamp(14px, 2.3vh, 26px);
+  color: #ffdfa4;
+  font-size: clamp(14px, 1.08vw, 17px);
+  line-height: 1.72;
+}
+.makePrivacy svg {
+  flex: none;
+  margin-top: 0.24em;
+}
+.makeIntro {
+  align-self: end;
+}
+.makeOther {
+  align-self: start;
+  min-width: 0;
+}
+.makeLinks {
+  gap: 6px 22px;
+  flex-wrap: wrap;
+  margin-top: clamp(6px, 1.4vh, 18px);
+}
+.makeLinks :is(button, a, summary) {
+  font-size: 15px;
+  color: #ecf6ff;
+  padding: 8px 0;
+  cursor: pointer;
+  text-decoration: none;
+  border-bottom: 1px solid #b6d7ed70;
+}
+.makeLinks :is(button, a, summary):hover {
+  color: var(--accent);
+  border-bottom-color: currentColor;
+}
+.makeLinks details[open] {
+  width: 100%;
+}
+.makeLinks summary {
+  width: fit-content;
+}
+#generateReport .makeLinks p {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.makeTools {
+  grid-area: 1 / 2 / 3 / 3;
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.makeBar {
+  justify-content: space-between;
+  gap: 16px;
+}
+.makeBar > .travelFriend {
+  position: relative; width: 64px; height: 64px; z-index: 1;
+  margin-inline-start: auto; margin-inline-end: -31px; margin-block: -9px;
+  transform-origin: 86% 80%;
+}
+@media (prefers-reduced-motion:no-preference) {
+  body:not(.quiet) .makeBar:has(button:hover) .travelFriend,
+  body:not(.quiet) .ticket:hover .travelFriend { animation: planHello .58s ease-in-out; }
+}
+@media (max-width: 980px) {
+  .p10 { min-width: 0; max-width: 100%; }
+  .ticket .travelFriend { width: 64px; height: 64px; inset-inline-end: 0; top: -12px; }
+  .ticket .strip { padding-inline-end: 68px; }
+}
+.makeBar label {
+  font-size: clamp(18px, 1.5vw, 24px);
+  font-weight: 500;
+  line-height: 1.45;
+}
+.makeBar button {
+  padding: 11px 21px;
+  gap: 10px;
+  max-width: 64%;
+  min-height: 44px;
+}
+.makeBar button svg,
+.makeFinish button svg {
+  flex: none;
+}
+.makeBar button:hover svg {
+  transform: none;
+}
+:is(.makeTools, .makeCommand) textarea {
+  display: block;
+  width: 100%;
+  resize: none;
+  border: none;
+  padding: 0;
+  background: transparent;
+  color: #eff6ff;
+  overflow-wrap: anywhere;
+  scrollbar-width: thin;
+  scrollbar-color: #8da8c6a6 transparent;
+}
+#generateReport textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.makePaper {
+  background: #04142ed1;
+  border-block: 1px solid #cbe5ff47;
+  padding: clamp(14px, 2.35vh, 28px) clamp(16px, 1.8vw, 30px);
+}
+#prompt {
+  font-size: clamp(15px, 1.07vw, 18px);
+  line-height: 1.75;
+  height: clamp(210px, 47dvh, 540px);
+  height: clamp(8lh, round(down, 48dvh, 1lh), 17lh);
+}
+.makeCommand {
+  padding: 11px 0;
+  border-block: 1px solid #cbe5ff47;
+  justify-content: flex-start;
+}
+.makeCommand > svg {
+  flex: none;
+  color: var(--accent);
+  font-size: 20px;
+}
+#commands {
+  font: 16px/1.45 Consolas, ui-monospace, monospace;
+  min-width: 11ch;
+  width: auto;
+  flex: 1 1 0;
+  color: #fff5d9;
+}
+.makeCommand button,
+.makeFinish button {
+  background: #07193782;
+  border-color: #c5dbf875;
+}
+.makeCommand button:hover,
+.makeFinish button:hover {
+  background: #244473;
+}
+.makeFinish {
+  grid-column: 1 / -1;
+  gap: clamp(20px, 4vw, 70px);
+  margin-top: clamp(6px, 1.65vh, 24px);
+  padding-top: clamp(16px, 2.5vh, 40px);
+  border-top: 1px solid #c2dfff47;
+}
+.makeFinish > div:first-child {
+  flex: 1;
+}
+.makeFinish h2 {
+  font: 500 clamp(17px, 1.25vw, 21px)/1.5 var(--sans);
+}
+#generateReport .makeFinish p {
+  margin-top: 6px;
+  font-size: clamp(14px, 1.02vw, 17px);
+  line-height: 1.7;
+}
+.makeFiles {
+  display: grid;
+  gap: 4px;
+  font-size: clamp(15px, 1.18vw, 19px);
+}
+#generateReport .makeFiles code:first-child {
+  color: #9ae4de;
+}
+.makeFinish button {
+  max-width: 26%;
+  min-height: 44px;
+}
+body.quiet .makeBar .primary::after {
+  display: none;
+}
+html[dir='rtl'] #generateReport {
+  direction: rtl;
+}
+html[dir='rtl'] .makeFinish svg {
+  scale: -1 1;
+}
+html:is([lang='ta'], [lang='ml'], [lang='my']) #generateTitle {
+  font-size: clamp(25px, 2.6vw, 48px);
+  line-height: 1.45;
+}
+html:is([lang='ta'], [lang='ml']) #generateReport p {
+  font-size: 15px;
+  line-height: 1.66;
+}
+@media (min-width: 871px) and (max-height: 840px) {
+  .creatingReport #pages {
+    padding-block: 16px max(20px, env(safe-area-inset-bottom));
+  }
+  #generateReport {
+    row-gap: 14px;
+  }
+  html[data-typography='wide']:not([lang='ta'], [lang='ml'], [lang='my']) #generateTitle {
+    font-size: clamp(28px, min(3vw, 5vh), 42px);
+    margin-block: 0.26em 0.4em;
+  }
+  html[data-typography='wide']:not([lang='my']) #generateReport p {
+    line-height: 1.6;
+  }
+  #generateReport .makePrivacy {
+    margin-top: 12px;
+  }
+  .makeLinks {
+    gap: 3px 16px;
+    margin-top: 5px;
+  }
+  .makeLinks :is(button, a, summary) {
+    font-size: 14px;
+    padding: 6px 0;
+  }
+  .makeFinish {
+    padding-top: 14px;
+    margin-top: 8px;
+    gap: 3vw;
+  }
+}
+@media (max-width: 870px) {
+  #generateReport {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 20px;
+    max-width: 680px;
+  }
+  .makeTools {
+    grid-area: auto;
+  }
+  .makeFinish {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .makeFinish > div:first-child {
+    flex-basis: 100%;
+  }
+  .makeFinish button {
+    max-width: 100%;
+  }
+  #prompt {
+    height: clamp(160px, 29dvh, 340px);
+    height: clamp(6lh, round(down, 29dvh, 1lh), 12lh);
+  }
+  .creatingReport #brand span {
+    display: none;
+  }
+}
+@media (max-width: 580px) {
+  .creatingReport #pages {
+    padding: 26px 5vw max(28px, env(safe-area-inset-bottom));
+  }
+  .creatingReport header,
+  .creatingReport nav,
+  .makeBar {
+    gap: 8px;
+  }
+  .creatingReport header {
+    padding-top: max(14px, env(safe-area-inset-top));
+  }
+  .creatingReport #language {
+    min-width: 0;
+    max-width: 32vw;
+    padding-left: 10px;
+  }
+  #generateBack {
+    padding: 0;
+    width: 40px;
+    height: 42px;
+    justify-content: center;
+  }
+  #generateBack span {
+    display: none;
+  }
+  .makeBar button {
+    font-size: 14px;
+    padding: 10px 13px;
+    gap: 6px;
+  }
+  .makeCommand {
+    padding: 0 0 12px;
+    border-top: none;
+  }
+  .makeCommand > svg {
+    display: none;
+  }
+  #generateReport .makeIntro p {
+    line-height: 1.68;
+  }
+  #generateReport .makePrivacy,
+  .makeLinks {
+    margin-top: 12px;
+  }
+  .makeLinks {
+    column-gap: 16px;
+  }
+  .makeFiles {
+    font-size: 14px;
+  }
 }

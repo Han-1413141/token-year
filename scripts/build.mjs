@@ -37,6 +37,7 @@ for (const name of [
   'index.html',
   'style.css',
   'history.css',
+  'reel.js',
   'history.js',
   'app.js',
   'translations.js',

@@ -1,21 +1,19 @@
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
+import { annualArt } from './annual-art.mjs';
 const root = new URL('../public/', import.meta.url);
 const read = (file, enc = 'utf8') => readFileSync(new URL(file, root), enc);
 
 // Nothing is fetched from remote servers, even when the file is shared between devices.
-export function offline(report, { preview = false } = {}) {
-  const assets = {};
-  for (const f of readdirSync(new URL('art/', root))) {
-    if (!f.endsWith('.webp')) continue;
-    assets[f.slice(0, -5)] = 'data:image/webp;base64,' + read('art/' + f, 'base64');
-  }
-  const credits = ['portraits', 'icons', 'opencost', 'qrcode'].map((name) => read(name + '.LICENSE.txt'));
+export function offline(report, { preview = false, scenes } = {}) {
+  const classic = Boolean(report && !report.demo);
+  const { assets, attribution } = annualArt({ classic, includePersonas: true, scenes });
+  const credits = [attribution, ...['icons', 'opencost', 'qrcode'].map((name) => read(name + '.LICENSE.txt'))];
   const costLabels = report?.equivalent?.engine === 'AgentRates'
     ? Object.fromEntries(Object.entries(JSON.parse(read('../src/cost/strings.json'))).map(
         ([code, { title, note, basis, scope, catalog }]) => [code, { title, note, basis, scope, catalog }],
       ))
     : undefined;
-  const payload = JSON.stringify({ report, assets, credits, preview, costLabels }).replaceAll('<', '\\u003c');
+  const payload = JSON.stringify({ report, assets, credits, classic, preview, costLabels }).replaceAll('<', '\\u003c');
   const policy =
     "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'";
   return read('index.html')

@@ -5,7 +5,8 @@ import { createHash } from 'node:crypto';
 import { DatabaseSync } from 'node:sqlite';
 import { countText } from './codex.mjs';
 import { inputKind } from './delivery.mjs';
-import { includesUsage } from './report.mjs';
+import { dayKey, includesUsage } from './report.mjs';
+import { subscriptionPlan } from './plans.mjs';
 
 function* logs(dir, client, result) {
   let files;
@@ -59,6 +60,21 @@ function scanDatabase(home, client, year, result) {
   let db;
   try {
     db = new DatabaseSync(file, { readOnly: true });
+    const assistantUsage = db.prepare(`
+      SELECT time_created, data FROM message
+      WHERE time_created >= ? AND time_created < ?
+        AND (data LIKE '%subscription%' OR data LIKE '%planType%' OR data LIKE '%plan_type%')
+        AND json_extract(data,'$.role') = 'assistant'
+    `);
+    for (const row of assistantUsage.iterate(+new Date(year, 0, 1), +new Date(year + 1, 0, 1))) {
+      const m = JSON.parse(row.data);
+      const u = m.tokens;
+      if (!u) continue;
+      const tier = subscriptionPlan(m, u);
+      const total = (u.input ?? 0) + (u.output ?? 0) + (u.reasoning ?? 0) + (u.cache?.read ?? 0) + (u.cache?.write ?? 0);
+      observePlan(result, client === 'mimocode' ? 'micode' : client, new Date(row.time_created), m.modelID, tier, total);
+    }
+    if (!result.withText) return;
     const query = db.prepare(`
       SELECT m.id AS messageId, m.session_id AS thread, m.time_created AS stamp, json_extract(p.data,'$.text') AS body,
         m.data AS metadata, p.data AS part
@@ -100,11 +116,32 @@ function scanDatabase(home, client, year, result) {
   }
 }
 
+function observePlan(result, client, time, model, tier, total) {
+  if (tier && typeof model === 'string' && model && Number.isSafeInteger(total) && total > 0)
+    result.planUsage.push({ date: dayKey(time), stamp: +time, client, model, tier, total });
+}
+
 function collect(client, e, year, seen, result, file) {
   const time = new Date(e?.timestamp);
   const thisYear = time.getFullYear() === year;
   if (!thisYear && (client !== 'sclaw' || !includesUsage(time, year, result.yesterday))) return;
   const m = client === 'workbuddy' ? e : e.message;
+  if (client !== 'sclaw' && m?.role === 'assistant') {
+    const wb = client === 'workbuddy';
+    if (e.type !== (wb ? 'message' : 'assistant')) return;
+    const provider = wb ? e.providerData : undefined;
+    const u = wb ? provider?.usage : m.usage;
+    const tier = subscriptionPlan(e, m, provider, u, provider?.rawUsage);
+    if (!tier || !u) return;
+    const id = wb ? e.id : m.id || e.uuid;
+    if (!id || seen.has('plan:' + id)) return;
+    seen.add('plan:' + id);
+    const total = wb ? u.totalTokens
+      : (u.input_tokens ?? 0) + (u.output_tokens ?? 0)
+        + (u.cache_read_input_tokens ?? 0) + (u.cache_creation_input_tokens ?? 0);
+    observePlan(result, client, time, wb ? provider.model : m.model, tier, total);
+    return;
+  }
   if (!m || e.type !== (client === 'claude' ? 'user' : 'message')) return;
   const id = e.uuid || e.id || createHash('sha256').update(JSON.stringify(e)).digest('hex');
   if (seen.has(id)) return;
@@ -117,12 +154,14 @@ function collect(client, e, year, seen, result, file) {
     };
     const sum = Object.values(tokens).reduce((n, value) => n + value, 0);
     const total = u.totalTokens ?? sum;
+    const tier = subscriptionPlan(u, m, e);
     if (!Number.isSafeInteger(total) || total < 0) result.errors++;
     else if (total)
       result.rows.push({
         hour: time.getTime() - time.getMinutes() * 60000 - time.getSeconds() * 1000 - time.getMilliseconds(),
         first: +time, last: +time,
         model: m.model || 'unknown',
+        ...(tier ? { subscriptionPlan: tier } : {}),
         total,
         // Keep a trustworthy total even when the components don't reconcile.
         ...(sum === total && Object.values(tokens).every((v) => Number.isSafeInteger(v) && v >= 0)
@@ -152,20 +191,20 @@ function collect(client, e, year, seen, result, file) {
 }
 
 export async function scanExtra(home, year, withText = true, yesterday, activity) {
-  const result = { chars: {}, rows: [], errors: 0, withText, yesterday, activity };
+  const result = { chars: {}, rows: [], planUsage: [], errors: 0, withText, yesterday, activity };
   year = Number(year);
   for (const [client, dir] of [
     ['claude', '.claude/projects'],
     ['workbuddy', '.workbuddy/projects'],
     ['sclaw', '.sclaw/agent'],
   ]) {
-    if (!withText && client !== 'sclaw') continue;
     const seen = new Set();
     for (const file of logs(join(home, dir), client, result)) {
       const stream = createReadStream(file);
       try {
         for await (const line of createInterface({ input: stream, crlfDelay: Infinity })) {
           if (!line.trim()) continue;
+          if (!withText && client !== 'sclaw' && !/subscription|plan_type|planType/i.test(line)) continue;
           try {
             collect(client, JSON.parse(line), year, seen, result, file);
           } catch {
@@ -179,12 +218,13 @@ export async function scanExtra(home, year, withText = true, yesterday, activity
       }
     }
   }
-  for (const client of withText ? ['opencode', 'mimocode'] : []) {
+  for (const client of ['opencode', 'mimocode']) {
     try {
       scanDatabase(home, client, year, result);
     } catch (err) {
       if (err.errcode !== 14) result.errors++;
     }
   }
-  return { chars: result.chars, rows: result.rows, errors: result.errors };
+  return { chars: result.chars, rows: result.rows, errors: result.errors,
+    ...(result.planUsage.length ? { planUsage: result.planUsage } : {}) };
 }

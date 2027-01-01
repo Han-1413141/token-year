@@ -45,20 +45,18 @@ Totalurile includ consumul înregistrat la intrare, la ieșire și în cache, in
 
 Costul API estimat poate diferi de suma facturată.
 
-### Confidențialitate
+### Clasament
 
-Păstrează confidențiale ambele fișiere HTML și fișierul JSON complet. Dacă alegi să participi la clasament, verifică și trimite doar `my-year/token-year-2026.entry.json`.
+`my-year/token-year-2026.entry.json` · Doar totalurile anuale, pe model și de activitate eligibile pentru clasamentul opțional
 
-### Instrucțiuni pentru un asistent AI local
-
-Folosește un asistent care păstrează pe calculatorul tău conținutul fișierelor și rezultatele din terminal. În caz contrar, rulează chiar tu comenzile.
+### Instrucțiuni pentru un asistent AI
 
 ```text
 Urmează ghidul de la https://github.com/Han-1413141/token-year pentru a-mi genera local raportul Token Year pentru 2026.
 Verifică dependențele, scanează offline sesiunile locale compatibile și deschide fișierul token-year-2026.html.
 Prezintă-mi pe scurt numărul total de tokenuri, ziua cea mai aglomerată, modelul cel mai folosit și ce date lipsesc.
-Nu trimite datele mele nicăieri și nu mă înscrie în clasament.
-Generează token-year-2026.html și cost-year-2026.html într-o singură scanare. Dă-mi linkuri locale pe care să pot face clic pentru a deschide ambele rapoarte, fără a încărca nimic online.
+Generează token-year-2026.html și cost-year-2026.html într-o singură scanare. Dă-mi linkuri locale pe care să pot face clic pentru a deschide ambele rapoarte.
+Eu decid dacă particip la clasament.
 ```
 
 </details>
@@ -73,8 +71,6 @@ npm start
 ```
 
 Deschide `my-year/token-year-2026.html` în Chrome sau Edge. Folosește tastele săgeată sau stațiile din partea de jos pentru a trece de la un capitol la altul. Dă clic pe un număr de tokeni pentru a vedea valoarea exactă. Mută focalizarea pe harta termică și folosește săgețile pentru a naviga între date. Dă clic pe o zi activă sau apasă Enter pentru detalii, apoi mută cursorul pe grafic sau folosește săgețile stânga și dreapta pentru a explora fiecare oră.
-
-Păstrează toate cele 4 fișiere pe computer și nu le publica în depozite publice.
 
 | Fișier în `my-year/` | Conținut |
 | --- | --- |
@@ -98,11 +94,9 @@ node cli.mjs --home /path/to/profile --out ./my-year/another
 
 În mod implicit, scanerul folosește directorul tău personal și ține cont de `CODEX_HOME` pentru Codex. Folosește `--home` pentru a selecta un profil existent. Folosește `--no-text` pentru a omite analiza mesajelor, inclusiv numărul de caractere, expresiile, categoriile primelor solicitări și indicatorii aferenți din jurnal. Numărarea tokenilor necesită în continuare interpretarea evenimentelor din sesiuni.
 
-### Copiază aceste instrucțiuni într-un asistent AI local
+### Copiază aceste instrucțiuni într-un asistent AI
 
-Folosește un asistent care poate păstra datele private pe computerul tău. Dacă trimite conținutul fișierelor sau rezultatele din terminal unui serviciu cloud, rulează chiar tu comenzile de mai sus.
-
-> Generează pe acest computer raportul meu Token Year pentru 2026 folosind https://github.com/Han-1413141/token-year. Examinează codul și dependențele, verifică Node.js 24 și, opțional, Python 3.11+, apoi urmează instrucțiunile din README. Scanează offline toate instrumentele AI locale compatibile, inclusiv sesiunile comprimate și arhivate, și elimină duplicatele unde se poate. Generează mai întâi ambele fișiere HTML, fișierul JSON complet și fișierul separat token-year-2026.entry.json. Verifică pe baza marcajelor temporale și a instrumentelor mesajul pe care l-am trimis cel mai târziu în noapte și principalele sarcini din ziua cu cel mai mare consum. Pentru mesajele scurte de continuare, caută context doar în aceeași conversație. Exclude din mesajele mele transferurile între asistenți, rulările programate și continuările în fundal. Dacă poți verifica detaliile, folosește --memories și un director de ieșire nou ca să descrii în cuvintele tale sarcinile și momentele decisive. Păstrează transferurile și rulările programate în secțiunea de activitate în fundal. Deschide fișierul token-year-2026.html în limba română. Rezumă consumul anual de tokeni, data, ora și sarcina asociate acelui mesaj, ziua cea mai aglomerată cu modelul dominant și orele de vârf, vârful de ieri, modelul cel mai folosit și acoperirea datelor. Estimează costul echivalent prin API în CNY, separat pe modele, intrări, cache și ieșiri. Precizează ce parte din consum are prețuri disponibile și data prețurilor. Analizează local expresiile, primele solicitări, rezumatele sarcinilor, efortul de raționament, modurile de colaborare și VBTI. Omite tot ce nu se poate susține cu dovezi. Nu trimite niciodată în altă parte jurnale, conversații, rapoarte sau informații personale. Nu mă înscrie în clasament. Generează token-year-2026.html și cost-year-2026.html într-o singură scanare. Dă-mi linkuri locale pe care să pot face clic pentru a deschide ambele rapoarte, fără a încărca nimic online.
+> Folosește https://github.com/Han-1413141/token-year pentru a genera rapoartele mele anuale de consum de tokeni și de costuri pentru 2026. Urmează instrucțiunile din README pentru a configura Node.js 24 și, opțional, Python 3.11+. Rulează node cli.mjs, adună sesiunile și arhivele din toate instrumentele de IA disponibile și elimină duplicatele. Salvează cele două rapoarte în format HTML, statisticile în format JSON și fișierul token-year-2026.entry.json. Rezumă consumul meu total, cum s-a schimbat în timp modul în care am folosit modelele și ce abonamente apar în înregistrări. Arată-mi la ce am lucrat și ce model am folosit cel mai mult în ziua cea mai aglomerată, precum și vârful de activitate de ieri. Spune-mi data și ora mesajului trimis de mine la cea mai târzie oră din zi și la ce lucram atunci. Prezintă separat transferurile între asistenți și sarcinile programate. Pe baza contextului, folosește --memories și un dosar nou pentru a adăuga scurte însemnări despre sarcini. Analizează și expresiile pe care le folosesc des, cum formulez prima întrebare, intensitatea raționamentului și profilul meu VBTI. Estimează costurile în yuani chinezești pe baza tarifelor publice AgentRates. Deschide ambele rapoarte și dă-mi linkurile locale către token-year-2026.html și cost-year-2026.html. Eu decid dacă apar în clasament.
 
 ## Ce poate vedea scanerul
 
@@ -123,6 +117,7 @@ Pentru estimarea costului, adaugă `tokens` cu valori care nu se suprapun și a 
   "timestamp": "2026-12-30T21:20:00+08:00",
   "client": "My CLI",
   "model": "gpt-6.3-astra",
+  "subscriptionPlan": "Pro",
   "total": 182900,
   "tokens": {
     "input": 10000,
@@ -185,15 +180,15 @@ Refolosește opțiunile `--home` și `--extra` folosite inițial, dacă este caz
 
 - `minute` indică numărul de minute de la miezul nopții, ora locală. Folosește `latest` doar pentru mesajele introduse direct de utilizator și `background` pentru un eveniment de tip `relay` sau `schedule`. Verifică din nou notițele vechi care conțin `relayed`, elimină acel câmp și reclasifică notițele. Niciuna dintre cronologii nu poate depăși momentul evenimentului asociat. Pentru evenimentele de dinainte de 05:00, folosește exact prefixul din `前晚 22:40` pentru seara precedentă începând de la 18:00.
 - Titlurile pot avea cel mult 24 de caractere, iar rezumatele 110. Câmpul opțional `steps` acceptă 1–4 intrări în ordine cronologică strict crescătoare, fiecare de cel mult 124 de caractere. Un vârf cu pași poate include până la 3 grupuri disjuncte în `groups`, cu nume unice de cel mult 20 de caractere. Elimină mai întâi răspunsurile duplicate, apoi identifică firele de conversație din care provin subsarcinile din aceeași zi. Lasă neatribuit consumul incert. Validarea verifică formatul și totalul. Verifică faptele în înregistrările originale.
-- Notițele rămân în fișierele HTML și JSON complete. Omite citatele, căile, numele, conturile și datele de autentificare. Cardurile, înscrierile în clasament și jurnalele VBTI pentru o zi nu includ notițele.
+- Notițele rămân în fișierele HTML și JSON complete. Cardurile, înscrierile în clasament și jurnalele VBTI pentru o zi nu includ notițele.
 
 ## Cum interpretezi cifrele
 
 1 bilion înseamnă 1 000 B. B, M și K înseamnă miliarde, milioane și mii. Clasamentele folosesc numerele întregi exacte.
 
 - **Datele calendaristice** respectă fusul orar al computerului tău. Raportul acoperă anul 2026. Ieri înseamnă ziua dinaintea generării raportului. Activitatea dintre 22:00 și 04:59 aparține unei singure nopți, atribuite datei la care începe. Totalurile de tokeni urmează datele calendaristice inclusiv la trecerea dintre ani.
-- **Modelele** sunt ordonate după numărul de tokeni. Numele determină familia furnizorului. Prima și ultima versiune se stabilesc după datele înregistrate. Din înregistrările zilnice singure nu se deduce ordinea în cadrul aceleiași zile. Abonamentele Codex se identifică după etichetele din jurnale. Zilele cu mai multe etichete pot apărea la mai multe abonamente. Deschide detaliile abonamentului pentru a vedea datele și versiunile. Constelația se schimbă în funcție de model, iar unele modele folosesc aceeași ilustrație. Galeria din dreapta sus acoperă 14 familii, inclusiv portretul clasic DeepSeek în rochie alb-albastră, cu o coadă de balenă în dreapta. Și modelele nerecunoscute intră în total.
-- **Analiza textului** folosește mesajele identificabile ale utilizatorului din cei 7 clienți de mai sus. Filtrele încearcă să excludă instrumentele, instrucțiunile injectate și agenții. Materialele lipite și automatizările nemarcate pot trece de filtre. Raportul privat păstrează cel mai frecvent caracter Han și expresia recurentă formată exclusiv din caractere Han, împreună cu numărul lor de apariții. Expresiile au 2–18 caractere, provin din mesaje de până la 1 000 de caractere și se numără o singură dată pe mesaj. Numele sau detaliile sensibile pot rămâne după filtrare. Folosește `--no-text` pentru a omite analiza.
+- **Modelele** sunt ordonate după numărul de tokeni. Numele determină familia furnizorului. Prima și ultima versiune se stabilesc după datele înregistrate. Din înregistrările zilnice singure nu se deduce ordinea în cadrul aceleiași zile. Abonamentele sunt contabilizate separat pentru fiecare instrument, pe baza etichetelor din jurnale. Zilele cu mai multe etichete pot apărea la mai multe abonamente. Deschide detaliile abonamentului pentru a vedea datele și versiunile. Constelația se schimbă în funcție de model, iar unele modele folosesc aceeași ilustrație. Galeria din dreapta sus acoperă 14 familii, inclusiv portretul clasic DeepSeek în rochie alb-albastră, cu o coadă de balenă în dreapta. Și modelele nerecunoscute intră în total.
+- **Analiza textului** folosește mesajele identificabile ale utilizatorului din cei 7 clienți de mai sus. Filtrele încearcă să excludă instrumentele, instrucțiunile injectate și agenții. Materialele lipite și automatizările nemarcate pot trece de filtre. Raportul privat păstrează cel mai frecvent caracter Han și expresia recurentă formată exclusiv din caractere Han, împreună cu numărul lor de apariții. Expresiile au 2–18 caractere, provin din mesaje de până la 1 000 de caractere și se numără o singură dată pe mesaj. Folosește `--no-text` pentru a omite analiza.
 - **Sarcinile** se deduc din primul mesaj identificabil din fiecare fir principal Codex. Categoriile descriu intenția. Efortul de raționament și modurile de colaborare necesită marcaje explicite în rundele principale. Apelurile de instrumente și subagenții marcați se numără separat.
 - **Mesajele trimise târziu în noapte** sunt ordonate în intervalul dintre 05:00 și 04:59 dimineața următoare. La egalitate are prioritate data mai recentă. Se iau în considerare doar mesajele trimise direct în 2026 care au marcaj temporal. Raportul arată data reală și numără zilele calendaristice distincte cu mesaje între 00:00 și 04:59. Un model Codex apare doar când dovezile din aceeași rundă concordă. Dacă nu există un mesaj eligibil sau folosești `--no-text`, pagina este omisă. Marcajele temporale ale consumului nu înlocuiesc niciodată mesajele.
 - **Activitatea în fundal** arată cel mai recent transfer sau declanșator programat care poate fi identificat. Scanerul verifică marcajele firului de conversație, ale originii și ale automatizării. Exclude din mesajele directe execuțiile neinteractive Codex exec, rulările fără interfață și subagenții. Unele instrumente marchează instrucțiunile primite drept mesaje ale utilizatorului. Scanerul asociază în memorie instrucțiunile trimise de Codex cu mesajele primite, ținând cont de client, ID-urile de sesiune disponibile, ordine și un interval de 10 minute. Compară argumentele pentru mesaje scurte și textul integral normalizat pentru cele mai lungi. Fiecare potrivire se folosește o singură dată. ID-urile RPC singure nu sunt suficiente. Transferurile scurte, jurnalele lipsă și alte scripturi pot împiedica detectarea. Un declanșator arată că activitatea a început, fără să garanteze finalizarea.
@@ -201,7 +196,7 @@ Refolosește opțiunile `--home` și `--extra` folosite inițial, dacă este caz
 
 ## Valoarea estimată prin API în CNY
 
-Ambele rapoarte estimează costurile la tariful API standard de bază, din catalogul offline [AgentRates](https://rates.modelcost-ai.com/) (`agentrates@0.3.0`, `2026-12-28.20`) și componentele de utilizare înregistrate. Scrierile în cache folosesc tariful pe termen scurt. Raportul de costuri grupează sumele pe luni, zile, modele, instrumente și tipuri de cost. Utilizarea cu date insuficiente sau canal de facturare incert apare separat. Totalurile nu indică condițiile fiecărei cereri, deci se exclud tarifele pentru context lung, intervale orare și procesare accelerată. Nu se adaugă sumele raportate de instrumente sau abonamentele. Verifică factura pentru costurile reale.
+Ambele rapoarte estimează costurile la tariful API standard de bază, din catalogul offline [AgentRates](https://rates.modelcost-ai.com/) (`agentrates@0.3.0`, `2026-12-28.20`) și componentele de utilizare înregistrate. Scrierile în cache folosesc tariful pe termen scurt. Raportul de costuri grupează sumele pe luni, zile, modele, instrumente și tipuri de cost. Totalul anual include întreaga utilizare înregistrată. Costul total include doar utilizarea pentru care există suficiente date pentru calcularea prețului. Totalurile nu indică condițiile fiecărei cereri, deci se exclud tarifele pentru context lung, intervale orare și procesare accelerată. Nu se adaugă sumele raportate de instrumente sau abonamentele. Verifică factura pentru costurile reale.
 
 [cursul mediu USD/CNY](https://www1.xinhuanet.com/fortune/20261231/84274289c8bb42bdbfc99fe53ad90667/c.html) · 2026-12-31 · 1 USD = 6.6988 CNY
 
@@ -217,7 +212,7 @@ Subsetul [sub licență MIT](../../public/opencost.LICENSE.txt) din `src/modelco
 
 [Regulile VBTI](https://github.com/Han-1413141/ModelCost/blob/main/docs/vbti.md) locale folosesc indiciile disponibile despre agenți, runde, profunzime și instrumente. Pentru evaluarea completă, vizitează [VBTI](https://modelcost-ai.com/vbti/test/?lang=ro).
 
-Pentru feedback privat, selectează o zi și verifică jurnalul înainte de export. Acesta conține data, fusul orar și indicatori agregați ai activității Codex. Categoriile verificate de sarcini sunt opționale și dezactivate implicit. Sunt excluse conversațiile, căile, conturile, ID-urile de sesiune, numărul de tokeni și sumele de bani. Validează local fișierul JSON cu `journal-prepare` din [clientul ModelCost](https://github.com/Han-1413141/ModelCost/blob/main/docs/i18n/README.ro.md#contribute). Trimite-l separat doar după ce confirmi previzualizarea și ce date vor fi stocate. Păstrează confidențiale confirmările de primire și datele de autentificare. Procedura este independentă de clasament.
+Pentru feedback privat, selectează o zi și verifică jurnalul înainte de export. Acesta conține data, fusul orar și indicatori agregați ai activității Codex. Categoriile verificate de sarcini sunt opționale și dezactivate implicit. Sunt excluse conversațiile, căile, conturile, ID-urile de sesiune, numărul de tokeni și sumele de bani. Validează local fișierul JSON cu `journal-prepare` din [clientul ModelCost](https://github.com/Han-1413141/ModelCost/blob/main/docs/i18n/README.ro.md#contribute). Trimite-l separat doar după ce confirmi previzualizarea și ce date vor fi stocate. Procedura este independentă de clasament.
 
 ## Distribuie un card sau înscrie-te în clasament
 
@@ -229,7 +224,7 @@ Fișierul HTML include scripturile și imaginile și blochează cererile de date
 
 Selecția implicită include numărul anual exact de tokeni, modelul individual cel mai folosit și numărul său de tokeni, zilele active și minutele înregistrate pentru rundele principale Codex, dacă există. Minutele includ așteptarea, iar rundele paralele se numără separat. Apar doar denumirile publice ale modelelor sau familiile identificabile. Debifează modelul și activitatea pentru a partaja doar totalul. Opțiunile se păstrează la actualizare. Datele calendaristice, conversațiile, expresiile, prețurile, analiza sarcinilor, caracteristicile ModelCost și conturile nu apar în clasament.
 
-Clasamentul ordonează înscrierile voluntare după consumul anual de tokeni. Un pseudonim public și totalurile exacte pot permite identificarea ta. Furnizorul de găzduire gestionează traficul de rețea, iar aplicația nu stochează adrese IP. Nu se poate verifica dacă fiecare persoană s-a înscris o singură dată sau dacă datele corespund facturării. Folosește același browser pentru a actualiza sau retrage înscrierea. Dacă ștergi datele site-ului, poți pierde cheia de administrare a înscrierii. Vezi [ghidul clasamentului](../../worker/README.md).
+Clasamentul ordonează înscrierile voluntare după consumul anual de tokeni. Clasamentul afișează pseudonimul și totalul anual exact. Furnizorul de găzduire gestionează traficul de rețea, iar aplicația nu stochează adrese IP. Nu se poate verifica dacă fiecare persoană s-a înscris o singură dată sau dacă datele corespund facturării. Folosește același browser pentru a actualiza sau retrage înscrierea. Dacă ștergi datele site-ului, poți pierde cheia de administrare a înscrierii. Vezi [ghidul clasamentului](../../worker/README.md).
 
 ## Dezvoltare
 

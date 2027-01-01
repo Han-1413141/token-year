@@ -2,14 +2,15 @@ import { writeFileSync } from 'node:fs';
 import { summarize, dayKey } from '../src/report.mjs';
 import { memories } from '../src/memories.mjs';
 // Completely synthetic, deterministic records. No session scan is run to build the public site.
+process.env.TZ = 'UTC';
 const rows = [];
 let state = 5112;
 const rng = () => (state = (Math.imul(state, 1664525) + 1013904223) >>> 0) / 2 ** 32;
 const roster = [
-  ['codex', 'gpt-5.2'],
-  ['claude', 'claude-sonnet-4-5'],
+  ['codex', 'gpt-5.2', 'plus'],
+  ['claude', 'claude-sonnet-4-5', 'pro'],
   ['dsh', 'deepseek-v3.2'],
-  ['gemini', 'gemini-3-pro'],
+  ['gemini', 'gemini-3-pro', 'ai pro'],
   ['opencode', 'glm-4.7'],
   ['kimi', 'kimi-k2'],
   ['qwen', 'qwen3-coder'],
@@ -18,7 +19,7 @@ for (let i = 4; i < 365; i++) {
   if (i !== 363 && rng() < 0.27) continue;
   for (let t = 0; t < 5; t++) {
     const idx = Math.floor(rng() ** 2 * roster.length);
-    const [client, original] = roster[idx];
+    const [client, original, subscriptionPlan] = roster[idx];
     const hour = new Date(2026, 0, i + 1, Math.floor((rng() * 18 + 8) % 24));
     const model = idx === 0 && i > 210 ? 'gpt-5.4' : idx === 2 && i > 200 ? 'deepseek-v4-pro' : original;
     rows.push({
@@ -26,7 +27,7 @@ for (let i = 4; i < 365; i++) {
       model,
       hour: +hour,
       total: Math.floor(5000 + rng() ** 3 * 2800000),
-      plan: idx === 0 ? 'plus' : '',
+      subscriptionPlan: client === 'codex' && i > 210 ? 'pro' : subscriptionPlan,
     });
     const row = rows.at(-1);
     if (client === 'codex') {

@@ -45,20 +45,18 @@ Jimilla ta haɗa da bayanan da aka rubuta na shigarwa, fitarwa da amfani da ma'a
 
 Kiyasin kuɗin API na iya bambanta da abin da aka caje ka.
 
-### Sirri
+### Jerin masu kan gaba
 
-Ka kiyaye sirrin fayilolin HTML guda biyu da cikakken JSON. Idan ka zaɓi shiga jerin masu gaba, ka duba sannan ka aika `my-year/token-year-2026.entry.json` kaɗai.
+`my-year/token-year-2026.entry.json` · Jimillar shekara, ta samfuran AI da ta ayyuka da suka cancanci shiga jerin masu kan gaba na zaɓi kaɗai
 
-### Umarni ga mataimakin AI na kan kwamfuta
-
-Yi amfani da mataimaki da ke riƙe abin da ke cikin fayiloli da sakamakon tashar umarni a kwamfutarka. In ba haka ba, ka gudanar da umarnin da kanka.
+### Umarni ga mataimakin AI
 
 ```text
 Bi jagorar da ke https://github.com/Han-1413141/token-year don samar da rahotona na Token Year na 2026 a kwamfutata.
 Duba kayan da ake buƙata, bincika zaman da tsarin ke iya karantawa a kwamfutata ba tare da intanet ba, sannan ka buɗe token-year-2026.html.
 Taƙaita jimillar token, ranar da na fi aiki, samfurin da na fi amfani da shi da gibin bayanai.
-Kada ka aika bayanana ko'ina ko ka shiga jerin masu gaba.
-Ƙirƙiri token-year-2026.html da cost-year-2026.html a bincike ɗaya. Ka ba ni hanyoyin haɗi na cikin kwamfuta da zan danna in buɗe rahotannin biyu. Kada ka ɗora kome a intanet.
+Ƙirƙiri token-year-2026.html da cost-year-2026.html a bincike ɗaya. Ka ba ni hanyoyin haɗi na cikin kwamfuta da zan danna in buɗe rahotannin biyu.
+Ni zan yanke shawarar ko zan shiga jerin masu kan gaba.
 ```
 
 </details>
@@ -73,8 +71,6 @@ npm start
 ```
 
 Ka buɗe `my-year/token-year-2026.html` a Chrome ko Edge. Ka yi amfani da maɓallan kibiyoyi ko wuraren tsayawa da ke ƙasa don matsawa tsakanin babuka. Danna adadin token don ganin cikakken adadin. Ka mayar da hankali kan taswirar launuka mai nuna yawan aiki sannan ka yi amfani da maɓallan kibiyoyi don matsawa tsakanin ranaku. Danna ranar da aka yi aiki ko ka latsa Enter don ganin cikakkun bayanai, sannan ka kai alamar linzamin kwamfuta kan zanen ƙididdiga ko ka yi amfani da kibiyoyin hagu da dama don bincika sa'o'i ɗaya bayan ɗaya.
-
-Ka adana dukkan fayiloli huɗu a kwamfutarka kuma ka nisanta su da ma'ajiyoyin da jama'a ke iya gani.
 
 | Fayil a `my-year/` | Abin da ke ciki |
 | --- | --- |
@@ -98,11 +94,9 @@ node cli.mjs --home /path/to/profile --out ./my-year/another
 
 A saitin farko, mai binciken fayiloli yana amfani da babban kundin mai amfani a kwamfuta kuma yana bin `CODEX_HOME` don Codex. Yi amfani da `--home` don zaɓen bayanin mai amfani da ake da shi. Yi amfani da `--no-text` don tsallake nazarin saƙonni, har da ƙirga haruffa, jimloli, nau'o'in buƙatun farko da ma'aunan kundin ayyuka masu alaƙa. Ƙirga token har yanzu yana buƙatar karanta tsarin abubuwan da suka faru a zaman aiki.
 
-### Kwafi wannan umarni zuwa mataimakin AI na cikin kwamfutarka
+### Kwafi wannan umarni zuwa mataimakin AI
 
-Ka yi amfani da mataimaki mai iya riƙe bayanan sirri a kwamfutarka. Idan yana aika abubuwan da ke cikin fayiloli ko sakamakon tagar umarni zuwa sabis na girgije, ka aiwatar da umarnin da ke sama da kanka.
-
-> Ka ƙirƙiri rahotona na Token Year na 2026 a wannan kwamfutar ta amfani da https://github.com/Han-1413141/token-year. Ka duba lambar shirin da abubuwan da ya dogara da su, ka tabbatar da Node.js 24 da Python 3.11+ na zaɓi, sannan ka bi README. Ka binciki duk kayan aikin AI masu goyon baya a kwamfuta ba tare da intanet ba, har da zaman aikin da aka matse da waɗanda aka kai ma'ajiyar tarihi, ka kuma cire maimaitawa inda zai yiwu. Da farko ka samar da fayilolin HTML guda biyu, cikakken JSON da token-year-2026.entry.json a ware. Ka yi amfani da tambarin lokaci da kayan aiki don tabbatar da saƙon da na aika mafi dare da manyan ayyukan ranar da na fi amfani da token. Don gajerun saƙonnin biyo baya, ka waiwayi wannan tattaunawar kaɗai. Ka ware miƙa aiki, ayyukan da aka tsara lokacinsu da ci gaban aiki a bayan fage daga saƙonnina. Idan ka iya tabbatar da cikakkun bayanai, ka yi amfani da --memories da sabon kundin sakamako don bayyana ayyukan da muhimman sauye-sauye da kalamanka. Ka bar miƙa aiki da ayyukan da aka tsara lokacinsu a sashen bayan fage. Ka buɗe token-year-2026.html da Hausa. Ka taƙaita adadin token na shekara, kwanan wata da lokaci da aikin wannan saƙo, ranar da aka fi aiki da samfurin da ya fi kan gaba da sa'o'in da aka fi aiki a ranar, lokacin da aka fi aiki jiya, samfurin da ya fi kan gaba gaba ɗaya da yadda bayanai suka cika. Ka kimanta kwatankwacin kuɗin API a CNY bisa ga samfurin AI, shigarwa, ma'ajiyar wucin gadi da fitarwa. Ka haɗa gwargwadon amfanin da aka samu farashinsa da ranar farashin. Ka nazarci jimloli, buƙatun farko, taƙaitattun bayanan ayyuka, matakin ƙoƙarin tunani, hanyoyin haɗin gwiwa da VBTI a kwamfutar. Tsallake duk abin da ba shi da shaida. Kada ka taɓa aika rajistoci, tattaunawa, rahotanni ko bayanan sirri zuwa wani wuri. Kada ka saka ni cikin jerin masu kan gaba. Ƙirƙiri token-year-2026.html da cost-year-2026.html a bincike ɗaya. Ka ba ni hanyoyin haɗi na cikin kwamfuta da zan danna in buɗe rahotannin biyu. Kada ka ɗora kome a intanet.
+> Yi amfani da https://github.com/Han-1413141/token-year don shirya mini rahotannin shekara ta 2026 kan yawan token da na yi amfani da su da kuma kuɗin da aka kashe. Bi umarnin README don saita Node.js 24 da kuma Python 3.11+ idan ana buƙata. Gudanar da node cli.mjs, tattara zaman tattaunawa da bayanan da aka adana daga duk kayan aikin AI da ake da su, sannan a cire maimaitattun bayanai. A adana rahotannin HTML guda biyu, ƙididdiga a tsarin JSON da token-year-2026.entry.json. Nuna mini jimillar amfani na, tarihin amfani da samfura, tsare-tsaren biyan kuɗi da aka rubuta, ayyuka da babban samfurin da na yi amfani da shi a ranar da na fi yin aiki, da lokacin da amfani ya kai ƙololuwa jiya. Gano kwanan wata da ƙarfen da na tura saƙo da kaina cikin dare mafi nisa, da abin da nake yi a lokacin. Jera ayyukan da mataimaki ya miƙa da ayyukan da aka tsara lokacinsu dabam. Bisa ga mahallin tattaunawar, yi amfani da --memories da sabon babban fayil don ƙara gajerun bayanai kan ayyukana. Duba kalaman da na fi amfani da su, yanayin tambayoyina na farko, matakin zurfin tunani da VBTI. Yi amfani da farashin da AgentRates ya wallafa don kimanta kuɗin da yuan na Sin. Buɗe rahotannin biyu ka ba ni hanyoyin buɗe token-year-2026.html da cost-year-2026.html a kwamfutata. Ni da kaina zan yanke shawarar shiga jerin masu matsayi.
 
 ## Abin da mai binciken fayiloli zai iya gani
 
@@ -123,6 +117,7 @@ Don ƙiyasta kuɗi, ƙara `tokens` da sassan da ba sa maimaituwa kuma jimlarsu t
   "timestamp": "2026-12-30T21:20:00+08:00",
   "client": "My CLI",
   "model": "gpt-6.3-astra",
+  "subscriptionPlan": "Pro",
   "total": 182900,
   "tokens": {
     "input": 10000,
@@ -185,15 +180,15 @@ Ka sake amfani da zaɓuɓɓukan `--home` da `--extra` da ka yi amfani da su tun 
 
 - `minute` yana ƙirga mintunan da suka wuce tun tsakar dare bisa agogon wurinka. Ka keɓe `latest` ga abin da mai amfani ya shigar kai tsaye da `background` ga abin da ya faru na nau'in `relay` ko `schedule`. Ka sake duba tsoffin bayanai masu ɗauke da `relayed`, ka cire filin sannan ka sake rarraba su. Kada ɗaya daga jadawalan lokaci biyun ya zarce lokacin abin da ya faru. Idan abin ya faru kafin 05:00, ka yi amfani da ainihin rubutun farko na `前晚 22:40` don nuni da yammacin ranar da ta gabata daga 18:00 zuwa gaba.
 - Take na iya ɗaukar haruffa 24, taƙaitaccen bayani kuma 110. Filin `steps` na zaɓi yana ɗaukar bayanai 1–4 bisa jerin lokaci, kowane lokaci ya kasance bayan wanda ya gabace shi, kuma kowane bayani bai wuce haruffa 124 ba. Za a iya haɗa `groups` har guda uku da ba su yi tarayya da juna ba a bayanin lokacin da aka fi aiki idan yana da matakai, kowanne da suna dabam mai haruffa da ba su wuce 20 ba. Fara da cire maimaitattun amsoshi, sannan ka bi ƙananan ayyukan wannan ranar zuwa asalin tattaunawarsu. Ka bar amfanin da ba a tabbatar ba ba tare da danganta shi da wani aiki ba. Tantancewa tana duba tsari da jimilla. Ka tabbatar da gaskiyar bayanan daga rajistocin asali.
-- Bayanan kula suna nan a cikakken HTML da JSON. Ka bar maganganun da aka ɗauko kai tsaye, hanyoyin fayiloli, sunaye, asusu da shaidun shiga a waje. Katuna, bayanan shiga jerin masu kan gaba da kundin VBTI na yini guda ba su ƙunshi bayanan kula ba.
+- Bayanan kula suna nan a cikakken HTML da JSON. Katuna, bayanan shiga jerin masu kan gaba da kundin VBTI na yini guda ba su ƙunshi bayanan kula ba.
 
 ## Yadda za a fahimci lambobin
 
 Tiriliyan 1 ya yi daidai da 1,000 B. B, M da K suna nufin biliyan, miliyan da dubu. Ana amfani da cikakkun lambobi da ba a zagaye ba wajen jeranta matsayi.
 
 - **Ranaku** suna bin yankin lokacin kwamfutarka. Rahoton ya shafi 2026. Jiya ita ce ranar da ta gabaci ƙirƙirar rahoton. Ana ɗaukar aikin daga 22:00 zuwa 04:59 a matsayin dare guda kuma a danganta shi da ranar da ya fara. Jimillar token tana bin ranakun kalanda ko da an ƙetare iyakar shekara.
-- **Samfuran AI** suna jere bisa adadin token. Ana gane rukunin mai samar da samfurin daga sunansa. Sigogin farko da na ƙarshe suna bin ranakun da aka rubuta. Ba a amfani da bayanan yini kaɗai don tantance jerin sigogi cikin rana guda. Tsare-tsaren rajistar Codex suna fitowa daga alamomin rajistoci. Ranaku masu alamomi da yawa na iya bayyana a rukuni fiye da ɗaya. Buɗe cikakkun bayanan rajista don ganin ranaku da sigogi. Tsarin taurari yana sauyawa da samfurin AI, kuma wasu samfuran suna amfani da zane ɗaya. Ɗakin hotuna a saman dama ya ƙunshi rukuni 14, har da shahararren hoton DeepSeek a cikin riga mai shuɗi da fari da jelar kifin whale a dama. Ana ƙirga samfuran da ba a gane ba ma.
-- Nazarin **rubutu** yana amfani da saƙonnin mai amfani da aka iya ganewa daga manhajoji bakwai na sama. Matatan bayanai suna ƙoƙarin ware kayan aiki, umarnin da aka cusa da wakilan AI. Abubuwan da aka liƙa da aikin atomatik marar alama na iya tsallake matatan. Rahoton sirri yana adana harafin Han da ya fi yawan bayyana da yankin jimla mai haruffan Han kaɗai da ke maimaituwa, tare da yawan bayyanarsu. Ana ɗaukar yankin jimla mai haruffa 2–18 a saƙonni masu haruffa har 1,000 kuma a ƙirga shi sau ɗaya a kowane saƙo. Sunaye ko bayanan sirri na iya ragewa bayan tacewa. Yi amfani da `--no-text` don tsallake wannan.
+- **Samfuran AI** suna jere bisa adadin token. Ana gane rukunin mai samar da samfurin daga sunansa. Sigogin farko da na ƙarshe suna bin ranakun da aka rubuta. Ba a amfani da bayanan yini kaɗai don tantance jerin sigogi cikin rana guda. Ana lissafa tsare-tsaren rajista na kowane kayan aiki dabam bisa alamomin da ke cikin rajistoci. Ranaku masu alamomi da yawa na iya bayyana a rukuni fiye da ɗaya. Buɗe cikakkun bayanan rajista don ganin ranaku da sigogi. Tsarin taurari yana sauyawa da samfurin AI, kuma wasu samfuran suna amfani da zane ɗaya. Ɗakin hotuna a saman dama ya ƙunshi rukuni 14, har da shahararren hoton DeepSeek a cikin riga mai shuɗi da fari da jelar kifin whale a dama. Ana ƙirga samfuran da ba a gane ba ma.
+- Nazarin **rubutu** yana amfani da saƙonnin mai amfani da aka iya ganewa daga manhajoji bakwai na sama. Matatan bayanai suna ƙoƙarin ware kayan aiki, umarnin da aka cusa da wakilan AI. Abubuwan da aka liƙa da aikin atomatik marar alama na iya tsallake matatan. Rahoton sirri yana adana harafin Han da ya fi yawan bayyana da yankin jimla mai haruffan Han kaɗai da ke maimaituwa, tare da yawan bayyanarsu. Ana ɗaukar yankin jimla mai haruffa 2–18 a saƙonni masu haruffa har 1,000 kuma a ƙirga shi sau ɗaya a kowane saƙo. Yi amfani da `--no-text` don tsallake wannan.
 - Ana gano **ayyuka** daga saƙon farko da aka iya ganewa a kowace babbar tattaunawar Codex. Rukunoni suna bayyana manufar mai amfani. Ana buƙatar bayyanannun alamomin babban zagayen tattaunawa don gano matakin ƙoƙarin tunani da hanyoyin haɗin gwiwa. Ana ƙirga kiran kayan aiki da ƙananan wakilan da aka yi wa alama a ware.
 - Ana jeranta **saƙonnin cikin dare** daga 05:00 zuwa 04:59 na safiyar gobe. Idan lokaci ya yi daidai, ana fifita rana mafi kusa da yanzu. Saƙonnin da aka aika kai tsaye a 2026 masu tambarin lokaci kaɗai suka cancanta. Rahoton yana nuna ainihin kwanan wata kuma yana ƙirga ranakun kalanda daban-daban da aka aika saƙonni daga 00:00 zuwa 04:59. Samfurin Codex yana bayyana ne kawai idan shaidun cikin zagayen tattaunawar sun yi daidai. Idan babu saƙon da ya dace ko an yi amfani da `--no-text`, ana tsallake shafin. Ba a taɓa amfani da tambarin lokacin amfani a madadin saƙonni ba.
 - **Aikin bayan fage** yana nuna miƙa aiki ko farawar aikin da aka tsara lokaci na baya-bayan nan da aka iya ganewa. Mai binciken yana duba alamomin tattaunawa, asali da sarrafa aiki kai tsaye, yana ware Codex exec marar mu'amala, aikin da ke gudana ba tare da fuskar manhaja ba da ƙananan wakilai daga abin da aka shigar kai tsaye. Wasu kayan aiki suna yi wa umarni masu shigowa alamar saƙonnin mai amfani. Mai binciken yana haɗa umarnin Codex masu fita da saƙonnin da aka karɓa a ƙwaƙwalwar kwamfuta ta la'akari da manhaja, ID na zaman aiki da ake da su, jerinsu, tazarar minti goma da daidaituwar sigogin umarni ga gajerun saƙonni ko cikakken rubutun da aka daidaita tsarinsa ga dogaye. Ana amfani da kowace daidaituwa sau ɗaya. ID na RPC kaɗai ba su isa ba. Gajerun miƙa aiki, rajistocin da suka ɓace da wasu rubutattun shirye-shirye na iya sa ba a gano aikin ba. Alamar farawa tana nuna an fara aiki, ba ta tabbatar da an kammala shi ba.
@@ -201,7 +196,7 @@ Tiriliyan 1 ya yi daidai da 1,000 B. B, M da K suna nufin biliyan, miliyan da du
 
 ## Ƙimar kuɗin API da aka kiyasta a CNY
 
-Rahotannin biyu suna amfani da jerin farashin [AgentRates](https://rates.modelcost-ai.com/) (`agentrates@0.3.0`, `2026-12-28.20`) na cikin kwamfuta da sassan amfani da aka rubuta don ƙiyasta kuɗi bisa daidaitaccen farashin asali na API. Rubutu a ma’ajiya ta wucin gadi yana amfani da farashin ɗan gajeren lokaci. Rahoton kuɗi yana rarraba kuɗi ta wata, rana, samfurin AI, kayan aiki da nau’in caji. Yana ware amfani da ba shi da isasshen bayani ko hanyar caji bayyananniya. Jimloli ba sa nuna yanayin kowace buƙata, don haka ba a amfani da farashin dogon mahalli, lokutan rana ko saurin aiki na musamman. Ba a ƙara kuɗin da kayan aiki suka bayar ko na rajista. Duba takardar biyan kuɗi don sanin ainihin caji.
+Rahotannin biyu suna amfani da jerin farashin [AgentRates](https://rates.modelcost-ai.com/) (`agentrates@0.3.0`, `2026-12-28.20`) na cikin kwamfuta da sassan amfani da aka rubuta don ƙiyasta kuɗi bisa daidaitaccen farashin asali na API. Rubutu a ma’ajiya ta wucin gadi yana amfani da farashin ɗan gajeren lokaci. Rahoton kuɗi yana rarraba kuɗi ta wata, rana, samfurin AI, kayan aiki da nau’in caji. Dukkan amfanin da aka rubuta yana cikin jimillar shekara. Jimillar kuɗi ta ƙunshi amfani da ake da isasshen bayanin ƙididdige farashinsa kawai. Jimloli ba sa nuna yanayin kowace buƙata, don haka ba a amfani da farashin dogon mahalli, lokutan rana ko saurin aiki na musamman. Ba a ƙara kuɗin da kayan aiki suka bayar ko na rajista. Duba takardar biyan kuɗi don sanin ainihin caji.
 
 [matsakaicin farashin musayar USD/CNY](https://www1.xinhuanet.com/fortune/20261231/84274289c8bb42bdbfc99fe53ad90667/c.html) · 2026-12-31 · 1 USD = 6.6988 CNY
 
@@ -217,7 +212,7 @@ Sashen da ke ƙarƙashin [lasisin MIT](../../public/opencost.LICENSE.txt) a `src
 
 [Dokokin VBTI](https://github.com/Han-1413141/ModelCost/blob/main/docs/vbti.md) na cikin kwamfuta suna amfani da alamomin da ake da su game da wakilai, zagayen tattaunawa, zurfi da kayan aiki. Don cikakken tantancewa, ziyarci [VBTI](https://modelcost-ai.com/vbti/test/?lang=ha).
 
-Don bayar da ra'ayi a sirrance, ka zaɓi yini guda ka kuma duba kundin ayyuka kafin fitarwa. Ya ƙunshi kwanan wata, yankin lokaci da haɗaɗɗun ma'aunan aikin Codex. Haɗa rukunin ayyukan da aka tabbatar zaɓi ne kuma a farko an kashe shi. Ba a haɗa tattaunawa, hanyoyin fayiloli, asusu, ID na zaman aiki, adadin token ko kuɗi ba. Ka tantance JSON a kwamfuta da `journal-prepare` a [manhajar ModelCost](https://github.com/Han-1413141/ModelCost/blob/main/docs/i18n/README.ha.md#contribute). Ka aika shi a ware sai bayan ka tabbatar da samfoti da abin da za a adana. Ka kiyaye sirrin rasit da shaidun shiga. Wannan hanyar aiki tana zaman kanta dabam da jerin masu kan gaba.
+Don bayar da ra'ayi a sirrance, ka zaɓi yini guda ka kuma duba kundin ayyuka kafin fitarwa. Ya ƙunshi kwanan wata, yankin lokaci da haɗaɗɗun ma'aunan aikin Codex. Haɗa rukunin ayyukan da aka tabbatar zaɓi ne kuma a farko an kashe shi. Ba a haɗa tattaunawa, hanyoyin fayiloli, asusu, ID na zaman aiki, adadin token ko kuɗi ba. Ka tantance JSON a kwamfuta da `journal-prepare` a [manhajar ModelCost](https://github.com/Han-1413141/ModelCost/blob/main/docs/i18n/README.ha.md#contribute). Ka aika shi a ware sai bayan ka tabbatar da samfoti da abin da za a adana. Wannan hanyar aiki tana zaman kanta dabam da jerin masu kan gaba.
 
 ## Ka raba kati ko ka shiga jerin masu kan gaba
 
@@ -229,7 +224,7 @@ Rubutattun umarnin shirin da hotuna suna cikin fayil ɗin HTML, kuma yana hana b
 
 Da farko an zaɓi ainihin adadin token na shekara, samfurin AI guda ɗaya da ka fi amfani da shi da adadin token ɗinsa, yawan kwanakin da ka yi aiki da mintunan manyan zagayen tattaunawa na Codex da aka rubuta, idan akwai. Mintunan sun haɗa da lokacin jira, kuma ana ƙirga kowane zagaye dabam ko da an yi su lokaci guda. Sunayen samfuran da aka bayyana ga jama'a ko dangin samfuran da za a iya ganewa kaɗai ake nunawa. Ka cire zaɓin samfur da aikin da ka yi don raba jimilla kaɗai. Za a riƙe zaɓuɓɓukanka idan ka sabunta bayanai. Ba a nuna kwanan wata, tattaunawa, jimloli, farashi, nazarin ayyuka, siffofin ModelCost ko asusu a jerin ba.
 
-Ana jera waɗanda suka shiga da son ransu bisa yawan token na shekara. Sunan laƙabin da ka bayyana ga jama'a da ainihin jimillolin na iya sa a gane ka. Mai masaukin shafin yana kula da zirga-zirgar bayanai a hanyar sadarwa, kuma manhajar ba ta adana adiresoshin IP. Ba za a iya tabbatar da cewa kowa ya shiga sau ɗaya tak ko cewa lissafin kuɗi daidai yake ba. Ka yi amfani da burauza ɗaya don sabuntawa ko janye bayananka. Idan ka goge bayanan shafin, za ka iya rasa shaidar da ke ba ka ikon sarrafa bayananka. Duba [jagorar jerin masu kan gaba](../../worker/README.md).
+Ana jera waɗanda suka shiga da son ransu bisa yawan token na shekara. Ana nuna sunan laƙabi da ainihin jimillar shekara ga kowa. Mai masaukin shafin yana kula da zirga-zirgar bayanai a hanyar sadarwa, kuma manhajar ba ta adana adiresoshin IP. Ba za a iya tabbatar da cewa kowa ya shiga sau ɗaya tak ko cewa lissafin kuɗi daidai yake ba. Ka yi amfani da burauza ɗaya don sabuntawa ko janye bayananka. Idan ka goge bayanan shafin, za ka iya rasa shaidar da ke ba ka ikon sarrafa bayananka. Duba [jagorar jerin masu kan gaba](../../worker/README.md).
 
 ## Haɓaka manhajar
 

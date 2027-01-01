@@ -9,12 +9,25 @@ import { boardOrigin } from './site.js';
   const $ = (s) => document.querySelector(s);
   const boot = JSON.parse($('#payload')?.textContent || 'null');
   const modelHistory = window.ModelHistory.forLocale(window.YearLocale.code);
-  const historyButton = () => `<button class="portal" data-act="history">${esc(modelHistory.title)} ↗</button>`;
+  const historyButton = () => `<button class="portal" data-act="history">▷　${esc(modelHistory.title)}</button>`;
   const offline = !!boot || location.protocol === 'file:';
   const showcase = !!boot && !boot.report;
   const local = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
   const asset = (name) => boot?.assets?.[name] || 'art/' + name + '.webp';
+  window.ModelReel.installFriends(asset);
   const motion = railScene(asset, $('#soundless'));
+  const classic = !!boot?.classic;
+  function watchHistory(startAtPlans = false) {
+    if (!data || box.open || beforeGeneration) return;
+    modelHistory.watch(data, {
+      asset: (name) => boot?.assets?.['reel-' + name] || asset(name),
+      credits: boot?.credits?.[0] || 'ModelCost · AI illustrations · 2026\nhttps://year.modelcost-ai.com/portraits.LICENSE.txt',
+      paused: motion.paused(),
+      startAtPlans,
+      sampleLabel: data.demo ? L('示例数据', 'Sample data', 'サンプル') : '',
+      onExit: () => motion.resume(),
+    });
+  }
   const pages = $('#pages'),
     pager = $('#pager'),
     route = $('#route'),
@@ -76,7 +89,7 @@ import { boardOrigin } from './site.js';
         (_, t) => ' ' + t.slice(0, 1).toUpperCase() + t.slice(1),
       )
       .replace(/^unknown$/i, L('未标明模型', 'Unknown model', 'モデル不明'));
-  const safeModel = (s) => esc(pretty(s));
+  const safeModel = (s, withIcon = true) => (withIcon ? window.ModelReel.mark(s) : '') + esc(pretty(s));
   const arrow = `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>`;
   const title = [
     L('封面', 'Cover', '表紙'),
@@ -94,20 +107,6 @@ import { boardOrigin } from './site.js';
     L('峰值', 'Peak', 'ピーク'),
     L('幕后', 'Behind the scenes', '舞台裏'),
   ];
-  const logos = {
-    codex: 'codex',
-    claude: 'claudecode',
-    dsh: 'deepseek',
-    copilot: 'copilot',
-    workbuddy: 'workbuddy',
-    opencode: 'opencode',
-    'antigravity-extension': 'antigravity',
-    'antigravity-cli': 'antigravity',
-    gemini: 'gemini',
-    qwen: 'qwen',
-    kimi: 'kimi',
-    micode: 'xiaomimimo',
-  };
   const names = {
     codex: 'Codex',
     claude: 'Claude Code',
@@ -171,18 +170,18 @@ import { boardOrigin } from './site.js';
   function gallery() {
     modal(
       L('年度 AI 伙伴', 'AI companions', '今年の AI パートナー'),
-      `<p class="fine">${galleryItems.length}${L(' 张经典立绘　·　点开看大图，用左右键翻页。', ' portraits · Select to enlarge. Use ← and → to browse.', '枚のイラスト。選ぶと拡大し、左右キーで切り替えられます。')}</p>
-      <div class="castGrid">${galleryItems.map(([key, label], i) => `<button class="castTile" data-figure="${i}"><img alt="" loading="lazy"><strong>${label}</strong></button>`).join('')}</div>
-      <p class="fine">${L('鲸鱼娘原型 / 上善无形　·　立绘 / ZipZipPipe、甶丶（MiMo）　·　社区同人作品　', 'Whale Girl design by 上善无形 · Fan art by ZipZipPipe and 甶丶 (MiMo) · ', 'クジラちゃん原案 / 上善无形　·　イラスト / ZipZipPipe、甶丶（MiMo）　·　ファンアート　')}<button class="inline" data-act="credits">${L('来源与授权', 'Sources & licenses', '出典とライセンス')}</button></p>`,
+      `<p class="fine">${classic ? galleryItems.length + L(' 张经典立绘　·　点开看大图，用左右键翻页。', ' portraits · Select to enlarge. Use ← and → to browse.', '枚のイラスト。選ぶと拡大し、左右キーで切り替えられます。') : galleryItems.length + '　·　ModelCost　/　2026'}</p>
+      <div class="castGrid">${galleryItems.map(([key, label], i) => `<button class="castTile" data-figure="${i}"><img alt="" loading="lazy"><strong>${window.ModelReel.mark(key)}${label}</strong></button>`).join('')}</div>
+      <p class="fine">${classic ? L('鲸鱼娘原型 / 上善无形　·　立绘 / ZipZipPipe、甶丶（MiMo）　·　社区同人作品　', 'Whale Girl design by 上善无形 · Fan art by ZipZipPipe and 甶丶 (MiMo) · ', 'クジラちゃん原案 / 上善无形　·　イラスト / ZipZipPipe、甶丶（MiMo）　·　ファンアート　') : 'ModelCost · ImageGen　'}<button class="inline" data-act="credits">${L('来源与授权', 'Sources & licenses', '出典とライセンス')}</button></p>`,
       'gallery',
     );
     panel.querySelectorAll('.castTile').forEach(setPortrait);
   }
   function figure(index) {
     pictureIndex = (index + galleryItems.length) % galleryItems.length;
-    const [, label] = galleryItems[pictureIndex];
+    const [key, label] = galleryItems[pictureIndex];
     modal(
-      label,
+      window.ModelReel.mark(key) + label,
       `<div class="figureStage"><img alt="${esc(label)}"></div>
       <div class="castControls"><button class="minor" data-figure="${pictureIndex - 1}">← ${L('上一张', 'Previous', '前へ')}</button>
       <button class="textbtn" data-act="gallery">${L('全部立绘', 'Gallery', '一覧')}　${two(pictureIndex + 1)} / ${galleryItems.length}</button>
@@ -196,14 +195,14 @@ import { boardOrigin } from './site.js';
   const currentWorld = (b) => (Object.hasOwn(worlds, b) ? worlds[b] : ['cover', '', null, L('模型', 'Model', 'モデル'), '#ffda96']);
 
   const privacyNote = L(
-    '只使用能让文件内容和终端输出留在本机的助手。如果助手会把这些内容发到云端，请直接在本机运行下方命令。',
-    'Use an assistant that keeps file contents and terminal output on your computer. Otherwise, run the commands yourself.',
-    'ファイルの内容と端末の出力をこのパソコン内で処理できるアシスタントを使用してください。クラウドに送信される場合は、下記のコマンドを自分で実行してください。',
+    '两份年报保存在电脑上。上榜时，只提交你确认分享的统计数据。',
+    'Both reports are saved on your computer. Only the statistics you confirm are submitted to the leaderboard.',
+    'レポートは 2 件ともパソコンに保存されます。ランキングには公開を確認した統計だけを送信します。',
   );
   const localPrompt = L(
-    '请先确认文件内容、终端输出和对话分析均留在本机。若无法保证，请只给我本机运行命令，不读取日志或报告。\n\n请在我的电脑上使用 https://github.com/Han-1413141/token-year 整理 2026 年的用量，生成 Token 和费用两份年报。先核对仓库和 Node.js 24 环境，检查可选的 Python 3.11+ 环境，按 README 在本机运行 node cli.mjs，离线统计所有可用的 Harness，包含压缩及归档记录。计数时仅读取必要的用量字段，去重后一次生成两份本地 HTML、完整统计 JSON 和单独的上榜文件 token-year-2026.entry.json。生成后，按时间和工具核实我最晚亲自发出的消息与用量最高日的主要任务。简短追问只回看同一会话，排除助手转交、定时工作和后台续跑。能确认具体细节时，用 --memories 和新输出目录补充脱敏手记。交接和定时工作只放在「幕后」，无法核实的跳过，不抄原文。打开两份年报，在回复中给我两个可在本机直接打开的链接，分别指向 Token 年报（token-year-2026.html）和费用年报（cost-year-2026.html）。告诉我总量、本人最晚发言的日期、时刻和当时的任务、用量最高的一天及其主力模型与高峰时段、昨日高峰、最常用的模型、按 AgentRates 公开标价估算的人民币费用与计价覆盖率。请注明估算金额与实际账单可能不同。常用语、首问特征、思考强度与 VBTI 只在本机分析，有明确记录才展示模式。不要发送日志、对话、报告或身份信息，也不要替我上榜。',
-    'First confirm that file contents, terminal output and conversation analysis stay on this computer. If you cannot guarantee that, give me only the local commands without reading logs or reports.\n\nUse https://github.com/Han-1413141/token-year to create my 2026 token and cost reports on this computer. Verify the repository and Node.js 24, and check for optional Python 3.11+. Follow the README and run node cli.mjs to count usage offline across all available harnesses, including compressed and archived records. Read only the usage fields needed for the counts. In the same run, deduplicate the records and generate both local HTML reports, the full statistics JSON and a separate leaderboard file named token-year-2026.entry.json. After generation, use the time and tool to verify the latest time of night I personally sent a message, what I was doing then, and the main task on my busiest day. For short follow-ups, check only that conversation. Exclude assistant handoffs, scheduled tasks and background runs. Where details can be verified, add anonymized notes with --memories in a new output directory. Put handoffs and scheduled tasks only in Behind the scenes. Skip unverified details and do not quote messages. Open both reports and give me separate links that open the local files token-year-2026.html and cost-year-2026.html directly. Tell me my total, the date, time and task for my latest personal message by time of night, my busiest day with its top model and peak hours, yesterday’s peak, my most-used model, the estimated cost in CNY at AgentRates list prices and the share of tokens covered by pricing. Explain that the estimate can differ from my actual bill. Analyze common phrases, first prompts, reasoning effort and VBTI locally only. Show modes only when explicitly recorded. Do not send logs, conversations, reports or identifying information anywhere. Do not submit a leaderboard entry for me.',
-    'ファイルの内容、端末の出力、会話の分析をこの端末内に限定できない場合、ログやレポートを読まず、ローカルで実行するコマンドだけを教えてください。\n\nこのパソコンで https://github.com/Han-1413141/token-year を使い、2026年のトークンと費用の年間レポートを作成してください。リポジトリと Node.js 24 を確認し、任意の Python 3.11 以上があるかも調べてください。README に従って node cli.mjs を実行し、利用可能なすべてのハーネスについて圧縮・アーカイブ済みの記録も含め、集計に必要な使用量の項目だけをオフラインで読み取ってください。重複を除き、ローカルの HTML レポート2件、集計結果全体の JSON、ランキング用の別ファイル token-year-2026.entry.json を一度に作成してください。その後、時刻とツールを手がかりに、私自身が最も夜遅くに送ったメッセージと、使用量が最多の日の主な作業を確認してください。短い追加質問は同じ会話だけをさかのぼり、アシスタント間の引き継ぎ、定期実行、バックグラウンドでの継続処理は本人の発言から除外してください。具体的な内容を確認できた場合は、--memories と新しい出力先を使い、個人情報を除いた手記を追加してください。引き継ぎと定期実行は「舞台裏」だけに載せ、確認できない内容は省き、原文は転載しないでください。両方のレポートを開き、トークン（token-year-2026.html）と費用（cost-year-2026.html）をこのパソコンで直接開けるリンクをそれぞれ教えてください。年間総量、私が最も夜遅くに発言した日付・時刻と作業内容、使用量が最多の日とその主力モデル・ピーク時間帯、昨日のピーク、年間使用量が最多のモデル、AgentRates の公表価格で試算した人民元での金額と料金を適用できた割合を教えてください。よく使う表現、最初の質問の特徴、推論の強度、VBTI はローカルでのみ分析し、モードは明示的な記録がある場合だけ表示してください。ログ、会話、レポート、個人を特定できる情報は外部に送らず、ランキングにも登録しないでください。',
+    '请用 https://github.com/Han-1413141/token-year 生成我的 2026 年 Token 和费用年报。按 README 准备 Node.js 24 和可选的 Python 3.11+，运行 node cli.mjs，汇总所有可用 AI 工具的会话和归档，去重后保存两份 HTML、统计 JSON 和 token-year-2026.entry.json。帮我回顾总用量、模型使用历程、记录到的套餐、最忙一天的任务和主力模型、昨日高峰，以及我本人最晚发消息的日期、时刻和当时在做什么。助手转交和定时任务单列。结合上下文，用 --memories 和新目录补充简短的任务手记。再看看常用语、首问特征、思考强度和 VBTI，按 AgentRates 公开价格估算人民币费用。打开两份年报，给我 token-year-2026.html 和 cost-year-2026.html 的本地链接。是否上榜由我自己决定。',
+    'Use https://github.com/Han-1413141/token-year to create my 2026 token and cost reports. Follow the README to set up Node.js 24 and optional Python 3.11+. Run node cli.mjs to combine and deduplicate sessions and archives across all available AI tools. Save both HTML reports, the statistics JSON and token-year-2026.entry.json. Recap my total usage, model timeline, recorded subscription plans, the main task and model on my busiest day, yesterday’s peak, and the date, time and task when I personally messaged AI latest at night. List assistant handoffs and scheduled tasks separately. Use the conversation context, --memories and a new output folder to add brief task notes. Include favorite phrases, opening prompt patterns, reasoning effort and VBTI. Estimate the cost in CNY using published AgentRates prices. Open both reports and give me local links to token-year-2026.html and cost-year-2026.html. Leave the decision to join the leaderboard to me.',
+    'https://github.com/Han-1413141/token-year で、2026 年のトークン使用量と費用の年間レポートを作成してください。README に従い、Node.js 24 と必要に応じて Python 3.11+ を用意し、node cli.mjs を実行します。利用できるすべての AI ツールの会話とアーカイブを集計し、重複を除いて HTML 2 件、統計 JSON、token-year-2026.entry.json を保存してください。年間総量、モデルの利用履歴、記録された契約プラン、最も利用した日の作業と主なモデル、昨日のピーク、一番夜遅くに私自身が送信した日時とその時の作業を振り返ってください。アシスタント間の引き継ぎと定期実行は別にまとめてください。会話の流れを踏まえ、--memories と新しい出力先を使って短い作業メモを追加してください。よく使う表現、最初の質問の特徴、推論の強度、VBTI も確認し、AgentRates の公開単価で人民元の費用を試算してください。両方を開き、token-year-2026.html と cost-year-2026.html へのローカルリンクを教えてください。ランキングへの参加は自分で決めます。',
   );
   let data = boot?.report || null,
     stops = [],
@@ -372,6 +371,12 @@ import { boardOrigin } from './site.js';
     pages.scrollTop = 0;
     if (page === 2) setupHeat();
     if (page === 4) showPet(activeBrand.name);
+    if (page === 10) {
+      const top = data.models[0].name;
+      const actor = window.ModelReel.scene(top).actor;
+      const { sticker } = window.ModelReel.friend(actor === 'guide' ? 'collector' : actor);
+      $('.ticket').append(sticker);
+    }
     if (page === 12) showPet(moments.peakBrand());
     if (page !== 0 && page !== 4) countUp();
     const info = `<button class="footlink" data-act="help">${L('统计说明与隐私', 'Method & privacy', '集計方法とプライバシー')}</button>`;
@@ -415,6 +420,7 @@ import { boardOrigin } from './site.js';
     } else
       pager.innerHTML = `${data ? `<span class="keys"><kbd>←</kbd><kbd>→</kbd> ${L('键盘翻页', 'Turn pages', 'ページ移動')}</span>` : '<span class="edition">ModelCost<span>✦</span> &nbsp; / &nbsp; 2026</span>'}`;
     document.title = title[page] + ' · ' + L('和 AI 走过的日夜', 'My year with AI', 'AI と過ごした日々') + ' | ModelCost';
+    if (page === 4 && priorPage === 3) watchHistory();
   }
   function countUp() {
     const el = $('[data-number]');
@@ -558,8 +564,7 @@ import { boardOrigin } from './site.js';
     select(at);
   }
   function row(c, i) {
-    const n = Object.hasOwn(logos, c.name) ? logos[c.name] : '';
-    return `<div class="tool" style="--delay:${i * 70}ms"><span class="ico">${logo(n)}</span>
+    return `<div class="tool" style="--delay:${i * 70}ms"><span class="ico">${window.ModelReel.mark(c.name, true)}</span>
     <div><div class="toolName">${esc(client(c.name))}<small>${pct(c.total, data.total)}</small></div>
     <div class="bar"><i style="width:${Math.max(0.5, (100 * c.total) / data.total)}%"></i></div></div>
     <b>${quantity(c.total)}</b></div>`;
@@ -586,7 +591,10 @@ import { boardOrigin } from './site.js';
     models = data.models.filter((m) => m.brand === b.name);
     if (!models.length) models = data.models;
     const m = models[modelIndex] || models[0];
-    const plan = b.name === 'OpenAI' ? data.plans[0] : null;
+    const plan = data.plans.find((p) => {
+      if (!p.client || p.client === 'codex') return b.name === 'OpenAI';
+      return pet && [p.from, p.to].some((name) => name && window.ModelReel.scene(name).actor === pet);
+    });
     const from = safeModel(b.from), to = safeModel(b.to);
     const begin = md(b.first), end = md(b.last);
     const pieces =
@@ -607,7 +615,7 @@ import { boardOrigin } from './site.js';
     <p class="modelinfo">${modelInfo}<br>
     ${L(`一共用了 ${tokens} Token。`, window.YearLocale.msg`${tokens} ${m.total === 1 ? window.YearLocale.msg('token') : window.YearLocale.msg('tokens')} in total.`, `合計 ${tokens} トークン。`)}${models.length > 1 ? `<button class="inline" data-act="models">${L('切换模型', 'Switch model', 'モデルを切り替え')} ${arrow}</button>` : ''}</p>
     <div class="timeline"><p>${b.name === '其他模型' ? L('部分模型没有可识别的厂商标记。', 'Some models have no identifiable provider.', '提供元を特定できないモデルがあります。') : pieces}</p>
-      ${plan ? `<small>Codex · ${esc(plan.name.toUpperCase())} ${L(`陪你走过 ${plan.days} 天。`, `· ${enCount(plan.days, 'day')}`, `を ${plan.days} 日間利用。`)} <button class="inline" data-act="plans">${L('查看套餐', 'View plans', 'プランを見る')} ${arrow}</button></small>` : ''}</div>
+      ${plan ? `<small>${window.ModelReel.mark(plan.client || 'codex', true, m.name)}${esc(client(plan.client || 'codex'))} · ${esc(modelHistory.planLabel(plan.name))} ${L(`陪你走过 ${plan.days} 天。`, `· ${enCount(plan.days, 'day')}`, `を ${plan.days} 日間利用。`)} <button class="inline" data-act="plans">${L('查看套餐', 'View plans', 'プランを見る')} ${arrow}</button></small>` : ''}</div>
     <div class="brands" aria-label="${L('切换厂商', 'Switch provider', '提供元を切り替え')}">${data.brands.map((br, i) => `<button title="${esc(label(br.name))}" aria-label="${esc(label(br.name))}" aria-pressed="${i === familyIndex}" data-family="${i}">${logo(currentWorld(br.name)[1])}</button>`).join('')}</div>
     <div class="note companionNote">${historyButton()}　${L('点图标，看看别的旅伴。', 'Select an icon to meet another companion.', 'アイコンを選ぶと他の仲間に会えます。')}${pet && portraits.has(pet) ? '　' + nickname : ''}
     ${portraits.has(pet) ? `<button class="inline" data-figure="${galleryItems.findIndex(([key]) => key === pet)}">${L('看大图', 'Enlarge', '拡大')} ↗</button>` : ''}</div>`;
@@ -644,25 +652,128 @@ import { boardOrigin } from './site.js';
    <h3>${L('最晚发言', 'Latest message by time of day', '最も遅い時刻のメッセージ')}</h3><p>${L('只比较 2026 年带发送时间的直接输入。每天从 05:00 排到次日 04:59，显示发言时的本地日期，同一分钟取较近的一天。凌晨发言天数按自然日统计。只有同一轮 Codex 的型号记录明确且一致，才写出该轮型号。缺少可识别的发言就跳过这一页。', 'Only messages you sent directly in 2026 with a recorded time count. We compare times from 05:00 through 04:59 the next morning and show the local date when you sent the message. Ties within a minute go to the more recent date. After-midnight activity is counted by calendar day. We show a Codex model only when records agree on the model for that turn. This page is skipped if no direct messages can be identified.', '2026年に本人が直接送ったメッセージのうち、送信時刻があるものを比べます。朝5時から翌朝4時59分までの順に並べ、送信時の現地日付を表示します。同じ分なら新しい日付を優先します。未明に送信した日数は暦日単位で数えます。Codex のモデル名は、そのターンの記録が明確で一致する場合のみ表示します。本人の発言を特定できない場合はこのページを省きます。')}</p>
    <h3>${L('幕后', 'Behind the scenes', '舞台裏')}</h3><p>${L('有些工具也把助手发来的任务标成用户消息。程序会检查来源、定时标记，并在本机比对发送指令和接收内容。能识别的任务单独记在「幕后」，用量仍计入总量。工具记录不完整时可能漏判，单凭一条用量记录无法确定本人何时发言。', 'Some tools mark tasks from assistants as user messages. The report checks origins and scheduling flags and compares outgoing instructions with incoming messages on your device. Identified tasks appear separately under “Behind the scenes” and still count toward total usage. Incomplete logs may hide some tasks. A usage record alone can’t tell us when you sent a message.', 'ツールによってはアシスタントからの依頼もユーザー発言として記録されます。送信元と予約実行の印を確認し、端末内で送信指示と受信内容を照合します。特定できた依頼は「舞台裏」に分け、使用量は合計に含めます。記録が不完全だと見落としもあります。使用量だけでは本人の送信時刻を判断できません。')}</p>
    <h3>${L('单日回顾', 'Daily recap', '1日の振り返り')}</h3><p>${L('按自然日合计各工具的 Token，同一型号跨工具相加。当天用量最多的模型与最晚发言那一轮的模型可能不同。日均用量只算活跃日。并列最高的日期或小时先展示最早的一次。小时合计与当天总量相符时才展示分时图。只有整小时的用量都有型号时才显示该小时的主力模型。具体时刻和单日精确用量不进入榜单与分享卡。主动勾选「全年热力图」后，分享卡会显示每天的相对用量。', 'We add up tokens by calendar day, combining usage of the same model across tools. The day’s top model may differ from the one used for your latest message. Daily averages cover active days only. Ties for peak day or hour go to the earliest. The hourly chart appears only if the hours add up to the day’s total. An hour’s top model appears only if all usage in that hour has a model. Exact times and daily totals stay off the leaderboard and share card. Select “Yearly heatmap” to include relative daily usage on the card.', '同じモデルのトークンをツール横断で合算し、暦日ごとに集計します。その日に最も使ったモデルと、最も遅い発言時のモデルが異なる場合があります。日平均はアクティブ日のみで計算します。同率のピークは最も早い日や時間帯から表示します。時間別グラフは合計が日計と一致した場合のみ、その時間帯の最多モデルは全使用分のモデルが判明した場合のみ表示します。正確な時刻や日別の実数はランキングやシェアカードに含めません。「年間ヒートマップ」を選ぶと、カードに各日の相対的な使用量が表示されます。')}</p>
-   <h3>${L('数字单位', 'Number formats', '数値の単位')}</h3><p>${L('1 兆（万亿）＝ 1,000 B。1 B 为十亿，1 M 为百万，1 K 为千。点按用量数字可切换到精确值。', '1 T is one trillion (1,000 B). B means billion, M means million and K means thousand. Tap any usage figure to see the exact value.', '1兆は1,000 B、1 B は10億、1 M は100万、1 K は1,000です。使用量をタップすると正確な値に切り替わります。')}</p><h3>${L('用量与模型', 'Usage and models', '使用量とモデル')}</h3><p>${L('本地日志按响应去重，包含已记录的缓存用量。完整工具列表以实际检出的记录为准。仅在云端、被删除或未记录的用量无法还原。用量最多的模型排在前面，首末版本按有记录的日期展示，同日多版本可能没有时序。套餐只显示 Codex 明示的标签。', 'The report removes duplicate responses from local logs and includes recorded cache usage. The tool list reflects the logs found on this device. Cloud-only, deleted or unlogged usage can’t be recovered. Models are sorted by usage. First and last versions follow recorded dates, so versions used on the same day may be out of order. Only explicit Codex plan labels are shown.', '端末のログから応答の重複を取り除き、記録済みのキャッシュ使用量も含めます。ツール一覧は実際に見つかった記録に基づきます。クラウドだけにある記録や削除済み、未記録の使用量は復元できません。モデルは使用量順に表示します。最初と最後のバージョンは記録日で決めるため、同日に複数ある場合は順序が不明なことがあります。プランは Codex に明記されたものだけを表示します。')}</p>
+   <h3>${L('数字单位', 'Number formats', '数値の単位')}</h3><p>${L('1 兆（万亿）＝ 1,000 B。1 B 为十亿，1 M 为百万，1 K 为千。点按用量数字可切换到精确值。', '1 T is one trillion (1,000 B). B means billion, M means million and K means thousand. Tap any usage figure to see the exact value.', '1兆は1,000 B、1 B は10億、1 M は100万、1 K は1,000です。使用量をタップすると正確な値に切り替わります。')}</p><h3>${L('用量与模型', 'Usage and models', '使用量とモデル')}</h3><p>${L('本地日志按响应去重，包含已记录的缓存用量。完整工具列表以实际检出的记录为准。仅在云端、被删除或未记录的用量无法还原。用量最多的模型排在前面，首末版本按有记录的日期展示，同日多版本可能没有时序。套餐按工具分别统计，以记录中可识别的套餐标签为准。', 'The report removes duplicate responses from local logs and includes recorded cache usage. The tool list reflects the logs found on this device. Cloud-only, deleted or unlogged usage can’t be recovered. Models are sorted by usage. First and last versions follow recorded dates, so versions used on the same day may be out of order. Plans are tracked separately for each tool using labels in the records.', '端末のログから応答の重複を取り除き、記録済みのキャッシュ使用量も含めます。ツール一覧は実際に見つかった記録に基づきます。クラウドだけにある記録や削除済み、未記録の使用量は復元できません。モデルは使用量順に表示します。最初と最後のバージョンは記録日で決めるため、同日に複数ある場合は順序が不明なことがあります。記録のラベルを基に、ツール別にプランを集計します。')}</p>
    <h3>${L('短句、字频和任务', 'Phrases, characters and tasks', 'フレーズ、文字頻度、タスク')}</h3><p>${L('取可识别的用户消息，覆盖 Codex、Claude Code、OpenCode、DSH、MiMo Code、WorkBuddy 和 SClaw。尽量排除系统提示、工具返回和自动消息，粘贴的文字也可能计入。用 --no-text 跳过文字统计。常用话取不超过 1,000 字符消息中重复出现的 2–18 字纯汉字句子，按消息计，一条消息内重复只算一次。年报会在本机保留最高频短句。任务按 Codex 主对话首条可识别发言粗分，同一天的日记则按当日首条发言分类。运行数据按记录到的主线程轮次统计，缺标记的字段不推断。', 'The report uses identifiable user messages from Codex, Claude Code, OpenCode, DSH, MiMo Code, WorkBuddy and SClaw. It filters system prompts, tool output and automated messages where possible. Pasted text may count. Use --no-text to skip text analysis. Frequent phrases are recurring sentences of 2–18 Chinese characters only, drawn from messages up to 1,000 characters long. Each phrase counts once per message. The most frequent phrases stay in your local report. Task categories are estimates based on the first identifiable message in each main Codex conversation. Diary entries use the first message of the day. Runtime stats use recorded main-thread turns and leave missing fields unknown.', 'Codex、Claude Code、OpenCode、DSH、MiMo Code、WorkBuddy、SClaw で本人のものと特定できた発言を使います。システム指示、ツールの出力、自動送信をできる限り除きますが、貼り付けた文章が含まれることがあります。--no-text でテキスト集計を省けます。頻出フレーズは、1,000文字以内のメッセージで繰り返し現れる漢字だけの2～18文字の文です。同じメッセージ内の繰り返しは1回と数え、最頻のフレーズを端末のレポートに保存します。タスクは Codex の各メイン会話で特定できた最初の発言から、日記はその日最初の発言から大まかに分類します。実行統計には記録されたメインスレッドのターンを使い、記録のない項目は推測しません。')}</p>
    <h3>${L('私人手记', 'Private notes', '非公開メモ')}</h3><p>${L('本机根据关键词归纳任务，找到多个时间点时会串成时间线。简短追问只回看同一工具、同一段对话里最多 12 小时的记录。高峰日的常见主题按发言条数统计。自动归纳可能有误，也可以在本机补充核实过的故事。分组用量按已核对的主对话及其子任务归入同一组，未列出的记录仍计入当天总量。手记只写入完整报告和本地 JSON，不写入微信分享图、榜单或 VBTI 日记。转发整个 HTML 会连同手记一起发出。', 'Your device groups tasks by keyword and builds a timeline when it finds multiple timestamps. For short follow-ups it looks back up to 12 hours within the same tool and conversation. Topics on your busiest day are ranked by message count. Automatic summaries can be wrong. You can add verified details locally. Grouped usage combines a verified main conversation with its subtasks. Unlisted records still count toward the daily total. Private notes appear only in the full report and the local JSON, never on WeChat cards, the leaderboard or in the VBTI diary. Sharing the full HTML also shares your notes.', '端末内でキーワードからタスクをまとめ、複数の時刻が分かれば時系列で表示します。短い追加質問では同じツールの同じ会話を最長12時間さかのぼります。ピーク日の主な話題は発言数で集計します。自動要約には誤りもあるため、確認済みの内容を端末上で追記できます。グループ別の使用量は確認済みのメイン会話とそのサブタスクをまとめた値です。一覧外の記録も日計に含めます。メモの保存先は完全版レポートとローカルの JSON のみで、WeChat のシェア画像、ランキング、VBTI 日記には含めません。HTML ファイルを丸ごと送るとメモも共有されます。')}</p>
-   <h3>${L('你的数据由你决定', 'You control what you share', '共有する情報を選べます')}</h3><p>${L('报告中有日期、模型和统计数字，请留在本机。分享前可预览图片，默认只展示总量和活跃天数。点击「直接上榜」会把年度总量、最常用的公开型号及用量、活跃天数和已记录的 Codex 运行分钟数带到榜单预览。可隐藏模型或使用时间，确认后才提交。榜单不接收完整报告和每日明细。浏览器用随机凭据更新或撤回记录，网络服务商会处理连接所需的 IP。脱敏无法消除精确数字带来的识别风险。VBTI 的单日导出与榜单独立。', 'Keep the report on your device. It contains dates, models and usage figures. Preview the image before sharing. By default it shows only total usage and active days. “Join leaderboard” opens a preview with your annual total, most-used public model and its usage, active days and recorded Codex runtime in minutes. You can hide the model or time details. Nothing is submitted until you confirm. The leaderboard accepts neither full reports nor daily breakdowns. Your browser uses a random credential to update or remove your entry. Network providers process your IP address to connect you. Exact figures may still identify you after personal details are removed. One-day VBTI exports are separate from the leaderboard. ', 'レポートには日付、モデル、使用量が含まれるため、端末内に保管してください。共有画像は事前に確認でき、初期設定では総使用量とアクティブ日数だけを表示します。「ランキングに参加」を選ぶと、年間合計、最も使った公開モデルとその使用量、アクティブ日数、記録済みの Codex 実行時間（分）がプレビューに表示されます。モデルや利用時間を非公開にでき、確定するまで送信されません。ランキングは完全版レポートや日別の明細を受け付けません。ブラウザーはランダムな認証情報を使って登録内容を更新・削除します。通信事業者は接続に必要な IP アドレスを処理します。個人情報を除いても、正確な数値から本人が特定される可能性があります。VBTI の1日分のエクスポートはランキングとは別です。')}${chapters.summaryLink()} ${L('点开 ModelCost 或 GitHub 等外链时，年报不会把你的统计附在链接上。', 'Links to ModelCost, GitHub and other sites never include your stats.', 'ModelCost や GitHub などへの外部リンクに統計データは付加されません。')}</p>
-   <h3>${L('画面与来源', 'Artwork and sources', 'イラストと出典')}</h3><p>${L('风景为本项目 AI 生成插画。经典立绘选自 ZipZipPipe 的《AI 娘化》及续作，鲸鱼娘原型来自上善无形，MiMo 兔娘来自甶丶。部分原图通过生图工具移除了白色背景。均为社区作品，授权范围请查阅各自声明。图标来自 Lobe Icons（MIT），品牌归各自权利人所有。', 'The landscapes were generated with AI for this project. Classic character art comes from ZipZipPipe’s 《AI 娘化》 series. The whale character is based on a design by 上善无形. The MiMo rabbit was created by 甶丶. An image generation tool removed white backgrounds from some originals. Check each community artist’s terms for permitted uses. Icons by Lobe Icons (MIT). All brands belong to their respective owners.', '風景は本プロジェクトのために AI で生成しました。クラシック版の立ち絵は ZipZipPipe の『AI 娘化』シリーズから、クジラ娘の原案は上善无形、MiMo のウサギ娘は甶丶によるものです。一部の原画は画像生成ツールで白い背景を除去しました。コミュニティ作品の利用条件は各作者の案内をご確認ください。アイコンは Lobe Icons（MIT）です。各ブランドの権利はそれぞれの権利者に帰属します。')}</p>
+   <h3>${L('你的数据由你决定', 'You control what you share', '共有する情報を選べます')}</h3><p>${L('分享卡默认展示总用量和活跃天数。上榜时会公开随机代号和年度总量，你也可以分享常用模型及用量、活跃天数和 Codex 运行分钟数。确认前可以预览，上榜后可在同一浏览器更新或撤回。完整年报和私人手记不参与排名。', 'Share cards show total usage and active days by default. The leaderboard publishes a random alias and your annual total. You can also share your top model and its usage, active days and Codex runtime in minutes. Preview your entry before confirming. You can update or remove it in the same browser. Full reports and personal notes stay off the leaderboard.', 'シェアカードには標準で総使用量と利用日数が表示されます。ランキングではランダムな別名と年間総量を公開します。よく使うモデルとその使用量、利用日数、Codex の稼働時間（分）も選べます。確定前にプレビューでき、同じブラウザーから更新や削除ができます。レポート本体と個人メモはランキングに含まれません。')}${chapters.summaryLink()} ${L('点开 ModelCost 或 GitHub 等外链时，年报不会把你的统计附在链接上。', 'Links to ModelCost, GitHub and other sites never include your stats.', 'ModelCost や GitHub などへの外部リンクに統計データは付加されません。')}</p>
+   <h3>${L('画面与来源', 'Artwork and sources', 'イラストと出典')}</h3><p>${classic ? L('风景为本项目 AI 生成插画。经典立绘选自 ZipZipPipe 的《AI 娘化》及续作，鲸鱼娘原型来自上善无形，MiMo 兔娘来自甶丶。部分原图通过生图工具移除了白色背景。均为社区作品，授权范围请查阅各自声明。图标来自 Lobe Icons（MIT），品牌归各自权利人所有。', 'The landscapes were generated with AI for this project. Classic character art comes from ZipZipPipe’s 《AI 娘化》 series. The whale character is based on a design by 上善无形. The MiMo rabbit was created by 甶丶. An image generation tool removed white backgrounds from some originals. Check each community artist’s terms for permitted uses. Icons by Lobe Icons (MIT). All brands belong to their respective owners.', '風景は本プロジェクトのために AI で生成しました。クラシック版の立ち絵は ZipZipPipe の『AI 娘化』シリーズから、クジラ娘の原案は上善无形、MiMo のウサギ娘は甶丶によるものです。一部の原画は画像生成ツールで白い背景を除去しました。コミュニティ作品の利用条件は各作者の案内をご確認ください。アイコンは Lobe Icons（MIT）です。各ブランドの権利はそれぞれの権利者に帰属します。') : 'ModelCost · ImageGen　/　Lobe Icons · MIT'}</p>
    <div class="actions"><button class="primary" data-act="credits">${L('完整署名', 'Full credits', 'クレジット一覧')}</button>${offline ? '' : `<button class="textbtn" data-act="generate">${L('如何生成？', 'How to create a report', '作成方法')}</button>`}</div>`,
     );
   }
+  const generateHash = /^#generate(?:-sample-(\d{1,2}))?$/;
+  let beforeGeneration = null;
   function generate() {
-    modal(
-      L('生成你的 2026 年报', 'Create your 2026 report', '2026年のレポートを作成'),
-      `<div class="pairTitles"><b>${esc(modelHistory.usageTitle)}</b><span>＋</span><b>${esc(modelHistory.costTitle)}</b></div><p class="notice">${esc(privacyNote)}</p><p>${L('在存有会话的电脑上，把下面这段话发给能操作本机的 AI 助手，或在项目目录使用 Node.js 24 运行 <code>npm ci</code> 和 <code>npm start</code>。', 'On the computer with your chat history, give the prompt below to an AI assistant with local access. You can also use Node.js 24 to run <code>npm ci</code> and <code>npm start</code> in the project folder.', '会話履歴のあるパソコンで、端末を操作できる AI アシスタントに下の指示を送ってください。プロジェクトフォルダーで Node.js 24 を使い、<code>npm ci</code>、<code>npm start</code> の順に実行することもできます。')}</p><p>${L('你的发言和 AI 的工作分开记录。有足够的上下文时，电脑会自动整理任务手记和时间线。完整报告留在本机，分享卡和榜单不含手记。', 'The report separates your messages from the AI’s work. When there’s enough context, your computer builds task notes and a timeline. The full report stays on your device. Share cards and the leaderboard exclude your notes.', '本人の発言と AI の作業を分けて記録します。情報が十分にあれば、端末内でタスクのメモとタイムラインを自動作成します。完全版レポートは端末内に残り、シェアカードやランキングにメモは含まれません。')}</p>
-    <p><a class="portal" target="_blank" rel="noopener noreferrer" href="https://github.com/Han-1413141/token-year">${L('在 GitHub 查看源码', 'View source on GitHub', 'GitHub でソースコードを見る')} ↗</a></p>
-    <textarea readonly aria-label="${L('生成提示词', 'Report generation prompt', 'レポート作成用プロンプト')}" id="prompt">${esc(localPrompt)}</textarea>
-    <div class="actions"><button class="primary" data-act="copy">${L('复制提示词', 'Copy prompt', 'プロンプトをコピー')}</button>
-    <button class="textbtn" data-act="sample">${L('先看示例', 'View sample', 'サンプルを見る')}</button></div>
-    <h3>${L('已经生成？', 'Already have a report?', '作成済みの方へ')}</h3><p>${L('双击电脑里的 HTML 看完整年报。在年报封面点「直接上榜」，或者在这里选择同目录的 token-year-2026.entry.json。完整报告留在本机。', 'Double-click the HTML file on your computer to open the full report. Select “Join leaderboard” on the cover, or choose token-year-2026.entry.json from the same folder here. The full report stays on your device.', 'パソコンの HTML ファイルをダブルクリックして完全版レポートを開きます。表紙で「ランキングに参加」を選ぶか、ここで同じフォルダーにある token-year-2026.entry.json を選んでください。完全版レポートは端末内に残ります。')}</p>
-    <button class="minor" data-act="join">${L('直接上榜', 'Join leaderboard', 'ランキングに参加')} ${arrow}</button>`,
+    if (document.body.classList.contains('watchingHistory') || (data && !data.demo)) return;
+    if (box.open) box.close();
+    if (beforeGeneration) {
+      $('#generateTitle').focus();
+      return;
+    }
+    // Keep the actual chapter, including focused chart cells and sample selections.
+    beforeGeneration = {
+      chapter: pages.firstElementChild,
+      scroll: pages.scrollTop,
+      title: document.title,
+      focus: document.activeElement,
+    };
+    if (!generateHash.test(location.hash)) {
+      try {
+        history.pushState({ generation: true }, '', data?.demo ? '#generate-sample-' + page : '#generate');
+      } catch {} // An embedded file viewer may not allow history changes.
+    }
+    const name = L('生成你的 2026 年报', 'Create your 2026 report', '2026年のレポートを作成');
+    const back = page
+      ? L('上一页', 'Previous page', '前のページ')
+      : L('返回封面', 'Back to cover', '表紙に戻る');
+    const copyLabel = window.YearLocale.code === 'zh-TW' ? '複製提示詞' : L('复制提示词', 'Copy prompt', 'プロンプトをコピー');
+    const commandLabel = window.YearLocale.code === 'zh-TW'
+      ? '複製指令'
+      : L('复制命令', 'Copy commands', 'コマンドをコピー');
+    const copyIcon = '<svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h1"/></svg>';
+    document.title = name + ' | ModelCost';
+    document.body.classList.add('creatingReport');
+    $('#brand').insertAdjacentHTML('afterend',
+      `<button id="generateBack" data-act="backFromGenerate" aria-label="${esc(back)}">${arrow}<span>${esc(back)}</span></button>`,
     );
+    pages.innerHTML = `<section id="generateReport" aria-labelledby="generateTitle">
+      <div class="makeIntro">
+        <div class="makePair"><span>${esc(modelHistory.usageTitle)}</span><i>＋</i><span>${esc(modelHistory.costTitle)}</span></div>
+        <h1 id="generateTitle" tabindex="-1">${esc(name)}</h1>
+        <p>${L('把提示词复制给你常用的 AI 助手，或下载源码，在项目目录里用 Node.js 24 运行下面的命令。', 'Copy the prompt into your AI assistant, or download the code and run the commands below in the project folder with Node.js 24.', 'AI アシスタントに指示を送るか、ソースコードをダウンロードしてプロジェクトフォルダーで Node.js 24 を使い、下のコマンドを実行してください。')}</p>
+        <p class="makePrivacy"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 4 9 8 11 4-2 8-6 8-11V5Z"/><path d="m8 12 3 3 5-6"/></svg>${esc(privacyNote)}</p>
+      </div>
+      <div class="makeTools">
+        <div class="makeBar">
+          <label for="prompt">${L('生成提示词', 'Report generation prompt', 'レポート作成用プロンプト')}</label>
+          <button class="primary" data-act="copy">${copyIcon}${esc(copyLabel)}</button>
+        </div>
+        <div class="makePaper"><textarea id="prompt" readonly rows="12" spellcheck="false">${esc(localPrompt)}</textarea></div>
+      </div>
+      <div class="makeOther">
+        <div class="makeBar makeCommand">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 6 6 6-6 6m8 0h6"/></svg>
+          <textarea id="commands" readonly dir="ltr" rows="2" aria-label="Node.js 24 · npm" spellcheck="false">npm ci
+npm start</textarea>
+          <button class="minor" data-act="copyCommands">${copyIcon}${esc(commandLabel)}</button>
+        </div>
+        <div class="makeLinks">
+          <button class="textbtn" data-act="sample">${L('先看示例', 'View sample', 'サンプルを見る')}</button>
+          <a href="https://github.com/Han-1413141/token-year" target="_blank" rel="noopener noreferrer">${L('在 GitHub 查看源码', 'View source on GitHub', 'GitHub でソースコードを見る')} ↗</a>
+          <details><summary>${L('私人手记', 'Private notes', '非公開メモ')}</summary><p>${L('你的发言和 AI 的工作分开记录。有足够的上下文时，电脑会自动整理任务手记和时间线。完整报告留在本机，分享卡和榜单不含手记。', 'The report separates your messages from the AI’s work. When there’s enough context, your computer builds task notes and a timeline. The full report stays on your device. Share cards and the leaderboard exclude your notes.', '本人の発言と AI の作業を分けて記録します。情報が十分にあれば、端末内でタスクのメモとタイムラインを自動作成します。完全版レポートは端末内に残り、シェアカードやランキングにメモは含まれません。')}</p></details>
+        </div>
+      </div>
+      <div class="makeFinish">
+        <div>
+          <h2>${L('已经生成？', 'Already have a report?', '作成済みの方へ')}</h2>
+          <p>${L('双击电脑里的 HTML 看完整年报。在年报封面点「直接上榜」，或者在这里选择同目录的 token-year-2026.entry.json。', 'Double-click the HTML file on your computer to open the full report. Select “Join leaderboard” on the cover, or choose token-year-2026.entry.json from the same folder here.', 'パソコンの HTML ファイルをダブルクリックして完全版レポートを開きます。表紙で「ランキングに参加」を選ぶか、ここで同じフォルダーにある token-year-2026.entry.json を選んでください。')}</p>
+        </div>
+        <div class="makeFiles" dir="ltr"><code>token-year-2026.html</code><code>cost-year-2026.html</code></div>
+        <button class="minor" data-act="join">${L('直接上榜', 'Join leaderboard', 'ランキングに参加')} ${arrow}</button>
+      </div>
+    </section>`;
+    pages.scrollTop = 0;
+    const guide = window.ModelReel.friend('conductor').sticker;
+    $('#generateReport [data-act="copy"]').before(guide);
+    $('#generateTitle').focus({ preventScroll: true });
+  }
+  function backFromGenerate() {
+    if (!beforeGeneration) return;
+    if (box.open) box.close();
+    const { chapter, title, scroll, focus } = beforeGeneration;
+    beforeGeneration = null;
+    document.body.classList.remove('creatingReport');
+    $('#generateBack').remove();
+    pages.replaceChildren(chapter);
+    pages.scrollTop = scroll;
+    document.title = title;
+    if (generateHash.test(location.hash)) {
+      if (history.state?.generation) history.back();
+      else {
+        try { history.replaceState(null, '', location.href.split('#')[0]); } catch {}
+      }
+    }
+    const target = focus?.isConnected && focus !== document.body
+      ? focus
+      : pages.querySelector('[data-act="generate"]') || $('#brand');
+    target.focus({ preventScroll: true });
+  }
+  async function copyGeneration(commands = false) {
+    const field = $(commands ? '#commands' : '#prompt');
+    if (!field) return;
+    try {
+      if (commands) await navigator.clipboard.writeText(field.value);
+      else await navigator.clipboard.writeText(localPrompt);
+      if (!field.isConnected) return;
+      if (window.YearLocale.code === 'zh-TW') return toast(commands ? '已複製指令' : '已複製提示詞');
+      toast(commands
+        ? L('已复制命令', 'Commands copied', 'コマンドをコピーしました')
+        : L('已复制生成提示词', 'Prompt copied', 'プロンプトをコピーしました'));
+    } catch {
+      if (!field.isConnected) return;
+      field.focus();
+      field.select();
+      toast(L('请复制已选中的文字', 'Copy the selected text.', '選択されたテキストをコピーしてください。'));
+    }
   }
   async function credits() {
     const license =
@@ -674,7 +785,7 @@ import { boardOrigin } from './site.js';
       ));
     modal(
       L('素材与授权', 'Credits and licenses', '素材とライセンス'),
-      `<p>${L('经典版', 'Classic edition', 'クラシック版')} · <a target="_blank" rel="noopener noreferrer" href="https://www.pixiv.net/artworks/148186519">ZipZipPipe《AI 娘化》</a>${L('、上善无形、甶丶。VBTI · OpenCost contributors，MIT。', ', 上善无形 and 甶丶. VBTI · OpenCost contributors (MIT).', '、上善无形、甶丶。VBTI · OpenCost contributors（MIT）。')}<br>    <a href="https://github.com/lobehub/lobe-icons" target="_blank" rel="noopener noreferrer">${L('图标来源', 'Icon credits', 'アイコンの出典')}</a></p>
+      `<p>${classic ? `${L('经典版', 'Classic edition', 'クラシック版')} · <a target="_blank" rel="noopener noreferrer" href="https://www.pixiv.net/artworks/148186519">ZipZipPipe《AI 娘化》</a>${L('、上善无形、甶丶。VBTI · OpenCost contributors，MIT。', ', 上善无形 and 甶丶. VBTI · OpenCost contributors (MIT).', '、上善无形、甶丶。VBTI · OpenCost contributors（MIT）。')}` : 'ModelCost · ImageGen'}<br>    <a href="https://github.com/lobehub/lobe-icons" target="_blank" rel="noopener noreferrer">${L('图标来源', 'Icon credits', 'アイコンの出典')}</a></p>
     <pre>${esc(license.join('\n\n'))}</pre>`,
     );
   }
@@ -723,9 +834,10 @@ import { boardOrigin } from './site.js';
   }
   const entryUnit = L(' Token', ' tokens', ' トークン');
   const modelText = (x) => (x.modelName ? pretty(x.modelName) : x.model);
+  const entryModel = (x) => window.ModelReel.mark(x.modelName || x.model) + esc(modelText(x));
   function details(x) {
     return [
-      x.model && esc(modelText(x)) + (x.modelTotal ? ' · ' + fmt(x.modelTotal) + entryUnit : ''),
+      x.model && entryModel(x) + (x.modelTotal ? ' · ' + fmt(x.modelTotal) + entryUnit : ''),
       x.activeDays && activeDayText(x.activeDays),
       x.codexMinutes && runtimeText(x.codexMinutes),
     ]
@@ -901,12 +1013,12 @@ import { boardOrigin } from './site.js';
       <div class="entryStats">
         <div class="entryHero"><span>${L('全年用量', 'Annual usage', '年間使用量')}</span><b>${quantity(x.total)} <small>${L('Token', 'tokens', 'トークン')}</small></b>
         <small>${full(x.total)}${entryUnit}</small></div>
-        ${x.model ? `<div data-entry="model"><span>${L('最常用模型', 'Top model', '最多利用モデル')}</span><b>${esc(modelText(x))}</b><small>${x.modelTotal ? L('该型号 ', 'This model · ', 'このモデル ') + quantity(x.modelTotal) + entryUnit : L('模型系列', 'Model family', 'モデル系列')}</small></div>` : ''}
+        ${x.model ? `<div data-entry="model"><span>${L('最常用模型', 'Top model', '最多利用モデル')}</span><b>${entryModel(x)}</b><small>${x.modelTotal ? L('该型号 ', 'This model · ', 'このモデル ') + quantity(x.modelTotal) + entryUnit : L('模型系列', 'Model family', 'モデル系列')}</small></div>` : ''}
         ${x.activeDays ? `<div data-entry="time"><span>${L('使用时间', 'Usage time', '利用時間')}</span><b>${activeDayText(x.activeDays)}</b><small>${duration}</small></div>` : ''}
       </div>
       <p class="fine">${x.codexMinutes ? L('Codex 只累加有时长记录的主回合，包含等待，并行回合会重叠。<br>', 'Codex runtime includes only main-thread turns with recorded durations. It includes waiting time, and parallel turns may overlap.<br>', 'Codex は所要時間が記録されたメインスレッドのターンだけを合算します。待ち時間を含み、並行するターンの時間は重複します。<br>') : ''}${L('点击用量可查看精确值。聊天、任务、账号、费用和具体日期留在本机。', 'Tap a usage figure for the exact value. Chats, tasks, account details, costs and specific dates stay on your device.', '使用量をタップすると正確な値を確認できます。会話、タスク、アカウント情報、費用、具体的な日付は端末内に残ります。')}</p>
       ${x.model || x.activeDays ? `<div class="entryOptions">${x.model ? `<label><input type="checkbox" checked id="includeModel">${L('公开模型及其用量', 'Share model and usage', 'モデルと使用量を公開')}</label>` : ''}${x.activeDays ? `<label><input type="checkbox" checked id="includeTime">${L('公开使用时间', 'Share usage time', '利用時間を公開')}</label>` : ''}</div>` : ''}
-      ${localOnly ? '' : `<p class="fine">${L('确认后公开准确数字和随机代号，可能被熟人认出。浏览器保存随机凭据，可更新或撤回，清除站点数据后会丢失凭据。', 'Confirming makes your exact figures and a random alias public. People who know you may recognize you. Your browser saves a random credential to update or remove the entry. Clearing site data erases that credential.', '確定すると正確な数値とランダムな別名が公開され、知人に特定されることがあります。更新や削除に必要なランダムな認証情報はブラウザーに保存されます。サイトデータを消すと認証情報も失われます。')}</p>`}
+      ${localOnly ? '' : `<p class="fine">${L('确认后，榜单会展示随机代号和所选数据。你可以在这个浏览器里更新或撤回，清除网站数据后将失去管理权限。', 'Once you confirm, your random alias and selected figures will be public. You can update or remove the entry from this browser until you clear site data.', '確定するとランダムな別名と選んだ数値が公開されます。サイトデータを消去するまでは、このブラウザーで更新や削除ができます。')}</p>`}
       <div class="actions"><button class="primary" data-act="submit">${unpublished ? L('保存上榜文件', 'Save entry file', '登録ファイルを保存') : L('确认上传并上榜', 'Upload and join', '送信して参加')} ${arrow}</button>
       <button class="textbtn" data-act="dismiss">${L('取消', 'Cancel', 'キャンセル')}</button>${!personal ? `<button class="textbtn entryChange" data-act="chooseFile">${L('换个文件', 'Choose another file', '別のファイルを選ぶ')}</button>` : ''}</div>`,
       'entryBox',
@@ -1018,6 +1130,7 @@ import { boardOrigin } from './site.js';
       boardOrigin,
       unpublished,
       initialPortrait: chosen ?? Math.max(0, defaultPortrait),
+      classic,
       characterCard: chosen !== null,
       stats: {
         total: data.total,
@@ -1025,44 +1138,32 @@ import { boardOrigin } from './site.js';
         nights: data.nights,
         dates: data.dates,
         model: entry?.model ? modelText(entry) : '',
+        modelFamily: entry?.model,
         demo: !!data.demo,
       },
     });
   }
   const actions = {
     ...chapters.actions,
-    history: () => {
-      modal(esc(modelHistory.title), '<div id="modelLog"></div>', 'historyDialog');
-      modelHistory.mount($('#modelLog'), data, asset('cover'), motion.paused());
-    },
+    history: watchHistory,
     chooseFile,
     gallery,
     help,
     generate,
+    backFromGenerate,
     credits,
     share,
     shareCharacter: () => share(pictureIndex),
     enter: () => go(1),
     sample: () => {
       box.close();
+      backFromGenerate();
       start(window.SAMPLE);
     },
     dismiss: () => box.close(),
     topDays: moments.topDays,
     all: () => modal(L('所有工具', 'All tools', 'すべてのツール'), `<div class="tools">${data.clients.map(row).join('')}</div>`),
-    plans: () =>
-      modal(
-        L('用过的 Codex 套餐', 'Codex plans used', '利用した Codex プラン'),
-        `<p class="fine">${L('按有套餐标记的活跃日计算。不同套餐可能在同一天出现，天数不能直接相加，也不代表订阅时长。', 'Only active days with a recorded plan count. Different plans can appear on the same day, so the counts overlap and don’t measure subscription length.', 'プラン名が記録されたアクティブ日だけを数えます。同じ日に複数のプランが表示される場合があるため、日数の単純合算はできません。契約期間とも異なります。')}</p>` +
-          data.plans
-            .map(
-              (
-                p,
-              ) => `<div class="plan"><b>${esc(p.name.toUpperCase())}　${entryDays(p.days)}</b><span>${md(p.first)}${p.first === p.last ? '' : ' — ' + md(p.last)}</span>
-      <small>${safeModel(p.from)}${p.from === p.to ? '' : '　→　' + safeModel(p.to)}</small></div>`,
-            )
-            .join(''),
-      ),
+    plans: () => watchHistory(true),
     models: () =>
       modal(
         esc(label(activeBrand.name)) + L(' · 模型', ' · Models', ' · モデル'),
@@ -1074,15 +1175,8 @@ import { boardOrigin } from './site.js';
           .join(''),
       ),
     join,
-    copy: async () => {
-      try {
-        await navigator.clipboard.writeText(localPrompt);
-        toast(L('已复制生成提示词', 'Prompt copied', 'プロンプトをコピーしました'));
-      } catch {
-        $('#prompt').select();
-        toast(L('请复制已选中的文字', 'Copy the selected text.', '選択されたテキストをコピーしてください。'));
-      }
-    },
+    copy: () => copyGeneration(),
+    copyCommands: () => copyGeneration(true),
     board: () => board(),
     submit,
     withdraw: () => board('DELETE'),
@@ -1094,6 +1188,7 @@ import { boardOrigin } from './site.js';
   };
   $('#close').onclick = () => box.close();
   $('#brand').onclick = () => {
+    backFromGenerate();
     if ((showcase || !offline) && data?.demo) start(null);
     else go(0);
   };
@@ -1145,6 +1240,14 @@ import { boardOrigin } from './site.js';
     }
   });
   document.addEventListener('keydown', (e) => {
+    if (document.body.classList.contains('watchingHistory')) return;
+    if (beforeGeneration && !box.open) {
+      if (e.key === 'Escape' && !e.defaultPrevented && !e.target.closest?.('select')) {
+        e.preventDefault();
+        backFromGenerate();
+      }
+      return;
+    }
     if (e.target.closest?.('select, input, textarea')) return;
     if (box.open && box.classList.contains('castDetail') && ['ArrowRight', 'ArrowLeft'].includes(e.key)) {
       e.preventDefault();
@@ -1158,10 +1261,27 @@ import { boardOrigin } from './site.js';
     }
   });
   const resume = /^#(chapter|sample)-(\d{1,2})$/.exec(location.hash);
-  start(!data && resume?.[1] === 'sample' ? window.SAMPLE : data);
+  const historyRoute = /^#(?:sample-)?(history|plans)$/.exec(location.hash);
+  start(!data && (resume?.[1] === 'sample' || historyRoute) ? window.SAMPLE : data);
+  if (historyRoute) {
+    watchHistory(historyRoute[1] === 'plans' && !!data.plans?.length);
+    try { history.replaceState(null, '', location.href.split('#')[0]); } catch {}
+  }
   if (resume) {
     if (stops.includes(+resume[2])) go(+resume[2]);
     try { history.replaceState(null, '', location.href.split('#')[0]); } catch {}
   }
+  function syncGeneration() {
+    const match = generateHash.exec(location.hash);
+    if (!match) return backFromGenerate();
+    if (beforeGeneration || document.body.classList.contains('watchingHistory')) return;
+    if (match[1] && !data) {
+      start(window.SAMPLE);
+      go(+match[1]);
+    }
+    generate();
+  }
+  window.addEventListener('hashchange', syncGeneration);
+  syncGeneration();
   acceptReport();
 })();

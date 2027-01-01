@@ -45,20 +45,18 @@ Totals include recorded input, output and cache usage, including background work
 
 An estimated API cost may differ from your bill.
 
-### Privacy
+### Leaderboard
 
-Keep both HTML files and full JSON private. If you choose to join the leaderboard, review and submit only `my-year/token-year-2026.entry.json`.
+To join the leaderboard, choose `my-year/token-year-2026.entry.json` and confirm the totals you want to share.
 
-### Prompt for a local AI assistant
-
-Use an assistant that keeps file contents and terminal output on your computer. Otherwise, run the commands yourself.
+### Prompt for an AI assistant
 
 ```text
 Follow the guide at https://github.com/Han-1413141/token-year to generate my 2026 Token Year report locally.
 Check dependencies, scan supported local sessions offline and open token-year-2026.html.
 Summarize total tokens, my busiest day, top model and gaps in coverage.
-Do not send my data anywhere or join the leaderboard.
-Generate token-year-2026.html and cost-year-2026.html in the same scan. Give me clickable local links to both reports without uploading anything.
+Generate token-year-2026.html and cost-year-2026.html in the same scan. Give me clickable local links to both reports.
+I’ll decide whether to join the leaderboard.
 ```
 
 </details>
@@ -73,8 +71,6 @@ npm start
 ```
 
 Open `my-year/token-year-2026.html` in Chrome or Edge. Use the arrow keys or the stops along the bottom to move between chapters. Click a token count for the exact number. Focus the heatmap and use the arrow keys to move between dates. Click an active day or press Enter to see details, then point at the chart or use the left and right arrows to explore individual hours.
-
-Keep all four files on your computer and out of public repositories.
 
 | File in `my-year/` | Contents |
 | --- | --- |
@@ -98,11 +94,9 @@ node cli.mjs --home /path/to/profile --out ./my-year/another
 
 By default the scanner uses your home directory and honors `CODEX_HOME` for Codex. Use `--home` to select an existing profile. Use `--no-text` to skip message analysis, including character counts, phrases, first-request categories and related journal metrics. Counting tokens still requires parsing session events.
 
-### Copy this prompt into a local AI assistant
+### Copy this prompt into an AI assistant
 
-Use an assistant that can keep private data on your computer. If it sends file contents or terminal output to a cloud service, run the commands above yourself.
-
-> Generate my 2026 Token Year report on this computer using https://github.com/Han-1413141/token-year. Review the code and dependencies, check Node.js 24 and optional Python 3.11+, then follow the README. Scan all supported local AI tools offline, including compressed and archived sessions, and deduplicate where possible. Generate token-year-2026.html, cost-year-2026.html, the full JSON and token-year-2026.entry.json in a single scan. Use the timestamps and tools to verify the message I sent latest at night and the main tasks on my highest-usage day. For short follow-ups, look back only in the same conversation. Exclude handoffs, scheduled runs and background continuations from my own messages. If you can verify details, use --memories and a fresh output directory to describe the tasks and turning points in your own words. Keep handoffs and scheduled runs in the background section. Open token-year-2026.html in English. Summarize annual tokens, the date, time and task of that message, the busiest day with its leading model and peak hours, yesterday’s peak, the top model and data coverage. Estimate the API equivalent in CNY by model, input, cache and output. Include pricing coverage and the price date. Analyze phrases, first requests, task summaries, reasoning effort, collaboration modes and VBTI locally. Skip anything without evidence. Never send logs, conversations, reports or personal information elsewhere. Do not enter me on the leaderboard. Give me clickable local links to the final usage and cost reports without uploading anything.
+> Use https://github.com/Han-1413141/token-year to create my 2026 token and cost reports. Follow the README to set up Node.js 24 and optional Python 3.11+. Run node cli.mjs to combine and deduplicate sessions and archives across all available AI tools. Save both HTML reports, the statistics JSON and token-year-2026.entry.json. Recap my total usage, model timeline, recorded subscription plans, the main task and model on my busiest day, yesterday’s peak, and the date, time and task when I personally messaged AI latest at night. List assistant handoffs and scheduled tasks separately. Use the conversation context, --memories and a new output folder to add brief task notes. Include favorite phrases, opening prompt patterns, reasoning effort and VBTI. Estimate the cost in CNY using published AgentRates prices. Open both reports and give me local links to token-year-2026.html and cost-year-2026.html. Leave the decision to join the leaderboard to me.
 
 ## What the scanner can see
 
@@ -123,6 +117,7 @@ For a cost estimate, include `tokens` with non-overlapping counts that add up to
   "timestamp": "2026-12-30T21:20:00+08:00",
   "client": "My CLI",
   "model": "gpt-6.3-astra",
+  "subscriptionPlan": "Pro",
   "total": 182900,
   "tokens": {
     "input": 10000,
@@ -185,15 +180,15 @@ Reuse any original `--home` and `--extra` options. The CLI stops if the date, mi
 
 - `minute` counts minutes since local midnight. Reserve `latest` for direct user input and `background` for a `relay` or `schedule` event. Recheck older notes containing `relayed`, remove that field and reclassify. Neither timeline may extend past its event. For events before 05:00, use the literal prefix in `前晚 22:40` for the previous evening from 18:00 onward.
 - Titles allow 24 characters, summaries 110. Optional `steps` take 1–4 entries in strictly increasing time order, up to 124 characters each. A peak with steps may include up to three disjoint `groups` with unique names up to 20 characters. Deduplicate responses first, then trace same-day subtasks to parent threads. Leave uncertain usage unassigned. Validation checks the format and total. Verify the facts against the original records.
-- Notes stay in the full HTML and JSON. Leave out quotes, paths, names, accounts and credentials. Cards, leaderboard entries and one-day VBTI journals omit notes.
+- Notes stay in the full HTML and JSON. Cards, leaderboard entries and one-day VBTI journals omit notes.
 
 ## Reading the numbers
 
 1 trillion equals 1,000 B. B, M and K mean billion, million and thousand. Rankings use exact integers.
 
 - **Dates** follow your computer's time zone. The report covers 2026. Yesterday is the day before generation. Activity from 22:00 through 04:59 counts as one night assigned to its starting date. Token totals follow calendar dates across year boundaries.
-- **Models** are sorted by token count. Names determine provider families. First and last versions follow recorded dates, with no ordering inferred within a day from daily records alone. Codex plans come from log labels. Days with multiple labels can overlap. Open the plan details for dates and versions. The constellation changes by model, and some models share artwork. The gallery in the upper right covers 14 families, including the classic DeepSeek portrait in a blue and white dress with a whale tail on the right. Unrecognized models still count.
-- **Text** analysis uses recognizable user messages from the seven clients above. Filters try to exclude tools, injected instructions and agents. Pasted material and unmarked automation may slip through. The private report retains the most frequent Han character and recurring Han-only phrase with their counts. Phrases span 2–18 characters in messages up to 1,000 characters and count once per message. Names or sensitive details can survive filtering. Use `--no-text` to skip this.
+- **Models** are sorted by token count. Names determine provider families. First and last versions follow recorded dates, with no ordering inferred within a day from daily records alone. Plans are tracked separately for each tool using labels in the records. Days with multiple labels can overlap. Open the plan details for dates and versions. The constellation changes by model, and some models share artwork. The gallery in the upper right covers 14 families, including the classic DeepSeek portrait in a blue and white dress with a whale tail on the right. Unrecognized models still count.
+- **Text** analysis uses recognizable user messages from the seven clients above. Filters try to exclude tools, injected instructions and agents. Pasted material and unmarked automation may slip through. The private report retains the most frequent Han character and recurring Han-only phrase with their counts. Phrases span 2–18 characters in messages up to 1,000 characters and count once per message. Use `--no-text` to skip this.
 - **Tasks** are inferred from the first recognizable message in each Codex main thread. Categories describe intent. Reasoning effort and collaboration modes require explicit main-turn markers. Tool calls and marked subagents are counted separately.
 - **Late-night messages** are ordered from 05:00 through 04:59 the next morning, with ties going to the more recent date. Only direct, timestamped messages sent in 2026 qualify. The report shows the actual date and counts distinct calendar dates with messages from 00:00 to 04:59. A Codex model appears only when evidence agrees within the turn. With no matching message or with `--no-text`, the page is skipped. Usage timestamps never stand in for messages.
 - **Background work** shows the latest identifiable handoff or scheduled trigger. The scanner checks thread, origin and automation markers, excluding noninteractive Codex exec, headless runs and subagents from direct input. Some tools mark incoming instructions as user messages. The scanner pairs outgoing Codex instructions with received messages in memory using client, available session IDs, order, a ten-minute window and matching arguments for short messages or normalized full text for longer ones. Each match is used once. RPC IDs alone are insufficient. Short handoffs, missing logs and other scripts can evade detection. A trigger shows that work started, with no guarantee of completion.
@@ -201,7 +196,7 @@ Reuse any original `--home` and `--extra` options. The CLI stops if the date, mi
 
 ## Estimated API value in CNY
 
-Both reports use the offline [AgentRates](https://rates.modelcost-ai.com/) (`agentrates@0.3.0`, `2026-12-28.20`) catalog and recorded usage components to estimate costs at standard base API list prices. Cache writes use the short-term rate. The cost report groups estimates by month, day, model, tool and charge type. Usage with missing evidence or an unclear billing route is listed separately. Aggregates cannot establish individual request conditions, so long-context, time-of-day and accelerated rates are excluded. The estimate does not include tool-reported amounts or subscription payments. Check your bill for actual charges.
+Both reports use the offline [AgentRates](https://rates.modelcost-ai.com/) (`agentrates@0.3.0`, `2026-12-28.20`) catalog and recorded usage components to estimate costs at standard base API list prices. Cache writes use the short-term rate. The cost report groups estimates by month, day, model, tool and charge type. All recorded usage counts toward the annual total. The cost estimate includes only usage with enough information to calculate a price. Aggregates cannot establish individual request conditions, so long-context, time-of-day and accelerated rates are excluded. The estimate does not include tool-reported amounts or subscription payments. Check your bill for actual charges.
 
 [USD/CNY midpoint](https://www1.xinhuanet.com/fortune/20261231/84274289c8bb42bdbfc99fe53ad90667/c.html) · 2026-12-31 · 1 USD = 6.6988 CNY
 
@@ -217,7 +212,7 @@ The [MIT-licensed](../../public/opencost.LICENSE.txt) subset in `src/modelcost_s
 
 Local [VBTI rules](https://github.com/Han-1413141/ModelCost/blob/main/docs/vbti.md) use available signals about agents, turns, depth and tools. For the full assessment, visit [VBTI](https://modelcost-ai.com/vbti/test/?lang=en).
 
-For private feedback, select one day and review the journal before export. It contains the date, time zone and aggregate Codex activity metrics. Verified task categories are optional and off by default. Conversations, paths, accounts, session IDs, token counts and amounts are excluded. Validate the JSON locally with `journal-prepare` in the [ModelCost client](https://github.com/Han-1413141/ModelCost/blob/main/docs/i18n/README.en.md#contribute). Submit separately only after confirming the preview and storage scope. Keep receipts and credentials private. This workflow is independent of the leaderboard.
+For private feedback, select one day and review the journal before export. It contains the date, time zone and aggregate Codex activity metrics. Verified task categories are optional and off by default. Conversations, paths, accounts, session IDs, token counts and amounts are excluded. Validate the JSON locally with `journal-prepare` in the [ModelCost client](https://github.com/Han-1413141/ModelCost/blob/main/docs/i18n/README.en.md#contribute). Submit separately only after confirming the preview and storage scope. This workflow is independent of the leaderboard.
 
 ## Share a card or join the leaderboard
 
@@ -229,7 +224,7 @@ The HTML embeds scripts and images and blocks network data requests. Sharing is 
 
 The default selection includes exact annual tokens, your top single model and its tokens, active days and any recorded Codex main-turn minutes. Minutes include waits and count parallel turns separately. Only public model names or recognizable families appear. Deselect model and activity to share only the total. Updates remember your choices. Dates, chats, phrases, prices, task analysis, ModelCost features and accounts stay off the board.
 
-The board ranks voluntary entries by annual tokens. A public alias and exact totals can make you recognizable. The host handles network traffic and the application stores no IP addresses. One entry per person and billing accuracy cannot be verified. Use the same browser to update or withdraw. Clearing site data can lose your management credential. See the [leaderboard guide](../../worker/README.md).
+The board ranks voluntary entries by annual tokens. The board shows your alias and exact annual total. The host handles network traffic and the application stores no IP addresses. One entry per person and billing accuracy cannot be verified. Use the same browser to update or withdraw. Clearing site data can lose your management credential. See the [leaderboard guide](../../worker/README.md).
 
 ## Development
 

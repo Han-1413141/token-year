@@ -157,6 +157,7 @@ window.railScene = (lookup, button) => {
     ctx.globalCompositeOperation = 'source-over';
   }
   function tick(now) {
+    if (document.body.classList.contains('watchingHistory')) return;
     if (now - previous > 32) {
       phase += Math.min(80, now - previous) / 1000;
       draw(phase);
@@ -220,5 +221,5 @@ window.railScene = (lookup, button) => {
     el.alt = '';
     el.src = lookup(name);
   }
-  return { show, paused: () => paused };
+  return { show, paused: () => paused, resume: refresh };
 };

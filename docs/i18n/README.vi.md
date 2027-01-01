@@ -45,20 +45,18 @@ Tổng số bao gồm lượng token đầu vào, đầu ra và bộ nhớ đệ
 
 Chi phí API ước tính có thể khác với số tiền trên hóa đơn.
 
-### Quyền riêng tư
+### Bảng xếp hạng
 
-Giữ riêng cả hai tệp HTML và tệp JSON đầy đủ. Nếu muốn tham gia bảng xếp hạng, hãy kiểm tra và chỉ gửi `my-year/token-year-2026.entry.json`.
+`my-year/token-year-2026.entry.json` · Chỉ gồm số liệu tổng hợp theo năm, mô hình và hoạt động đủ điều kiện tham gia bảng xếp hạng tự nguyện
 
-### Câu lệnh cho trợ lý AI chạy trên máy
-
-Hãy dùng trợ lý giữ nội dung tệp và kết quả từ cửa sổ dòng lệnh trên máy của bạn. Nếu không, hãy tự chạy các lệnh.
+### Câu lệnh cho trợ lý AI
 
 ```text
 Làm theo hướng dẫn tại https://github.com/Han-1413141/token-year để tạo báo cáo Token Year 2026 của tôi trên máy.
 Kiểm tra các gói phụ thuộc, quét ngoại tuyến các phiên được hỗ trợ trên máy rồi mở tệp token-year-2026.html.
 Tóm tắt tổng số token, ngày tôi dùng AI nhiều nhất, mô hình tôi dùng nhiều nhất và những phần dữ liệu còn thiếu.
-Không gửi dữ liệu của tôi đi đâu hay tham gia bảng xếp hạng.
-Tạo token-year-2026.html và cost-year-2026.html trong cùng một lần quét. Cho tôi đường dẫn cục bộ có thể nhấp để mở từng báo cáo, không tải gì lên mạng.
+Tạo token-year-2026.html và cost-year-2026.html trong cùng một lần quét. Cho tôi đường dẫn cục bộ có thể nhấp để mở từng báo cáo.
+Tôi sẽ tự quyết định có tham gia bảng xếp hạng hay không.
 ```
 
 </details>
@@ -73,8 +71,6 @@ npm start
 ```
 
 Mở `my-year/token-year-2026.html` trong Chrome hoặc Edge. Dùng các phím mũi tên hoặc các điểm dừng ở cuối trang để chuyển chương. Nhấp vào số token để xem con số chính xác. Đặt tiêu điểm vào bản đồ nhiệt rồi dùng các phím mũi tên để di chuyển giữa các ngày. Nhấp vào một ngày có hoạt động hoặc nhấn Enter để xem chi tiết, sau đó trỏ vào biểu đồ hoặc dùng phím mũi tên trái và phải để xem từng giờ.
-
-Giữ cả 4 tệp trên máy tính của bạn và tránh đưa chúng vào kho mã công khai.
 
 | Tệp trong `my-year/` | Nội dung |
 | --- | --- |
@@ -98,11 +94,9 @@ node cli.mjs --home /path/to/profile --out ./my-year/another
 
 Theo mặc định, trình quét dùng thư mục cá nhân của bạn và tuân theo thiết lập `CODEX_HOME` đối với Codex. Dùng `--home` để chọn một hồ sơ hiện có. Dùng `--no-text` để bỏ qua phân tích tin nhắn, bao gồm số ký tự, cụm từ, phân loại yêu cầu đầu tiên và các chỉ số nhật ký liên quan. Việc đếm token vẫn cần phân tích các sự kiện trong phiên.
 
-### Sao chép lời nhắc này vào trợ lý AI cục bộ
+### Sao chép lời nhắc này vào trợ lý AI
 
-Hãy dùng trợ lý có thể giữ dữ liệu riêng tư trên máy tính của bạn. Nếu trợ lý gửi nội dung tệp hoặc kết quả dòng lệnh lên dịch vụ đám mây, hãy tự chạy các lệnh ở trên.
-
-> Hãy tạo báo cáo Token Year năm 2026 của tôi trên máy tính này bằng https://github.com/Han-1413141/token-year. Xem xét mã nguồn và các gói phụ thuộc, kiểm tra Node.js 24 và Python 3.11+ (tùy chọn), rồi làm theo README. Quét ngoại tuyến tất cả công cụ AI cục bộ được hỗ trợ, kể cả các phiên đã nén và lưu trữ, đồng thời loại bỏ bản ghi trùng lặp khi có thể. Trước tiên, tạo cả hai tệp HTML, tệp JSON đầy đủ và tệp token-year-2026.entry.json riêng. Dùng dấu thời gian và công cụ để xác minh tin nhắn tôi gửi muộn nhất trong đêm cũng như các tác vụ chính vào ngày tôi dùng nhiều token nhất. Với các tin nhắn tiếp nối ngắn, chỉ tra lại ngữ cảnh trong cùng cuộc trò chuyện. Loại các lượt bàn giao, lần chạy theo lịch và lượt tiếp tục chạy ngầm khỏi tin nhắn do chính tôi gửi. Nếu xác minh được chi tiết, hãy dùng --memories và thư mục đầu ra mới để mô tả các tác vụ và bước ngoặt bằng lời của bạn. Giữ các lượt bàn giao và lần chạy theo lịch trong mục hoạt động nền. Mở tệp token-year-2026.html bằng tiếng Việt. Tóm tắt tổng số token cả năm, ngày giờ và tác vụ của tin nhắn đó, ngày bận rộn nhất cùng mô hình đứng đầu và các giờ cao điểm của ngày ấy, mức đỉnh hôm qua, mô hình dẫn đầu cả năm và độ bao phủ dữ liệu. Ước tính chi phí API tương đương bằng CNY theo mô hình, đầu vào, bộ nhớ đệm và đầu ra. Nêu tỷ lệ dữ liệu có giá và ngày áp dụng giá. Phân tích cụm từ, yêu cầu đầu tiên, tóm tắt tác vụ, mức độ suy luận, chế độ cộng tác và VBTI ngay trên máy. Bỏ qua mọi nội dung thiếu bằng chứng. Tuyệt đối không gửi nhật ký, cuộc trò chuyện, báo cáo hoặc thông tin cá nhân đi nơi khác. Không đưa tôi lên bảng xếp hạng. Tạo token-year-2026.html và cost-year-2026.html trong cùng một lần quét. Cho tôi đường dẫn cục bộ có thể nhấp để mở từng báo cáo, không tải gì lên mạng.
+> Hãy dùng https://github.com/Han-1413141/token-year để tạo báo cáo năm 2026 về lượng Token tôi đã dùng và chi phí. Theo hướng dẫn trong README, hãy chuẩn bị Node.js 24 và nếu cần thì thêm Python 3.11+. Chạy node cli.mjs để tổng hợp các phiên và bản lưu trữ từ mọi công cụ AI có sẵn, loại bỏ bản trùng rồi lưu hai tệp HTML, tệp JSON thống kê và token-year-2026.entry.json. Hãy tổng kết lượng sử dụng, các mô hình tôi đã dùng theo thời gian, các gói dịch vụ được ghi nhận, những việc đã làm và mô hình chủ lực trong ngày bận nhất, cùng giờ cao điểm hôm qua. Cho tôi biết ngày và giờ tôi đích thân gửi tin nhắn muộn nhất trong đêm và lúc đó tôi đang làm gì. Liệt kê riêng những lượt chuyển giao của trợ lý và các tác vụ đã lên lịch. Dựa vào ngữ cảnh, dùng --memories và một thư mục mới để thêm ghi chú ngắn về công việc. Xem thêm những cách diễn đạt tôi hay dùng, đặc điểm của câu hỏi mở đầu, mức độ suy luận và VBTI. Ước tính chi phí bằng nhân dân tệ theo giá công khai của AgentRates. Mở cả hai báo cáo và gửi tôi liên kết trên máy đến token-year-2026.html và cost-year-2026.html. Tôi sẽ tự quyết định có tham gia bảng xếp hạng hay không.
 
 ## Trình quét có thể đọc những gì?
 
@@ -123,6 +117,7 @@ Cung cấp dấu thời gian kèm múi giờ, ứng dụng khách, mô hình và
   "timestamp": "2026-12-30T21:20:00+08:00",
   "client": "My CLI",
   "model": "gpt-6.3-astra",
+  "subscriptionPlan": "Pro",
   "total": 182900,
   "tokens": {
     "input": 10000,
@@ -185,15 +180,15 @@ Dùng lại các tùy chọn `--home` và `--extra` nếu đã đặt từ đầ
 
 - `minute` là số phút tính từ nửa đêm theo giờ địa phương. Chỉ dùng `latest` cho nội dung người dùng nhập trực tiếp và `background` cho sự kiện `relay` hoặc `schedule`. Kiểm tra lại ghi chú cũ có trường `relayed`, xóa trường đó và phân loại lại. Cả 2 dòng thời gian đều không được kéo dài quá thời điểm xảy ra sự kiện tương ứng. Với sự kiện trước 05:00, hãy giữ nguyên tiền tố như trong `前晚 22:40` để chỉ các mốc từ 18:00 tối hôm trước trở đi.
 - Tiêu đề dài tối đa 24 ký tự, phần tóm tắt tối đa 110 ký tự. Nếu có, `steps` gồm 1–4 mục theo thứ tự thời gian tăng nghiêm ngặt, mỗi mục tối đa 124 ký tự. Một đỉnh có các bước có thể gồm tối đa 3 nhóm `groups` không giao nhau, mỗi nhóm có tên riêng không trùng lặp dài tối đa 20 ký tự. Hãy loại các phản hồi trùng trước rồi truy các tác vụ con trong cùng ngày về luồng cha. Để trống phần phân bổ nếu chưa rõ mức sử dụng thuộc về đâu. Công cụ kiểm tra định dạng và tổng số. Bạn cần đối chiếu thông tin với bản ghi gốc.
-- Ghi chú được lưu trong bản HTML và JSON đầy đủ. Không đưa vào trích dẫn, đường dẫn, tên, tài khoản hay thông tin xác thực. Thẻ chia sẻ, mục trên bảng xếp hạng và nhật ký VBTI một ngày đều không chứa ghi chú.
+- Ghi chú được lưu trong bản HTML và JSON đầy đủ. Thẻ chia sẻ, mục trên bảng xếp hạng và nhật ký VBTI một ngày đều không chứa ghi chú.
 
 ## Cách đọc số liệu
 
 1 nghìn tỷ bằng 1,000 B. B, M và K lần lượt là tỷ, triệu và nghìn. Thứ hạng được tính theo số nguyên chính xác.
 
 - **Ngày tháng** theo múi giờ máy tính của bạn. Báo cáo bao quát năm 2026. Hôm qua là ngày liền trước ngày tạo báo cáo. Hoạt động từ 22:00 đến hết 04:59 được tính là một đêm và gán cho ngày bắt đầu. Tổng số token được tính theo ngày dương lịch, kể cả khi chuyển năm.
-- **Mô hình** được sắp xếp theo số token. Hệ thống xác định họ mô hình của nhà cung cấp dựa vào tên. Phiên bản đầu tiên và cuối cùng được xác định theo ngày ghi nhận. Nếu chỉ có bản ghi theo ngày, hệ thống không suy đoán thứ tự trong ngày. Gói Codex được xác định từ nhãn trong nhật ký. Một ngày có nhiều nhãn có thể xuất hiện ở nhiều gói. Mở chi tiết gói để xem ngày và phiên bản. Chòm sao thay đổi theo mô hình và một số mô hình dùng chung hình minh họa. Thư viện ở góc trên bên phải có 14 họ mô hình, bao gồm chân dung DeepSeek kinh điển trong bộ váy xanh trắng với đuôi cá voi bên phải. Các mô hình chưa nhận diện được vẫn được tính.
-- **Văn bản** được phân tích từ các tin nhắn nhận diện được là của người dùng trong 7 ứng dụng nêu trên. Bộ lọc cố gắng loại bỏ nội dung từ công cụ, chỉ dẫn được chèn vào và tác tử. Nội dung dán vào và hoạt động tự động không có dấu hiệu nhận biết vẫn có thể lọt qua. Báo cáo riêng tư giữ lại chữ Hán xuất hiện nhiều nhất và cụm từ lặp lại chỉ gồm chữ Hán, kèm số lần xuất hiện. Cụm từ dài 2–18 ký tự trong tin nhắn tối đa 1,000 ký tự và mỗi cụm chỉ tính một lần trong mỗi tin nhắn. Tên hoặc chi tiết nhạy cảm có thể vẫn còn sau khi lọc. Dùng `--no-text` để bỏ qua phần này.
+- **Mô hình** được sắp xếp theo số token. Hệ thống xác định họ mô hình của nhà cung cấp dựa vào tên. Phiên bản đầu tiên và cuối cùng được xác định theo ngày ghi nhận. Nếu chỉ có bản ghi theo ngày, hệ thống không suy đoán thứ tự trong ngày. Các gói được thống kê riêng cho từng công cụ dựa trên nhãn trong nhật ký. Một ngày có nhiều nhãn có thể xuất hiện ở nhiều gói. Mở chi tiết gói để xem ngày và phiên bản. Chòm sao thay đổi theo mô hình và một số mô hình dùng chung hình minh họa. Thư viện ở góc trên bên phải có 14 họ mô hình, bao gồm chân dung DeepSeek kinh điển trong bộ váy xanh trắng với đuôi cá voi bên phải. Các mô hình chưa nhận diện được vẫn được tính.
+- **Văn bản** được phân tích từ các tin nhắn nhận diện được là của người dùng trong 7 ứng dụng nêu trên. Bộ lọc cố gắng loại bỏ nội dung từ công cụ, chỉ dẫn được chèn vào và tác tử. Nội dung dán vào và hoạt động tự động không có dấu hiệu nhận biết vẫn có thể lọt qua. Báo cáo riêng tư giữ lại chữ Hán xuất hiện nhiều nhất và cụm từ lặp lại chỉ gồm chữ Hán, kèm số lần xuất hiện. Cụm từ dài 2–18 ký tự trong tin nhắn tối đa 1,000 ký tự và mỗi cụm chỉ tính một lần trong mỗi tin nhắn. Dùng `--no-text` để bỏ qua phần này.
 - **Tác vụ** được suy ra từ tin nhắn đầu tiên nhận diện được trong mỗi luồng chính của Codex. Các nhóm tác vụ mô tả ý định. Mức độ suy luận và chế độ cộng tác cần có dấu hiệu rõ ràng trong lượt chính. Các lần gọi công cụ và tác tử phụ có đánh dấu được tính riêng.
 - **Tin nhắn đêm khuya** được xếp theo giờ từ 05:00 đến hết 04:59 sáng hôm sau. Nếu trùng giờ, ngày gần đây hơn được ưu tiên. Chỉ tính tin nhắn gửi trực tiếp trong năm 2026 có dấu thời gian. Báo cáo hiển thị ngày thực tế và đếm số ngày dương lịch khác nhau có tin nhắn từ 00:00 đến 04:59. Mô hình Codex chỉ xuất hiện khi các bằng chứng trong cùng lượt nhất quán. Trang này được bỏ qua nếu không có tin nhắn phù hợp hoặc nếu dùng `--no-text`. Dấu thời gian ghi nhận mức sử dụng không bao giờ được dùng thay cho tin nhắn.
 - **Công việc chạy ngầm** hiển thị lượt bàn giao hoặc lần kích hoạt theo lịch muộn nhất có thể nhận diện. Trình quét kiểm tra dấu hiệu về luồng, nguồn gốc và tự động hóa, loại các lần chạy Codex exec không tương tác, các lần chạy không có giao diện và tác tử phụ khỏi nội dung nhập trực tiếp. Một số công cụ đánh dấu chỉ dẫn nhận được là tin nhắn người dùng. Trong bộ nhớ, trình quét ghép chỉ dẫn gửi đi từ Codex với tin nhắn nhận được dựa trên ứng dụng khách, ID phiên nếu có, thứ tự và khoảng thời gian 10 phút. Trình quét còn đối chiếu đối số với tin nhắn ngắn hoặc toàn văn đã chuẩn hóa với tin nhắn dài hơn. Mỗi kết quả ghép chỉ được dùng một lần. Chỉ có ID RPC thì chưa đủ. Lượt bàn giao ngắn, nhật ký thiếu và các tập lệnh khác có thể khiến trình quét bỏ sót. Một lần kích hoạt chỉ cho thấy công việc đã bắt đầu, không đảm bảo đã hoàn thành.
@@ -201,7 +196,7 @@ Dùng lại các tùy chọn `--home` và `--extra` nếu đã đặt từ đầ
 
 ## Ước tính giá trị API bằng CNY
 
-Cả hai báo cáo dùng bảng giá ngoại tuyến của [AgentRates](https://rates.modelcost-ai.com/) (`agentrates@0.3.0`, `2026-12-28.20`) và các thành phần sử dụng đã ghi nhận để ước tính theo giá API cơ bản tiêu chuẩn. Ghi bộ nhớ đệm dùng giá ngắn hạn. Báo cáo chi phí phân tích theo tháng, ngày, mô hình, công cụ và khoản phí. Phần sử dụng thiếu dữ liệu hoặc chưa rõ kênh tính phí được liệt kê riêng. Dữ liệu tổng hợp không cho biết điều kiện của từng yêu cầu nên không áp dụng giá ngữ cảnh dài, theo khung giờ hoặc tăng tốc. Không cộng thêm số tiền do công cụ trả về hay phí thuê bao. Xem hóa đơn để biết số tiền thực tế.
+Cả hai báo cáo dùng bảng giá ngoại tuyến của [AgentRates](https://rates.modelcost-ai.com/) (`agentrates@0.3.0`, `2026-12-28.20`) và các thành phần sử dụng đã ghi nhận để ước tính theo giá API cơ bản tiêu chuẩn. Ghi bộ nhớ đệm dùng giá ngắn hạn. Báo cáo chi phí phân tích theo tháng, ngày, mô hình, công cụ và khoản phí. Tổng lượng sử dụng cả năm bao gồm mọi lượt sử dụng đã ghi nhận. Tổng chi phí chỉ tính phần sử dụng có đủ dữ liệu để xác định giá. Dữ liệu tổng hợp không cho biết điều kiện của từng yêu cầu nên không áp dụng giá ngữ cảnh dài, theo khung giờ hoặc tăng tốc. Không cộng thêm số tiền do công cụ trả về hay phí thuê bao. Xem hóa đơn để biết số tiền thực tế.
 
 [tỷ giá trung tâm USD/CNY](https://www1.xinhuanet.com/fortune/20261231/84274289c8bb42bdbfc99fe53ad90667/c.html) · 2026-12-31 · 1 USD = 6.6988 CNY
 
@@ -217,7 +212,7 @@ Phần mã theo [giấy phép MIT](../../public/opencost.LICENSE.txt) trong `src
 
 [Quy tắc VBTI](https://github.com/Han-1413141/ModelCost/blob/main/docs/vbti.md) cục bộ dùng các tín hiệu sẵn có về tác tử, lượt tương tác, độ sâu và công cụ. Để làm bài đánh giá đầy đủ, hãy truy cập [VBTI](https://modelcost-ai.com/vbti/test/?lang=vi).
 
-Để gửi phản hồi riêng tư, hãy chọn một ngày và kiểm tra nhật ký trước khi xuất. Nhật ký gồm ngày, múi giờ và các chỉ số tổng hợp về hoạt động Codex. Bạn có thể thêm danh mục tác vụ đã xác minh, tùy chọn này mặc định tắt. Nhật ký không bao gồm cuộc trò chuyện, đường dẫn, tài khoản, ID phiên, số token hay số tiền. Kiểm tra tính hợp lệ của JSON trên máy bằng `journal-prepare` trong [ứng dụng khách ModelCost](https://github.com/Han-1413141/ModelCost/blob/main/docs/i18n/README.vi.md#contribute). Chỉ gửi riêng sau khi xác nhận bản xem trước và phạm vi lưu trữ. Giữ kín biên nhận và thông tin xác thực. Quy trình này độc lập với bảng xếp hạng.
+Để gửi phản hồi riêng tư, hãy chọn một ngày và kiểm tra nhật ký trước khi xuất. Nhật ký gồm ngày, múi giờ và các chỉ số tổng hợp về hoạt động Codex. Bạn có thể thêm danh mục tác vụ đã xác minh, tùy chọn này mặc định tắt. Nhật ký không bao gồm cuộc trò chuyện, đường dẫn, tài khoản, ID phiên, số token hay số tiền. Kiểm tra tính hợp lệ của JSON trên máy bằng `journal-prepare` trong [ứng dụng khách ModelCost](https://github.com/Han-1413141/ModelCost/blob/main/docs/i18n/README.vi.md#contribute). Chỉ gửi riêng sau khi xác nhận bản xem trước và phạm vi lưu trữ. Quy trình này độc lập với bảng xếp hạng.
 
 ## Chia sẻ thẻ hoặc tham gia bảng xếp hạng
 
@@ -229,7 +224,7 @@ Tệp HTML nhúng sẵn tập lệnh và hình ảnh, đồng thời chặn các
 
 Theo mặc định, dữ liệu được chọn gồm tổng số token chính xác cả năm, mô hình riêng lẻ đứng đầu và số token tương ứng, số ngày có hoạt động và số phút đã ghi nhận cho các lượt chính của Codex nếu có. Số phút bao gồm thời gian chờ và tính riêng các lượt chạy song song. Chỉ tên mô hình công khai hoặc họ mô hình nhận diện được mới xuất hiện. Bỏ chọn mô hình và hoạt động để chỉ chia sẻ tổng số. Các lần cập nhật sẽ ghi nhớ lựa chọn của bạn. Ngày tháng, cuộc trò chuyện, cụm từ, giá, phân tích tác vụ, đặc trưng ModelCost và tài khoản không xuất hiện trên bảng.
 
-Bảng xếp hạng sắp xếp các mục tự nguyện tham gia theo số token cả năm. Biệt danh công khai và tổng số chính xác có thể khiến người khác nhận ra bạn. Nhà cung cấp dịch vụ lưu trữ xử lý lưu lượng mạng và ứng dụng không lưu địa chỉ IP. Không thể xác minh mỗi người chỉ tham gia một lần hay số liệu có khớp với hóa đơn hay không. Dùng cùng trình duyệt để cập nhật hoặc rút khỏi bảng. Xóa dữ liệu trang web có thể làm mất thông tin xác thực dùng để quản lý mục của bạn. Xem [hướng dẫn về bảng xếp hạng](../../worker/README.md).
+Bảng xếp hạng sắp xếp các mục tự nguyện tham gia theo số token cả năm. Bảng xếp hạng hiển thị biệt danh và tổng số token chính xác trong năm. Nhà cung cấp dịch vụ lưu trữ xử lý lưu lượng mạng và ứng dụng không lưu địa chỉ IP. Không thể xác minh mỗi người chỉ tham gia một lần hay số liệu có khớp với hóa đơn hay không. Dùng cùng trình duyệt để cập nhật hoặc rút khỏi bảng. Xóa dữ liệu trang web có thể làm mất thông tin xác thực dùng để quản lý mục của bạn. Xem [hướng dẫn về bảng xếp hạng](../../worker/README.md).
 
 ## Phát triển
 

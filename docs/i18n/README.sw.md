@@ -45,20 +45,18 @@ Jumla inajumuisha matumizi yaliyorekodiwa ya ingizo, tokeo na akiba, hata kwa ka
 
 Makadirio ya gharama ya API yanaweza kutofautiana na bili yako.
 
-### Faragha
+### Orodha ya viwango
 
-Weka faili zote mbili za HTML na JSON kamili kuwa za faragha. Ukiamua kujiunga na orodha ya vinara, kagua na uwasilishe `my-year/token-year-2026.entry.json` pekee.
+`my-year/token-year-2026.entry.json` · Jumla za mwaka, modeli na shughuli zinazostahili kuingizwa kwenye orodha ya viwango ya hiari pekee
 
-### Maagizo kwa msaidizi wa AI kwenye kompyuta yako
-
-Tumia msaidizi anayehifadhi yaliyomo kwenye faili na matokeo ya terminal kwenye kompyuta yako pekee. Vinginevyo, endesha amri mwenyewe.
+### Maagizo kwa msaidizi wa AI
 
 ```text
 Fuata mwongozo wa https://github.com/Han-1413141/token-year kutengeneza ripoti yangu ya Token Year ya 2026 kwenye kompyuta yangu.
 Kagua vifurushi vinavyohitajika, chunguza vipindi vinavyotumika kwenye kifaa hiki bila intaneti na ufungue token-year-2026.html.
 Fupisha jumla ya tokeni, siku niliyokuwa na shughuli nyingi zaidi, modeli niliyotumia zaidi na mapengo kwenye data.
-Usitume data yangu popote wala kujiunga na orodha ya vinara.
-Tengeneza token-year-2026.html na cost-year-2026.html kwa uchanganuzi mmoja. Nipe viungo vya ndani ninavyoweza kubofya ili kufungua ripoti zote mbili bila kupakia chochote mtandaoni.
+Tengeneza token-year-2026.html na cost-year-2026.html kwa uchanganuzi mmoja. Nipe viungo vya ndani ninavyoweza kubofya ili kufungua ripoti zote mbili.
+Nitaamua mwenyewe kama nitajiunga na orodha ya vinara.
 ```
 
 </details>
@@ -73,8 +71,6 @@ npm start
 ```
 
 Fungua `my-year/token-year-2026.html` katika Chrome au Edge. Tumia vitufe vya mishale au vituo vilivyo chini kuhamia sura nyingine. Bofya idadi ya tokeni ili kuona namba kamili. Peleka fokasi kwenye ramani ya joto na utumie vitufe vya mishale kuhamia tarehe nyingine. Bofya siku yenye shughuli au ubonyeze Enter ili kuona maelezo, kisha elekeza kielekezi kwenye chati au utumie mishale ya kushoto na kulia kuchunguza saa moja baada ya nyingine.
-
-Hifadhi faili zote nne kwenye kompyuta yako na uziweke nje ya hazina za umma.
 
 | Faili katika `my-year/` | Yaliyomo |
 | --- | --- |
@@ -98,11 +94,9 @@ node cli.mjs --home /path/to/profile --out ./my-year/another
 
 Kwa chaguo-msingi, kichanganuzi hutumia saraka yako ya nyumbani na huzingatia `CODEX_HOME` kwa Codex. Tumia `--home` kuchagua wasifu uliopo. Tumia `--no-text` kuruka uchanganuzi wa ujumbe, ikiwemo idadi ya herufi, virai, kategoria za maombi ya kwanza na vipimo vinavyohusiana vya shajara. Kuhesabu tokeni bado kunahitaji kuchanganua matukio ya vipindi.
 
-### Nakili maelekezo haya katika msaidizi wa AI wa ndani
+### Nakili maelekezo haya katika msaidizi wa AI
 
-Tumia msaidizi anayeweza kuweka data binafsi kwenye kompyuta yako. Iwapo anatuma yaliyomo kwenye faili au matokeo ya terminali kwa huduma ya wingu, tekeleza amri zilizo hapo juu mwenyewe.
-
-> Unda ripoti yangu ya Token Year ya 2026 kwenye kompyuta hii ukitumia https://github.com/Han-1413141/token-year. Kagua msimbo na vitegemezi, hakiki Node.js 24 na Python 3.11+ ya hiari, kisha fuata README. Bila kuunganisha intaneti, changanua zana zote za AI zinazotumika kwenye kifaa hiki na ambazo programu inaunga mkono, ukijumuisha vipindi vilivyobanwa na vilivyohifadhiwa kwenye nyaraka, na uondoe nakala zinazojirudia inapowezekana. Kwanza unda faili zote mbili za HTML, JSON kamili na faili tofauti ya token-year-2026.entry.json. Tumia mihuri ya muda na zana kuhakiki ujumbe niliotuma usiku wa manane zaidi na kazi kuu za siku yenye matumizi yangu makubwa zaidi. Kwa ujumbe mfupi wa kufuatilia, rejelea tu yaliyotangulia katika mazungumzo yaleyale. Ondoa makabidhiano ya kazi, utekelezaji ulioratibiwa na kazi zilizoendelea chinichini katika hesabu ya ujumbe wangu mwenyewe. Ukiweza kuthibitisha maelezo, tumia --memories na saraka mpya ya matokeo kueleza kazi na hatua zilizoleta mabadiliko kwa maneno yako mwenyewe. Weka makabidhiano na utekelezaji ulioratibiwa katika sehemu ya shughuli za chinichini. Fungua token-year-2026.html kwa Kiswahili. Fupisha jumla ya tokeni za mwaka, tarehe, muda na kazi ya ujumbe huo, siku yenye shughuli nyingi zaidi pamoja na modeli iliyoongoza na saa za matumizi makubwa zaidi, kilele cha jana, modeli inayoongoza na upeo wa data. Kadiria gharama sawa ya API kwa CNY ukitenganisha modeli, ingizo, akiba na tokeo. Taja sehemu ya matumizi yenye bei zinazojulikana na tarehe ya bei. Changanua virai, maombi ya kwanza, mihtasari ya kazi, kiwango cha juhudi za kufikiri, njia za ushirikiano na VBTI kwenye kifaa hiki. Ruka chochote kisicho na ushahidi. Kamwe usitume kumbukumbu, mazungumzo, ripoti au taarifa binafsi mahali pengine. Usiniingize katika orodha ya viwango. Tengeneza token-year-2026.html na cost-year-2026.html kwa uchanganuzi mmoja. Nipe viungo vya ndani ninavyoweza kubofya ili kufungua ripoti zote mbili bila kupakia chochote mtandaoni.
+> Tumia https://github.com/Han-1413141/token-year kuandaa ripoti zangu za mwaka 2026 kuhusu matumizi ya tokeni na gharama. Fuata README kusanidi Node.js 24 na, ukihitaji, Python 3.11+. Endesha node cli.mjs, kusanya vipindi na kumbukumbu zilizohifadhiwa kutoka kwenye zana zote za AI zinazopatikana, kisha ondoa rekodi zinazojirudia. Hifadhi ripoti mbili za HTML, takwimu katika muundo wa JSON na token-year-2026.entry.json. Nionyeshe jumla ya matumizi yangu, historia ya matumizi ya modeli, mipango ya usajili iliyorekodiwa, kazi na modeli kuu siku niliyokuwa na shughuli nyingi zaidi, na kilele cha matumizi ya jana. Pia tambua tarehe na saa nilipokesha hadi muda wa kuchelewa zaidi nikituma ujumbe mwenyewe na kazi niliyokuwa nikifanya wakati huo. Orodhesha kando kazi zilizokabidhiwa na msaidizi na zile zilizoratibiwa. Tumia muktadha wa mazungumzo pamoja na --memories na saraka mpya kuongeza maelezo mafupi kuhusu kazi zangu. Chunguza pia misemo ninayotumia mara kwa mara, sifa za maswali yangu ya kwanza, kiwango cha juhudi za kufikiri na VBTI. Kadiria gharama kwa yuan za China ukitumia bei zilizochapishwa na AgentRates. Fungua ripoti zote mbili na unipe viungo vya kufungua token-year-2026.html na cost-year-2026.html kwenye kompyuta yangu. Nitaamua mwenyewe kama nitaingia kwenye orodha ya viwango.
 
 ## Kichanganuzi kinaweza kuona nini?
 
@@ -123,6 +117,7 @@ Ili kukadiria gharama, ongeza `tokens` yenye vipengele visivyoingiliana ambavyo 
   "timestamp": "2026-12-30T21:20:00+08:00",
   "client": "My CLI",
   "model": "gpt-6.3-astra",
+  "subscriptionPlan": "Pro",
   "total": 182900,
   "tokens": {
     "input": 10000,
@@ -185,15 +180,15 @@ Tumia tena chaguo zozote za awali za `--home` na `--extra`. CLI husimama ikiwa t
 
 - `minute` huhesabu dakika tangu usiku wa manane kwa saa za eneo lako. Tumia `latest` kwa ingizo la moja kwa moja la mtumiaji pekee na `background` kwa tukio la `relay` au `schedule`. Kagua tena maelezo ya zamani yenye `relayed`, ondoa sehemu hiyo na uyaainishe upya. Mfuatano wowote kati ya hiyo miwili haupaswi kupita muda wa tukio lake. Kwa matukio ya kabla ya 05:00, tumia kiambishi cha mwanzo kama kilivyo katika `前晚 22:40` kuonyesha jioni iliyotangulia kuanzia 18:00.
 - Vichwa vina kikomo cha vibambo 24 na mihtasari vibambo 110. Sehemu ya hiari ya `steps` hupokea vipengee 1–4 kwa mpangilio wa muda, kila kimoja kikiwa cha baadaye kuliko kilichotangulia na chenye hadi vibambo 124. Kilele chenye hatua kinaweza kujumuisha hadi makundi matatu ya `groups` yasiyoingiliana, kila moja likiwa na jina la kipekee la hadi vibambo 20. Ondoa kwanza majibu yanayojirudia, kisha fuatilia kazi ndogo za siku hiyo hadi kwenye mazungumzo makuu zilipotoka. Acha matumizi yenye utata bila kugawiwa. Uthibitishaji hukagua muundo na jumla. Hakiki ukweli wa taarifa kwa kurejelea rekodi asili.
-- Maelezo hubaki katika faili kamili za HTML na JSON. Acha nje nukuu, njia za faili, majina, akaunti na taarifa za uthibitishaji. Kadi, maingizo ya orodha ya viwango na shajara za VBTI za siku moja hazijumuishi maelezo hayo.
+- Maelezo hubaki katika faili kamili za HTML na JSON. Kadi, maingizo ya orodha ya viwango na shajara za VBTI za siku moja hazijumuishi maelezo hayo.
 
 ## Jinsi ya kusoma takwimu
 
 Trilioni 1 ni sawa na 1,000 B. B, M na K humaanisha bilioni, milioni na elfu mtawalia. Nafasi kwenye orodha hupangwa kwa kutumia namba kamili bila kukadiria.
 
 - **Tarehe** hufuata ukanda wa saa wa kompyuta yako. Ripoti inahusu 2026. Jana ni siku iliyotangulia siku ya kuunda ripoti. Shughuli za kuanzia 22:00 hadi 04:59 huhesabiwa kama usiku mmoja na kupewa tarehe ya mwanzo wake. Jumla za tokeni hufuata tarehe za kalenda hata mwaka unapobadilika.
-- **Modeli** hupangwa kwa idadi ya tokeni. Majina hutumiwa kubaini familia za watoa huduma. Matoleo ya kwanza na ya mwisho hufuata tarehe zilizorekodiwa. Rekodi za kila siku pekee hazitumiki kukisia mpangilio ndani ya siku moja. Mipango ya usajili wa Codex hutokana na lebo za kumbukumbu. Siku zenye lebo kadhaa zinaweza kuhesabiwa katika mipango zaidi ya mmoja. Fungua maelezo ya mpango kuona tarehe na matoleo. Kundi la nyota hubadilika kulingana na modeli, na baadhi ya modeli hutumia picha ileile. Matunzio yaliyo juu kulia yanajumuisha familia 14, ikiwemo picha maarufu ya DeepSeek akiwa amevaa gauni la buluu na nyeupe na mkia wa nyangumi ukionekana kulia. Modeli zisizotambuliwa bado huhesabiwa.
-- Uchanganuzi wa **maandishi** hutumia ujumbe unaotambulika kuwa wa mtumiaji kutoka programu saba zilizotajwa hapo juu. Vichujio hujaribu kuondoa ujumbe wa zana, maelekezo yaliyopachikwa na ujumbe wa mawakala. Maandishi yaliyobandikwa na shughuli za kiotomatiki zisizowekwa alama zinaweza kupenya. Ripoti binafsi huhifadhi kibambo cha Han kinachotokea mara nyingi zaidi na kirai kinachojirudia chenye vibambo vya Han pekee, pamoja na idadi ya matukio yake. Virai vina vibambo 2–18 katika ujumbe wa hadi vibambo 1,000 na huhesabiwa mara moja kwa kila ujumbe. Majina au taarifa nyeti zinaweza kubaki baada ya uchujaji. Tumia `--no-text` kuruka hatua hii.
+- **Modeli** hupangwa kwa idadi ya tokeni. Majina hutumiwa kubaini familia za watoa huduma. Matoleo ya kwanza na ya mwisho hufuata tarehe zilizorekodiwa. Rekodi za kila siku pekee hazitumiki kukisia mpangilio ndani ya siku moja. Mipango ya usajili huhesabiwa kwa kila zana kando kulingana na lebo kwenye kumbukumbu. Siku zenye lebo kadhaa zinaweza kuhesabiwa katika mipango zaidi ya mmoja. Fungua maelezo ya mpango kuona tarehe na matoleo. Kundi la nyota hubadilika kulingana na modeli, na baadhi ya modeli hutumia picha ileile. Matunzio yaliyo juu kulia yanajumuisha familia 14, ikiwemo picha maarufu ya DeepSeek akiwa amevaa gauni la buluu na nyeupe na mkia wa nyangumi ukionekana kulia. Modeli zisizotambuliwa bado huhesabiwa.
+- Uchanganuzi wa **maandishi** hutumia ujumbe unaotambulika kuwa wa mtumiaji kutoka programu saba zilizotajwa hapo juu. Vichujio hujaribu kuondoa ujumbe wa zana, maelekezo yaliyopachikwa na ujumbe wa mawakala. Maandishi yaliyobandikwa na shughuli za kiotomatiki zisizowekwa alama zinaweza kupenya. Ripoti binafsi huhifadhi kibambo cha Han kinachotokea mara nyingi zaidi na kirai kinachojirudia chenye vibambo vya Han pekee, pamoja na idadi ya matukio yake. Virai vina vibambo 2–18 katika ujumbe wa hadi vibambo 1,000 na huhesabiwa mara moja kwa kila ujumbe. Tumia `--no-text` kuruka hatua hii.
 - **Kazi** hukisiwa kutokana na ujumbe wa kwanza unaotambulika katika kila mazungumzo makuu ya Codex. Kategoria hueleza kusudi. Kiwango cha juhudi za kufikiri na njia za ushirikiano huhitaji alama wazi za zamu kuu. Miito ya zana na mawakala wasaidizi waliowekwa alama huhesabiwa kando.
 - **Ujumbe wa usiku sana** hupangwa kuanzia 05:00 hadi 04:59 asubuhi inayofuata. Saa zikilingana, tarehe ya karibuni zaidi hutangulia. Ni ujumbe tu uliotumwa moja kwa moja mwaka 2026 na wenye muhuri wa muda unaostahili. Ripoti huonyesha tarehe halisi na kuhesabu tarehe tofauti za kalenda zenye ujumbe kati ya 00:00 na 04:59. Modeli ya Codex huonyeshwa tu ikiwa ushahidi ndani ya zamu unalingana. Ukurasa hurukwa ikiwa hakuna ujumbe unaolingana au ukitumia `--no-text`. Mihuri ya muda ya matumizi haitumiki kamwe badala ya ujumbe.
 - **Kazi za chinichini** huonyesha makabidhiano au kichocheo cha kazi iliyoratibiwa cha mwisho kinachoweza kutambuliwa. Kichanganuzi hukagua alama za mazungumzo, chanzo na uendeshaji wa kiotomatiki. Huondoa katika ingizo la moja kwa moja utekelezaji wa Codex exec usio wa maingiliano, uendeshaji bila kiolesura cha picha na mawakala wasaidizi. Baadhi ya zana huweka alama ya ujumbe wa mtumiaji kwenye maelekezo yanayopokelewa. Kichanganuzi hulinganisha katika kumbukumbu ya muda maelekezo yanayotumwa na Codex na ujumbe uliopokelewa kwa kutumia programu, vitambulisho vya vipindi vinavyopatikana, mpangilio, kipindi cha dakika kumi na hoja zinazolingana kwa ujumbe mfupi au maandishi kamili yaliyosawazishwa kwa ujumbe mrefu. Kila jozi hutumiwa mara moja. Vitambulisho vya RPC pekee havitoshi. Makabidhiano mafupi, kumbukumbu zinazokosekana na hati nyingine za programu zinaweza kufanya baadhi ya matukio yasigunduliwe. Kichocheo huonyesha kuwa kazi ilianza bila kuhakikisha ilikamilika.
@@ -201,7 +196,7 @@ Trilioni 1 ni sawa na 1,000 B. B, M na K humaanisha bilioni, milioni na elfu mta
 
 ## Makadirio ya thamani ya matumizi ya API kwa CNY
 
-Ripoti zote mbili hutumia orodha ya bei ya [AgentRates](https://rates.modelcost-ai.com/) (`agentrates@0.3.0`, `2026-12-28.20`) bila mtandao na vipengele vya matumizi vilivyorekodiwa kukadiria gharama kwa bei ya kawaida ya msingi ya API. Uandishi kwenye akiba hutumia bei ya muda mfupi. Ripoti ya gharama hupanga kiasi kwa mwezi, siku, modeli, zana na aina ya gharama. Matumizi yenye taarifa pungufu au njia ya kutoza isiyo wazi huorodheshwa kando. Jumla hazionyeshi hali za kila ombi, kwa hivyo bei za muktadha mrefu, nyakati tofauti au uchakataji wa haraka hazitumiki. Kiasi kinachoripotiwa na zana na ada za usajili haviongezwi. Angalia bili kwa gharama halisi.
+Ripoti zote mbili hutumia orodha ya bei ya [AgentRates](https://rates.modelcost-ai.com/) (`agentrates@0.3.0`, `2026-12-28.20`) bila mtandao na vipengele vya matumizi vilivyorekodiwa kukadiria gharama kwa bei ya kawaida ya msingi ya API. Uandishi kwenye akiba hutumia bei ya muda mfupi. Ripoti ya gharama hupanga kiasi kwa mwezi, siku, modeli, zana na aina ya gharama. Matumizi yote yaliyorekodiwa yanahesabiwa katika jumla ya mwaka. Jumla ya gharama inajumuisha tu matumizi yenye taarifa za kutosha kukokotoa bei. Jumla hazionyeshi hali za kila ombi, kwa hivyo bei za muktadha mrefu, nyakati tofauti au uchakataji wa haraka hazitumiki. Kiasi kinachoripotiwa na zana na ada za usajili haviongezwi. Angalia bili kwa gharama halisi.
 
 [kiwango cha kati cha ubadilishaji wa USD/CNY](https://www1.xinhuanet.com/fortune/20261231/84274289c8bb42bdbfc99fe53ad90667/c.html) · 2026-12-31 · 1 USD = 6.6988 CNY
 
@@ -217,7 +212,7 @@ Sehemu ya msimbo iliyo katika `src/modelcost_stats/` ina [leseni ya MIT](../../p
 
 [Kanuni za VBTI](https://github.com/Han-1413141/ModelCost/blob/main/docs/vbti.md) zinazotumika kwenye kifaa hutegemea viashiria vinavyopatikana kuhusu mawakala, zamu, kina na zana. Kwa tathmini kamili, tembelea [VBTI](https://modelcost-ai.com/vbti/test/?lang=sw).
 
-Ili kutoa maoni kwa faragha, chagua siku moja na ukague shajara kabla ya kuihamisha. Ina tarehe, ukanda wa saa na vipimo vya jumla vya shughuli za Codex. Unaweza kujumuisha kategoria za kazi zilizothibitishwa ukipenda. Kwa chaguo-msingi hazijumuishwi. Shajara haina mazungumzo, njia za faili, akaunti, vitambulisho vya vipindi, idadi ya tokeni wala kiasi cha fedha. Hakiki JSON kwenye kifaa kwa kutumia `journal-prepare` katika [programu ya mteja ya ModelCost](https://github.com/Han-1413141/ModelCost/blob/main/docs/i18n/README.sw.md#contribute). Itume kando baada tu ya kuthibitisha hakikisho na taarifa zitakazohifadhiwa. Weka stakabadhi na taarifa za uthibitishaji kwa siri. Utaratibu huu hauhusiani na orodha ya viwango.
+Ili kutoa maoni kwa faragha, chagua siku moja na ukague shajara kabla ya kuihamisha. Ina tarehe, ukanda wa saa na vipimo vya jumla vya shughuli za Codex. Unaweza kujumuisha kategoria za kazi zilizothibitishwa ukipenda. Kwa chaguo-msingi hazijumuishwi. Shajara haina mazungumzo, njia za faili, akaunti, vitambulisho vya vipindi, idadi ya tokeni wala kiasi cha fedha. Hakiki JSON kwenye kifaa kwa kutumia `journal-prepare` katika [programu ya mteja ya ModelCost](https://github.com/Han-1413141/ModelCost/blob/main/docs/i18n/README.sw.md#contribute). Itume kando baada tu ya kuthibitisha hakikisho na taarifa zitakazohifadhiwa. Utaratibu huu hauhusiani na orodha ya viwango.
 
 ## Shiriki kadi au jiunge na orodha ya viwango
 
@@ -229,7 +224,7 @@ Faili la HTML lina hati za programu na picha zilizopachikwa na huzuia maombi ya 
 
 Kwa chaguo-msingi, data iliyochaguliwa inajumuisha idadi kamili ya tokeni za mwaka, modeli yako moja inayoongoza na idadi ya tokeni zake, siku zenye shughuli na dakika zozote zilizorekodiwa za zamu kuu za Codex. Dakika zinajumuisha muda wa kusubiri na huhesabiwa kando kwa zamu zinazoendelea kwa wakati mmoja. Majina ya modeli yanayojulikana hadharani au familia zinazotambulika pekee ndizo huonyeshwa. Ondoa uteuzi wa modeli na shughuli ili ushiriki jumla pekee. Chaguo zako huhifadhiwa unaposasisha taarifa. Tarehe, mazungumzo, virai, bei, uchanganuzi wa kazi, sifa za ModelCost na akaunti havionekani kwenye orodha.
 
-Orodha hupanga washiriki wa hiari kulingana na idadi ya tokeni za mwaka. Jina la utani linaloonekana hadharani pamoja na jumla kamili vinaweza kukutambulisha. Mwenyeji wa tovuti hushughulikia mawasiliano ya mtandao na programu haihifadhi anwani za IP. Haiwezekani kuthibitisha kuwa kila mtu amejisajili mara moja tu au kuwa kiasi kinachotozwa ni sahihi. Tumia kivinjari kilekile kusasisha au kuondoa taarifa zako. Ukifuta data ya tovuti unaweza kupoteza kitambulisho kinachokuwezesha kudhibiti taarifa zako. Angalia [mwongozo wa orodha ya viwango](../../worker/README.md).
+Orodha hupanga washiriki wa hiari kulingana na idadi ya tokeni za mwaka. Jina la utani na jumla kamili ya mwaka huonekana kwa kila mtu. Mwenyeji wa tovuti hushughulikia mawasiliano ya mtandao na programu haihifadhi anwani za IP. Haiwezekani kuthibitisha kuwa kila mtu amejisajili mara moja tu au kuwa kiasi kinachotozwa ni sahihi. Tumia kivinjari kilekile kusasisha au kuondoa taarifa zako. Ukifuta data ya tovuti unaweza kupoteza kitambulisho kinachokuwezesha kudhibiti taarifa zako. Angalia [mwongozo wa orodha ya viwango](../../worker/README.md).
 
 ## Uundaji wa programu
 

@@ -54,7 +54,7 @@
     return design + art + '  ZipZipPipe    /    ' + license;
   }
 
-  function render(c, { scene, portrait, portraitId, qr, fmt, stats, showModel, night, heat }) {
+  function render(c, { scene, portrait, portraitId, classic, qr, fmt, stats, showModel, modelIcon, night, heat }) {
     c.save();
     function text(value, x, y, font, color = white, width = 1050) {
       c.fillStyle = color;
@@ -159,9 +159,11 @@
       if (night) text(nights, 75, 960, '39px ' + sans, white, 465);
       if (model) {
         text(modelLabel, 76, night ? 1034 : 990, '30px ' + sans, mist);
-        text(model, 74, night ? 1085 : 1043, 'bold 38px ' + sans, white, 466);
+        const y = night ? 1085 : 1043;
+        if (modelIcon) c.drawImage(modelIcon, 75, y - 32, 38, 38);
+        text(model, modelIcon ? 124 : 74, y, 'bold 38px ' + sans, white, modelIcon ? 416 : 466);
       }
-      text(credit(portraitId), 75, heat ? 1138 : 1236, '23px ' + sans, '#c4d1e0', 1030);
+      text(classic ? credit(portraitId) : 'ModelCost   ·   AI illustration', 75, heat ? 1138 : 1236, '23px ' + sans, '#c4d1e0', 1030);
     } else {
       background(1024, 0.87);
       fade(0, 466, 0, 915, [
@@ -179,7 +181,10 @@
       const tw = text(total, 60, 943 + offset, 'italic 152px Georgia, ' + serif, gold, 787);
       text('Tokens', 91 + tw, 941 + offset, 'italic 56px Georgia', gold, 232);
       text(days + (night ? L('，', ' · ', '　') + nights : ''), 77, 1045 + offset, '44px ' + sans);
-      if (model) text(modelLabel + '    ' + model, 77, 1115 + offset, '37px ' + sans, mist);
+      if (model) {
+        if (modelIcon) c.drawImage(modelIcon, 77, 1083 + offset, 38, 38);
+        text(modelLabel + '    ' + model, modelIcon ? 128 : 77, 1115 + offset, '37px ' + sans, mist, 985);
+      }
     }
     star(91, 86, 21, gold);
     text('ModelCost  /  TOKEN YEAR 2026', 128, 99, 'bold 28px Georgia', gold, 480);
@@ -218,6 +223,7 @@
     boardOrigin,
     unpublished,
     initialPortrait,
+    classic,
     characterCard,
     stats,
   }) {
@@ -280,10 +286,10 @@
     const qr = inviteCode(boardOrigin);
     let revision = 0,
       illustrated = characterCard;
-    function load(key) {
+    function load(key, src) {
       if (!images.has(key)) {
         const i = new Image();
-        i.src = asset(key);
+        i.src = src || asset(key);
         images.set(
           key,
           i
@@ -335,11 +341,15 @@
         heat: $('#withDates').checked,
       };
       try {
-        const [scene, portrait] = await Promise.all(
-          illustrated ? [load(sceneId), load('portrait-' + portraitId)] : [load('cover'), null],
-        );
+        const svg = settings.showModel && stats.modelFamily && window.ModelReel?.mark(stats.modelFamily);
+        const image = svg && svg.replaceAll('currentColor', gold).replaceAll('1em', '64');
+        const [scene, portrait, modelIcon] = await Promise.all([
+          load(illustrated ? sceneId : 'cover'),
+          illustrated ? load('portrait-' + portraitId) : null,
+          image ? load('model-icon', 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(image)).catch(() => null) : null,
+        ]);
         if (!current()) return;
-        render(ctx, { ...settings, scene, portrait });
+        render(ctx, { ...settings, scene, portrait, modelIcon, classic });
         const subject = portrait ? label : L('月夜列车', 'Moonlit train', '月夜の列車');
         canvas.setAttribute('aria-label', subject + ' · ' + L('微信分享卡', 'WeChat card', 'WeChat用カード'));
         const png = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));

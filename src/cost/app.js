@@ -2,7 +2,7 @@
   'use strict';
   const $ = (selector) => document.querySelector(selector);
   const all = (selector) => [...document.querySelectorAll(selector)];
-  const { cost, strings } = JSON.parse($('#cost-payload').textContent);
+  const { cost, strings, assets, attribution } = JSON.parse($('#cost-payload').textContent);
   const element = (tag, text, className) => {
     const node = document.createElement(tag);
     if (text != null) node.textContent = text;
@@ -49,9 +49,28 @@
   };
   $('#usage').href = './token-year-2026.html?lang=' + lang;
   const history = window.ModelHistory.forLocale(lang);
-  $('#historyTitle').textContent = history.title;
-  $('#historyLink').textContent = history.title + ' ↓';
-  const historyTable = history.mount($('#modelLog'), cost, document.querySelector('.hero img').src);
+  const { decorate } = window.ModelReel;
+  window.ModelReel.installFriends((key) => assets[key]);
+  const usageOnly = cost.cny == null;
+  if (usageOnly) {
+    document.body.classList.add('usageOnly');
+    for (const node of all('.trace,.allocation,.side,#currency,.hero [data-text=note]')) node.hidden = true;
+    $('.hero [data-text=estimate]').textContent = t.total;
+  }
+  if (cost.plans?.length) {
+    const panel = $('#subscription');
+    panel.append(history.planSheet(cost.plans));
+    panel.hidden = false;
+  }
+  $('#historyLink').textContent = '▷ ' + history.title;
+  $('#historyLink').hidden = !cost.models.length;
+  const watchHistory = (startAtPlans = false) => history.watch(cost, {
+    asset: (name) => name === 'dawn' ? $('.hero img').src : assets[name],
+    currency: currency(),
+    credits: attribution,
+    startAtPlans,
+  });
+  $('#historyLink').onclick = () => watchHistory();
   $('#source').textContent = cost.version;
   $('#fx').textContent = '1 USD = ' + cost.fx + ' CNY';
   $('#write').hidden = !cost.breakdown.some((row) => row.name === 'cacheWrite' && row.cny > 0);
@@ -68,7 +87,7 @@
   const fmt = (n, precision = 2) => n.toLocaleString(lang, { maximumFractionDigits: precision });
   const compact = (n) => {
     for (const [factor, suffix] of [
-      [1e12, 'T'],
+      [1e12, ['zh-CN', 'zh-TW', 'ja'].includes(lang) ? '兆' : 'T'],
       [1e9, 'B'],
       [1e6, 'M'],
       [1e3, 'K'],
@@ -125,9 +144,9 @@
   function overview() {
     const amount = $('#amount');
     amount.replaceChildren();
-    if (cost.cny == null) {
+    if (usageOnly) {
       amount.classList.add('empty');
-      amount.textContent = t.nothing;
+      amount.textContent = compact(cost.total) + ' Token';
     } else {
       for (const { type, value } of formatMoney(cost.cny).formatToParts(convert(cost.cny))) {
         amount.append(['currency', 'decimal', 'fraction'].includes(type) ? element('small', value) : value);
@@ -135,19 +154,18 @@
     }
     const stats = $('#stats');
     stats.replaceChildren();
-    const add = (label, value, sub) => {
+    const add = (label, value, sub, model) => {
       const box = element('div', null, 'stat');
-      box.append(element('span', label), element('strong', value), element('small', sub));
+      const main = element('strong', value);
+      if (model) decorate(main, model);
+      box.append(element('span', label), main, element('small', sub));
       stats.append(box);
     };
-    add(t.peak, peak ? date(peak.name) : '—', money(peak?.cny));
-    add(t.lead, lead ? modelName(lead.name) : '—', money(lead?.cny));
-    add(t.total, compact(cost.total), t.count + ' · ' + fmt(cost.days.length));
-    add(
-      t.coverage,
-      percent(cost.covered, cost.total),
-      t.unpriced + ' · ' + compact(cost.total - cost.covered),
-    );
+    add(t.count, fmt(cost.days.length), cost.year);
+    add(t.total, compact(cost.total), usageOnly ? fmt(cost.total) : t.coverage + ' · ' + percent(cost.covered, cost.total));
+    const value = (row) => row.cny == null ? compact(row.total) + ' Token' : money(row.cny);
+    if (peak) add(t.peak, date(peak.name), value(peak));
+    if (lead) add(t.lead, modelName(lead.name), value(lead), lead.name);
   }
 
   // Use calendar distance on the x-axis, with no synthetic zeroes in gaps.
@@ -157,16 +175,16 @@
     const { name, total, covered, cny } = ordered[i];
     const info = $('#readout');
     const detail = [compact(total) + ' Token'];
-    if (covered < total) detail.push(covered ? t.part : t.unpriced);
+    if (covered && covered < total) detail.push(t.part);
     info.replaceChildren(
       element('span', date(name)),
-      element('strong', money(cny)),
+      ...(cny == null ? [] : [element('strong', money(cny))]),
       element('small', detail.join(' · ')),
     );
     chart.setAttribute('aria-valuenow', i + 1);
     chart.setAttribute(
       'aria-valuetext',
-      date(name) + ' · ' + (cny == null ? t.unpriced : money(cny)) + ' · ' + detail.join(' · '),
+      [date(name), ...(cny == null ? [] : [money(cny)]), ...detail].join(' · '),
     );
     $('#cursor').setAttribute('transform', 'translate(' + positions[i] + ',0)');
     $('#pointer').setAttribute('cy', $('#bar' + i).getAttribute('y'));
@@ -176,7 +194,7 @@
 
   function trace() {
     for (const btn of all('[data-period]')) btn.setAttribute('aria-pressed', btn.dataset.period === period);
-    ordered = cost[period];
+    ordered = cost[period].filter((row) => row.cny != null);
     if (!ordered.length) return;
     chart.setAttribute('aria-valuemax', ordered.length);
     const best = highest(ordered);
@@ -244,7 +262,7 @@
         height: base - y,
         width,
         rx: Math.min(width / 2, 4),
-        fill: row.cny == null ? '#8191a7' : 'url(#bars)',
+        fill: 'url(#bars)',
       });
     });
     const cursor = shape('g', { id: 'cursor' });
@@ -294,7 +312,7 @@
     map.replaceChildren();
     note.replaceChildren();
     if (!cost.cny) {
-      map.append(element('div', cost.cny == null ? t.nothing : money(0), 'noData'));
+      map.append(element('div', money(0), 'noData'));
       return;
     }
     const rows = cost[group].filter((r) => r.cny > 0);
@@ -337,11 +355,15 @@
       btn.setAttribute('aria-label', t.select + ' · ' + btn.title);
       if (w < 98 || h < 63) btn.classList.add('dense');
       else if (w < 143) btn.classList.add('compact');
-      if (w >= 43 && h >= 22) btn.append(element('strong', title), element('span', value));
+      const caption = (tag) => {
+        const label = element(tag, title);
+        return row.other || (tag === 'strong' && w < 110) ? label : decorate(label, row.name, group === 'clients');
+      };
+      if (w >= 43 && h >= 22) btn.append(caption('strong'), element('span', value));
       btn.onpointerenter = btn.onfocus = () => {
         note.replaceChildren(
           mark(palette[i]),
-          element('bdi', title),
+          caption('bdi'),
           element('strong', money(row.cny)),
           element('span', value),
         );
@@ -387,17 +409,19 @@
       if (type === group && i != null && item.cny > 0) {
         name.append(mark(palette[Math.min(i, otherIndex)]));
       }
-      name.append(element('bdi', label));
+      const caption = element('bdi', label);
+      if (item !== cost && ['models', 'clients'].includes(type)) decorate(caption, item.name, type === 'clients');
+      name.append(caption);
       const amount = element('td', compact(item.total));
       amount.title = fmt(item.total);
-      const coverage = element('td', percent(item.covered, item.total));
-      coverage.title = t.covered + ' · ' + fmt(item.covered);
+      const coverage = element('td', item.covered ? percent(item.covered, item.total) : '');
+      if (item.covered) coverage.title = t.covered + ' · ' + fmt(item.covered);
       tr.append(
         name,
         amount,
         coverage,
-        element('td', item.cny == null ? t.unpriced : money(item.cny)),
-        element('td', percent(item.cny, cost.cny)),
+        element('td', item.cny == null ? '' : money(item.cny)),
+        element('td', item.cny == null ? '' : percent(item.cny, cost.cny)),
       );
       return tr;
     }
@@ -440,7 +464,7 @@
     };
     const items = cost.breakdown.filter((r) => r.cny > 0).sort((a, b) => b.cny - a.cny);
     const colors = ['#86d9d2', '#ffcb80', '#8fbcff', '#d1a8f8', '#f09d91'];
-    if (!items.length) holder.append(element('div', cost.cny == null ? t.nothing : money(0), 'noData'));
+    if (!items.length) holder.append(element('div', money(0), 'noData'));
     else
       band(
         holder,
@@ -462,20 +486,10 @@
     for (const [key, n] of [
       ['total', cost.total],
       ['covered', cost.covered],
-      ['unpriced', cost.total - cost.covered],
     ]) {
       const row = element('div', null, 'valueRow');
       row.append(element('span', t[key]), element('b', fmt(n)));
       scope.append(row);
-    }
-    for (const [label, n] of [
-      [t.noRate, cost.unpriced],
-      [t.noDetail, cost.missingDetails],
-    ]) {
-      if (!n) continue;
-      const reason = element('div', label, 'valueRow reason');
-      reason.append(element('b', fmt(n)));
-      scope.append(reason);
     }
   }
 
@@ -514,19 +528,24 @@
     setTimeout(() => URL.revokeObjectURL(url), 2000);
   };
   function render() {
-    historyTable.setCurrency(currency());
     overview();
+    table();
+    if (usageOnly) return;
     trace();
     distribution();
-    table();
     composition();
   }
   $('#currency').onchange = render;
   render();
   const resize = new ResizeObserver(() => {
+    if (!chart.clientWidth) return;
     trace();
     distribution();
   });
   resize.observe(chart);
   resize.observe($('#map'));
+  if (location.hash === '#history' || (location.hash === '#plans' && cost.plans?.length)) {
+    watchHistory(location.hash === '#plans');
+    try { window.history.replaceState(null, '', location.href.split('#')[0]); } catch {}
+  }
 })();

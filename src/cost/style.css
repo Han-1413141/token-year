@@ -126,6 +126,12 @@ td .dot { margin-inline-end: 9px; }
 #more { border: 0; background: transparent; width: 100%; margin-top: 7px; }
 #more:hover { background: #ffffff07; }
 .side { display: grid; gap: 19px; align-content: start; min-width: 0; }
+#subscription { grid-column: 1 / -1; }
+.usageOnly .panels { grid-template-columns: 1fr; }
+.usageOnly #chart, .usageOnly #map { display: none; }
+.usageOnly #stats { grid-template-columns: 1fr 1fr; }
+.usageOnly #details :is(td,th):nth-child(n+3) { display: none; }
+.usageOnly #details :is(td,th):nth-child(2) { width: 44%; }
 .item, .valueRow { gap: 10px; margin-block-start: 13px; font-size: 14px; color: var(--muted); }
 .item strong, .valueRow b { margin-inline-start: auto; color: var(--text); font-weight: 550; }
 .item small { min-width: 4.4em; text-align: end; font-size: 13px; }

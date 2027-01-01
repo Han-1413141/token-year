@@ -26,6 +26,9 @@ export function pairedReports(args) {
   const asOf = args.asOf ?? dayKey(new Date());
   const cost = annualCost({ daily: args.daily, rows: args.rows, year: YEAR, asOf });
   const report = summarize({ ...args, asOf, equivalent: equivalentFrom(cost) });
+  if (report.demo) cost.demo = true;
+  // A plan label identifies usage, not a charge or a period of paid membership.
+  if (report.plans.length) cost.plans = report.plans;
   if (report.scan) cost.scan = report.scan;
   cost.timeZone = report.timeZone;
   const timeline = new Map(report.models.map((m) => [m.name, m]));

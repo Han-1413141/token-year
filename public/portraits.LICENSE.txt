@@ -1,4 +1,18 @@
-Token Year · 经典 AI 伙伴
+Token Year · ModelCost · 2026
+
+网站与示例 / Website and samples
+public/art/portrait-*.webp 是为本项目独立生成的 14 位成年伙伴和列车长。
+public/art/plan-friends.webp 为独立生成的六款 Q 版小龙票签插画，随本项目提供。
+The six chibi dragon ticket illustrations were generated separately for the plan cards.
+public/art/friends-0.webp 至 friends-2.webp 为本项目生成的 18 款模型、工具及旅途伙伴贴纸。
+The additional 18 model, tool and train companion stickers were generated for this project.
+网站版未使用第三方角色参考图。插画使用 ImageGen 生成，转为透明 WebP。
+These independent AI-generated illustrations are not official provider characters or endorsements.
+The project makes its own artwork available under the project MIT license to the extent it holds rights.
+
+个人离线年报 / Personal offline reports · classic/portrait-*.webp
+下列经典形象仅随个人本地版提供。不要将它们用于商业推广。
+The community art below is for noncommercial use only. Its terms are separate from the code.
 
 以下均为画师或社区发布的拟人形象，非厂商官方角色。各商标归各自权利人所有。
 代码的 MIT 许可不涵盖这些作品。图像按各自来源条款使用，请保留署名与来源。
