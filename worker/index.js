@@ -1,5 +1,6 @@
 import { YearEntry } from '../public/entry.js';
 import { handlePeers } from './peers.js';
+import { hasPayload } from './body.js';
 import { handleIdentity } from './identity.js';
 const MAX_BYTES = YearEntry.maxBytes;
 // Separate allowances per location. The 1800-unit binding keeps submissions at ~180/min.
@@ -199,7 +200,7 @@ async function handle(request, env) {
   if (url.search !== '?year=2026' && !(method === 'POST' && !identity && !url.search)) {
     return reply({ error: '仅支持 2026 年榜单。' }, 400);
   }
-  if (method === 'DELETE' && request.body) {
+  if (!identity && method === 'DELETE' && await hasPayload(request)) {
     return reply({ error: '删除时无需提交数据。' }, 400);
   }
   const authorization = headers.get('Authorization');

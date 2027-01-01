@@ -1,3 +1,4 @@
+import { hasPayload } from './body.js';
 // The year Worker verifies Origin, year and the board credential before calling this handler.
 export async function handleIdentity(request, env, digest) {
   function reply(data, status = 200, headers = {}) {
@@ -18,7 +19,7 @@ export async function handleIdentity(request, env, digest) {
   if (typeof digest !== 'string' || !/^[0-9a-f]{64}$/.test(digest)) {
     return reply({ error: '匿名凭据缺失或无效。' }, 401);
   }
-  if (request.body) return reply({ error: '此操作无需提交数据。' }, 400);
+  if (await hasPayload(request)) return reply({ error: '此操作无需提交数据。' }, 400);
 
   const db = env.DB;
   if (request.method === 'DELETE') {

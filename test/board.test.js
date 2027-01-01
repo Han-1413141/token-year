@@ -409,3 +409,31 @@ test('阻止个人原文、路径、自定义型号、日期和异常时长进�
     await call('POST', id, { body: JSON.stringify({ year: 2026, total: 100, ...extra }), status: 400 });
   assert.deepEqual(await call(), empty);
 });
+
+test('Worker 提供零字节流时，仍可撤榜、撤回对比和管理署名。非空请求会被拒绝', async (t) => {
+  const { call, post } = setup(t);
+  const key = crypto.randomUUID();
+  await post(key, 7);
+  const stream = () => new ReadableStream({ start(c) { c.enqueue(new Uint8Array(0)); c.close(); } });
+  const route = '/api/identity?year=2026';
+  const issue = await call('POST', key, { route, body: stream() });
+  assert.equal(issue.entry.total, 7);
+  await call('DELETE', key, { route, body: stream() });
+  for (const endpoint of ['board','peers','identity']) {
+    await call('DELETE', key, { route: '/api/' + endpoint + '?year=2026', body: 'x', status: 400 });
+  }
+  for (const fail of [false, true]) {
+    const body = new ReadableStream({
+      start(controller) {
+        controller.enqueue(new Uint8Array(0));
+        if (fail) controller.error(new Error('read failed'));
+        else controller.enqueue(new Uint8Array([1]));
+      },
+    });
+    await call('DELETE', key, { body, status: 400 });
+  }
+  assert.equal((await call('GET', key)).me.total, 7);
+  const withdrawn = await call('DELETE', key, { route: '/api/peers?year=2026', body: stream() });
+  assert.deepEqual(withdrawn, { me: null, comparison: null });
+  assert.deepEqual(await call('DELETE', key, { body: stream() }), empty);
+});

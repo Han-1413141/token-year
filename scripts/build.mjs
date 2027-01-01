@@ -37,6 +37,11 @@ for (const [name, file] of [['handlePeers', 'peers'], ['handleIdentity', 'identi
     throw Error('Missing API handler ' + file);
   singleModule = singleModule.replace(statement, () => source.replace('export async function', 'async function'));
 }
+const bodyImport = "import { hasPayload } from './body.js';";
+const bodyModule = readFileSync(join(root, 'worker', 'body.js'), 'utf8');
+if (!bodyModule.includes('export async function hasPayload')) throw Error('Missing body validator');
+singleModule = bodyModule.replace('export async function', 'async function') +
+  '\n' + singleModule.replaceAll(bodyImport, '');
 const output = join(bundle, 'index.js');
 writeFileSync(output, singleModule);
 const bundled = await import(pathToFileURL(output));

@@ -1,3 +1,4 @@
+import { hasPayload } from './body.js';
 // Only these server-defined names enter SQL. Request values are always bound parameters.
 const peerFields = {
   activeDays: ['active_days', 1, 365],
@@ -168,7 +169,7 @@ export async function handlePeers(request, env) {
     if (!token) {
       return peerError(401, 'CREDENTIAL', '匿名凭据缺失或无效。', { 'WWW-Authenticate': 'Bearer' });
     }
-    if (method !== 'POST' && request.body) return peerError(400, 'BODY', '此操作无需提交数据。');
+    if (method !== 'POST' && await hasPayload(request)) return peerError(400, 'BODY', '此操作无需提交数据。');
     if (env.LIMITER) {
       const { success } = await env.LIMITER.limit({ key: `peers-2026:${method}` });
       if (!success) return peerError(429, 'RATE_LIMIT', '访问频繁，请稍后重试。');
