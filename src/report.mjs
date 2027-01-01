@@ -1,0 +1,329 @@
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+import { insights } from './insights.mjs';
+import { memories } from './memories.mjs';
+
+export const YEAR = 2026;
+const pad = (n) => String(n).padStart(2, '0');
+export const dayKey = (date) => [date.getFullYear(), pad(date.getMonth() + 1), pad(date.getDate())].join('-');
+const total = (obj) =>
+  ['input', 'output', 'reasoning', 'cacheRead', 'cacheWrite'].reduce((sum, k) => sum + (obj[k] ?? 0), 0);
+const sorted = (map) => Array.from(map.values()).sort((a, b) => b.total - a.total);
+const keyTime = (date, hr) => date + ' ' + pad(hr);
+const validDay = (s) => /^\d{4}-\d\d-\d\d$/.test(s) && dayKey(new Date(s + 'T12:00:00')) === s;
+const count = (n) => {
+  if (!Number.isSafeInteger(n) || n < 0) throw Error('用量必须为非负安全整数');
+  return n;
+};
+
+export function previous(date) {
+  const d = new Date(date + 'T12:00:00');
+  d.setDate(d.getDate() - 1);
+  return dayKey(d);
+}
+
+// The last night continues into January. The separate 24-hour view follows the generation date.
+export function includesUsage(date, year, yesterday) {
+  const y = date.getFullYear();
+  return (
+    y === year ||
+    (y === year + 1 && date.getMonth() === 0 && date.getDate() === 1 && date.getHours() < 5) ||
+    (!!yesterday && dayKey(date) === yesterday)
+  );
+}
+
+export function readClients({ year = YEAR, home, asOf, log = () => {} }) {
+  const cli = fileURLToPath(import.meta.resolve('@tokscale/cli'));
+  const run = (...args) =>
+    execFileSync(process.execPath, [cli, ...args], {
+      encoding: 'utf8',
+      maxBuffer: 128 * 1024 * 1024,
+      windowsHide: true,
+      stdio: ['ignore', 'pipe', 'pipe'],
+      env: { ...process.env, RAYON_NUM_THREADS: '2' },
+    });
+  const options = run('graph', '--help').match(/possible values: ([^\]]+)/);
+  if (!options) throw Error('读取 Tokscale 客户端列表失败');
+  const clients = options[1]
+    .split(',')
+    .map((x) => x.trim())
+    .filter((x) => !['codex', 'synthetic'].includes(x));
+  const last = previous(asOf);
+  const start = last.slice(0, 4) < String(year) ? last : year + '-01-01';
+  const nightEnd = asOf > year + '-12-31' ? year + 1 + '-01-01' : year + '-12-31';
+  const end = last > nightEnd ? last : nightEnd;
+  const args = ['--offline', '--no-spinner', '--client', clients.join(','), '--since', start, '--until', end];
+  if (home) args.push('--home', home);
+  log('离线扫描 · ' + clients.length + ' 种客户端，另读 Codex 和 SClaw');
+  const graph = JSON.parse(run('graph', ...args));
+  const daily = graph.contributions.flatMap((d) =>
+    d.clients.map((c) => [
+      d.date,
+      c.client,
+      c.modelId,
+      total(c.tokens),
+      { cost: c.cost, source: c.costProvenance?.kind, tokens: c.tokens },
+    ]),
+  );
+  log('校验分时记录…');
+  const result = JSON.parse(run('hourly', ...args, '--json'));
+  const hourly = result.entries.map((x) => [x.hour, total(x)]);
+  return { daily, hourly, clients };
+}
+
+export function family(name) {
+  const lower = name.toLowerCase().split('/').at(-1);
+  const groups = [
+    [/^(?:chatgpt|gpt|o[134](?:-|$)|codex)/, 'OpenAI'],
+    [/^claude/, 'Anthropic'],
+    [/^(gemini|gemma)/, 'Google'],
+    [/^deepseek/, 'DeepSeek'],
+    [/^(glm|chatglm|zai)/, '智谱'],
+    [/^(kimi|moonshot)/, '月之暗面'],
+    [/^qw(en|q)/, '通义千问'],
+    [/^(hy[0-9]|hunyuan)/, '腾讯混元'],
+    [/^mimo/, '小米 MiMo'],
+    [/^grok/, 'xAI'],
+    [/^m(inimax|ini-max)/, 'MiniMax'],
+    [/^(mistral|codestral|devstral)/, 'Mistral'],
+    [/^doubao/, '豆包'],
+    [/^llama/, 'Meta'],
+  ];
+  return groups.find(([pattern]) => pattern.test(lower))?.[1] || '其他模型';
+}
+
+function track(map, name, date, value, model, first, last) {
+  let r = map.get(name);
+  if (!r) {
+    r = {
+      name,
+      total: 0,
+      days: new Set(),
+      first: date,
+      last: date,
+      from: model,
+      to: model,
+      min: first,
+      max: last,
+    };
+    map.set(name, r);
+  }
+  r.total = count(r.total + value);
+  r.days.add(date);
+  if (first < r.min) {
+    r.min = first;
+    r.first = date;
+    r.from = model;
+  }
+  if (last > r.max) {
+    r.max = last;
+    r.last = date;
+    r.to = model;
+  }
+}
+
+const publicStats = (map) => sorted(map).map(({ min, max, days, ...s }) => ({ ...s, days: days.size }));
+
+export function summarize({
+  daily = [],
+  hourly = [],
+  rows = [],
+  frequencies = [],
+  mixedSnapshots = false,
+  activity = null,
+  notes,
+  errors = 0,
+  asOf = dayKey(new Date()),
+  demo = false,
+}) {
+  if (!validDay(asOf)) throw Error('无效的生成日期');
+  const yesterday = previous(asOf),
+    dates = {},
+    hours = new Map(),
+    detail = new Map(),
+    hourSources = new Map(),
+    messageDayModels = new Map(),
+    models = new Map(),
+    clients = new Map(),
+    plans = new Map(),
+    brands = new Map();
+  const warnings = [];
+  function addTotal(map, name, n) {
+    map.set(name, { name, total: count((map.get(name)?.total || 0) + n) });
+  }
+  function add(date, client, model, n, plan, first, last) {
+    if (!validDay(date)) throw Error('无效的日期');
+    if (!date.startsWith(YEAR + '-') || date > asOf || !count(n)) return;
+    model = (model || 'unknown').slice(0, 96);
+    const begin = first ?? +new Date(date + 'T12:00:00');
+    const end = last ?? begin;
+    dates[date] = count((dates[date] || 0) + n);
+    if (!detail.has(date)) detail.set(date, { models: new Map(), clients: new Map() });
+    const day = detail.get(date);
+    addTotal(clients, client, n);
+    addTotal(day.clients, client, n);
+    addTotal(day.models, model, n);
+    const latest = activity?.latestMessage;
+    if (date === latest?.date && client === latest.client) addTotal(messageDayModels, model, n);
+    track(models, model, date, n, model, begin, end);
+    track(brands, family(model), date, n, model, begin, end);
+    if (plan && /^[\w -]{1,32}$/.test(plan)) track(plans, plan, date, n, model, begin, end);
+  }
+  function addHour(key, n) {
+    const h = key.slice(0, 13);
+    if (!validDay(h.slice(0, 10)) || !/^ [01]\d$|^ 2[0-3]$/.test(h.slice(10))) throw Error('无效的小时');
+    if (count(n)) hours.set(h, count((hours.get(h) || 0) + n));
+  }
+  for (const [date, client, model, n] of daily) add(date, client, model, n);
+  for (const [h, n] of hourly) addHour(h, n);
+  for (const r of rows) {
+    const d = new Date(r.hour),
+      date = dayKey(d);
+    add(date, r.client || 'codex', r.model, r.total, r.plan, r.first ?? +d, r.last ?? +d);
+    const hourKey = keyTime(date, d.getHours());
+    addHour(hourKey, r.total);
+    // Several tools contribute only an hourly total. Keep the coverage of each finer statistic.
+    if (!r.total || !dates[date]) continue;
+    const bucket = hourSources.get(hourKey) || { models: new Map(), covered: 0, exact: 0, last: 0 };
+    const name = (r.model || '').slice(0, 96).trim();
+    if (name && !/^unknown$/i.test(name)) {
+      bucket.covered += r.total;
+      addTotal(bucket.models, name, r.total);
+    }
+    if (r.last != null) {
+      const last = new Date(r.last);
+      if (keyTime(dayKey(last), last.getHours()) === hourKey) {
+        bucket.exact += r.total;
+        bucket.last = Math.max(bucket.last, +last);
+      }
+    }
+    hourSources.set(hourKey, bucket);
+  }
+  const active = Object.keys(dates).sort();
+  const grandTotal = count(active.reduce((a, k) => a + dates[k], 0));
+  const nights = new Set(),
+    byDate = {};
+  for (const [key, n] of hours) {
+    const date = key.slice(0, 10),
+      h = +key.slice(11);
+    if (date > asOf) continue;
+    if (date.startsWith(YEAR + '-')) byDate[date] = (byDate[date] || 0) + n;
+    if (h >= 22 || h < 5) {
+      const night = h < 5 ? previous(date) : date;
+      if (night.startsWith(YEAR + '-')) nights.add(night);
+    }
+  }
+  const mismatch = new Set(
+    [...active, ...Object.keys(byDate)].filter((d) => (dates[d] || 0) !== (byDate[d] || 0)),
+  );
+  if (mismatch.size) warnings.push(mismatch.size + ' 天的分时记录与日汇总不一致，年度总量按日汇总。');
+  if (errors) warnings.push(errors + ' 项本地记录或文件未能完整解析。');
+  if (mixedSnapshots)
+    warnings.push(
+      '部分 Codex 会话同时有新旧格式。已优先采用逐响应记录，未重复累加旧快照，只有旧快照的片段可能漏计。',
+    );
+  const dayDetails = {};
+  let latestUsage = null,
+    latestOrder = -1;
+  for (const date of active) {
+    const { models: dayModels, clients: dayClients } = detail.get(date);
+    const row = { models: sorted(dayModels), clients: sorted(dayClients) };
+    if (date === activity?.latestMessage?.date && messageDayModels.size) {
+      row.messageClientTop = sorted(messageDayModels)[0];
+    }
+    dayDetails[date] = row;
+    if (mismatch.has(date)) continue;
+    row.hours = Array.from({ length: 24 }, (_, h) => hours.get(keyTime(date, h)) || 0);
+    for (let h = 0; h < 24; h++) {
+      if (!row.hours[h]) continue;
+      const tick = hourSources.get(keyTime(date, h));
+      if (tick?.covered === row.hours[h]) {
+        (row.hourLeaders ??= {})[h] = sorted(tick.models)[0];
+      }
+      const known = tick?.exact === row.hours[h];
+      const minute = h * 60 + (known ? new Date(tick.last).getMinutes() : 0);
+      const order = minute + (minute < 300 ? 1440 : 0);
+      const bucket = Math.floor(order / 60);
+      if (bucket > Math.floor(latestOrder / 60)) {
+        latestUsage = { date, minute, precise: known };
+        latestOrder = order;
+      } else if (bucket === Math.floor(latestOrder / 60)) {
+        if (!known || !latestUsage.precise) {
+          // A tie with an hour-only source cannot establish the year's latest minute.
+          latestUsage = { date, minute: h * 60, precise: false };
+          latestOrder = bucket * 60;
+        } else if (order >= latestOrder) {
+          latestUsage = { date, minute, precise: true };
+          latestOrder = order;
+        }
+      }
+    }
+  }
+  let streak = 0,
+    streakEnd = null,
+    run = 0,
+    prior = '';
+  for (const date of active) {
+    run = previous(date) === prior ? run + 1 : 1;
+    if (run > streak) {
+      streak = run;
+      streakEnd = date;
+    }
+    prior = date;
+  }
+  const all = new Map();
+  for (const counts of frequencies)
+    for (const [c, n] of Object.entries(counts)) {
+      if (/^\p{Script=Han}$/u.test(c)) all.set(c, count(n) + (all.get(c) || 0));
+    }
+  const word = [...all].sort((a, b) => b[1] - a[1] || a[0].codePointAt(0) - b[0].codePointAt(0))[0] || null;
+  const key = active.reduce((k, d) => (dates[k] >= dates[d] ? k : d), active[0]);
+  const report = {
+    schema: 'token-year/1',
+    year: YEAR,
+    asOf,
+    demo,
+    total: grandTotal,
+    dates,
+    dayDetails,
+    latestUsage,
+    streakStart: streakEnd ? active[active.indexOf(streakEnd) - streak + 1] : null,
+    streakEnd,
+    streak,
+    peak: key || null,
+    nights: nights.size,
+    yesterday,
+    hours: Array.from({ length: 24 }, (_, h) => hours.get(keyTime(yesterday, h)) || 0),
+    models: publicStats(models).map((m) => ({ ...m, brand: family(m.name) })),
+    brands: publicStats(brands),
+    plans: publicStats(plans),
+    clients: sorted(clients),
+    word,
+    warnings,
+    ...insights({ daily, rows, year: YEAR, asOf, activity, dates, hours }),
+  };
+  const stories = memories(report, notes, activity?.storyHints);
+  if (Object.keys(stories).length) report.memories = stories;
+  return report;
+}
+
+export function customRows(text) {
+  const input = JSON.parse(text);
+  if (!Array.isArray(input)) throw Error('补充数据应为数组');
+  return input.map(({ timestamp, client, model, total }) => {
+    const d = new Date(timestamp);
+    if (
+      typeof timestamp !== 'string' ||
+      !/(?:Z|[+-]\d\d:\d\d)$/.test(timestamp) ||
+      !Number.isFinite(+d) ||
+      typeof client !== 'string' ||
+      !/^[\p{L}\p{N} ._-]{1,36}$/u.test(client ?? '') ||
+      typeof model !== 'string' ||
+      !model.length ||
+      model.length > 96
+    )
+      throw Error('请核对补充记录中的时间、工具和模型');
+    return { hour: +d, first: +d, last: +d, client, model, total: count(total) };
+  });
+}

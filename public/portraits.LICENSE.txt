@@ -1,0 +1,42 @@
+Token Year · 经典 AI 伙伴
+
+以下均为画师或社区发布的拟人形象，非厂商官方角色。各商标归各自权利人所有。
+代码的 MIT 许可不涵盖这些作品。图像按各自来源条款使用，请保留署名与来源。
+
+一、ZipZipPipe《AI 娘化》与《一些更新》
+作者 https://www.pixiv.net/users/18604994  https://space.bilibili.com/4168597
+原图 https://www.pixiv.net/artworks/148186519  https://www.pixiv.net/artworks/150718881
+作者允许分享和再创作的说明 https://www.bilibili.com/video/BV1bARXBYEZz/
+作者发布页 https://www.bilibili.com/opus/1233069202138464289
+图集索引 https://github.com/shuaizenge/ai-girls/tree/dcd69f5f4f2dff1a9c0031e82deb49e0fe949c76
+Gemini、GLM、Kimi、千问、混元、MiniMax、Seed、Llama、Mistral 以原立绘为输入，使用内置 ImageGen 去除白底，并保留透明通道转为 WebP。生图去底可能改变局部细节。
+作者未为全部作品统一指定同一版本的许可。
+portrait-*.webp 对应作品 148186519 的页序
+deepseek p00，claude p02，gpt p03，gemini p04，kimi p05，glm p06，
+grok p07，mistral p09，doubao（Seed）p10，qwen p12，llama p13，minimax p15。
+portrait-hunyuan.webp 取自 150718881 p03。
+Seed 图像索引 https://github.com/HABAI182/ai-girls-atlas/tree/35143856781e90b1bc8e2d29b52741cd92ba0e2e/assets/zipzippipe/seed
+
+二、鲸鱼娘及透明背景版
+上善无形（上善）创作鲸鱼娘原型，ZipZipPipe 加入 DeepSeek 元素和女仆装。
+原型作者 https://space.bilibili.com/4456176  https://www.pixiv.net/users/62155430
+女仆鲸鱼娘 https://www.bilibili.com/video/BV1tE9XBbErS/  https://www.bilibili.com/opus/1247156596114456581
+DeepSeek 形象及下列四张透明版遵循 CC BY-NC-SA 4.0，非商业使用，衍生作品须以相同方式共享。
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+四张透明版来自 JAdpp / dsh-whale-galgame，仅重命名，保留上游去底、裁边与 WebP 转码处理。
+https://github.com/JAdpp/dsh-whale-galgame/blob/8622b207806b1f77c5d44be800f4b650afe1148d/NOTICE.md
+portrait-gpt.webp ← gpt-zipzippipe.webp
+portrait-claude.webp ← claude-zipzippipe.webp
+portrait-grok.webp ← grok-zipzippipe.webp
+portrait-deepseek.webp ← maid-left.webp，来自 Small-tailqwq / dsh-deep-whale 的 maid-atelier 皮肤。
+https://github.com/Small-tailqwq/dsh-deep-whale/tree/main/maid-atelier
+
+三、小米 MiMo 兔娘
+portrait-mimo.webp，画师 甶丶。源图等比缩放和 WebP 转码，按作者投稿声明 CC BY-NC 使用，未标注版本。
+https://www.bilibili.com/opus/1242097128919007239
+https://github.com/lmy414/ai-girl-stickers/issues/35
+https://github.com/HABAI182/ai-girls-atlas/tree/35143856781e90b1bc8e2d29b52741cd92ba0e2e/assets/fuh-mimo/mimo
+
+VBTI 角色图集与本地排序规则来自 OpenCost contributors，MIT。
+https://github.com/Han-1413141/OpenCost-ai/tree/6cbcbd219098df8e6e33e016e0a159a131f15448/shared
+personas-pixel-01.webp、personas-pixel-02.webp，未修改。

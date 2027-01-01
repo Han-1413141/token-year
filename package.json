@@ -1,0 +1,27 @@
+{
+  "type": "module",
+  "bin": {
+    "token-year": "./cli.mjs"
+  },
+  "version": "0.1.0",
+  "license": "MIT",
+  "name": "token-year",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "test": "node --test",
+    "start": "node cli.mjs",
+    "demo": "node scripts/demo.mjs",
+    "build": "node scripts/build.mjs"
+  },
+  "private": true,
+  "dependencies": {
+    "@tokscale/cli": "4.30.0"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "devDependencies": {
+    "@cloudflare/build-output-utils": "0.9.1",
+    "@cloudflare/config": "0.25.0"
+  }
+}

@@ -1,0 +1,65 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
+
+const read = name => readFileSync(new URL('../public/' + name, import.meta.url), 'utf8');
+const data = { window: {} };
+runInNewContext(read('translations.js'), data);
+const catalog = data.window.YearTranslations;
+const runtime = read('locale.js');
+function boot(search, languages = ['en-US']) {
+  const items = new Map();
+  const get = id => {
+    if (!items.has(id)) items.set(id, {
+      options: [], add(item) { this.options.push(item); }, lastChild: {}, setAttribute() {},
+    });
+    return items.get(id);
+  };
+  const context = {
+    window: { YearTranslations: catalog }, URLSearchParams, URL,
+    location: { search, href: 'file:///local/year.html' + search },
+    navigator: { languages }, Option: class { constructor(name, value) { this.value = value; } },
+    document: {
+      documentElement: { dataset: {}, style: { setProperty() {} } },
+      getElementById: get,
+    },
+  };
+  runInNewContext(runtime, context);
+  runInNewContext(read('labels.js'), context);
+  return { ...context.window.YearLocale, options: get('language').options, dir: context.document.documentElement.dir };
+}
+
+test('every additional language covers all product phrases and preserves substitution slots', () => {
+  const keys = catalog.strings;
+  const slots = text => (text.match(/\{\d+\}/g) || []).sort();
+  const names = boot('').options.map(o => o.value);
+  assert.equal(names.length, 39);
+  assert.equal(new Set(keys).size, keys.length);
+  for (const code of names) {
+    const ui = boot('?lang=' + code);
+    assert.equal(ui.code, code);
+    if (['zh-CN','zh-TW','ja','en'].includes(code)) continue;
+    const values = catalog.variants[code];
+    assert.equal(values.length, keys.length);
+    for (const [i,text] of values.entries()) {
+      assert.ok(text.trim() && !/[<>]/.test(text), code + ' at ' + i);
+      assert.deepEqual(slots(text), slots(keys[i]));
+    }
+    assert.notEqual(ui.pick('生成我的年报', 'Create my report', 'レポートを作成'), 'Create my report');
+    assert.match(ui.cover, /<em>.+<\/em>/);
+  }
+});
+
+test('browser detection, RTL and local template values work without storage or network', () => {
+  assert.equal(boot('', ['zh-Hant-HK']).code, 'zh-TW');
+  assert.equal(boot('?lang=zh').code, 'zh-CN');
+  assert.equal(boot('', ['xx','pt-BR']).code, 'pt');
+  assert.equal(boot('?lang=__proto__').code, 'en');
+  assert.equal(boot('?lang=ar').dir, 'rtl');
+  assert.equal(boot('?lang=fa').dir, 'rtl');
+  const ui = boot('?lang=fr');
+  const value = 'unmodified {0} &amp; {1}';
+  assert.ok(ui.msg`You used ${value} on ${'April 5'}.`.includes(value));
+  assert.equal(ui.label('non-catalogued value'), 'non-catalogued value');
+});

@@ -1,0 +1,28 @@
+import { readFileSync, readdirSync } from 'node:fs';
+const root = new URL('../public/', import.meta.url);
+const read = (file, enc = 'utf8') => readFileSync(new URL(file, root), enc);
+
+// Nothing is fetched from remote servers, even when the file is shared between devices.
+export function offline(report, { preview = false } = {}) {
+  const assets = {};
+  for (const f of readdirSync(new URL('art/', root))) {
+    if (!f.endsWith('.webp')) continue;
+    assets[f.slice(0, -5)] = 'data:image/webp;base64,' + read('art/' + f, 'base64');
+  }
+  const credits = ['portraits', 'icons', 'opencost', 'qrcode'].map((name) => read(name + '.LICENSE.txt'));
+  const payload = JSON.stringify({ report, assets, credits, preview }).replaceAll('<', '\\u003c');
+  const policy =
+    "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'";
+  return read('index.html')
+    .replace('<!--policy-->', `<meta http-equiv="Content-Security-Policy" content="${policy}">`)
+    .replace('<link rel="stylesheet" href="style.css">', () => '<style>' + read('style.css') + '</style>')
+    .replace('<!--payload-->', () => '<script id="payload" type="application/json">' + payload + '</script>')
+    .replace(/<script src="([\w-]+\.js)"><\/script>/g, (_, name) => '<script>' + read(name) + '</script>')
+    .replace('<script type="module" src="app.js"></script>', () => {
+      const app = read('app.js')
+        .replace("import { YearEntry } from './entry.js';", () => read('entry.js'))
+        .replace("import { boardOrigin } from './site.js';", () => read('site.js'));
+      return '<script type="module">' + app + '</script>';
+    })
+    .replace('<!--credits-->', () => '<!--\n' + read('icons.LICENSE.txt') + '\n-->');
+}
