@@ -14,7 +14,7 @@ const models = {
 };
 const context = { window: {} };
 runInNewContext(read('icons.js'), context);
-runInNewContext(read('reel.js'), context);
+runInNewContext(read('reel.js').replace(/^export /m, ''), context);
 const { scene } = context.window.ModelReel;
 
 test('Plan mascots follow the tool or provider. Other Pro users get their own companion', () => {

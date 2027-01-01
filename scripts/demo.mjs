@@ -1,3 +1,6 @@
+import { createQuota } from '../src/quota.mjs';
+import { qualityTrend } from '../src/quality.mjs';
+import { parseOutcomes } from '../src/outcomes.mjs';
 import { parseDeliveryBoards } from '../src/delivery-boards.mjs';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createTaskUsage } from '../src/task-usage.mjs';
@@ -196,6 +199,25 @@ sample.memories = memories(sample, {
     ],
   },
 });
+// These fixtures belong to the existing public example only. Compute both
+// views with the same functions as real reports. Never infer quality from usage.
+const meter = createQuota(2026, Date.UTC(2027, 0, 1));
+for (const [day, fiveHours, week] of [[10, 100, 71], [11, 90, 87], [12, 37, 94]]) {
+  const time = Date.UTC(2026, 11, day, 12);
+  meter.add({ type: 'token_usage_record', timestamp: new Date(time).toISOString(),
+    payload: { rate_limits: {
+      limit_id: 'codex', plan_type: 'plus',
+      primary: { used_percent: fiveHours, window_minutes: 300, resets_at: time / 1000 + 7200 },
+      secondary: { used_percent: week, window_minutes: 10080, resets_at: Date.UTC(2026, 11, 13) / 1000 },
+    } } });
+}
+const group = JSON.parse(readFileSync(new URL('../examples/outcomes.json', import.meta.url))).groups[0];
+const groups = [['2026-11', 36, 6], ['2026-12', 33, 8]].map(([month, accepted, retries]) => ({
+  ...group, harness: 'codex', month, rows: [{ model: 'gpt-5.2', tasks: 40, accepted, retries, spendMinor: 0,
+    quality: { group: 1, assessed: 40, retried: retries } }],
+}));
+sample.monitor = { quota: meter.finish(), quality: qualityTrend(parseOutcomes(
+  JSON.stringify({ format: 'token-year-outcomes-2', synthetic: true, groups }))) };
 writeFileSync(
   new URL('../public/sample.js', import.meta.url),
   'window.SAMPLE=' + JSON.stringify(sample) + ';\n',

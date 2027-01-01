@@ -20,3 +20,5 @@ opencost-*.json
 *.memories.json
 __pycache__/
 *.py[cod]
+modelcost-summary*.json
+features.jsonl

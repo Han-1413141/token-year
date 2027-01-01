@@ -82,6 +82,7 @@ Abra `my-year/token-year-2026.html` no Chrome ou no Edge. Use as teclas de seta 
 | `cost-year-2026.html` | Estimativa de custo anual · AgentRates · Opcional (`--outcomes`) · Gasto total · Custo por tarefa aprovada |
 | `token-year-2026.json` | Estatísticas completas e notas privadas |
 | `token-year-2026.entry.json` | Apenas os totais anuais, por modelo e de atividade que podem entrar na classificação opcional |
+| `modelcost-summary.json` | 789 campos em 31 seções · Python 3.11+ |
 
 **Histórico de uso dos modelos** · Relatório anual de Tokens + Relatório anual de custos
 
@@ -97,6 +98,21 @@ node cli.mjs --home /path/to/profile --out ./my-year/another
 ```
 
 Por padrão, a varredura usa sua pasta pessoal e respeita `CODEX_HOME` para o Codex. Use `--home` para selecionar um perfil existente. Use `--no-text` para pular a análise das mensagens, incluindo contagens de caracteres, expressões, categorias das primeiras solicitações e métricas relacionadas do diário. A contagem de tokens ainda exige a leitura dos eventos das sessões.
+
+### Compartilhe estatísticas de tarefas de IA
+
+[600 campos básicos + 189 campos adicionais.](../../docs/research-fields.csv)
+
+Por padrão, o relatório anual gera um resumo de 789 campos no seu dispositivo. Não é preciso executar outro comando. Cada sessão principal válida nos registros locais do Codex e do Claude Code conta uma única vez. O resumo requer Python 3.11 ou superior e pelo menos 10 sessões válidas. Usar `--no-text` ou `--extra-only` pula essa etapa.
+
+Em qualquer um dos dois relatórios, clique em “[Prévia dos 789 campos](https://year.modelcost-ai.com/research/?lang=pt)”. Se a prévia estiver vazia, selecione `modelcost-summary.json` na pasta do relatório. Expanda “Pedir a um agente que audite o envio” para copiar as instruções de auditoria. Confira o JSON. O resumo agrupado só é enviado ao ModelCost quando você clica uma vez em “Confirmar e enviar”.
+
+- **O que é enviado** · Tipo de entrada, categoria da tarefa, complexidade estimada no início e família do modelo, além de contagens por faixa de chamadas de ferramentas, novas tentativas, consumo, custo, aceitação e outras métricas. As estatísticas também incluem contagens por faixa dos códigos públicos de versão dos modelos que puderam ser identificados. As estatísticas incluem contagens por faixa dos subtipos de tarefas, das estruturas de código e dos nomes de APIs públicas reconhecidos. Os nomes de funções e variáveis definidas no próprio projeto não são enviados.
+- **O que fica no dispositivo** · Conversas, código, caminhos de arquivos, chaves de API, contas, identificadores de sessão, datas e horários exatos, faturas detalhadas, registros individuais de tarefas e o relatório anual completo.
+
+Cada grupo contém pelo menos 10 registros. Os valores são agrupados em faixas. As contagens por grupo e por faixa são arredondadas para baixo em múltiplos de 5. Contagens inferiores a 5 ficam ocultas. `[]` indica dados ausentes ou abaixo do limite mínimo.
+
+O envio dos seus dados é voluntário. Eles não serão publicados e você pode retirá-los. Sua posição no ranking anual não muda. Este navegador guarda uma chave separada para gerenciar seu envio. Se você limpar os dados do site ou perder o acesso a este navegador, talvez não consiga substituir ou retirar os dados enviados.
 
 ### Copie este prompt para um assistente de IA
 

@@ -230,5 +230,5 @@
     }
   }
 
-  window.YearPeers = Object.freeze({ parse, transfer, receive, request });
+  window.YearPeers = Object.freeze({ parse, transfer, receive, request, destination });
 })();

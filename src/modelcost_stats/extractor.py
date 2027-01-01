@@ -254,6 +254,10 @@ def _calculate(raw: dict, catalog: Catalog) -> tuple[dict, list[dict]]:
             values["independent_review"] = None
         if not raw.get("tools"):
             values["tool_cost_usd"] = None
+    if values["independent_review"]:
+        from .followup_evidence import supports_review
+        if not supports_review(raw):
+            values["independent_review"] = values["verified_success"] = None
     _validate(values, catalog)
     parts = []
     for model, group in sorted(row.by_model.items()):

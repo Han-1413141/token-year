@@ -27,6 +27,10 @@
     const brand = link('ModelCost', 'https://modelcost-ai.com/?lang=' + lang + '#contribute');
     brand.setAttribute('aria-label', copy.title);
     note.append(brand, el('span', copy.story));
+    if (document.getElementById('research-bridge')) {
+      note.append(document.createElement('br'), link(copy.research, window.YearPeers.destination + '/research/?lang=' + lang),
+        el('span', copy.preview));
+    }
     return note;
   }
   // No widgets, referrers or report data. Each destination opens only on an explicit click.
@@ -62,6 +66,7 @@
       const visit = link(target || label, href);
       visit.setAttribute('aria-label', name + ' · ' + label + (target ? ' · ' + target : ''));
       item.append(visit);
+      if (name === 'ModelCost') item.append(link(copy.research, window.YearPeers.destination + '/research/?lang=' + lang));
       if (name === 'AgentRates') {
         const sdk = link('SDK (.tgz)', main + 'rates/agent-rates-sdk.tgz');
         sdk.setAttribute('aria-label', 'AgentRates SDK (.tgz)');
@@ -183,8 +188,9 @@
     const selections = new WeakMap();
     let busy = false;
     const buttons = {};
-    const titles = { execution: u.execution, business: v.business, tasks: h.profile, community: c.community };
-    for (const id of ['value', 'business', 'tasks', 'habits', 'execution', 'community', 'peers']) {
+    const titles = { monitor: t.monitor.link, execution: u.execution, business: v.business, tasks: h.profile, community: c.community };
+    for (const id of ['value', 'monitor', 'business', 'tasks', 'habits', 'execution', 'community', 'peers']) {
+      if (id === 'monitor' && !report?.monitor) continue;
       if (id === 'tasks' && !tasks?.rows?.length) continue;
       if (id === 'community' && (!hosted || !demo)) continue;
       if (id === 'execution' && !report?.activity?.execution && !report?.execution && !report?.activity?.dialogue) continue;
@@ -203,6 +209,7 @@
       content.replaceChildren();
       if (id === 'value') costs();
       if (id === 'habits') habits();
+      if (id === 'monitor') monitorView();
       if (id === 'business') businessView(report.deliveryBoards);
       if (id === 'community') communityView(view);
       if (id === 'tasks') profileView();
@@ -243,6 +250,74 @@
       b.append(rail);
       if (title) b.title = title;
       return b;
+    }
+    function monitorView() {
+      const m = t.monitor;
+      const { quota, quality } = report.monitor || {};
+      if (quota?.rows?.length) {
+        content.append(el('h2', m.quota), desc(m.note));
+        const date = new Intl.DateTimeFormat(lang, { dateStyle: 'medium', timeStyle: 'short',
+          ...(report.timeZone ? { timeZone: report.timeZone } : {}) });
+        const duration = minutes => {
+          const [unit, scale] = minutes % 1440 === 0 ? ['day', 1440] :
+            minutes % 60 === 0 ? ['hour', 60] : ['minute', 1];
+          return (minutes / scale).toLocaleString(lang, { style: 'unit', unit, unitDisplay: 'long' });
+        };
+        const tier = { prolite: 'Pro Lite', pro_lite: 'Pro Lite', pro: 'Pro', plus: 'Plus', team: 'Team',
+          free: 'Free', go: 'Go', edu: 'Edu', business: 'Business', self_serve_business: 'Business', enterprise: 'Enterprise' };
+        const list = el('div', null, 'mvQuotaList');
+        const now = Date.now();
+        for (const item of quota.rows) {
+          const slot = item.slot === 'primary' ? 'Ⅰ' : 'Ⅱ';
+          const pool = item.pool === '未标明' ? '—' : item.pool;
+          const plan = tier[item.plan] || item.plan;
+          const card = el('section', null, 'mvQuota');
+          const heading = el('h3', null, 'mvModel');
+          const label = el('bdi', [pool, plan].filter(Boolean).join(' · '));
+          heading.append(window.ModelReel.decorate(label, 'codex', true),
+            el('small', slot + '  ·  ' + duration(item.windowMinutes)));
+          const remaining = el('div', null, 'mvBalance');
+          const value = item.remainingPercent;
+          const ratio = value > 0 && value < .1 ? '< 0.1%' : value < 100 && value > 99.9 ? '> 99.9%' : pct(value);
+          remaining.append(el('span', m.remaining), meter(ratio, value / 100));
+          remaining.classList.toggle('mvLow', value <= 100 - quota.thresholdPercent);
+          const totals = el('dl');
+          for (const [caption, count] of [[m.high, item.highDays], [m.full, item.exhaustedDays]]) {
+            totals.append(el('dt', caption), el('dd', count.toLocaleString(lang)));
+          }
+          card.append(heading, remaining, totals);
+          for (const [key, stamp] of [[m.observed, item.observedAt], [m.reset, item.resetsAt]]) {
+            const line = el('div', null, 'mvQuotaTime');
+            const time = el('time', date.format(stamp));
+            time.dateTime = new Date(stamp).toISOString();
+            line.append(el('span', key), time);
+            card.append(line);
+          }
+          if (item.resetsAt <= now) card.append(el('small', m.expired, 'mvExpired'));
+          list.append(card);
+        }
+        content.append(list);
+      }
+      content.append(el('h2', m.quality), desc(m.basis));
+      if (quality?.rows?.length) {
+        if (quality.synthetic) content.append(el('span', t.example, 'mvFlag'));
+        const month = new Intl.DateTimeFormat(lang, { month: 'short', year: 'numeric', timeZone: 'UTC' });
+        for (const item of quality.rows) {
+          const heading = row(name(item.model), el('bdi', item.harness + ' · ' + t.outcomeLabels[item.kind]));
+          if (item.status === 'watch') heading.append(el('strong', m.watch, 'mvWatch'));
+          content.append(heading, table(['2026', m.tasks, m.pass, m.retry],
+            [item.before, item.after].map(point => [
+              month.format(new Date(point.month + '-01T00:00Z')), point.tasks.toLocaleString(lang),
+              meter(pct(point.acceptanceRate * 100), point.acceptanceRate),
+              meter(pct(point.retryRate * 100), point.retryRate),
+            ])));
+          if (item.status === 'small') content.append(desc(t.outcomeLabels.smallSample));
+        }
+      } else {
+        content.append(desc(m.how), el('code', '--outcomes ../ModelCost/.local/quality.json', 'mvCommand'));
+      }
+      content.append(row(link(m.guide,
+        'https://github.com/Han-1413141/token-year/blob/main/docs/modelcost-outcomes.md#quality')));
     }
     function costs() {
       const e = report.economy;

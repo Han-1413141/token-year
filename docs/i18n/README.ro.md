@@ -82,6 +82,7 @@ Deschide `my-year/token-year-2026.html` în Chrome sau Edge. Folosește tastele 
 | `cost-year-2026.html` | Estimarea costurilor anuale · AgentRates · Opțional (`--outcomes`) · Cheltuieli totale · Cost pe sarcină acceptată |
 | `token-year-2026.json` | Statistici complete și notițe private |
 | `token-year-2026.entry.json` | Doar totalurile anuale, pe model și de activitate eligibile pentru clasamentul opțional |
+| `modelcost-summary.json` | 789 de câmpuri în 31 de secțiuni · Python 3.11+ |
 
 **Istoricul utilizării modelelor** · Raport anual de consum de tokenuri + Raport anual de costuri
 
@@ -97,6 +98,21 @@ node cli.mjs --home /path/to/profile --out ./my-year/another
 ```
 
 În mod implicit, scanerul folosește directorul tău personal și ține cont de `CODEX_HOME` pentru Codex. Folosește `--home` pentru a selecta un profil existent. Folosește `--no-text` pentru a omite analiza mesajelor, inclusiv numărul de caractere, expresiile, categoriile primelor solicitări și indicatorii aferenți din jurnal. Numărarea tokenilor necesită în continuare interpretarea evenimentelor din sesiuni.
+
+### Partajează statistici despre sarcinile de IA
+
+[600 de câmpuri de bază + 189 câmpuri suplimentare.](../../docs/research-fields.csv)
+
+În mod implicit, raportul anual generează pe dispozitivul tău un rezumat cu 789 de câmpuri. Nu trebuie să rulezi altă comandă. Fiecare sesiune principală eligibilă din jurnalele locale Codex și Claude Code se numără o singură dată. Rezumatul necesită Python 3.11 sau o versiune ulterioară și cel puțin 10 sesiuni eligibile. Dacă folosești `--no-text` sau `--extra-only`, rezumatul este omis.
+
+În oricare dintre cele două rapoarte, apasă pe „[Previzualizează 789 de câmpuri](https://year.modelcost-ai.com/research/?lang=ro)”. Dacă previzualizarea este goală, alege `modelcost-summary.json` din dosarul raportului. Extinde „Cere unui agent să verifice trimiterea datelor” pentru a copia instrucțiunile de verificare. Verifică datele JSON. Rezumatul pe grupuri este trimis către ModelCost doar când apeși o dată pe „Confirmă și trimite”.
+
+- **Ce se trimite** · Tipul datelor de intrare, categoria sarcinii, complexitatea estimată inițial și familia modelului, precum și totaluri pe intervale pentru apelurile de instrumente, reîncercări, consum, cost, acceptare și alți indicatori. Statisticile includ și totaluri pe intervale pentru codurile publice de versiune ale modelelor care au putut fi identificate. Statisticile includ totaluri pe intervale pentru subtipurile de sarcini, structurile de cod și denumirile recunoscute ale API-urilor publice. Numele funcțiilor și ale variabilelor definite în proiect nu sunt trimise.
+- **Ce rămâne pe dispozitiv** · Conversațiile, codul, căile către fișiere, cheile API, conturile, identificatorii de sesiune, datele și orele exacte, facturile detaliate, înregistrările individuale ale sarcinilor și raportul anual complet.
+
+Fiecare grup are cel puțin 10 înregistrări. Valorile sunt împărțite pe intervale. Numărul de înregistrări din fiecare grup și din fiecare interval se rotunjește în jos la un multiplu de 5. Numerele mai mici de 5 sunt ascunse. `[]` indică date lipsă sau un prag neatins.
+
+Trimiterea datelor este voluntară. Datele nu sunt publicate și le poți retrage. Poziția ta în clasamentul anual nu se schimbă. Acest browser păstrează o cheie separată pentru gestionarea datelor trimise. Dacă ștergi datele site-ului sau pierzi accesul la acest browser, este posibil să nu mai poți înlocui sau retrage datele trimise.
 
 ### Copiază aceste instrucțiuni într-un asistent AI
 

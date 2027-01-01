@@ -74,7 +74,7 @@ body.watchingHistory > :is(#journey, header, main.wrap, footer, #tripTrain, #toa
 #modelRecap .reelTools button {
   display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #04091555;
 }
-#modelRecap .reelTools svg {
+#modelRecap .reelTools svg, #modelRecap .reelRouteSkip svg {
   height: 1.2em; width: 1.2em; fill: none; stroke: currentColor; stroke-linejoin: round; stroke-linecap: round; stroke-width: 1.8;
 }
 #modelRecap .reelTools .reelToggle { background: #ffffff17; border: 1px solid #ffffff85; }
@@ -216,6 +216,23 @@ body.watchingHistory > :is(#journey, header, main.wrap, footer, #tripTrain, #toa
 #modelRecap .routeHeading h2 { font: 500 clamp(36px,min(4.4vw,7.6vh),110px)/1.26 var(--reel-serif); color: #fff9ea; margin: 1.1vh 0; }
 .routeHeading > div { color: #dce7fa; font-size: clamp(15px,1.2vw,27px); }
 .routeHeading > div span { color: #a6bdd5; }
+.reelRouteBand { position: absolute; inset: 0; display: flex; pointer-events: none; }
+.reelTrack { position: relative; min-width: 0; flex: 1; order: -1; }
+.reelWorld canvas { width: var(--route-width, 100%); right: auto; }
+#modelRecap .reelRouteSkip {
+  position: relative; align-self: flex-start; transform: translateY(-50%); pointer-events: auto;
+  display: flex; align-items: center; gap: .46em; white-space: nowrap;
+  margin: 0 clamp(12px, 2.6vw, 56px) 0 clamp(9px, 1.6vw, 28px);
+  padding: .65em 1.05em; min-height: 44px; border: 1px solid #ffdf9f; border-radius: 3em;
+  color: #102137; background: #ffda96; box-shadow: 0 3px 18px #04112666;
+  font: 650 clamp(14px, 1.1vw, 22px)/1.35 var(--reel-ui);
+}
+#modelRecap .reelRouteSkip:not(:disabled):hover { color: #071324; background: #ffedc7; }
+#modelRecap .reelRouteSkip:focus-visible { outline-color: white; }
+@media (max-width: 540px) {
+  #modelRecap .reelRouteSkip { padding-inline: .84em; font-size: 13px; }
+  #modelRecap .reelRouteSkip svg { display: none; }
+}
 .starRoute { position: absolute; inset: 0; pointer-events: none; }
 #modelRecap .starStop {
   position: absolute; width: var(--hit); height: 28px; transform: translate(-50%,-50%); padding: 0;

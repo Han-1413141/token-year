@@ -82,6 +82,7 @@ Fungua `my-year/token-year-2026.html` katika Chrome au Edge. Tumia vitufe vya mi
 | `cost-year-2026.html` | Makadirio ya gharama za mwaka · AgentRates · Si lazima (`--outcomes`) · Jumla ya gharama · Gharama kwa kazi iliyokubaliwa |
 | `token-year-2026.json` | Takwimu kamili na maelezo binafsi |
 | `token-year-2026.entry.json` | Jumla za mwaka, modeli na shughuli zinazostahili kuingizwa kwenye orodha ya viwango ya hiari pekee |
+| `modelcost-summary.json` | Sehemu 31 zenye vipengele 789 · Python 3.11+ |
 
 **Historia ya matumizi ya modeli** · Ripoti ya mwaka ya Token + Ripoti ya gharama za mwaka
 
@@ -97,6 +98,21 @@ node cli.mjs --home /path/to/profile --out ./my-year/another
 ```
 
 Kwa chaguo-msingi, kichanganuzi hutumia saraka yako ya nyumbani na huzingatia `CODEX_HOME` kwa Codex. Tumia `--home` kuchagua wasifu uliopo. Tumia `--no-text` kuruka uchanganuzi wa ujumbe, ikiwemo idadi ya herufi, virai, kategoria za maombi ya kwanza na vipimo vinavyohusiana vya shajara. Kuhesabu tokeni bado kunahitaji kuchanganua matukio ya vipindi.
+
+### Changia takwimu za kazi za AI
+
+[Sehemu 600 za msingi + sehemu 189 za ziada.](../../docs/research-fields.csv)
+
+Kwa chaguomsingi, ripoti ya mwaka huandaa takwimu za vipengele 789 kwenye kifaa chako. Huhitaji kuendesha amri nyingine. Kila kipindi kikuu kinachotimiza masharti katika rekodi za Codex na Claude Code kwenye kifaa chako huhesabiwa mara moja. Muhtasari unahitaji Python 3.11 au toleo jipya zaidi na angalau vipindi 10 vinavyotimiza masharti. Ukitumia `--no-text` au `--extra-only`, hatua hii itarukwa.
+
+Bofya “[Hakiki vipengele 789](https://year.modelcost-ai.com/research/?lang=sw)” kwenye mojawapo ya ripoti hizo mbili. Ikiwa huoni takwimu, chagua `modelcost-summary.json` katika folda ya ripoti. Fungua “Mwombe wakala wa AI akague upakiaji” ili unakili maagizo ya ukaguzi. Kagua maudhui ya JSON. Muhtasari wa kila kundi utatumwa kwa ModelCost tu ukibofya “Thibitisha na utume” mara moja.
+
+- **Kinachotumwa** · Aina ya ingizo, aina ya kazi, makadirio ya awali ya ugumu na familia ya modeli, pamoja na hesabu za makundi za matumizi ya zana, majaribio ya kurudia, matumizi ya rasilimali, gharama, kukubalika kwa matokeo na vipimo vingine. Takwimu pia zinajumuisha hesabu kwa kila fungu la misimbo ya matoleo ya modeli iliyotangazwa hadharani na inayoweza kutambuliwa. Takwimu zinajumuisha hesabu kwa kila fungu la aina ndogo za kazi, miundo ya msimbo na majina ya API za umma yanayoweza kutambuliwa. Majina ya vitendakazi au vigeu vilivyofafanuliwa ndani ya mradi wenyewe hayatumwi.
+- **Kinachobaki kwenye kifaa chako** · Mazungumzo, msimbo, njia za faili, funguo za API, akaunti, vitambulisho vya vipindi, nyakati kamili, bili za kila muamala, rekodi za kazi moja moja na ripoti kamili ya mwaka.
+
+Kila kundi lina angalau rekodi 10. Thamani hupangwa kwa masafa. Idadi ya rekodi katika kila kundi na kila fungu la thamani hukadiriwa kwenda chini hadi kizidisho cha 5 kilicho karibu zaidi. Idadi iliyo chini ya 5 hufichwa. `[]` inaonyesha data haipo au haijafikia kiwango cha chini.
+
+Unatoa taarifa mwenyewe kwa hiari. Data haichapishwi na unaweza kuiondoa. Nafasi yako katika orodha ya mwaka haitaathirika. Kivinjari hiki huhifadhi ufunguo tofauti wa kudhibiti takwimu ulizotuma. Ukifuta data ya tovuti au ukipoteza ufikiaji wa kivinjari hiki, huenda usiweze kubadilisha au kuondoa takwimu hizo.
 
 ### Nakili maelekezo haya katika msaidizi wa AI
 

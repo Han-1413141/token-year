@@ -82,6 +82,7 @@ Apri `my-year/token-year-2026.html` in Chrome o Edge. Usa i tasti freccia o le f
 | `cost-year-2026.html` | Stima dei costi annuali · AgentRates · Facoltativo (`--outcomes`) · Spesa totale · Costo per attività approvata |
 | `token-year-2026.json` | Statistiche complete e note private |
 | `token-year-2026.entry.json` | Solo i totali annuali, per modello e per attività ammessi alla classifica facoltativa |
+| `modelcost-summary.json` | 789 campi in 31 sezioni · Python 3.11+ |
 
 **Cronologia di utilizzo dei modelli** · Riepilogo annuale dei Token + Rapporto annuale sui costi
 
@@ -97,6 +98,21 @@ node cli.mjs --home /path/to/profile --out ./my-year/another
 ```
 
 Per impostazione predefinita lo scanner usa la tua directory home e rispetta `CODEX_HOME` per Codex. Usa `--home` per selezionare un profilo esistente. Con `--no-text` puoi saltare l’analisi dei messaggi, compresi il conteggio dei caratteri, le espressioni, le categorie delle prime richieste e le relative metriche del diario. Per contare i token occorre comunque analizzare gli eventi delle sessioni.
+
+### Condividi le statistiche sulle attività di IA
+
+[600 campi di base + 189 campi aggiuntivi.](../../docs/research-fields.csv)
+
+Per impostazione predefinita, il rapporto annuale genera un riepilogo di 789 campi sul tuo dispositivo. Non serve un altro comando. Ogni sessione principale idonea nei registri locali di Codex e Claude Code viene conteggiata una sola volta. Il riepilogo richiede Python 3.11 o versioni successive e almeno 10 sessioni idonee. Se usi `--no-text` o `--extra-only`, il riepilogo viene omesso.
+
+In uno dei due rapporti, fai clic su «[Anteprima dei 789 campi](https://year.modelcost-ai.com/research/?lang=it)». Se l’anteprima è vuota, seleziona `modelcost-summary.json` nella cartella del rapporto. Espandi «Chiedi a un agente di verificare l’invio» per copiare le istruzioni di verifica. Controlla il JSON. Il riepilogo per gruppi viene inviato a ModelCost solo quando fai clic una volta su «Conferma e invia».
+
+- **Cosa viene inviato** · Tipo di input, categoria dell’attività, complessità stimata in partenza e famiglia del modello, oltre ai conteggi per intervallo relativi a chiamate agli strumenti, tentativi aggiuntivi, consumi, costi, accettazione e altre misure. Le statistiche includono anche i conteggi per intervallo relativi ai codici pubblici di versione dei modelli che è stato possibile riconoscere. Le statistiche includono i conteggi per intervallo relativi ai sottotipi di attività, alle strutture del codice e ai nomi riconosciuti delle API pubbliche. I nomi delle funzioni e delle variabili definite nel progetto non vengono inviati.
+- **Cosa rimane sul dispositivo** · Conversazioni, codice, percorsi dei file, chiavi API, account, ID di sessione, date e ore esatte, fatture dettagliate, record delle singole attività e rapporto annuale completo.
+
+Ogni gruppo contiene almeno 10 record. I valori sono suddivisi in intervalli. I conteggi per gruppo e per intervallo sono arrotondati per difetto a multipli di 5. I conteggi inferiori a 5 sono nascosti. `[]` indica che i dati mancano o che la soglia non è stata raggiunta.
+
+L’invio dei dati è volontario. I dati restano riservati e puoi ritirarli. La tua posizione nella classifica annuale non cambia. Questo browser conserva una chiave separata per gestire l’invio. Se cancelli i dati del sito o perdi l’accesso a questo browser, potresti non riuscire più a sostituire o ritirare i dati inviati.
 
 ### Copia questo prompt in un assistente IA
 

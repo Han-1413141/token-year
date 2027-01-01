@@ -248,6 +248,7 @@ details.mvPurpose { margin-block-start: 16px; padding-block-start: 10px; border-
   display: inline-block; color: #ffdc97; font-weight: 650; letter-spacing: .015em;
   text-decoration: none; white-space: nowrap; margin-inline-end: .8em; padding: 0;
 }
+.mvAbout > br + a.mvLink { margin-block-start: 4px; white-space: normal; text-decoration: underline; text-underline-offset: 3px }
 .mvAbout > a:hover { text-decoration: underline }
 .mvAbout > a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px }
 .sheet .mvAbout {
@@ -257,3 +258,27 @@ details.mvPurpose { margin-block-start: 16px; padding-block-start: 10px; border-
 }
 .mvOpen + .mvAbout { margin: 0 auto 22px; max-width: 78ch }
 #generateReport .mvAbout { margin: 0 0 18px }
+
+/* Local snapshots never imply that a balance is live. */
+#mcValue .mvQuotaList {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 15px; margin: 25px 0 42px;
+}
+#mcValue .mvQuota {
+  position: relative; min-width: 0; padding: 22px 24px; border: 1px solid var(--rule);
+  border-radius: 19px; background: linear-gradient(145deg, #7198cc16, #0b172533);
+}
+#mcValue .mvQuota h3 { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; margin: 0 }
+#mcValue .mvQuota h3 bdi { display: inline-flex; gap: 8px; align-items: center; color: var(--ink); font-size: 18px }
+#mcValue .mvQuota h3 small { font-size: 15px; color: var(--warm); font-weight: 500 }
+#mcValue .mvBalance { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 18px; margin: 18px 0 12px }
+#mcValue .mvBalance .mvBar { flex: 1 1 120px; text-align: end; min-width: 0 }
+#mcValue .mvBalance bdi { font: 600 27px/1.2 system-ui; color: #9fe7e4 }
+#mcValue .mvLow bdi, #mcValue .mvWatch { color: #ffbc9f }
+#mcValue .mvLow .mvBar i i { background: #ffbc9f }
+#mcValue .mvQuota dl { display: grid; grid-template-columns: 1fr auto; border-bottom: 1px solid var(--rule); gap: 3px 12px; padding: 0 0 14px; margin: 14px 0 }
+#mcValue .mvQuota dt, #mcValue .mvQuota dd { margin: 0 }
+#mcValue .mvQuota dd { font-weight: 650; text-align: end }
+#mcValue .mvQuotaTime { display: flex; justify-content: space-between; gap: 0 10px; flex-wrap: wrap; color: var(--soft); font-size: 14px }
+#mcValue .mvExpired { display: inline-block; color: var(--soft); margin-top: 8px; font-size: 13px }
+#mcValue .mvCommand { display: inline-block; margin-bottom: 14px; color: var(--warm); direction: ltr; unicode-bidi: isolate }

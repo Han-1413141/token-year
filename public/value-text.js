@@ -277,6 +277,7 @@ window.YearValueText = {
     },
     "mission": {
       "title": "为什么做 ModelCost",
+      "research": "预览 789 项统计",
       "story": "我们的使命是统计模型在真实任务中的性价比，让人们看到最具性价比的智能，实现智能的性价比普惠。",
       "mission": "ModelCost 把大家愿意分享的同类任务放在一起，比较各个模型的验收通过率。算上失败和重试的费用，才能看清平均做成一件事要花多少钱。",
       "invite": "我们希望你选模型时，能少花些试错的钱。你今天试出来的经验，明天也许正好有人用得上。",
@@ -288,10 +289,32 @@ window.YearValueText = {
       "model": "查看本地采集和脱敏方法",
       "rates": "用开源计费引擎复算费用",
       "source": "查看源码",
-      "calculator": "打开计费工具"
+      "calculator": "打开计费工具",
+      "preview": "在浏览器中预览分组统计，确认后才提交。"
     },
     "githubAccount": "GitHub 账号",
-    "peersIntro": "想看看自己的使用习惯和别人有什么不同，可以从年报里挑几项数字来比。参加对比不会让你出现在公开年榜上。"
+    "peersIntro": "想看看自己的使用习惯和别人有什么不同，可以从年报里挑几项数字来比。参加对比不会让你出现在公开年榜上。",
+    "monitor": {
+      "quota": "额度监控",
+      "note": "按本机记录的快照统计。重置后请重新生成年报查看最新记录。",
+      "remaining": "当时剩余",
+      "observed": "记录时间",
+      "reset": "重置时间",
+      "expired": "已过重置时间",
+      "high": "用量达到 90% 的天数",
+      "full": "用尽额度的天数",
+      "quality": "模型质量趋势",
+      "basis": "对比同一模型在相近任务中的验收率和重试率。变化也可能来自任务或工具，不能单凭它判断模型降质。",
+      "pass": "验收率",
+      "retry": "重试率",
+      "tasks": "任务数",
+      "watch": "验收率下降，建议复查",
+      "how": "用 ModelCost 导出至少两个月的同类任务验收记录，生成年报时加入下方参数。",
+      "link": "额度与质量",
+      "local": "仅本机",
+      "window": "额度周期",
+      "guide": "查看导出方法"
+    }
   },
   "zh-TW": {
     "lab": "性價比與使用習慣",
@@ -571,6 +594,7 @@ window.YearValueText = {
     },
     "mission": {
       "title": "為什麼做 ModelCost",
+      "research": "預覽 789 項統計",
       "story": "我們的使命是統計各個模型在真實任務中的成本和成效，讓大家看得出哪款 AI 最划算，也讓每個人都用得起好用的 AI。",
       "mission": "ModelCost 把大家願意分享的同類任務放在一起，比較各個模型的驗收通過率。把失敗和重試的費用也算進去，才知道平均做成一件事要花多少錢。",
       "invite": "我們希望你挑模型時，能少花點錢摸索。你今天試出來的心得，明天也許就有人用得上。",
@@ -582,9 +606,31 @@ window.YearValueText = {
       "model": "查看本機資料收集方式和敏感資訊處理方法",
       "rates": "用開源計費引擎重新計算費用",
       "source": "查看原始碼",
-      "calculator": "開啟計費工具"
+      "calculator": "開啟計費工具",
+      "preview": "在瀏覽器中預覽分組統計，確認後才會送出。"
     },
-    "githubAccount": "GitHub 帳號"
+    "githubAccount": "GitHub 帳號",
+    "monitor": {
+      "quota": "額度監控",
+      "note": "依本機記錄的快照統計。額度重設後，請重新產生年度報告以查看最新紀錄。",
+      "remaining": "當時剩餘額度",
+      "observed": "記錄時間",
+      "reset": "重設時間",
+      "expired": "已過重設時間",
+      "high": "用量達 90% 的天數",
+      "full": "用完額度的天數",
+      "quality": "模型品質趨勢",
+      "basis": "比較同一模型在類似任務中的驗收通過率和重試率。任務或工具也可能影響這些數值，不能單憑這些變化判斷模型品質下降。",
+      "pass": "驗收通過率",
+      "retry": "重試率",
+      "tasks": "任務數",
+      "watch": "驗收通過率下降，建議重新檢查",
+      "how": "使用 ModelCost 匯出至少兩個月的同類任務驗收紀錄，產生年度報告時加入下方參數。",
+      "link": "額度與品質",
+      "local": "僅限本機",
+      "window": "額度週期",
+      "guide": "查看匯出方式"
+    }
   },
   "en": {
     "lab": "Value & habits",
@@ -864,6 +910,7 @@ window.YearValueText = {
     },
     "mission": {
       "title": "Why we built ModelCost",
+      "research": "Preview 789 fields",
       "story": "Our mission is to measure what AI models cost and how well they work on real tasks, so everyone can see which models offer the best value and afford to use them.",
       "mission": "ModelCost groups similar tasks people choose to share and compares how often each model passes acceptance checks. Counting failed attempts and retries gives us the average cost of getting a task done.",
       "invite": "We hope you’ll spend less on trial and error when choosing a model. What you learn today might be just what someone else needs tomorrow.",
@@ -875,9 +922,31 @@ window.YearValueText = {
       "model": "See how local data collection and redaction work",
       "rates": "Recalculate costs with the open-source billing engine",
       "source": "View source code",
-      "calculator": "Open cost calculator"
+      "calculator": "Open cost calculator",
+      "preview": "Preview grouped statistics in your browser. They’re submitted only after you confirm."
     },
-    "githubAccount": "GitHub account"
+    "githubAccount": "GitHub account",
+    "monitor": {
+      "quota": "Quota monitor",
+      "note": "These figures come from snapshots saved on this device. After your quota resets, regenerate the annual report to see the latest records.",
+      "remaining": "Remaining at the time",
+      "observed": "Recorded at",
+      "reset": "Reset time",
+      "expired": "Reset time has passed",
+      "high": "Days with at least 90% of quota used",
+      "full": "Days with no quota left",
+      "quality": "Model quality trends",
+      "basis": "We compare acceptance and retry rates for the same model on similar tasks. Tasks and tools can also affect these rates, so a change alone doesn’t show that model quality has declined.",
+      "pass": "Acceptance rate",
+      "retry": "Retry rate",
+      "tasks": "Task count",
+      "watch": "Acceptance rate fell. Consider reviewing the results.",
+      "how": "Use ModelCost to export at least two months of acceptance records for tasks of the same type. Add the parameter below when generating your annual report.",
+      "link": "Quota and quality",
+      "local": "On this device only",
+      "window": "Quota period",
+      "guide": "How to export"
+    }
   },
   "es": {
     "lab": "Coste y hábitos",
@@ -1157,6 +1226,7 @@ window.YearValueText = {
     },
     "mission": {
       "title": "Por qué creamos ModelCost",
+      "research": "Previsualizar 789 campos",
       "story": "Nuestra misión es medir el coste y los resultados de los modelos en tareas reales para que cualquiera pueda saber qué IA ofrece la mejor relación calidad-precio y acceder a ella.",
       "mission": "ModelCost agrupa las tareas similares que la gente decide compartir y compara la tasa de aceptación de cada modelo. Al contar también los fallos y los reintentos, podemos ver cuánto cuesta de media completar una tarea con éxito.",
       "invite": "Queremos que gastes menos en pruebas al elegir un modelo. Lo que descubras hoy quizá sea justo lo que otra persona necesite mañana.",
@@ -1168,9 +1238,31 @@ window.YearValueText = {
       "model": "Consulta cómo se recopilan los datos en tu dispositivo y se eliminan los datos sensibles",
       "rates": "Recalcula los costes con el motor de facturación de código abierto",
       "source": "Ver código fuente",
-      "calculator": "Abrir calculadora de costes"
+      "calculator": "Abrir calculadora de costes",
+      "preview": "Revisa las estadísticas agrupadas en tu navegador. Solo se enviarán cuando lo confirmes."
     },
-    "githubAccount": "Cuenta de GitHub"
+    "githubAccount": "Cuenta de GitHub",
+    "monitor": {
+      "quota": "Seguimiento de la cuota",
+      "note": "Las cifras se basan en los datos de uso guardados en distintos momentos en este dispositivo. Cuando se renueve la cuota, vuelve a generar el informe anual para ver los registros más recientes.",
+      "remaining": "Saldo en ese momento",
+      "observed": "Fecha y hora de registro",
+      "reset": "Fecha y hora de renovación",
+      "expired": "Ya pasó la hora de renovación",
+      "high": "Días con al menos el 90 % de la cuota consumida",
+      "full": "Días en que se agotó la cuota",
+      "quality": "Evolución de la calidad del modelo",
+      "basis": "Comparamos las tasas de aceptación y de reintentos del mismo modelo en tareas similares. Las tareas o las herramientas también pueden afectar a estas tasas. Un cambio por sí solo no demuestra que haya empeorado la calidad del modelo.",
+      "pass": "Tasa de aceptación",
+      "retry": "Tasa de reintentos",
+      "tasks": "Número de tareas",
+      "watch": "La tasa de aceptación ha bajado. Conviene revisar los resultados.",
+      "how": "Usa ModelCost para exportar los registros de aceptación de tareas del mismo tipo de al menos dos meses. Añade el siguiente parámetro al generar el informe anual.",
+      "link": "Cuota y calidad",
+      "local": "Solo en este dispositivo",
+      "window": "Periodo de la cuota",
+      "guide": "Ver cómo exportar"
+    }
   },
   "hi": {
     "lab": "लागत, प्रदर्शन और आदतें",
@@ -1450,6 +1542,7 @@ window.YearValueText = {
     },
     "mission": {
       "title": "हमने ModelCost क्यों बनाया",
+      "research": "789 फ़ील्ड का पूर्वावलोकन",
       "story": "हमारा मकसद असली कामों में एआई मॉडल के खर्च और नतीजों को मापना है, ताकि हर कोई जान सके कि अपने पैसे में सबसे अच्छे नतीजे किससे मिलते हैं और ऐसे एआई का इस्तेमाल कर सके।",
       "mission": "ModelCost लोगों की मर्ज़ी से साझा किए गए एक जैसे कामों को साथ रखकर देखता है कि कौन-सा मॉडल कितनी बार स्वीकृति की कसौटी पर खरा उतरता है। नाकाम कोशिशों और दोबारा किए गए प्रयासों का खर्च जोड़ने पर ही पता चलता है कि एक काम पूरा करने में औसतन कितना पैसा लगता है।",
       "invite": "हम चाहते हैं कि मॉडल चुनते समय अलग-अलग विकल्प आज़माने पर आपका कम पैसा खर्च हो। आज आपने जो सीखा, हो सकता है कल किसी और को उसी की ज़रूरत पड़े।",
@@ -1461,9 +1554,31 @@ window.YearValueText = {
       "model": "देखें कि डिवाइस पर डेटा कैसे इकट्ठा होता है और संवेदनशील जानकारी कैसे हटाई जाती है",
       "rates": "ओपन सोर्स बिलिंग इंजन से खर्च की दोबारा गणना करें",
       "source": "सोर्स कोड देखें",
-      "calculator": "खर्च का कैलकुलेटर खोलें"
+      "calculator": "खर्च का कैलकुलेटर खोलें",
+      "preview": "समूहों में बाँटे गए आँकड़ों का पूर्वावलोकन ब्राउज़र में देखें। आपके पुष्टि करने पर ही इन्हें भेजा जाएगा।"
     },
-    "githubAccount": "GitHub खाता"
+    "githubAccount": "GitHub खाता",
+    "monitor": {
+      "quota": "कोटे की निगरानी",
+      "note": "ये आँकड़े इस डिवाइस पर अलग-अलग समय पर दर्ज उपयोग पर आधारित हैं। कोटा रीसेट होने के बाद नए रिकॉर्ड देखने के लिए वार्षिक रिपोर्ट फिर से बनाएँ।",
+      "remaining": "उस समय शेष",
+      "observed": "दर्ज करने का समय",
+      "reset": "रीसेट का समय",
+      "expired": "रीसेट का समय बीत चुका है",
+      "high": "वे दिन जब कम से कम 90% कोटा इस्तेमाल हुआ",
+      "full": "वे दिन जब पूरा कोटा खत्म हुआ",
+      "quality": "मॉडल की गुणवत्ता में बदलाव",
+      "basis": "एक ही मॉडल के लिए मिलते-जुलते कार्यों में परिणाम की स्वीकृति दर और दोबारा कोशिश की दर की तुलना की जाती है। कार्यों या टूल की वजह से भी इनमें बदलाव आ सकता है। सिर्फ़ इसी आधार पर मॉडल की गुणवत्ता में गिरावट का निष्कर्ष नहीं निकाला जा सकता।",
+      "pass": "स्वीकृति दर",
+      "retry": "दोबारा कोशिश की दर",
+      "tasks": "कार्यों की संख्या",
+      "watch": "स्वीकृति दर घटी है। परिणामों की फिर से जाँच करें।",
+      "how": "ModelCost से एक ही प्रकार के कार्यों की स्वीकृति के कम से कम दो महीने के रिकॉर्ड निर्यात करें। वार्षिक रिपोर्ट बनाते समय नीचे दिया गया पैरामीटर जोड़ें।",
+      "link": "कोटा और गुणवत्ता",
+      "local": "सिर्फ़ इस डिवाइस पर",
+      "window": "कोटे की अवधि",
+      "guide": "निर्यात का तरीका देखें"
+    }
   },
   "ar": {
     "lab": "القيمة مقابل التكلفة وعادات الاستخدام",
@@ -1743,6 +1858,7 @@ window.YearValueText = {
     },
     "mission": {
       "title": "لماذا طوّرنا ModelCost؟",
+      "research": "معاينة 789 حقل",
       "story": "مهمتنا قياس تكلفة نماذج الذكاء الاصطناعي ونتائجها في مهام حقيقية، ليعرف الجميع أيّها يقدّم أفضل قيمة مقابل المال ويتمكنوا من استخدامه بتكلفة في متناولهم.",
       "mission": "يجمع ModelCost المهام المتشابهة التي يختار الناس مشاركتها ويقارن نسب اجتياز النماذج لاختبارات القبول. وعندما نحتسب تكلفة المحاولات الفاشلة وإعادات المحاولة أيضًا، نعرف متوسط تكلفة إنجاز مهمة واحدة بنجاح.",
       "invite": "نأمل أن تنفق أقل على التجربة والخطأ عند اختيار نموذج. فما تتعلّمه اليوم قد يكون بالضبط ما يحتاجه شخص آخر غدًا.",
@@ -1754,9 +1870,31 @@ window.YearValueText = {
       "model": "اطّلع على طريقة جمع البيانات محليًا وحجب المعلومات الحساسة",
       "rates": "أعد حساب التكاليف بمحرّك الفوترة مفتوح المصدر",
       "source": "عرض الشيفرة المصدرية",
-      "calculator": "فتح حاسبة التكاليف"
+      "calculator": "فتح حاسبة التكاليف",
+      "preview": "عاين الإحصاءات المجمّعة في المتصفح. لن تُرسل إلا بعد تأكيدك."
     },
-    "githubAccount": "حساب GitHub"
+    "githubAccount": "حساب GitHub",
+    "monitor": {
+      "quota": "مراقبة الحصة",
+      "note": "تستند الإحصاءات إلى لقطات الاستخدام المحفوظة على هذا الجهاز. بعد تجديد الحصة، أعِد إنشاء التقرير السنوي للاطّلاع على أحدث السجلات.",
+      "remaining": "المتبقي وقت التسجيل",
+      "observed": "وقت التسجيل",
+      "reset": "موعد تجديد الحصة",
+      "expired": "انقضى موعد التجديد",
+      "high": "أيام بلغ فيها الاستخدام 90% أو أكثر",
+      "full": "أيام نفدت فيها الحصة",
+      "quality": "تغيّر جودة النموذج بمرور الوقت",
+      "basis": "نقارن معدّلَي قبول النتائج وإعادة المحاولة للنموذج نفسه في مهام متشابهة. قد ترجع التغيّرات أيضًا إلى المهام أو الأدوات، لذا لا تكفي وحدها لإثبات تراجع جودة النموذج.",
+      "pass": "معدل القبول",
+      "retry": "معدل إعادة المحاولة",
+      "tasks": "عدد المهام",
+      "watch": "انخفض معدل القبول، ويُنصح بمراجعة النتائج.",
+      "how": "استخدم ModelCost لتصدير سجلات قبول النتائج لمهام من النوع نفسه تغطي شهرين على الأقل، ثم أضف المَعلمة أدناه عند إنشاء التقرير السنوي.",
+      "link": "الحصة والجودة",
+      "local": "على هذا الجهاز فقط",
+      "window": "دورة الحصة",
+      "guide": "عرض طريقة التصدير"
+    }
   },
   "fr": {
     "lab": "Coûts et habitudes",
@@ -2036,6 +2174,7 @@ window.YearValueText = {
     },
     "mission": {
       "title": "Pourquoi nous avons créé ModelCost",
+      "research": "Aperçu des 789 champs",
       "story": "Notre mission est de mesurer le coût et les résultats des modèles sur des tâches réelles pour que chacun puisse repérer les IA offrant le meilleur rapport qualité-prix et avoir les moyens de les utiliser.",
       "mission": "ModelCost regroupe les tâches similaires que chacun choisit de partager et compare les taux de réussite des modèles aux tests d’acceptation. En comptant aussi les échecs et les nouvelles tentatives, on voit combien coûte en moyenne une tâche menée à bien.",
       "invite": "Nous espérons vous éviter des essais coûteux quand vous choisissez un modèle. Ce que vous découvrez aujourd’hui sera peut-être utile à quelqu’un dès demain.",
@@ -2047,9 +2186,31 @@ window.YearValueText = {
       "model": "Découvrez comment les données sont collectées localement et les informations sensibles masquées",
       "rates": "Recalculez les coûts avec le moteur de facturation open source",
       "source": "Voir le code source",
-      "calculator": "Ouvrir le calculateur de coûts"
+      "calculator": "Ouvrir le calculateur de coûts",
+      "preview": "Prévisualisez les statistiques regroupées dans votre navigateur. Elles ne seront envoyées qu’après votre confirmation."
     },
-    "githubAccount": "Compte GitHub"
+    "githubAccount": "Compte GitHub",
+    "monitor": {
+      "quota": "Suivi du quota",
+      "note": "Les chiffres sont calculés à partir des relevés enregistrés sur cet appareil. Une fois le quota réinitialisé, générez à nouveau le rapport annuel pour voir les derniers relevés.",
+      "remaining": "Solde au moment du relevé",
+      "observed": "Heure du relevé",
+      "reset": "Heure de réinitialisation",
+      "expired": "Heure de réinitialisation dépassée",
+      "high": "Jours où au moins 90 % du quota a été utilisé",
+      "full": "Jours où le quota a été épuisé",
+      "quality": "Évolution de la qualité du modèle",
+      "basis": "Nous comparons les taux d’acceptation et de nouvelle tentative d’un même modèle pour des tâches similaires. Les tâches ou les outils peuvent aussi faire varier ces taux. Cette variation ne suffit pas à prouver une baisse de qualité du modèle.",
+      "pass": "Taux d’acceptation",
+      "retry": "Taux de nouvelle tentative",
+      "tasks": "Nombre de tâches",
+      "watch": "Le taux d’acceptation a baissé. Pensez à vérifier les résultats.",
+      "how": "Utilisez ModelCost pour exporter au moins deux mois de données d’acceptation pour des tâches du même type. Ajoutez le paramètre ci-dessous lors de la génération du rapport annuel.",
+      "link": "Quota et qualité",
+      "local": "Sur cet appareil uniquement",
+      "window": "Période du quota",
+      "guide": "Voir comment exporter"
+    }
   },
   "bn": {
     "lab": "খরচ, কার্যকারিতা ও অভ্যাস",
@@ -2329,6 +2490,7 @@ window.YearValueText = {
     },
     "mission": {
       "title": "কেন আমরা ModelCost তৈরি করেছি",
+      "research": "789টি ফিল্ডের প্রিভিউ",
       "story": "আমাদের লক্ষ্য বাস্তব কাজে এআই মডেলগুলোর খরচ ও ফলাফল মাপা, যাতে সবাই বুঝতে পারেন কোন মডেলে খরচের তুলনায় সবচেয়ে ভালো ফল পাওয়া যায় এবং সাশ্রয়ে তা ব্যবহার করতে পারেন।",
       "mission": "মানুষ নিজের ইচ্ছায় যেসব কাজ শেয়ার করেন, সেগুলোর মধ্যে একই ধরনের কাজগুলো একসঙ্গে নিয়ে ModelCost তুলনা করে কোন মডেল কতবার গ্রহণযোগ্যতার পরীক্ষায় পাস করে। ব্যর্থ চেষ্টা আর নতুন করে করা চেষ্টার খরচও ধরলে বোঝা যায়, একটা কাজ সফলভাবে শেষ করতে গড়ে কত খরচ হয়।",
       "invite": "আমরা চাই, মডেল বাছতে গিয়ে নানা বিকল্প পরখ করতে আপনার খরচ কম হোক। আজ আপনি যা শিখলেন, কাল হয়তো ঠিক সেটাই অন্য কারও কাজে লাগবে।",
@@ -2340,9 +2502,31 @@ window.YearValueText = {
       "model": "ডিভাইসে কীভাবে তথ্য সংগ্রহ ও সংবেদনশীল তথ্য বাদ দেওয়া হয় তা দেখুন",
       "rates": "ওপেন সোর্স বিলিং ইঞ্জিন দিয়ে খরচ আবার হিসাব করুন",
       "source": "সোর্স কোড দেখুন",
-      "calculator": "খরচের ক্যালকুলেটর খুলুন"
+      "calculator": "খরচের ক্যালকুলেটর খুলুন",
+      "preview": "ব্রাউজারে গোষ্ঠীভিত্তিক পরিসংখ্যান আগে দেখে নিন। আপনি নিশ্চিত করলেই তা জমা দেওয়া হবে।"
     },
-    "githubAccount": "GitHub অ্যাকাউন্ট"
+    "githubAccount": "GitHub অ্যাকাউন্ট",
+    "monitor": {
+      "quota": "কোটা পর্যবেক্ষণ",
+      "note": "এই ডিভাইসে বিভিন্ন সময়ে সংরক্ষিত ব্যবহারের তথ্য থেকে হিসাব করা হয়েছে। কোটা রিসেট হওয়ার পর সর্বশেষ রেকর্ড দেখতে বার্ষিক প্রতিবেদনটি আবার তৈরি করুন।",
+      "remaining": "তখন অবশিষ্ট ছিল",
+      "observed": "রেকর্ড করার সময়",
+      "reset": "রিসেটের সময়",
+      "expired": "রিসেটের সময় পেরিয়ে গেছে",
+      "high": "যত দিন কোটার অন্তত 90% ব্যবহৃত হয়েছে",
+      "full": "যত দিন পুরো কোটা শেষ হয়েছে",
+      "quality": "মডেলের মানের পরিবর্তন",
+      "basis": "একই মডেলের কাছাকাছি ধরনের কাজে ফলাফল গ্রহণের হার ও পুনরায় চেষ্টার হার তুলনা করা হয়। কাজ বা টুলের কারণেও এই হার বদলাতে পারে। শুধু এ থেকে মডেলের মান কমেছে বলা যায় না।",
+      "pass": "গ্রহণের হার",
+      "retry": "পুনরায় চেষ্টার হার",
+      "tasks": "কাজের সংখ্যা",
+      "watch": "গ্রহণের হার কমেছে। ফলাফল আবার যাচাই করে দেখুন।",
+      "how": "ModelCost থেকে একই ধরনের কাজের ফলাফল গ্রহণের অন্তত দুই মাসের রেকর্ড রপ্তানি করুন। বার্ষিক প্রতিবেদন তৈরির সময় নিচের প্যারামিটারটি যোগ করুন।",
+      "link": "কোটা ও মান",
+      "local": "শুধু এই ডিভাইসে",
+      "window": "কোটার মেয়াদ",
+      "guide": "রপ্তানির পদ্ধতি দেখুন"
+    }
   },
   "pt": {
     "lab": "Custo-benefício e hábitos",
@@ -2622,6 +2806,7 @@ window.YearValueText = {
     },
     "mission": {
       "title": "Por que criamos o ModelCost",
+      "research": "Prévia dos 789 campos",
       "story": "Nossa missão é medir o custo e os resultados dos modelos em tarefas reais para que todos possam identificar a IA com o melhor custo-benefício e ter acesso a ela.",
       "mission": "O ModelCost reúne tarefas semelhantes que as pessoas decidem compartilhar e compara as taxas de aprovação de cada modelo. Quando incluímos os custos das falhas e das novas tentativas, dá para ver quanto custa, em média, concluir uma tarefa com sucesso.",
       "invite": "Queremos que você gaste menos com tentativa e erro na hora de escolher um modelo. O que você descobriu hoje pode ser justamente o que alguém vai precisar amanhã.",
@@ -2633,9 +2818,31 @@ window.YearValueText = {
       "model": "Veja como os dados são coletados no dispositivo e as informações sensíveis são removidas",
       "rates": "Recalcule os custos com o mecanismo de cobrança de código aberto",
       "source": "Ver código-fonte",
-      "calculator": "Abrir calculadora de custos"
+      "calculator": "Abrir calculadora de custos",
+      "preview": "Confira a prévia das estatísticas agrupadas no navegador. Elas só serão enviadas depois da sua confirmação."
     },
-    "githubAccount": "Conta do GitHub"
+    "githubAccount": "Conta do GitHub",
+    "monitor": {
+      "quota": "Monitoramento da cota",
+      "note": "Os números se baseiam nos registros de uso salvos neste dispositivo em diferentes momentos. Depois que a cota for renovada, gere o relatório anual de novo para ver os registros mais recentes.",
+      "remaining": "Saldo no momento do registro",
+      "observed": "Horário do registro",
+      "reset": "Horário de renovação",
+      "expired": "O horário de renovação já passou",
+      "high": "Dias com uso de pelo menos 90% da cota",
+      "full": "Dias em que a cota se esgotou",
+      "quality": "Evolução da qualidade do modelo",
+      "basis": "Comparamos as taxas de aceitação e de novas tentativas do mesmo modelo em tarefas semelhantes. As tarefas ou ferramentas também podem afetar essas taxas. Uma mudança por si só não comprova uma queda na qualidade do modelo.",
+      "pass": "Taxa de aceitação",
+      "retry": "Taxa de novas tentativas",
+      "tasks": "Número de tarefas",
+      "watch": "A taxa de aceitação caiu. Vale a pena revisar os resultados.",
+      "how": "Use o ModelCost para exportar pelo menos dois meses de registros de aceitação de tarefas do mesmo tipo. Adicione o parâmetro abaixo ao gerar o relatório anual.",
+      "link": "Cota e qualidade",
+      "local": "Só neste dispositivo",
+      "window": "Período da cota",
+      "guide": "Veja como exportar"
+    }
   },
   "ru": {
     "lab": "Цена, качество и привычки",
@@ -2915,6 +3122,7 @@ window.YearValueText = {
     },
     "mission": {
       "title": "Зачем мы создали ModelCost",
+      "research": "Просмотреть 789 показателей",
       "story": "Наша цель — измерять затраты и результаты моделей на реальных задачах, чтобы каждый мог найти ИИ с лучшим соотношением цены и качества и позволить себе им пользоваться.",
       "mission": "ModelCost объединяет данные о похожих задачах, которыми люди делятся по желанию, и сравнивает долю принятых работ у разных моделей. Мы учитываем и неудачные, и повторные попытки, чтобы понять, сколько в среднем стоит одна успешно выполненная задача.",
       "invite": "Мы хотим, чтобы при выборе модели вы меньше тратили на пробы и ошибки. То, что вы выяснили сегодня, уже завтра может кому-то пригодиться.",
@@ -2926,9 +3134,31 @@ window.YearValueText = {
       "model": "Как данные собираются на устройстве и обезличиваются",
       "rates": "Пересчитайте расходы с помощью открытого модуля тарификации",
       "source": "Исходный код",
-      "calculator": "Открыть калькулятор"
+      "calculator": "Открыть калькулятор",
+      "preview": "Предварительно просмотрите сгруппированную статистику в браузере. Она будет отправлена только после вашего подтверждения."
     },
-    "githubAccount": "Аккаунт GitHub"
+    "githubAccount": "Аккаунт GitHub",
+    "monitor": {
+      "quota": "Контроль лимита",
+      "note": "Статистика основана на данных о расходе, сохранённых на этом устройстве в разные моменты времени. После обновления лимита сформируйте годовой отчёт заново, чтобы увидеть последние записи.",
+      "remaining": "Остаток на тот момент",
+      "observed": "Время записи",
+      "reset": "Время обновления лимита",
+      "expired": "Время обновления лимита уже прошло",
+      "high": "Дни, когда использовано не менее 90% лимита",
+      "full": "Дни, когда лимит был исчерпан",
+      "quality": "Динамика качества модели",
+      "basis": "Сравниваем долю принятых результатов и частоту повторных попыток для одной и той же модели на похожих задачах. На эти показатели могут влиять и сами задачи, и инструменты. По одному лишь изменению показателей нельзя судить о снижении качества модели.",
+      "pass": "Доля принятых результатов",
+      "retry": "Частота повторных попыток",
+      "tasks": "Число задач",
+      "watch": "Доля принятых результатов снизилась. Рекомендуем перепроверить результаты.",
+      "how": "Экспортируйте из ModelCost данные о приёмке однотипных задач как минимум за два месяца. При создании годового отчёта добавьте указанный ниже параметр.",
+      "link": "Лимит и качество",
+      "local": "Только на этом устройстве",
+      "window": "Период действия лимита",
+      "guide": "Как экспортировать данные"
+    }
   },
   "id": {
     "lab": "Harga, kinerja, dan kebiasaan",
@@ -3208,6 +3438,7 @@ window.YearValueText = {
     },
     "mission": {
       "title": "Mengapa kami membuat ModelCost",
+      "research": "Pratinjau 789 kolom",
       "story": "Misi kami adalah mengukur biaya dan hasil kerja model AI pada tugas nyata agar semua orang dapat menemukan AI yang memberi hasil terbaik untuk uang yang mereka keluarkan dan mampu menggunakannya.",
       "mission": "ModelCost mengelompokkan data tugas sejenis yang dibagikan secara sukarela, lalu membandingkan tingkat penerimaan hasil tiap model. Biaya percobaan yang gagal dan yang diulang ikut dihitung agar terlihat berapa biaya rata-rata per tugas yang berhasil.",
       "invite": "Kami ingin membantu Anda menghemat biaya coba-coba saat memilih model. Apa yang Anda pelajari hari ini mungkin berguna bagi orang lain besok.",
@@ -3219,9 +3450,31 @@ window.YearValueText = {
       "model": "Lihat cara data dikumpulkan di perangkat dan disamarkan",
       "rates": "Hitung ulang biaya dengan mesin penagihan sumber terbuka",
       "source": "Lihat kode sumber",
-      "calculator": "Buka kalkulator biaya"
+      "calculator": "Buka kalkulator biaya",
+      "preview": "Pratinjau statistik yang dikelompokkan di peramban. Statistik baru dikirim setelah Anda mengonfirmasi."
     },
-    "githubAccount": "Akun GitHub"
+    "githubAccount": "Akun GitHub",
+    "monitor": {
+      "quota": "Pemantauan kuota",
+      "note": "Angka ini dihitung dari catatan penggunaan yang disimpan di perangkat ini pada berbagai waktu. Setelah kuota direset, buat ulang laporan tahunan untuk melihat catatan terbaru.",
+      "remaining": "Sisa saat dicatat",
+      "observed": "Waktu pencatatan",
+      "reset": "Waktu reset",
+      "expired": "Waktu reset telah berlalu",
+      "high": "Hari dengan pemakaian 90% atau lebih",
+      "full": "Hari saat kuota habis",
+      "quality": "Tren kualitas model",
+      "basis": "Kami membandingkan tingkat penerimaan hasil dan percobaan ulang untuk model yang sama pada tugas serupa. Perubahan juga bisa disebabkan oleh tugas atau alat yang digunakan. Perubahan ini saja belum membuktikan bahwa kualitas model menurun.",
+      "pass": "Tingkat penerimaan",
+      "retry": "Tingkat percobaan ulang",
+      "tasks": "Jumlah tugas",
+      "watch": "Tingkat penerimaan menurun. Sebaiknya periksa kembali hasilnya.",
+      "how": "Gunakan ModelCost untuk mengekspor catatan penerimaan hasil tugas sejenis selama minimal dua bulan. Tambahkan parameter di bawah ini saat membuat laporan tahunan.",
+      "link": "Kuota dan kualitas",
+      "local": "Hanya di perangkat ini",
+      "window": "Periode kuota",
+      "guide": "Lihat cara mengekspor"
+    }
   },
   "ur": {
     "lab": "قیمت کے لحاظ سے افادیت اور استعمال کی عادتیں",
@@ -3501,6 +3754,7 @@ window.YearValueText = {
     },
     "mission": {
       "title": "ہم نے ModelCost کیوں بنایا؟",
+      "research": "789 فیلڈز کا پیش نظارہ",
       "story": "ہمارا مقصد حقیقی کاموں میں اے آئی ماڈلز کے اخراجات اور نتائج کا موازنہ کرنا ہے تاکہ ہر شخص جان سکے کہ کس ماڈل سے اپنے بجٹ میں بہترین نتیجہ ملتا ہے اور اسے استعمال بھی کر سکے۔",
       "mission": "ModelCost ایک جیسے کاموں کا وہ ڈیٹا یکجا کرتا ہے جو لوگ اپنی مرضی سے شیئر کرتے ہیں۔ اس سے ہر ماڈل کے کام کی منظوری کی شرح کا موازنہ ہوتا ہے۔ ناکام اور دوبارہ کی گئی کوششوں کا خرچ بھی گنیں تو معلوم ہوتا ہے کہ ایک کام کامیابی سے مکمل کرنے پر اوسطاً کتنا خرچ آتا ہے۔",
       "invite": "ہم چاہتے ہیں کہ ماڈل چنتے وقت مختلف ماڈل آزمانے پر آپ کا خرچ کم ہو۔ آج آپ نے جو سیکھا، شاید کل کسی اور کے کام آ جائے۔",
@@ -3512,9 +3766,31 @@ window.YearValueText = {
       "model": "دیکھیں کہ آلے پر ڈیٹا کیسے جمع کیا جاتا ہے اور حساس معلومات کیسے ہٹائی جاتی ہیں",
       "rates": "اوپن سورس بلنگ انجن سے اخراجات کا دوبارہ حساب لگائیں",
       "source": "سورس کوڈ دیکھیں",
-      "calculator": "لاگت کا کیلکولیٹر کھولیں"
+      "calculator": "لاگت کا کیلکولیٹر کھولیں",
+      "preview": "گروپوں میں تقسیم شدہ اعداد و شمار کا پیش منظر براؤزر میں دیکھیں۔ یہ آپ کی تصدیق کے بعد ہی بھیجے جائیں گے۔"
     },
-    "githubAccount": "GitHub اکاؤنٹ"
+    "githubAccount": "GitHub اکاؤنٹ",
+    "monitor": {
+      "quota": "کوٹے کی نگرانی",
+      "note": "یہ اعداد و شمار اس آلے پر مختلف اوقات میں ریکارڈ کیے گئے استعمال پر مبنی ہیں۔ کوٹا ری سیٹ ہونے کے بعد تازہ ترین ریکارڈ دیکھنے کے لیے سالانہ رپورٹ دوبارہ بنائیں۔",
+      "remaining": "اس وقت باقی کوٹا",
+      "observed": "ریکارڈ کرنے کا وقت",
+      "reset": "ری سیٹ کا وقت",
+      "expired": "ری سیٹ کا وقت گزر چکا ہے",
+      "high": "وہ دن جب کم از کم 90% کوٹا استعمال ہوا",
+      "full": "وہ دن جب پورا کوٹا ختم ہو گیا",
+      "quality": "ماڈل کے معیار میں تبدیلی",
+      "basis": "ایک ہی ماڈل کے ملتے جلتے کاموں میں نتائج کی منظوری اور دوبارہ کوشش کی شرحوں کا موازنہ کیا جاتا ہے۔ کام یا استعمال ہونے والے ٹولز بھی ان شرحوں کو بدل سکتے ہیں۔ صرف اس تبدیلی سے ماڈل کا معیار گرنے کا نتیجہ اخذ نہیں کیا جا سکتا۔",
+      "pass": "منظوری کی شرح",
+      "retry": "دوبارہ کوشش کی شرح",
+      "tasks": "کاموں کی تعداد",
+      "watch": "منظوری کی شرح کم ہوئی ہے۔ بہتر ہے کہ نتائج دوبارہ جانچیں۔",
+      "how": "ModelCost سے ایک ہی قسم کے کاموں کی منظوری کا کم از کم دو ماہ کا ریکارڈ برآمد کریں۔ سالانہ رپورٹ بناتے وقت ذیل کا پیرامیٹر شامل کریں۔",
+      "link": "کوٹا اور معیار",
+      "local": "صرف اس آلے پر",
+      "window": "کوٹے کی مدت",
+      "guide": "برآمد کرنے کا طریقہ دیکھیں"
+    }
   },
   "de": {
     "lab": "Preis-Leistung und Nutzung",
@@ -3794,6 +4070,7 @@ window.YearValueText = {
     },
     "mission": {
       "title": "Warum wir ModelCost entwickelt haben",
+      "research": "Vorschau auf 789 Felder",
       "story": "Wir wollen bei echten Aufgaben messen, was KI-Modelle kosten und was sie leisten. So kann jeder die KI mit dem besten Preis-Leistungs-Verhältnis finden und sie sich leisten.",
       "mission": "ModelCost bündelt freiwillig geteilte Daten zu ähnlichen Aufgaben und vergleicht, wie oft die Ergebnisse der einzelnen Modelle abgenommen werden. Erst wenn wir Fehlversuche und Wiederholungen mitrechnen, sehen wir, was eine erfolgreich erledigte Aufgabe im Schnitt kostet.",
       "invite": "Wir möchten, dass du bei der Modellwahl weniger Geld fürs Ausprobieren ausgibst. Was du heute herausfindest, kann morgen schon jemand anderem helfen.",
@@ -3805,9 +4082,31 @@ window.YearValueText = {
       "model": "So werden Daten lokal erfasst und sensible Angaben entfernt",
       "rates": "Kosten mit dem Open-Source-Abrechnungsmodul nachrechnen",
       "source": "Quellcode ansehen",
-      "calculator": "Kostenrechner öffnen"
+      "calculator": "Kostenrechner öffnen",
+      "preview": "Sieh dir die gruppierten Statistiken im Browser an. Sie werden erst nach deiner Bestätigung übermittelt."
     },
-    "githubAccount": "GitHub-Konto"
+    "githubAccount": "GitHub-Konto",
+    "monitor": {
+      "quota": "Kontingent überwachen",
+      "note": "Die Statistik beruht auf lokal gespeicherten Momentaufnahmen. Erstelle den Jahresbericht nach dem Zurücksetzen des Kontingents erneut, um die neuesten Einträge zu sehen.",
+      "remaining": "Damals verfügbar",
+      "observed": "Erfasst am",
+      "reset": "Zurücksetzung am",
+      "expired": "Zeitpunkt der Zurücksetzung verstrichen",
+      "high": "Tage mit mindestens 90 % Verbrauch",
+      "full": "Tage mit ausgeschöpftem Kontingent",
+      "quality": "Entwicklung der Modellqualität",
+      "basis": "Wir vergleichen die Abnahmequote und die Häufigkeit erneuter Versuche bei ähnlichen Aufgaben mit demselben Modell. Auch die Aufgaben oder Werkzeuge können die Werte beeinflussen. Eine Veränderung allein belegt keinen Qualitätsverlust des Modells.",
+      "pass": "Abnahmequote",
+      "retry": "Anteil erneuter Versuche",
+      "tasks": "Anzahl der Aufgaben",
+      "watch": "Die Abnahmequote ist gesunken. Prüfe die Ergebnisse noch einmal.",
+      "how": "Exportiere mit ModelCost die Abnahmedaten für gleichartige Aufgaben aus mindestens zwei Monaten. Füge beim Erstellen des Jahresberichts den folgenden Parameter hinzu.",
+      "link": "Kontingent und Qualität",
+      "local": "Nur auf diesem Gerät",
+      "window": "Kontingentzeitraum",
+      "guide": "Exportanleitung ansehen"
+    }
   },
   "ja": {
     "lab": "費用対効果と使い方",
@@ -4087,6 +4386,7 @@ window.YearValueText = {
     },
     "mission": {
       "title": "ModelCost を作った理由",
+      "research": "789 項目をプレビュー",
       "story": "実際の仕事で各モデルにかかった費用と成果を集計し、どの AI が最も費用対効果に優れているかを誰もが知り、手頃な価格で使えるようにする。それが私たちの目標です。",
       "mission": "ModelCost では、みなさんが任意で共有してくれた記録から、同じ種類のタスクでモデルごとの検収合格率を比べます。失敗や再試行の費用も含めて初めて、1件の仕事を成功させるのにかかる平均費用がわかります。",
       "invite": "モデル選びの試行錯誤にかかる費用を、少しでも減らせたらと思っています。今日あなたが試してわかったことが、明日、誰かの役に立つかもしれません。",
@@ -4098,9 +4398,31 @@ window.YearValueText = {
       "model": "端末上でのデータ収集と機密情報の除去方法を見る",
       "rates": "オープンソースの料金計算エンジンで費用を再計算",
       "source": "ソースコードを見る",
-      "calculator": "料金計算ツールを開く"
+      "calculator": "料金計算ツールを開く",
+      "preview": "グループ別の統計をブラウザーでプレビューできます。送信されるのは確認後のみです。"
     },
-    "githubAccount": "GitHub アカウント"
+    "githubAccount": "GitHub アカウント",
+    "monitor": {
+      "quota": "利用枠の確認",
+      "note": "この端末に保存された各時点の利用状況をもとに集計しています。リセット後の最新の記録を確認するには、年間レポートを再作成してください。",
+      "remaining": "記録時の残り",
+      "observed": "記録日時",
+      "reset": "リセット日時",
+      "expired": "リセット日時を過ぎています",
+      "high": "利用率が 90% 以上になった日数",
+      "full": "利用枠を使い切った日数",
+      "quality": "モデル品質の推移",
+      "basis": "同じモデルで類似のタスクを実行したときの検収合格率と再試行率を比較します。タスクやツールによっても数値は変わるため、この変化だけでモデルの品質が低下したとは判断できません。",
+      "pass": "検収合格率",
+      "retry": "再試行率",
+      "tasks": "タスク数",
+      "watch": "検収合格率が下がりました。結果の再確認をおすすめします。",
+      "how": "ModelCost で同じ種類のタスクの検収記録を 2 か月分以上エクスポートし、年間レポートの作成時に以下のパラメーターを追加してください。",
+      "link": "利用枠と品質",
+      "local": "この端末のみ",
+      "window": "利用枠の対象期間",
+      "guide": "エクスポート方法を見る"
+    }
   },
   "pa": {
     "lab": "ਕੀਮਤ ਮੁਤਾਬਕ ਫ਼ਾਇਦਾ ਅਤੇ ਵਰਤੋਂ ਦੀਆਂ ਆਦਤਾਂ",
@@ -4380,6 +4702,7 @@ window.YearValueText = {
     },
     "mission": {
       "title": "ਅਸੀਂ ModelCost ਕਿਉਂ ਬਣਾਇਆ?",
+      "research": "789 ਖੇਤਰਾਂ ਦੀ ਝਲਕ",
       "story": "ਸਾਡਾ ਮਕਸਦ ਅਸਲ ਕੰਮਾਂ ਵਿੱਚ ਏਆਈ ਮਾਡਲਾਂ ਦੇ ਖ਼ਰਚੇ ਅਤੇ ਨਤੀਜੇ ਮਾਪਣਾ ਹੈ ਤਾਂ ਜੋ ਹਰ ਕੋਈ ਜਾਣ ਸਕੇ ਕਿ ਖ਼ਰਚੇ ਦੇ ਹਿਸਾਬ ਨਾਲ ਕਿਹੜਾ ਮਾਡਲ ਸਭ ਤੋਂ ਵਧੀਆ ਹੈ ਅਤੇ ਉਸ ਨੂੰ ਵਰਤ ਸਕੇ।",
       "mission": "ModelCost ਇੱਕੋ ਕਿਸਮ ਦੇ ਕੰਮਾਂ ਬਾਰੇ ਲੋਕਾਂ ਵੱਲੋਂ ਆਪਣੀ ਮਰਜ਼ੀ ਨਾਲ ਸਾਂਝਾ ਕੀਤਾ ਡਾਟਾ ਇਕੱਠਾ ਕਰਦਾ ਹੈ। ਇਸ ਨਾਲ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ ਹਰੇਕ ਮਾਡਲ ਦੇ ਕਿੰਨੇ ਫ਼ੀਸਦੀ ਕੰਮ ਮਨਜ਼ੂਰ ਹੁੰਦੇ ਹਨ। ਅਸਫਲ ਤੇ ਦੁਬਾਰਾ ਕੀਤੀਆਂ ਕੋਸ਼ਿਸ਼ਾਂ ਦਾ ਖ਼ਰਚ ਵੀ ਜੋੜੀਏ ਤਾਂ ਹੀ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ ਇੱਕ ਕੰਮ ਸਫਲਤਾਪੂਰਵਕ ਪੂਰਾ ਕਰਨ ’ਤੇ ਔਸਤਨ ਕਿੰਨਾ ਖ਼ਰਚ ਆਉਂਦਾ ਹੈ।",
       "invite": "ਅਸੀਂ ਚਾਹੁੰਦੇ ਹਾਂ ਕਿ ਮਾਡਲ ਚੁਣਨ ਵੇਲੇ ਵੱਖ-ਵੱਖ ਮਾਡਲ ਅਜ਼ਮਾਉਣ ’ਤੇ ਤੁਹਾਡਾ ਖ਼ਰਚ ਘੱਟ ਹੋਵੇ। ਅੱਜ ਤੁਸੀਂ ਜੋ ਸਿੱਖਿਆ ਹੈ, ਸ਼ਾਇਦ ਕੱਲ੍ਹ ਕਿਸੇ ਹੋਰ ਦੇ ਕੰਮ ਆ ਜਾਵੇ।",
@@ -4391,9 +4714,31 @@ window.YearValueText = {
       "model": "ਦੇਖੋ ਕਿ ਡਿਵਾਈਸ ’ਤੇ ਡਾਟਾ ਕਿਵੇਂ ਇਕੱਠਾ ਕੀਤਾ ਜਾਂਦਾ ਹੈ ਅਤੇ ਸੰਵੇਦਨਸ਼ੀਲ ਜਾਣਕਾਰੀ ਕਿਵੇਂ ਹਟਾਈ ਜਾਂਦੀ ਹੈ",
       "rates": "ਓਪਨ ਸੋਰਸ ਬਿਲਿੰਗ ਇੰਜਣ ਨਾਲ ਖ਼ਰਚ ਦਾ ਹਿਸਾਬ ਦੁਬਾਰਾ ਲਾਓ",
       "source": "ਸੋਰਸ ਕੋਡ ਦੇਖੋ",
-      "calculator": "ਖ਼ਰਚ ਦਾ ਕੈਲਕੁਲੇਟਰ ਖੋਲ੍ਹੋ"
+      "calculator": "ਖ਼ਰਚ ਦਾ ਕੈਲਕੁਲੇਟਰ ਖੋਲ੍ਹੋ",
+      "preview": "ਸਮੂਹਾਂ ਵਿੱਚ ਵੰਡੇ ਅੰਕੜਿਆਂ ਦੀ ਝਲਕ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਦੇਖੋ। ਤੁਹਾਡੇ ਵੱਲੋਂ ਪੁਸ਼ਟੀ ਕਰਨ ਤੋਂ ਬਾਅਦ ਹੀ ਇਹ ਭੇਜੇ ਜਾਣਗੇ।"
     },
-    "githubAccount": "GitHub ਖਾਤਾ"
+    "githubAccount": "GitHub ਖਾਤਾ",
+    "monitor": {
+      "quota": "ਕੋਟੇ ਦੀ ਨਿਗਰਾਨੀ",
+      "note": "ਇਹ ਅੰਕੜੇ ਇਸ ਡੀਵਾਈਸ ’ਤੇ ਵੱਖ-ਵੱਖ ਸਮਿਆਂ ’ਤੇ ਦਰਜ ਕੀਤੀ ਵਰਤੋਂ ’ਤੇ ਆਧਾਰਿਤ ਹਨ। ਕੋਟਾ ਰੀਸੈੱਟ ਹੋਣ ਤੋਂ ਬਾਅਦ ਤਾਜ਼ਾ ਰਿਕਾਰਡ ਦੇਖਣ ਲਈ ਸਾਲਾਨਾ ਰਿਪੋਰਟ ਮੁੜ ਬਣਾਓ।",
+      "remaining": "ਉਸ ਵੇਲੇ ਬਾਕੀ",
+      "observed": "ਦਰਜ ਕਰਨ ਦਾ ਸਮਾਂ",
+      "reset": "ਰੀਸੈੱਟ ਦਾ ਸਮਾਂ",
+      "expired": "ਰੀਸੈੱਟ ਦਾ ਸਮਾਂ ਲੰਘ ਗਿਆ ਹੈ",
+      "high": "ਉਹ ਦਿਨ ਜਦੋਂ ਘੱਟੋ-ਘੱਟ 90% ਕੋਟਾ ਵਰਤਿਆ ਗਿਆ",
+      "full": "ਉਹ ਦਿਨ ਜਦੋਂ ਸਾਰਾ ਕੋਟਾ ਮੁੱਕ ਗਿਆ",
+      "quality": "ਮਾਡਲ ਦੀ ਗੁਣਵੱਤਾ ਵਿੱਚ ਬਦਲਾਅ",
+      "basis": "ਇੱਕੋ ਮਾਡਲ ਦੇ ਮਿਲਦੇ-ਜੁਲਦੇ ਕੰਮਾਂ ਲਈ ਨਤੀਜਿਆਂ ਦੀ ਮਨਜ਼ੂਰੀ ਦੀ ਦਰ ਅਤੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਦੀ ਦਰ ਦੀ ਤੁਲਨਾ ਕੀਤੀ ਜਾਂਦੀ ਹੈ। ਕੰਮਾਂ ਜਾਂ ਸਾਧਨਾਂ ਕਾਰਨ ਵੀ ਇਹ ਦਰਾਂ ਬਦਲ ਸਕਦੀਆਂ ਹਨ। ਸਿਰਫ਼ ਇਸ ਬਦਲਾਅ ਤੋਂ ਮਾਡਲ ਦੀ ਗੁਣਵੱਤਾ ਘਟਣ ਦਾ ਸਿੱਟਾ ਨਹੀਂ ਕੱਢਿਆ ਜਾ ਸਕਦਾ।",
+      "pass": "ਮਨਜ਼ੂਰੀ ਦੀ ਦਰ",
+      "retry": "ਮੁੜ ਕੋਸ਼ਿਸ਼ ਦੀ ਦਰ",
+      "tasks": "ਕੰਮਾਂ ਦੀ ਗਿਣਤੀ",
+      "watch": "ਮਨਜ਼ੂਰੀ ਦੀ ਦਰ ਘਟੀ ਹੈ। ਨਤੀਜਿਆਂ ਦੀ ਮੁੜ ਜਾਂਚ ਕਰਨਾ ਚੰਗਾ ਰਹੇਗਾ।",
+      "how": "ModelCost ਨਾਲ ਇੱਕੋ ਕਿਸਮ ਦੇ ਕੰਮਾਂ ਦੀ ਮਨਜ਼ੂਰੀ ਦੇ ਘੱਟੋ-ਘੱਟ ਦੋ ਮਹੀਨਿਆਂ ਦੇ ਰਿਕਾਰਡ ਨਿਰਯਾਤ ਕਰੋ। ਸਾਲਾਨਾ ਰਿਪੋਰਟ ਬਣਾਉਣ ਵੇਲੇ ਹੇਠਾਂ ਦਿੱਤਾ ਪੈਰਾਮੀਟਰ ਜੋੜੋ।",
+      "link": "ਕੋਟਾ ਅਤੇ ਗੁਣਵੱਤਾ",
+      "local": "ਸਿਰਫ਼ ਇਸ ਡੀਵਾਈਸ ’ਤੇ",
+      "window": "ਕੋਟੇ ਦੀ ਮਿਆਦ",
+      "guide": "ਨਿਰਯਾਤ ਕਰਨ ਦਾ ਤਰੀਕਾ ਦੇਖੋ"
+    }
   },
   "mr": {
     "lab": "खर्च, कामगिरी आणि सवयी",
@@ -4673,6 +5018,7 @@ window.YearValueText = {
     },
     "mission": {
       "title": "आम्ही ModelCost का तयार केले?",
+      "research": "789 फील्डचे पूर्वावलोकन",
       "story": "प्रत्यक्ष कामात एआय मॉडेल्सचा खर्च आणि परिणाम मोजणे हे आमचे ध्येय आहे. त्यामुळे खर्चाच्या मानाने कोणते मॉडेल सर्वोत्तम आहे हे सर्वांना कळेल आणि ते वापरणेही परवडेल.",
       "mission": "लोकांनी स्वेच्छेने शेअर केलेली एकाच प्रकारच्या कामांची माहिती ModelCost एकत्र आणते. त्यावरून प्रत्येक मॉडेलची किती टक्के कामे मंजूर होतात याची तुलना करता येते. अयशस्वी आणि पुन्हा केलेल्या प्रयत्नांचा खर्चही धरला तरच एक काम यशस्वीपणे पूर्ण करायला सरासरी किती खर्च येतो हे कळते.",
       "invite": "मॉडेल निवडताना वेगवेगळे पर्याय आजमावण्यावर तुमचा खर्च कमी व्हावा, अशी आमची इच्छा आहे. आज तुम्ही अनुभवातून शिकलेली गोष्ट उद्या कुणाच्या तरी कामी येऊ शकते.",
@@ -4684,9 +5030,31 @@ window.YearValueText = {
       "model": "डिव्हाइसवर डेटा कसा गोळा होतो आणि संवेदनशील माहिती कशी वगळली जाते ते पाहा",
       "rates": "मुक्तस्रोत बिलिंग इंजिनने खर्च पुन्हा मोजा",
       "source": "सोर्स कोड पाहा",
-      "calculator": "खर्चाचा कॅल्क्युलेटर उघडा"
+      "calculator": "खर्चाचा कॅल्क्युलेटर उघडा",
+      "preview": "गटांनुसार मांडलेल्या आकडेवारीचे पूर्वावलोकन ब्राउझरमध्ये पाहा. तुम्ही पुष्टी केल्यानंतरच ती पाठवली जाईल."
     },
-    "githubAccount": "GitHub खाते"
+    "githubAccount": "GitHub खाते",
+    "monitor": {
+      "quota": "कोट्याच्या वापरावर लक्ष",
+      "note": "या डिव्हाइसवर वेगवेगळ्या वेळी नोंदवलेल्या वापरावरून ही आकडेवारी काढली आहे. कोटा रीसेट झाल्यानंतर ताज्या नोंदी पाहण्यासाठी वार्षिक अहवाल पुन्हा तयार करा.",
+      "remaining": "त्यावेळी शिल्लक",
+      "observed": "नोंदीची वेळ",
+      "reset": "रीसेटची वेळ",
+      "expired": "रीसेटची वेळ उलटून गेली आहे",
+      "high": "किमान 90% कोटा वापरलेले दिवस",
+      "full": "संपूर्ण कोटा वापरलेले दिवस",
+      "quality": "मॉडेलच्या गुणवत्तेतील बदल",
+      "basis": "एकाच मॉडेलने केलेल्या समान प्रकारच्या कामांमध्ये निकालाच्या स्वीकृतीचा दर आणि पुन्हा प्रयत्न करण्याचा दर यांची तुलना केली जाते. कामे किंवा साधनांमुळेही हे दर बदलू शकतात. केवळ या बदलावरून मॉडेलची गुणवत्ता घसरली असे म्हणता येत नाही.",
+      "pass": "स्वीकृतीचा दर",
+      "retry": "पुन्हा प्रयत्न करण्याचा दर",
+      "tasks": "कामांची संख्या",
+      "watch": "स्वीकृतीचा दर कमी झाला आहे. निकाल पुन्हा तपासणे योग्य ठरेल.",
+      "how": "ModelCost वापरून एकाच प्रकारच्या कामांच्या स्वीकृतीच्या किमान दोन महिन्यांच्या नोंदी निर्यात करा. वार्षिक अहवाल तयार करताना खालील पॅरामीटर जोडा.",
+      "link": "कोटा आणि गुणवत्ता",
+      "local": "फक्त या डिव्हाइसवर",
+      "window": "कोट्याचा कालावधी",
+      "guide": "निर्यात कशी करायची ते पाहा"
+    }
   },
   "te": {
     "lab": "ఖర్చుకు తగిన ఫలితం, వాడుక అలవాట్లు",
@@ -4966,6 +5334,7 @@ window.YearValueText = {
     },
     "mission": {
       "title": "మేము ModelCost ఎందుకు రూపొందించాం?",
+      "research": "789 ఫీల్డ్‌ల ప్రివ్యూ",
       "story": "నిజమైన పనుల్లో ఏఐ మోడళ్ల ఖర్చును, ఫలితాలను కొలవడం మా లక్ష్యం. దీంతో ఖర్చుకు తగిన మంచి ఫలితాలు ఏ మోడల్ ఇస్తుందో అందరూ తెలుసుకుని, అందుబాటు ధరలో వాడగలరు.",
       "mission": "వినియోగదారులు స్వచ్ఛందంగా పంచుకున్న ఒకే తరహా పనుల వివరాలను ModelCost ఒకచోట చేర్చి, ఒక్కో మోడల్ చేసిన పనుల్లో ఎన్ని శాతం ఆమోదం పొందాయో పోల్చి చూపిస్తుంది. విఫలమైన ప్రయత్నాలకు, మళ్లీ చేసిన ప్రయత్నాలకు అయిన ఖర్చును కూడా కలిపితేనే ఒక పని విజయవంతంగా పూర్తి చేయడానికి సగటున ఎంత ఖర్చవుతుందో తెలుస్తుంది.",
       "invite": "మోడల్‌ను ఎంచుకునే ముందు వేర్వేరు మోడళ్లను ప్రయత్నించడానికి మీకు తక్కువ ఖర్చవ్వాలన్నదే మా ఉద్దేశం. మీరు ఇవాళ ప్రయత్నించి తెలుసుకున్నది రేపు మరొకరికి ఉపయోగపడవచ్చు.",
@@ -4977,9 +5346,31 @@ window.YearValueText = {
       "model": "పరికరంలో డేటాను ఎలా సేకరిస్తామో, సున్నితమైన సమాచారాన్ని ఎలా తొలగిస్తామో చూడండి",
       "rates": "ఓపెన్ సోర్స్ బిల్లింగ్ ఇంజిన్‌తో ఖర్చును మళ్లీ లెక్కించండి",
       "source": "సోర్స్ కోడ్ చూడండి",
-      "calculator": "ఖర్చు కాలిక్యులేటర్ తెరవండి"
+      "calculator": "ఖర్చు కాలిక్యులేటర్ తెరవండి",
+      "preview": "గ్రూపులుగా విభజించిన గణాంకాల ప్రివ్యూను బ్రౌజర్‌లో చూడండి. మీరు నిర్ధారించిన తర్వాతే అవి పంపబడతాయి."
     },
-    "githubAccount": "GitHub ఖాతా"
+    "githubAccount": "GitHub ఖాతా",
+    "monitor": {
+      "quota": "కోటా పర్యవేక్షణ",
+      "note": "ఈ పరికరంలో వేర్వేరు సమయాల్లో నమోదైన వినియోగం ఆధారంగా గణాంకాలు లెక్కించాం. కోటా రీసెట్ అయ్యాక తాజా రికార్డులను చూడటానికి వార్షిక నివేదికను మళ్లీ రూపొందించండి.",
+      "remaining": "అప్పటికి మిగిలినది",
+      "observed": "నమోదైన సమయం",
+      "reset": "రీసెట్ సమయం",
+      "expired": "రీసెట్ సమయం దాటిపోయింది",
+      "high": "కోటాలో కనీసం 90% వాడిన రోజులు",
+      "full": "కోటా పూర్తిగా అయిపోయిన రోజులు",
+      "quality": "మోడల్ నాణ్యతలో మార్పులు",
+      "basis": "ఒకే మోడల్‌తో చేసిన సారూప్య పనుల్లో ఫలితాల ఆమోద రేటును, మళ్లీ ప్రయత్నించే రేటును పోలుస్తాం. పనులు లేదా సాధనాల వల్ల కూడా ఈ రేట్లు మారవచ్చు. ఈ మార్పు ఆధారంగా మాత్రమే మోడల్ నాణ్యత తగ్గిందని చెప్పలేం.",
+      "pass": "ఆమోద రేటు",
+      "retry": "మళ్లీ ప్రయత్నించే రేటు",
+      "tasks": "పనుల సంఖ్య",
+      "watch": "ఆమోద రేటు తగ్గింది. ఫలితాలను మళ్లీ తనిఖీ చేయడం మంచిది.",
+      "how": "ModelCost ద్వారా ఒకే రకమైన పనులకు సంబంధించిన కనీసం రెండు నెలల ఆమోద రికార్డులను ఎగుమతి చేయండి. వార్షిక నివేదిక రూపొందించేటప్పుడు కింది పరామితిని జోడించండి.",
+      "link": "కోటా, నాణ్యత",
+      "local": "ఈ పరికరంలో మాత్రమే",
+      "window": "కోటా వ్యవధి",
+      "guide": "ఎగుమతి చేసే విధానం చూడండి"
+    }
   },
   "tr": {
     "lab": "Fiyat/performans ve alışkanlıklar",
@@ -5259,6 +5650,7 @@ window.YearValueText = {
     },
     "mission": {
       "title": "ModelCost’u neden geliştirdik?",
+      "research": "789 alanı önizle",
       "story": "Amacımız, modellerin gerçek işlerdeki maliyetini ve başarısını ölçerek herkesin fiyatına göre en iyi sonucu veren yapay zekâyı bulup bütçesine uygun şekilde kullanabilmesini sağlamak.",
       "mission": "ModelCost, insanların paylaşmayı seçtiği benzer görevleri bir araya getirip her modelin kabul oranını karşılaştırır. Bir işi başarıyla tamamlamanın ortalama maliyetini görmek için başarısız denemelerin ve tekrarların masrafını da hesaba katıyoruz.",
       "invite": "Model seçerken deneme yanılmaya daha az para harcamanızı istiyoruz. Bugün deneyerek öğrendikleriniz yarın bir başkasının tam da aradığı bilgi olabilir.",
@@ -5270,9 +5662,31 @@ window.YearValueText = {
       "model": "Verilerin cihazda nasıl toplandığını ve hassas bilgilerin nasıl çıkarıldığını görün",
       "rates": "Açık kaynaklı ücretlendirme motoruyla maliyeti yeniden hesaplayın",
       "source": "Kaynak kodunu görüntüle",
-      "calculator": "Ücret hesaplayıcıyı aç"
+      "calculator": "Ücret hesaplayıcıyı aç",
+      "preview": "Gruplandırılmış istatistikleri tarayıcında önizle. Veriler yalnızca sen onayladıktan sonra gönderilir."
     },
-    "githubAccount": "GitHub hesabı"
+    "githubAccount": "GitHub hesabı",
+    "monitor": {
+      "quota": "Kota takibi",
+      "note": "İstatistikler, bu cihazda farklı zamanlarda kaydedilen kullanım verilerine dayanır. Kota sıfırlandıktan sonra en son kayıtları görmek için yıllık raporu yeniden oluştur.",
+      "remaining": "O andaki kalan kota",
+      "observed": "Kayıt zamanı",
+      "reset": "Sıfırlama zamanı",
+      "expired": "Sıfırlama zamanı geçti",
+      "high": "Kotanın en az %90’ının kullanıldığı günler",
+      "full": "Kotanın tükendiği günler",
+      "quality": "Model kalitesindeki değişim",
+      "basis": "Aynı modelin benzer görevlerdeki kabul ve yeniden deneme oranlarını karşılaştırıyoruz. Görevler veya araçlar da bu oranları etkileyebilir. Oranlardaki değişim tek başına model kalitesinin düştüğünü göstermez.",
+      "pass": "Kabul oranı",
+      "retry": "Yeniden deneme oranı",
+      "tasks": "Görev sayısı",
+      "watch": "Kabul oranı düştü. Sonuçları yeniden gözden geçirmeni öneririz.",
+      "how": "ModelCost ile aynı tür görevler için en az iki aylık kabul kayıtlarını dışa aktar. Yıllık raporu oluştururken aşağıdaki parametreyi ekle.",
+      "link": "Kota ve kalite",
+      "local": "Yalnızca bu cihazda",
+      "window": "Kota dönemi",
+      "guide": "Dışa aktarma adımlarını gör"
+    }
   },
   "ta": {
     "lab": "செலவுக்கேற்ற பலனும் பழக்கங்களும்",
@@ -5552,6 +5966,7 @@ window.YearValueText = {
     },
     "mission": {
       "title": "ModelCost ஏன் உருவானது?",
+      "research": "789 புலங்களின் முன்னோட்டம்",
       "story": "நிஜப் பணிகளில் ஏஐ மாதிரிகளின் செலவையும் பலனையும் அளவிடுவதே எங்கள் நோக்கம். செலவுக்கு ஏற்ற சிறந்த பலனைத் தரும் ஏஐயை அனைவரும் கண்டறிந்து, கட்டுப்படியாகும் விலையில் பயன்படுத்த வேண்டும்.",
       "mission": "மக்கள் விரும்பிப் பகிரும் ஒரே வகையான பணிகளைத் தொகுத்து, ஒவ்வொரு மாடலிலும் எத்தனை சதவீதப் பணிகள் ஏற்கப்பட்டன என்பதை ModelCost ஒப்பிடுகிறது. தோல்வியடைந்த முயற்சிகளையும் மறுமுயற்சிகளையும் சேர்த்தால்தான் ஒரு பணியை முடிக்கச் சராசரியாக எவ்வளவு செலவாகிறது என்பது தெரியும்.",
       "invite": "உங்களுக்கான மாடலைக் கண்டுபிடிக்கப் பல மாடல்களை முயன்று பார்க்கும் செலவு குறைய வேண்டும் என்பதே எங்கள் விருப்பம். இன்று நீங்கள் கற்றது நாளை இன்னொருவருக்குத் தேவைப்படலாம்.",
@@ -5563,9 +5978,31 @@ window.YearValueText = {
       "model": "சாதனத்தில் தரவு சேகரிக்கும் முறையையும் ரகசியத் தகவல்களை நீக்கும் முறையையும் பாருங்கள்",
       "rates": "திறந்த மூலக் கட்டணக் கணிப்பான் மூலம் செலவை மீண்டும் கணக்கிடுங்கள்",
       "source": "மூலக் குறியீட்டைப் பார்க்க",
-      "calculator": "கட்டணக் கணிப்பானைத் திறக்க"
+      "calculator": "கட்டணக் கணிப்பானைத் திறக்க",
+      "preview": "குழுவாகப் பிரித்த புள்ளிவிவரங்களின் முன்னோட்டத்தை உலாவியில் பார்க்கவும். நீங்கள் உறுதிப்படுத்திய பிறகே அவை அனுப்பப்படும்."
     },
-    "githubAccount": "GitHub கணக்கு"
+    "githubAccount": "GitHub கணக்கு",
+    "monitor": {
+      "quota": "ஒதுக்கீட்டுக் கண்காணிப்பு",
+      "note": "இந்தச் சாதனத்தில் வெவ்வேறு நேரங்களில் பதிவான பயன்பாட்டின் அடிப்படையில் புள்ளிவிவரங்கள் கணக்கிடப்பட்டுள்ளன. ஒதுக்கீடு புதுப்பிக்கப்பட்ட பிறகு சமீபத்திய பதிவுகளைப் பார்க்க ஆண்டறிக்கையை மீண்டும் உருவாக்கவும்.",
+      "remaining": "அப்போது மீதமிருந்தது",
+      "observed": "பதிவு நேரம்",
+      "reset": "புதுப்பிப்பு நேரம்",
+      "expired": "புதுப்பிப்பு நேரம் கடந்துவிட்டது",
+      "high": "ஒதுக்கீட்டில் குறைந்தது 90% பயன்படுத்திய நாட்கள்",
+      "full": "ஒதுக்கீடு முழுவதும் தீர்ந்த நாட்கள்",
+      "quality": "மாதிரியின் தரத்தில் ஏற்படும் மாற்றங்கள்",
+      "basis": "ஒரே மாதிரியைக் கொண்டு ஒத்த பணிகளைச் செய்யும்போது முடிவுகள் ஏற்கப்படும் விகிதமும் மறுமுயற்சி விகிதமும் ஒப்பிடப்படுகின்றன. பணிகள் அல்லது கருவிகளாலும் இந்த விகிதங்கள் மாறலாம். இந்த மாற்றத்தை மட்டும் வைத்து மாதிரியின் தரம் குறைந்துவிட்டதாகக் கூற முடியாது.",
+      "pass": "ஏற்பு விகிதம்",
+      "retry": "மறுமுயற்சி விகிதம்",
+      "tasks": "பணிகளின் எண்ணிக்கை",
+      "watch": "ஏற்பு விகிதம் குறைந்துள்ளது. முடிவுகளை மீண்டும் சரிபார்ப்பது நல்லது.",
+      "how": "ModelCost மூலம் ஒரே வகையான பணிகளுக்கான குறைந்தது இரண்டு மாத ஏற்புப் பதிவுகளை ஏற்றுமதி செய்யவும். ஆண்டறிக்கையை உருவாக்கும்போது கீழே உள்ள அளவுருவைச் சேர்க்கவும்.",
+      "link": "ஒதுக்கீடும் தரமும்",
+      "local": "இந்தச் சாதனத்தில் மட்டும்",
+      "window": "ஒதுக்கீட்டுக் காலம்",
+      "guide": "ஏற்றுமதி செய்வது எப்படி எனப் பார்க்கவும்"
+    }
   },
   "vi": {
     "lab": "Hiệu quả chi phí và thói quen",
@@ -5845,6 +6282,7 @@ window.YearValueText = {
     },
     "mission": {
       "title": "Vì sao chúng tôi làm ModelCost?",
+      "research": "Xem trước 789 trường",
       "story": "Sứ mệnh của chúng tôi là đo chi phí và kết quả của từng mô hình trong công việc thực tế, để ai cũng biết AI nào đáng tiền nhất và có thể sử dụng với mức giá vừa túi tiền.",
       "mission": "ModelCost nhóm các tác vụ cùng loại mà mọi người tự nguyện chia sẻ để so sánh tỷ lệ nghiệm thu thành công của từng mô hình. Tính cả chi phí cho những lần thất bại và thử lại mới biết trung bình phải chi bao nhiêu để hoàn thành một tác vụ.",
       "invite": "Chúng tôi mong bạn bớt tốn tiền thử đi thử lại khi chọn mô hình. Điều bạn rút ra hôm nay có thể chính là thứ người khác cần ngày mai.",
@@ -5856,9 +6294,31 @@ window.YearValueText = {
       "model": "Xem cách thu thập dữ liệu trên thiết bị và lọc thông tin nhạy cảm",
       "rates": "Tính lại chi phí bằng bộ tính phí mã nguồn mở",
       "source": "Xem mã nguồn",
-      "calculator": "Mở công cụ tính phí"
+      "calculator": "Mở công cụ tính phí",
+      "preview": "Xem trước số liệu thống kê theo nhóm trong trình duyệt. Dữ liệu chỉ được gửi sau khi bạn xác nhận."
     },
-    "githubAccount": "Tài khoản GitHub"
+    "githubAccount": "Tài khoản GitHub",
+    "monitor": {
+      "quota": "Theo dõi hạn mức",
+      "note": "Số liệu được tính từ các bản ghi mức sử dụng tại từng thời điểm trên thiết bị này. Sau khi hạn mức được đặt lại, hãy tạo lại báo cáo năm để xem các bản ghi mới nhất.",
+      "remaining": "Còn lại khi ghi nhận",
+      "observed": "Thời điểm ghi nhận",
+      "reset": "Thời điểm đặt lại",
+      "expired": "Đã qua thời điểm đặt lại",
+      "high": "Số ngày dùng từ 90% hạn mức trở lên",
+      "full": "Số ngày dùng hết hạn mức",
+      "quality": "Xu hướng chất lượng mô hình",
+      "basis": "So sánh tỷ lệ nghiệm thu đạt và tỷ lệ thử lại của cùng một mô hình trên các tác vụ tương tự. Tác vụ hoặc công cụ cũng có thể làm thay đổi các tỷ lệ này. Chỉ dựa vào thay đổi đó thì chưa thể kết luận chất lượng mô hình đã giảm.",
+      "pass": "Tỷ lệ nghiệm thu đạt",
+      "retry": "Tỷ lệ thử lại",
+      "tasks": "Số tác vụ",
+      "watch": "Tỷ lệ nghiệm thu đạt đã giảm. Bạn nên kiểm tra lại kết quả.",
+      "how": "Dùng ModelCost để xuất dữ liệu nghiệm thu của các tác vụ cùng loại trong ít nhất hai tháng. Thêm tham số bên dưới khi tạo báo cáo năm.",
+      "link": "Hạn mức và chất lượng",
+      "local": "Chỉ trên thiết bị này",
+      "window": "Chu kỳ hạn mức",
+      "guide": "Xem cách xuất dữ liệu"
+    }
   },
   "ko": {
     "lab": "가성비와 사용 습관",
@@ -6138,6 +6598,7 @@ window.YearValueText = {
     },
     "mission": {
       "title": "ModelCost를 만든 이유",
+      "research": "통계 789개 항목 미리보기",
       "story": "실제 작업에서 모델별 비용과 성과를 측정해 누구나 비용 대비 성능이 가장 좋은 AI를 찾고 부담 없이 쓸 수 있도록 하는 것이 우리의 목표입니다.",
       "mission": "ModelCost는 여러분이 직접 공유해 주신 작업을 유형별로 모아 모델별 검수 통과율을 비교해요. 실패와 재시도에 든 비용까지 더해야 한 건을 성공적으로 마치는 데 평균 얼마가 드는지 알 수 있어요.",
       "invite": "모델을 고르며 시행착오에 쓰는 돈을 조금이라도 아끼셨으면 해요. 오늘 직접 해 보며 알게 된 게 내일 누군가에게 꼭 필요한 정보일 수 있으니까요.",
@@ -6149,9 +6610,31 @@ window.YearValueText = {
       "model": "기기 내 데이터 수집 및 민감 정보 제거 방식 보기",
       "rates": "오픈 소스 요금 계산 엔진으로 비용 다시 계산하기",
       "source": "소스 코드 보기",
-      "calculator": "요금 계산기 열기"
+      "calculator": "요금 계산기 열기",
+      "preview": "브라우저에서 그룹별 통계를 미리 확인하세요. 직접 확인을 눌러야 제출됩니다."
     },
-    "githubAccount": "GitHub 계정"
+    "githubAccount": "GitHub 계정",
+    "monitor": {
+      "quota": "사용 한도 모니터링",
+      "note": "이 기기에 시점별로 저장된 사용량을 기준으로 집계합니다. 한도가 초기화된 후 최신 기록을 보려면 연간 결산을 다시 생성하세요.",
+      "remaining": "기록 당시 잔여량",
+      "observed": "기록 시각",
+      "reset": "초기화 시각",
+      "expired": "초기화 시각이 지났습니다",
+      "high": "한도의 90% 이상을 사용한 일수",
+      "full": "한도를 모두 소진한 일수",
+      "quality": "모델 품질 추이",
+      "basis": "같은 모델로 비슷한 작업을 수행했을 때의 검수 통과율과 재시도율을 비교합니다. 작업이나 도구에 따라서도 수치가 달라질 수 있으므로 이 변화만으로 모델 품질이 떨어졌다고 판단할 수 없습니다.",
+      "pass": "검수 통과율",
+      "retry": "재시도율",
+      "tasks": "작업 수",
+      "watch": "검수 통과율이 낮아졌습니다. 결과를 다시 확인해 보세요.",
+      "how": "ModelCost에서 같은 유형의 작업에 대한 검수 기록을 최소 2개월치 내보내세요. 연간 결산을 생성할 때 아래 매개변수를 추가하세요.",
+      "link": "한도 및 품질",
+      "local": "이 기기에서만",
+      "window": "한도 적용 기간",
+      "guide": "내보내는 방법 보기"
+    }
   },
   "it": {
     "lab": "Convenienza e abitudini",
@@ -6431,6 +6914,7 @@ window.YearValueText = {
     },
     "mission": {
       "title": "Perché abbiamo creato ModelCost",
+      "research": "Anteprima dei 789 campi",
       "story": "La nostra missione è misurare costi e risultati dei modelli su attività reali, così che tutti possano individuare l’IA con il miglior rapporto qualità-prezzo e permettersi di usarla.",
       "mission": "ModelCost raggruppa le attività simili che le persone scelgono di condividere e confronta le percentuali di approvazione dei vari modelli. Per capire quanto costa in media portare a termine un’attività, contiamo anche le spese per i tentativi falliti e per quelli ripetuti.",
       "invite": "Vorremmo farti spendere meno in tentativi quando scegli un modello. Quello che hai imparato oggi potrebbe essere proprio ciò che servirà a qualcun altro domani.",
@@ -6442,9 +6926,31 @@ window.YearValueText = {
       "model": "Scopri come vengono raccolti i dati in locale e rimossi quelli sensibili",
       "rates": "Ricalcola i costi con il motore di fatturazione open source",
       "source": "Vedi il codice sorgente",
-      "calculator": "Apri il calcolatore"
+      "calculator": "Apri il calcolatore",
+      "preview": "Controlla l’anteprima delle statistiche raggruppate nel browser. Verranno inviate solo dopo la tua conferma."
     },
-    "githubAccount": "Account GitHub"
+    "githubAccount": "Account GitHub",
+    "monitor": {
+      "quota": "Monitoraggio della quota",
+      "note": "I dati si basano sulle rilevazioni di utilizzo salvate su questo dispositivo. Dopo il ripristino della quota, genera di nuovo il rapporto annuale per vedere le ultime rilevazioni.",
+      "remaining": "Residuo al momento della rilevazione",
+      "observed": "Ora della rilevazione",
+      "reset": "Ora del ripristino",
+      "expired": "Ora del ripristino trascorsa",
+      "high": "Giorni con consumo pari o superiore al 90%",
+      "full": "Giorni con quota esaurita",
+      "quality": "Andamento della qualità del modello",
+      "basis": "Confrontiamo i tassi di accettazione e di nuovi tentativi dello stesso modello su attività simili. Anche le attività o gli strumenti possono influire sui valori. Una variazione da sola non dimostra che la qualità del modello sia peggiorata.",
+      "pass": "Tasso di accettazione",
+      "retry": "Tasso di nuovi tentativi",
+      "tasks": "Numero di attività",
+      "watch": "Il tasso di accettazione è sceso. Ti consigliamo di ricontrollare i risultati.",
+      "how": "Usa ModelCost per esportare i dati di accettazione di almeno due mesi di attività dello stesso tipo. Aggiungi il parametro qui sotto quando generi il rapporto annuale.",
+      "link": "Quota e qualità",
+      "local": "Solo su questo dispositivo",
+      "window": "Periodo della quota",
+      "guide": "Scopri come esportare"
+    }
   },
   "fa": {
     "lab": "ارزش خرید و عادت‌های استفاده",
@@ -6724,6 +7230,7 @@ window.YearValueText = {
     },
     "mission": {
       "title": "چرا ModelCost را ساختیم؟",
+      "research": "پیش‌نمایش 789 فیلد",
       "story": "هدف ما سنجش هزینه و عملکرد مدل‌ها در کارهای واقعی است تا همه بتوانند هوش مصنوعی‌ای را که در برابر هزینه بهترین نتیجه را می‌دهد پیدا کنند و توان استفاده از آن را داشته باشند.",
       "mission": "ModelCost کارهای مشابهی را که افراد به میل خود به اشتراک می‌گذارند کنار هم می‌گذارد و درصد کارهای تأییدشدهٔ هر مدل را مقایسه می‌کند. برای اینکه ببینیم به نتیجه رساندن یک کار به‌طور میانگین چقدر هزینه دارد، هزینهٔ تلاش‌های ناموفق و مجدد را هم حساب می‌کنیم.",
       "invite": "دوست داریم موقع انتخاب مدل کمتر برای آزمون و خطا هزینه کنید. آنچه امروز با تجربه یاد گرفته‌اید شاید فردا دقیقاً به کار کسی دیگر بیاید.",
@@ -6735,9 +7242,31 @@ window.YearValueText = {
       "model": "روش جمع‌آوری داده‌ها روی دستگاه و حذف اطلاعات حساس را ببینید",
       "rates": "هزینه‌ها را با موتور تعرفه‌گذاری متن‌باز دوباره محاسبه کنید",
       "source": "مشاهدهٔ کد منبع",
-      "calculator": "باز کردن ابزار محاسبهٔ هزینه"
+      "calculator": "باز کردن ابزار محاسبهٔ هزینه",
+      "preview": "پیش‌نمایش آمار گروه‌بندی‌شده را در مرورگر ببینید. آمار تنها پس از تأیید شما ارسال می‌شود."
     },
-    "githubAccount": "حساب GitHub"
+    "githubAccount": "حساب GitHub",
+    "monitor": {
+      "quota": "پایش سهمیه",
+      "note": "آمار بر اساس وضعیت مصرف در زمان‌های مختلف که روی این دستگاه ثبت شده محاسبه می‌شود. پس از تمدید سهمیه، گزارش سالانه را دوباره بسازید تا تازه‌ترین سوابق را ببینید.",
+      "remaining": "مانده در آن زمان",
+      "observed": "زمان ثبت",
+      "reset": "زمان تمدید سهمیه",
+      "expired": "زمان تمدید گذشته است",
+      "high": "روزهایی با مصرف حداقل 90٪ از سهمیه",
+      "full": "روزهایی که سهمیه تمام شده است",
+      "quality": "روند کیفیت مدل",
+      "basis": "نرخ پذیرش نتیجه و تلاش مجدد یک مدل را در فعالیت‌های مشابه مقایسه می‌کنیم. تغییر این نرخ‌ها می‌تواند به نوع فعالیت یا ابزارها هم مربوط باشد و به‌تنهایی نشان‌دهندهٔ افت کیفیت مدل نیست.",
+      "pass": "نرخ پذیرش",
+      "retry": "نرخ تلاش مجدد",
+      "tasks": "تعداد فعالیت‌ها",
+      "watch": "نرخ پذیرش کاهش یافته است. بهتر است نتایج را بازبینی کنید.",
+      "how": "با ModelCost از سوابق پذیرش نتایج فعالیت‌های هم‌نوع برای حداقل دو ماه خروجی بگیرید. هنگام ساخت گزارش سالانه، پارامتر زیر را اضافه کنید.",
+      "link": "سهمیه و کیفیت",
+      "local": "فقط در این دستگاه",
+      "window": "دورهٔ سهمیه",
+      "guide": "مشاهدهٔ روش خروجی گرفتن"
+    }
   },
   "sw": {
     "lab": "Thamani na mazoea",
@@ -7017,6 +7546,7 @@ window.YearValueText = {
     },
     "mission": {
       "title": "Kwa nini tuliunda ModelCost?",
+      "research": "Hakiki vipengele 789",
       "story": "Dhamira yetu ni kupima gharama na matokeo ya miundo ya AI katika kazi halisi ili kila mtu ajue ni AI ipi inayotoa matokeo bora kwa gharama yake na aweze kuimudu.",
       "mission": "ModelCost hukusanya kazi za aina moja ambazo watu huchagua kushiriki na kulinganisha asilimia ya kazi zinazokubaliwa kwa kila modeli. Tunajumuisha pia gharama za majaribio yaliyoshindikana na yaliyorudiwa ili kuona gharama ya wastani ya kukamilisha kazi moja.",
       "invite": "Tungependa utumie pesa kidogo kujaribu modeli mbalimbali kabla ya kuchagua. Ulichogundua leo huenda kikawa kile ambacho mtu mwingine atahitaji kesho.",
@@ -7028,9 +7558,31 @@ window.YearValueText = {
       "model": "Angalia jinsi data inavyokusanywa kwenye kifaa na taarifa nyeti kuondolewa",
       "rates": "Kokotoa gharama upya kwa injini huria ya ukokotoaji wa ada",
       "source": "Angalia msimbo chanzo",
-      "calculator": "Fungua kikokotoo cha ada"
+      "calculator": "Fungua kikokotoo cha ada",
+      "preview": "Hakiki takwimu zilizopangwa katika makundi kwenye kivinjari chako. Zitatumwa tu baada ya wewe kuthibitisha."
     },
-    "githubAccount": "Akaunti ya GitHub"
+    "githubAccount": "Akaunti ya GitHub",
+    "monitor": {
+      "quota": "Ufuatiliaji wa mgao",
+      "note": "Takwimu zinatokana na hali ya matumizi iliyorekodiwa nyakati tofauti kwenye kifaa hiki. Baada ya mgao kuwekwa upya, tengeneza tena ripoti ya mwaka ili kuona rekodi za karibuni.",
+      "remaining": "Salio wakati huo",
+      "observed": "Muda wa kurekodi",
+      "reset": "Muda wa kuweka upya",
+      "expired": "Muda wa kuweka upya umepita",
+      "high": "Siku ulizotumia angalau 90% ya mgao",
+      "full": "Siku ulizomaliza mgao",
+      "quality": "Mwenendo wa ubora wa modeli",
+      "basis": "Tunalinganisha viwango vya kukubalika kwa matokeo na vya kujaribu tena kwa modeli ileile kwenye kazi zinazofanana. Kazi au zana pia zinaweza kubadilisha viwango hivi. Mabadiliko pekee hayathibitishi kwamba ubora wa modeli umeshuka.",
+      "pass": "Kiwango cha kukubalika",
+      "retry": "Kiwango cha kujaribu tena",
+      "tasks": "Idadi ya kazi",
+      "watch": "Kiwango cha kukubalika kimeshuka. Inashauriwa kukagua matokeo tena.",
+      "how": "Tumia ModelCost kuhamisha rekodi za angalau miezi miwili za kukubalika kwa matokeo ya kazi za aina moja. Ongeza kigezo kilicho hapa chini unapotengeneza ripoti ya mwaka.",
+      "link": "Mgao na ubora",
+      "local": "Kwenye kifaa hiki pekee",
+      "window": "Kipindi cha mgao",
+      "guide": "Angalia jinsi ya kuhamisha rekodi"
+    }
   },
   "gu": {
     "lab": "કિંમત સામે મળતું મૂલ્ય અને ટેવો",
@@ -7310,6 +7862,7 @@ window.YearValueText = {
     },
     "mission": {
       "title": "અમે ModelCost કેમ બનાવ્યું?",
+      "research": "789 ફીલ્ડનું પૂર્વદર્શન",
       "story": "અમારો હેતુ વાસ્તવિક કામમાં એઆઈ મોડેલનો ખર્ચ અને પરિણામ માપવાનો છે, જેથી દરેક જણ જાણી શકે કે ખર્ચની સામે કયું મોડેલ શ્રેષ્ઠ પરિણામ આપે છે અને તેને પોસાય તેવા ભાવે વાપરી શકે.",
       "mission": "લોકોએ પોતાની મરજીથી શેર કરેલાં એકસરખા પ્રકારનાં કાર્યોને ModelCost એકસાથે ગોઠવે છે અને દરેક મૉડલનાં કેટલાં ટકા કાર્યો સ્વીકારાયાં તેની સરખામણી કરે છે. નિષ્ફળ પ્રયાસો અને ફરી કરેલા પ્રયાસોનો ખર્ચ પણ ગણીએ ત્યારે જ ખબર પડે કે એક કામ પૂરું કરવામાં સરેરાશ કેટલો ખર્ચ થાય છે.",
       "invite": "અમે ઇચ્છીએ છીએ કે મૉડલ પસંદ કરતી વખતે અજમાયશ પાછળ તમારા થોડા પૈસા બચે. આજે તમે જાતે અજમાવીને જે શીખ્યા છો એ કદાચ કાલે બીજા કોઈને કામ લાગે.",
@@ -7321,9 +7874,31 @@ window.YearValueText = {
       "model": "ઉપકરણ પર ડેટા કેવી રીતે એકત્ર થાય છે અને સંવેદનશીલ માહિતી કેવી રીતે હટાવાય છે તે જુઓ",
       "rates": "ઓપન સોર્સ બિલિંગ એન્જિનથી ખર્ચ ફરી ગણો",
       "source": "સોર્સ કોડ જુઓ",
-      "calculator": "ખર્ચ ગણવાનું સાધન ખોલો"
+      "calculator": "ખર્ચ ગણવાનું સાધન ખોલો",
+      "preview": "જૂથ પ્રમાણે ગોઠવેલા આંકડા બ્રાઉઝરમાં પહેલાં જોઈ લો. તમે પુષ્ટિ કરશો પછી જ તે મોકલાશે."
     },
-    "githubAccount": "GitHub ખાતું"
+    "githubAccount": "GitHub ખાતું",
+    "monitor": {
+      "quota": "ક્વોટા પર નજર",
+      "note": "આ ઉપકરણ પર અલગ અલગ સમયે નોંધાયેલી વપરાશની સ્થિતિ પરથી આંકડા ગણ્યા છે. ક્વોટા રીસેટ થયા પછી નવીનતમ નોંધો જોવા વાર્ષિક અહેવાલ ફરી બનાવો.",
+      "remaining": "તે વખતે બાકી",
+      "observed": "નોંધનો સમય",
+      "reset": "રીસેટનો સમય",
+      "expired": "રીસેટનો સમય વીતી ગયો છે",
+      "high": "ઓછામાં ઓછો 90% ક્વોટા વપરાયો હોય તેવા દિવસો",
+      "full": "આખો ક્વોટા વપરાઈ ગયો હોય તેવા દિવસો",
+      "quality": "મૉડલની ગુણવત્તામાં ફેરફાર",
+      "basis": "એક જ મૉડલનાં સમાન પ્રકારનાં કાર્યોમાં પરિણામની સ્વીકૃતિનો દર અને ફરી પ્રયાસ કરવાનો દર સરખાવીએ છીએ. કાર્યો કે સાધનોને કારણે પણ આ દર બદલાઈ શકે છે. માત્ર આ ફેરફાર પરથી મૉડલની ગુણવત્તા ઘટી હોવાનું કહી શકાતું નથી.",
+      "pass": "સ્વીકૃતિનો દર",
+      "retry": "ફરી પ્રયાસ કરવાનો દર",
+      "tasks": "કાર્યોની સંખ્યા",
+      "watch": "સ્વીકૃતિનો દર ઘટ્યો છે. પરિણામો ફરી તપાસવાની ભલામણ છે.",
+      "how": "ModelCost વડે એક જ પ્રકારનાં કાર્યોની સ્વીકૃતિની ઓછામાં ઓછા બે મહિનાની નોંધો નિકાસ કરો. વાર્ષિક અહેવાલ બનાવતી વખતે નીચે આપેલો પૅરામીટર ઉમેરો.",
+      "link": "ક્વોટા અને ગુણવત્તા",
+      "local": "ફક્ત આ ઉપકરણ પર",
+      "window": "ક્વોટાનો સમયગાળો",
+      "guide": "નિકાસ કરવાની રીત જુઓ"
+    }
   },
   "th": {
     "lab": "ความคุ้มค่าและพฤติกรรม",
@@ -7603,6 +8178,7 @@ window.YearValueText = {
     },
     "mission": {
       "title": "ทำไมเราถึงทำ ModelCost",
+      "research": "ดูตัวอย่าง 789 รายการ",
       "story": "ภารกิจของเราคือวัดต้นทุนและผลลัพธ์ของโมเดลจากงานจริง เพื่อให้ทุกคนรู้ว่า AI ตัวไหนคุ้มค่าที่สุด และใช้งานได้ในราคาที่จ่ายไหว",
       "mission": "ModelCost รวบรวมข้อมูลงานประเภทเดียวกันที่แต่ละคนยินดีแบ่งปัน เพื่อเปรียบเทียบอัตราผ่านเกณฑ์ตรวจรับของแต่ละโมเดล เมื่อรวมค่าใช้จ่ายจากครั้งที่ล้มเหลวและการลองใหม่ เราถึงจะเห็นว่างานที่สำเร็จหนึ่งชิ้นมีค่าใช้จ่ายเฉลี่ยเท่าไร",
       "invite": "เราอยากให้คุณเสียเงินกับการลองผิดลองถูกน้อยลงเวลาเลือกโมเดล สิ่งที่คุณได้เรียนรู้วันนี้อาจเป็นสิ่งที่ใครอีกคนต้องการในวันพรุ่งนี้",
@@ -7614,9 +8190,31 @@ window.YearValueText = {
       "model": "ดูวิธีเก็บข้อมูลในเครื่องและปกปิดข้อมูลอ่อนไหว",
       "rates": "คำนวณค่าใช้จ่ายอีกครั้งด้วยระบบคิดราคาแบบโอเพนซอร์ส",
       "source": "ดูซอร์สโค้ด",
-      "calculator": "เปิดเครื่องมือคิดราคา"
+      "calculator": "เปิดเครื่องมือคิดราคา",
+      "preview": "ดูตัวอย่างสถิติที่จัดกลุ่มไว้ในเบราว์เซอร์ ระบบจะส่งข้อมูลเมื่อคุณยืนยันแล้วเท่านั้น"
     },
-    "githubAccount": "บัญชี GitHub"
+    "githubAccount": "บัญชี GitHub",
+    "monitor": {
+      "quota": "ติดตามโควตา",
+      "note": "สถิติคำนวณจากข้อมูลการใช้งานที่บันทึกไว้ในเครื่องนี้แต่ละช่วงเวลา หลังโควตารีเซ็ต ให้สร้างรายงานประจำปีอีกครั้งเพื่อดูบันทึกล่าสุด",
+      "remaining": "คงเหลือขณะบันทึก",
+      "observed": "เวลาที่บันทึก",
+      "reset": "เวลารีเซ็ต",
+      "expired": "เลยเวลารีเซ็ตแล้ว",
+      "high": "จำนวนวันที่ใช้โควตาอย่างน้อย 90%",
+      "full": "จำนวนวันที่ใช้โควตาหมด",
+      "quality": "แนวโน้มคุณภาพของโมเดล",
+      "basis": "เปรียบเทียบอัตราการผ่านการตรวจรับและอัตราการลองใหม่ของโมเดลเดียวกันในงานที่คล้ายกัน งานหรือเครื่องมือที่ใช้ก็อาจทำให้ตัวเลขเปลี่ยนไปได้ จึงสรุปจากการเปลี่ยนแปลงนี้เพียงอย่างเดียวไม่ได้ว่าคุณภาพของโมเดลลดลง",
+      "pass": "อัตราการผ่านการตรวจรับ",
+      "retry": "อัตราการลองใหม่",
+      "tasks": "จำนวนงาน",
+      "watch": "อัตราการผ่านการตรวจรับลดลง แนะนำให้ตรวจสอบผลอีกครั้ง",
+      "how": "ใช้ ModelCost ส่งออกบันทึกการตรวจรับงานประเภทเดียวกันย้อนหลังอย่างน้อย 2 เดือน แล้วเพิ่มพารามิเตอร์ด้านล่างเมื่อสร้างรายงานประจำปี",
+      "link": "โควตาและคุณภาพ",
+      "local": "เฉพาะในเครื่องนี้",
+      "window": "รอบโควตา",
+      "guide": "ดูวิธีส่งออก"
+    }
   },
   "pl": {
     "lab": "Opłacalność i nawyki",
@@ -7896,6 +8494,7 @@ window.YearValueText = {
     },
     "mission": {
       "title": "Dlaczego stworzyliśmy ModelCost",
+      "research": "Podgląd 789 pól",
       "story": "Naszą misją jest mierzenie kosztów i wyników modeli w rzeczywistych zadaniach, aby każdy mógł znaleźć AI o najlepszym stosunku jakości do ceny i pozwolić sobie na korzystanie z niego.",
       "mission": "ModelCost zestawia dane o podobnych zadaniach, którymi ludzie chcą się podzielić. Porównujemy, jaki odsetek zadań zaakceptowano w przypadku każdego modelu. Dopiero gdy doliczymy nieudane i ponowne próby, widać, ile średnio kosztuje pomyślne wykonanie jednego zadania.",
       "invite": "Chcemy pomóc Ci zaoszczędzić na próbach i błędach przy wyborze modelu. To, czego dowiesz się dzisiaj, może się komuś przydać już jutro.",
@@ -7907,9 +8506,31 @@ window.YearValueText = {
       "model": "Sprawdź, jak dane są zbierane lokalnie i jak maskujemy dane wrażliwe",
       "rates": "Przelicz koszty za pomocą otwartego silnika rozliczeń",
       "source": "Zobacz kod źródłowy",
-      "calculator": "Otwórz kalkulator kosztów"
+      "calculator": "Otwórz kalkulator kosztów",
+      "preview": "Sprawdź podgląd pogrupowanych statystyk w przeglądarce. Zostaną wysłane dopiero po potwierdzeniu."
     },
-    "githubAccount": "Konto GitHub"
+    "githubAccount": "Konto GitHub",
+    "monitor": {
+      "quota": "Monitorowanie limitu",
+      "note": "Statystyki opierają się na odczytach zużycia zapisanych na tym urządzeniu. Po odnowieniu limitu ponownie wygeneruj raport roczny, aby zobaczyć najnowsze dane.",
+      "remaining": "Pozostało w chwili odczytu",
+      "observed": "Czas odczytu",
+      "reset": "Termin odnowienia",
+      "expired": "Termin odnowienia minął",
+      "high": "Dni z wykorzystaniem co najmniej 90% limitu",
+      "full": "Dni z wyczerpanym limitem",
+      "quality": "Zmiany jakości modelu",
+      "basis": "Porównujemy odsetek zaakceptowanych wyników i częstość ponownych prób dla tego samego modelu przy podobnych zadaniach. Na te wartości mogą też wpływać zadania lub narzędzia. Sama zmiana nie świadczy o pogorszeniu jakości modelu.",
+      "pass": "Odsetek zaakceptowanych wyników",
+      "retry": "Odsetek ponownych prób",
+      "tasks": "Liczba zadań",
+      "watch": "Odsetek zaakceptowanych wyników spadł. Warto ponownie je sprawdzić.",
+      "how": "W ModelCost wyeksportuj dane o akceptacji wyników zadań tego samego typu z co najmniej dwóch miesięcy. Podczas generowania raportu rocznego dodaj poniższy parametr.",
+      "link": "Limit i jakość",
+      "local": "Tylko na tym urządzeniu",
+      "window": "Okres obowiązywania limitu",
+      "guide": "Zobacz, jak wyeksportować dane"
+    }
   },
   "uk": {
     "lab": "Ціна, якість і звички",
@@ -8189,6 +8810,7 @@ window.YearValueText = {
     },
     "mission": {
       "title": "Навіщо ми створили ModelCost",
+      "research": "Переглянути 789 показників",
       "story": "Наша мета — вимірювати витрати й результати моделей на реальних завданнях, щоб кожен міг знайти ШІ з найкращим співвідношенням ціни та якості й дозволити собі ним користуватися.",
       "mission": "ModelCost об’єднує дані про схожі завдання, якими люди вирішили поділитися. Для кожної моделі порівнюємо частку завдань, що пройшли приймання. Лише врахувавши витрати на невдалі й повторні спроби, можна побачити, скільки в середньому коштує успішне виконання одного завдання.",
       "invite": "Ми хочемо, щоб ви витрачали менше грошей на спроби й помилки під час вибору моделі. Те, що ви з’ясували сьогодні, уже завтра може стати комусь у пригоді.",
@@ -8200,9 +8822,31 @@ window.YearValueText = {
       "model": "Як ми збираємо дані локально й приховуємо конфіденційні відомості",
       "rates": "Перерахуйте витрати за допомогою системи тарифікації з відкритим кодом",
       "source": "Переглянути вихідний код",
-      "calculator": "Відкрити калькулятор витрат"
+      "calculator": "Відкрити калькулятор витрат",
+      "preview": "Перегляньте згруповану статистику в браузері перед надсиланням. Її буде надіслано лише після вашого підтвердження."
     },
-    "githubAccount": "Обліковий запис GitHub"
+    "githubAccount": "Обліковий запис GitHub",
+    "monitor": {
+      "quota": "Контроль ліміту",
+      "note": "Статистика ґрунтується на показниках використання, збережених на цьому пристрої в різні моменти часу. Після оновлення ліміту сформуйте річний звіт знову, щоб переглянути останні записи.",
+      "remaining": "Залишок на той момент",
+      "observed": "Час запису",
+      "reset": "Час оновлення ліміту",
+      "expired": "Час оновлення ліміту минув",
+      "high": "Дні, коли використано щонайменше 90% ліміту",
+      "full": "Дні, коли ліміт вичерпано",
+      "quality": "Динаміка якості моделі",
+      "basis": "Порівнюємо частку прийнятих результатів і частоту повторних спроб для тієї самої моделі на схожих завданнях. На показники також можуть впливати завдання чи інструменти. Сама лише зміна показників не свідчить про зниження якості моделі.",
+      "pass": "Частка прийнятих результатів",
+      "retry": "Частота повторних спроб",
+      "tasks": "Кількість завдань",
+      "watch": "Частка прийнятих результатів знизилась. Радимо ще раз перевірити результати.",
+      "how": "Експортуйте з ModelCost дані про приймання однотипних завдань щонайменше за два місяці. Під час створення річного звіту додайте наведений нижче параметр.",
+      "link": "Ліміт і якість",
+      "local": "Лише на цьому пристрої",
+      "window": "Період дії ліміту",
+      "guide": "Як експортувати дані"
+    }
   },
   "ms": {
     "lab": "Harga, prestasi dan tabiat",
@@ -8482,6 +9126,7 @@ window.YearValueText = {
     },
     "mission": {
       "title": "Mengapa kami membina ModelCost",
+      "research": "Pratonton 789 medan",
       "story": "Misi kami ialah mengukur kos dan prestasi model AI dalam tugasan sebenar supaya semua orang dapat mengenal pasti AI yang paling berbaloi dan mampu menggunakannya.",
       "mission": "ModelCost menghimpunkan data tugasan sejenis yang orang ramai sudi kongsikan supaya kita boleh membandingkan kadar penerimaan hasil kerja setiap model. Apabila kos percubaan yang gagal dan percubaan semula turut diambil kira, barulah kita tahu purata kos untuk menyiapkan satu tugasan dengan jayanya.",
       "invite": "Kami mahu membantu anda menjimatkan wang semasa mencuba pelbagai model sebelum membuat pilihan. Apa yang anda pelajari hari ini mungkin berguna untuk orang lain esok.",
@@ -8493,9 +9138,31 @@ window.YearValueText = {
       "model": "Lihat cara data dikumpulkan pada peranti dan cara data sensitif disamarkan",
       "rates": "Kira semula kos dengan enjin pengebilan sumber terbuka",
       "source": "Lihat kod sumber",
-      "calculator": "Buka kalkulator kos"
+      "calculator": "Buka kalkulator kos",
+      "preview": "Lihat pratonton statistik mengikut kumpulan dalam pelayar. Statistik hanya akan dihantar selepas anda mengesahkannya."
     },
-    "githubAccount": "Akaun GitHub"
+    "githubAccount": "Akaun GitHub",
+    "monitor": {
+      "quota": "Pemantauan kuota",
+      "note": "Statistik ini berdasarkan rekod penggunaan yang disimpan pada peranti ini pada waktu yang berbeza. Selepas kuota ditetapkan semula, jana semula laporan tahunan untuk melihat rekod terkini.",
+      "remaining": "Baki ketika direkodkan",
+      "observed": "Waktu direkodkan",
+      "reset": "Waktu tetapan semula",
+      "expired": "Waktu tetapan semula telah berlalu",
+      "high": "Hari dengan penggunaan sekurang-kurangnya 90%",
+      "full": "Hari kuota habis digunakan",
+      "quality": "Aliran kualiti model",
+      "basis": "Kami membandingkan kadar penerimaan hasil dan percubaan semula bagi model yang sama untuk tugasan yang serupa. Perubahan juga boleh berpunca daripada tugasan atau alat yang digunakan. Perubahan ini sahaja tidak membuktikan bahawa kualiti model telah merosot.",
+      "pass": "Kadar penerimaan",
+      "retry": "Kadar percubaan semula",
+      "tasks": "Bilangan tugasan",
+      "watch": "Kadar penerimaan menurun. Anda disarankan untuk menyemak semula hasilnya.",
+      "how": "Gunakan ModelCost untuk mengeksport sekurang-kurangnya dua bulan rekod penerimaan hasil bagi tugasan yang sama jenisnya. Tambahkan parameter di bawah semasa menjana laporan tahunan.",
+      "link": "Kuota dan kualiti",
+      "local": "Pada peranti ini sahaja",
+      "window": "Tempoh kuota",
+      "guide": "Lihat cara mengeksport"
+    }
   },
   "fil": {
     "lab": "Halaga, pagganap at mga gawi",
@@ -8775,6 +9442,7 @@ window.YearValueText = {
     },
     "mission": {
       "title": "Bakit namin ginawa ang ModelCost",
+      "research": "I-preview ang 789 field",
       "story": "Layunin naming sukatin ang gastos at resulta ng mga modelo sa totoong gawain para malaman ng lahat kung aling AI ang pinakasulit at magamit ito sa presyong kaya nila.",
       "mission": "Pinagsasama ng ModelCost ang datos na kusang ibinahagi ng mga tao tungkol sa magkakatulad na gawain. Ikinukumpara namin ang porsiyento ng mga gawaing pumasa sa pagsusuri para sa bawat modelo. Kapag isinama ang gastos sa mga nabigong pagsubok at pag-ulit, makikita kung magkano sa karaniwan ang kailangan para matagumpay na matapos ang isang gawain.",
       "invite": "Gusto naming makatipid ka sa pagsubok ng iba’t ibang modelo bago ka pumili. Baka ang natutuhan mo ngayon ang kailangan ng iba bukas.",
@@ -8786,9 +9454,31 @@ window.YearValueText = {
       "model": "Tingnan kung paano kinokolekta ang datos sa device at itinatago ang sensitibong impormasyon",
       "rates": "Kalkulahin ulit ang gastos gamit ang open-source na billing engine",
       "source": "Tingnan ang source code",
-      "calculator": "Buksan ang kalkulator ng gastos"
+      "calculator": "Buksan ang kalkulator ng gastos",
+      "preview": "Silipin ang pinangkat na estadistika sa browser. Ipapadala lang ito kapag kinumpirma mo."
     },
-    "githubAccount": "Account sa GitHub"
+    "githubAccount": "Account sa GitHub",
+    "monitor": {
+      "quota": "Pagsubaybay sa kota",
+      "note": "Batay ang bilang sa mga tala ng paggamit na na-save sa device na ito sa iba’t ibang oras. Kapag na-reset na ang kota, buuin muli ang taunang ulat para makita ang mga pinakabagong tala.",
+      "remaining": "Natitira noong itinala",
+      "observed": "Oras ng pagtatala",
+      "reset": "Oras ng pag-reset",
+      "expired": "Lumipas na ang oras ng pag-reset",
+      "high": "Mga araw na nagamit ang 90% o higit pa sa kota",
+      "full": "Mga araw na naubos ang kota",
+      "quality": "Pagbabago sa kalidad ng modelo",
+      "basis": "Inihahambing ang dalas ng pagtanggap sa resulta at ng muling pagsubok para sa iisang modelo sa magkakatulad na gawain. Puwede ring magbago ang mga ito dahil sa mga gawain o kasangkapan. Hindi sapat ang pagbabago lang para masabing bumaba ang kalidad ng modelo.",
+      "pass": "Bahagdan ng pagtanggap",
+      "retry": "Bahagdan ng muling pagsubok",
+      "tasks": "Bilang ng mga gawain",
+      "watch": "Bumaba ang bahagdan ng pagtanggap. Mainam na suriin muli ang mga resulta.",
+      "how": "Gamitin ang ModelCost para i-export ang mga tala ng pagtanggap sa resulta ng magkakauring gawain para sa hindi bababa sa dalawang buwan. Idagdag ang parameter sa ibaba kapag binubuo ang taunang ulat.",
+      "link": "Kota at kalidad",
+      "local": "Sa device na ito lang",
+      "window": "Siklo ng kota",
+      "guide": "Tingnan kung paano mag-export"
+    }
   },
   "nl": {
     "lab": "Prijs-kwaliteit en gebruik",
@@ -9068,6 +9758,7 @@ window.YearValueText = {
     },
     "mission": {
       "title": "Waarom we ModelCost hebben gemaakt",
+      "research": "Voorbeeld van 789 velden",
       "story": "We meten wat AI-modellen kosten en opleveren bij echte taken. Ons doel is dat iedereen de AI met de beste prijs-kwaliteitverhouding kan vinden én betalen.",
       "mission": "ModelCost brengt gegevens bij elkaar die mensen over vergelijkbare taken willen delen. Zo vergelijken we per model welk percentage van de taken wordt goedgekeurd. Pas als je ook mislukte en herhaalde pogingen meetelt, zie je wat één geslaagde taak gemiddeld kost.",
       "invite": "We willen je helpen minder geld kwijt te zijn aan het uitproberen van modellen. Wat je vandaag ontdekt, kan morgen precies zijn wat iemand anders nodig heeft.",
@@ -9079,9 +9770,31 @@ window.YearValueText = {
       "model": "Zo verzamelen we lokaal gegevens en schermen we gevoelige informatie af",
       "rates": "Bereken de kosten opnieuw met de opensourcesoftware voor facturering",
       "source": "Broncode bekijken",
-      "calculator": "Kostencalculator openen"
+      "calculator": "Kostencalculator openen",
+      "preview": "Bekijk de gegroepeerde statistieken vooraf in je browser. Ze worden pas verstuurd na je bevestiging."
     },
-    "githubAccount": "GitHub-account"
+    "githubAccount": "GitHub-account",
+    "monitor": {
+      "quota": "Quotumgebruik",
+      "note": "Deze cijfers zijn gebaseerd op momentopnamen die op dit apparaat zijn opgeslagen. Maak na het resetten van je quotum het jaaroverzicht opnieuw aan om de nieuwste gegevens te zien.",
+      "remaining": "Resterend op dat moment",
+      "observed": "Vastgelegd op",
+      "reset": "Tijdstip van reset",
+      "expired": "Tijdstip van reset verstreken",
+      "high": "Dagen waarop minstens 90% van het quotum is gebruikt",
+      "full": "Dagen waarop het quotum op was",
+      "quality": "Ontwikkeling van de modelkwaliteit",
+      "basis": "We vergelijken voor hetzelfde model bij vergelijkbare taken hoe vaak resultaten worden geaccepteerd en hoe vaak een nieuwe poging nodig is. De taken of hulpmiddelen kunnen deze cijfers ook beïnvloeden. Een verandering op zich bewijst dus niet dat de modelkwaliteit is afgenomen.",
+      "pass": "Acceptatiepercentage",
+      "retry": "Percentage nieuwe pogingen",
+      "tasks": "Aantal taken",
+      "watch": "Het acceptatiepercentage is gedaald. Controleer de resultaten nog eens.",
+      "how": "Exporteer met ModelCost voor minstens twee maanden de acceptatiegegevens van taken van hetzelfde type. Voeg bij het aanmaken van het jaaroverzicht de onderstaande parameter toe.",
+      "link": "Quotum en kwaliteit",
+      "local": "Alleen op dit apparaat",
+      "window": "Quotumperiode",
+      "guide": "Bekijk hoe je exporteert"
+    }
   },
   "he": {
     "lab": "תמורה למחיר והרגלי שימוש",
@@ -9361,6 +10074,7 @@ window.YearValueText = {
     },
     "mission": {
       "title": "למה יצרנו את ModelCost",
+      "research": "תצוגה מקדימה של 789 שדות",
       "story": "המטרה שלנו היא למדוד את העלות והתוצאות של מודלים במשימות אמיתיות, כדי שכל אחד יוכל לראות איזה מודל נותן את התמורה הטובה ביותר לכסף ולהשתמש בו במחיר נגיש.",
       "mission": "ב־ModelCost אנחנו מרכזים נתונים שאנשים בחרו לשתף על משימות דומות ומשווים את שיעור המשימות שאושרו בכל מודל. רק כשמביאים בחשבון גם את העלות של ניסיונות שנכשלו וניסיונות חוזרים, אפשר לראות כמה עולה בממוצע להשלים משימה אחת בהצלחה.",
       "invite": "אנחנו רוצים לחסוך לך חלק מההוצאות על ניסוי וטעייה בבחירת מודל. מה שגילית היום יכול להיות בדיוק מה שמישהו אחר יצטרך מחר.",
@@ -9372,9 +10086,31 @@ window.YearValueText = {
       "model": "מידע על איסוף הנתונים במכשיר ועל הסתרת פרטים רגישים",
       "rates": "חישוב מחדש של העלויות באמצעות מנוע חיוב בקוד פתוח",
       "source": "הצגת קוד המקור",
-      "calculator": "פתיחת מחשבון העלויות"
+      "calculator": "פתיחת מחשבון העלויות",
+      "preview": "אפשר לראות תצוגה מקדימה של הנתונים לפי קבוצות בדפדפן. הנתונים יישלחו רק לאחר אישורך."
     },
-    "githubAccount": "חשבון GitHub"
+    "githubAccount": "חשבון GitHub",
+    "monitor": {
+      "quota": "מעקב אחר המכסה",
+      "note": "הנתונים מבוססים על תמונות מצב של השימוש שנשמרו במכשיר הזה. לאחר איפוס המכסה, יש להפיק שוב את הדוח השנתי כדי לראות את הרשומות העדכניות.",
+      "remaining": "יתרה בזמן הרישום",
+      "observed": "מועד הרישום",
+      "reset": "מועד האיפוס",
+      "expired": "מועד האיפוס עבר",
+      "high": "ימים שבהם נוצלו לפחות 90% מהמכסה",
+      "full": "ימים שבהם נוצלה כל המכסה",
+      "quality": "מגמות באיכות המודל",
+      "basis": "ההשוואה בוחנת את שיעור אישור התוצאות ואת שיעור הניסיונות החוזרים באותו מודל במשימות דומות. גם המשימות או הכלים עשויים להשפיע על הנתונים. שינוי בשיעורים לבדו אינו מעיד על ירידה באיכות המודל.",
+      "pass": "שיעור אישור התוצאות",
+      "retry": "שיעור הניסיונות החוזרים",
+      "tasks": "מספר המשימות",
+      "watch": "שיעור אישור התוצאות ירד. מומלץ לבדוק את התוצאות שוב.",
+      "how": "יש לייצא מ־ModelCost רשומות אישור של משימות מאותו סוג לתקופה של חודשיים לפחות. בעת הפקת הדוח השנתי יש להוסיף את הפרמטר שלמטה.",
+      "link": "מכסה ואיכות",
+      "local": "במכשיר הזה בלבד",
+      "window": "תקופת המכסה",
+      "guide": "הצגת הוראות הייצוא"
+    }
   },
   "ha": {
     "lab": "Ƙima da ɗabi'un amfani",
@@ -9654,6 +10390,7 @@ window.YearValueText = {
     },
     "mission": {
       "title": "Me ya sa muka ƙirƙiri ModelCost?",
+      "research": "Duba samfotin filaye 789",
       "story": "Manufarmu ita ce mu auna kuɗin amfani da samfurin AI da sakamakonsa a ayyuka na gaske, domin kowa ya san wanda ya fi ba da sakamako mai kyau bisa kuɗin da aka kashe kuma ya iya biyan kuɗin amfani da shi.",
       "mission": "ModelCost yana haɗa bayanan ayyuka iri ɗaya da mutane suka zaɓi su raba, don a kwatanta yawan ayyukan da aka amince da su a matsayin kaso na duk ayyukan kowane samfurin AI. Sai an haɗa kuɗin gwaje-gwajen da suka gaza da na sake gwadawa ake ganin matsakaicin kuɗin kammala aiki ɗaya.",
       "invite": "Muna so ka rage kuɗin gwada samfura kafin ka zaɓi ɗaya. Abin da ka koya yau yana iya zama daidai abin da wani yake buƙata gobe.",
@@ -9665,9 +10402,31 @@ window.YearValueText = {
       "model": "Duba yadda ake tattara bayanai a na’urarka da cire bayanan sirri",
       "rates": "Sake lissafa kuɗi da manhajar lissafi mai buɗaɗɗen lambar tushe",
       "source": "Duba lambar tushe",
-      "calculator": "Buɗe kalkuletar kuɗi"
+      "calculator": "Buɗe kalkuletar kuɗi",
+      "preview": "Duba ƙididdigar da aka rarraba bisa rukuni a burauzarka. Ba za a aika da ita ba sai ka tabbatar."
     },
-    "githubAccount": "Asusun GitHub"
+    "githubAccount": "Asusun GitHub",
+    "monitor": {
+      "quota": "Bibiyar iyakar amfani",
+      "note": "An samo ƙididdigar ne daga bayanan amfani da aka adana a lokuta daban-daban a wannan na’urar. Bayan an sabunta adadin da aka ware, sake samar da rahoton shekara don ganin sabbin bayanai.",
+      "remaining": "Abin da ya rage a lokacin",
+      "observed": "Lokacin rubutawa",
+      "reset": "Lokacin sabuntawa",
+      "expired": "Lokacin sabuntawa ya wuce",
+      "high": "Ranakun da aka yi amfani da aƙalla 90% na abin da aka ware",
+      "full": "Ranakun da aka ƙare duk abin da aka ware",
+      "quality": "Sauyin ingancin samfurin",
+      "basis": "Ana kwatanta yawan amincewa da sakamako da yawan sake gwadawa ga samfurin ɗaya a ayyuka masu kama da juna. Ayyuka ko kayan aikin da aka yi amfani da su ma na iya jawo sauyi. Sauyin kaɗai bai isa a ce ingancin samfurin ya ragu ba.",
+      "pass": "Kason sakamakon da aka amince da shi",
+      "retry": "Kason sake gwadawa",
+      "tasks": "Adadin ayyuka",
+      "watch": "Kason sakamakon da aka amince da shi ya ragu. Zai fi kyau a sake dubawa.",
+      "how": "Yi amfani da ModelCost don fitar da bayanan amincewa da sakamakon ayyuka iri ɗaya na aƙalla watanni biyu. Ƙara ma’aunin da ke ƙasa lokacin samar da rahoton shekara.",
+      "link": "Iyakar amfani da inganci",
+      "local": "A wannan na’urar kawai",
+      "window": "Zagayen iyakar amfani",
+      "guide": "Duba yadda ake fitar da bayanai"
+    }
   },
   "kn": {
     "lab": "ವೆಚ್ಚಕ್ಕೆ ತಕ್ಕ ಫಲಿತಾಂಶ ಮತ್ತು ಅಭ್ಯಾಸಗಳು",
@@ -9947,6 +10706,7 @@ window.YearValueText = {
     },
     "mission": {
       "title": "ನಾವು ModelCost ರೂಪಿಸಿದ್ದು ಏಕೆ?",
+      "research": "789 ಕ್ಷೇತ್ರಗಳ ಮುನ್ನೋಟ",
       "story": "ನೈಜ ಕೆಲಸಗಳಲ್ಲಿ ಎಐ ಮಾದರಿಗಳ ವೆಚ್ಚ ಮತ್ತು ಫಲಿತಾಂಶಗಳನ್ನು ಅಳೆಯುವುದು ನಮ್ಮ ಗುರಿ. ಇದರಿಂದ ಎಲ್ಲರೂ ತಮ್ಮ ಹಣಕ್ಕೆ ಅತ್ಯುತ್ತಮ ಫಲ ನೀಡುವ ಎಐಯನ್ನು ಗುರುತಿಸಿ, ಕೈಗೆಟಕುವ ದರದಲ್ಲಿ ಬಳಸಬಹುದು.",
       "mission": "ಜನರು ಹಂಚಿಕೊಳ್ಳಲು ಒಪ್ಪಿದ ಒಂದೇ ಬಗೆಯ ಕೆಲಸಗಳನ್ನು ModelCost ಒಟ್ಟುಗೂಡಿಸುತ್ತದೆ. ಪ್ರತಿ ಮಾದರಿಯ ಎಷ್ಟು ಶೇಕಡಾ ಕೆಲಸಗಳು ಪರಿಶೀಲನೆಯಲ್ಲಿ ಪಾಸಾಗಿವೆ ಎಂದು ಹೋಲಿಸುತ್ತದೆ. ವಿಫಲ ಪ್ರಯತ್ನಗಳು ಮತ್ತು ಮರುಪ್ರಯತ್ನಗಳ ವೆಚ್ಚವನ್ನೂ ಸೇರಿಸಿದಾಗಲೇ ಒಂದು ಕೆಲಸ ಯಶಸ್ವಿಯಾಗಿ ಮುಗಿಸಲು ಸರಾಸರಿ ಎಷ್ಟು ಖರ್ಚಾಗುತ್ತದೆ ಎಂದು ಗೊತ್ತಾಗುತ್ತದೆ.",
       "invite": "ಮಾದರಿ ಆರಿಸುವಾಗ ಬೇರೆ ಬೇರೆ ಮಾದರಿಗಳನ್ನು ಪ್ರಯತ್ನಿಸಿ ನೋಡುವ ಖರ್ಚು ನಿಮಗೆ ಕಡಿಮೆಯಾಗಲಿ ಎಂಬುದು ನಮ್ಮ ಆಶಯ. ನೀವು ಇಂದು ಕಂಡುಕೊಂಡದ್ದು ನಾಳೆ ಬೇರೊಬ್ಬರಿಗೆ ಬೇಕಾಗಿರಬಹುದು.",
@@ -9958,9 +10718,31 @@ window.YearValueText = {
       "model": "ಸಾಧನದಲ್ಲೇ ಮಾಹಿತಿ ಸಂಗ್ರಹಿಸಿ ಸೂಕ್ಷ್ಮ ವಿವರಗಳನ್ನು ತೆಗೆಯುವ ವಿಧಾನ ನೋಡಿ",
       "rates": "ಮುಕ್ತ ತಂತ್ರಾಂಶದ ಬಿಲ್ಲಿಂಗ್ ಎಂಜಿನ್‌ನಿಂದ ವೆಚ್ಚ ಮರುಲೆಕ್ಕ ಹಾಕಿ",
       "source": "ಸೋರ್ಸ್ ಕೋಡ್ ನೋಡಿ",
-      "calculator": "ವೆಚ್ಚದ ಕ್ಯಾಲ್ಕುಲೇಟರ್ ತೆರೆಯಿರಿ"
+      "calculator": "ವೆಚ್ಚದ ಕ್ಯಾಲ್ಕುಲೇಟರ್ ತೆರೆಯಿರಿ",
+      "preview": "ಗುಂಪುಗಳಾಗಿ ವಿಂಗಡಿಸಿದ ಅಂಕಿಅಂಶಗಳ ಮುನ್ನೋಟವನ್ನು ಬ್ರೌಸರ್‌ನಲ್ಲಿ ನೋಡಿ. ನೀವು ದೃಢೀಕರಿಸಿದ ನಂತರವೇ ಅವುಗಳನ್ನು ಸಲ್ಲಿಸಲಾಗುತ್ತದೆ."
     },
-    "githubAccount": "GitHub ಖಾತೆ"
+    "githubAccount": "GitHub ಖಾತೆ",
+    "monitor": {
+      "quota": "ಬಳಕೆಯ ಮಿತಿಯ ಮೇಲ್ವಿಚಾರಣೆ",
+      "note": "ಈ ಸಾಧನದಲ್ಲಿ ಬೇರೆ ಬೇರೆ ಸಮಯಗಳಲ್ಲಿ ದಾಖಲಿಸಿದ ಬಳಕೆಯ ಸ್ಥಿತಿಯನ್ನು ಆಧರಿಸಿ ಅಂಕಿಅಂಶಗಳನ್ನು ಲೆಕ್ಕ ಹಾಕಲಾಗಿದೆ. ಮಿತಿ ಮರುಹೊಂದಿದ ನಂತರ ಇತ್ತೀಚಿನ ದಾಖಲೆಗಳನ್ನು ನೋಡಲು ವಾರ್ಷಿಕ ವರದಿಯನ್ನು ಮತ್ತೊಮ್ಮೆ ರಚಿಸಿ.",
+      "remaining": "ಆಗ ಉಳಿದಿದ್ದು",
+      "observed": "ದಾಖಲಿಸಿದ ಸಮಯ",
+      "reset": "ಮರುಹೊಂದಿಸುವ ಸಮಯ",
+      "expired": "ಮರುಹೊಂದಿಸುವ ಸಮಯ ಕಳೆದಿದೆ",
+      "high": "ಕನಿಷ್ಠ 90% ಬಳಕೆಯಾದ ದಿನಗಳು",
+      "full": "ಬಳಕೆಯ ಮಿತಿ ತಲುಪಿದ ದಿನಗಳು",
+      "quality": "ಮಾದರಿಯ ಗುಣಮಟ್ಟದ ಪ್ರವೃತ್ತಿ",
+      "basis": "ಒಂದೇ ಮಾದರಿಯು ಒಂದೇ ರೀತಿಯ ಕಾರ್ಯಗಳನ್ನು ನಿರ್ವಹಿಸಿದಾಗ ಫಲಿತಾಂಶಗಳ ಸ್ವೀಕೃತಿ ದರ ಮತ್ತು ಮರುಪ್ರಯತ್ನದ ದರವನ್ನು ಹೋಲಿಸಲಾಗುತ್ತದೆ. ಕಾರ್ಯಗಳು ಅಥವಾ ಪರಿಕರಗಳಿಂದಲೂ ಈ ದರಗಳು ಬದಲಾಗಬಹುದು. ಈ ಬದಲಾವಣೆಯೊಂದರಿಂದಲೇ ಮಾದರಿಯ ಗುಣಮಟ್ಟ ಕುಸಿದಿದೆ ಎಂದು ನಿರ್ಧರಿಸಲಾಗುವುದಿಲ್ಲ.",
+      "pass": "ಸ್ವೀಕೃತಿ ದರ",
+      "retry": "ಮರುಪ್ರಯತ್ನದ ದರ",
+      "tasks": "ಕಾರ್ಯಗಳ ಸಂಖ್ಯೆ",
+      "watch": "ಸ್ವೀಕೃತಿ ದರ ಇಳಿದಿದೆ. ಫಲಿತಾಂಶಗಳನ್ನು ಮತ್ತೊಮ್ಮೆ ಪರಿಶೀಲಿಸುವುದು ಉತ್ತಮ.",
+      "how": "ModelCost ಬಳಸಿ ಒಂದೇ ಬಗೆಯ ಕಾರ್ಯಗಳ ಕನಿಷ್ಠ ಎರಡು ತಿಂಗಳ ಸ್ವೀಕೃತಿ ದಾಖಲೆಗಳನ್ನು ರಫ್ತು ಮಾಡಿ. ವಾರ್ಷಿಕ ವರದಿ ರಚಿಸುವಾಗ ಕೆಳಗಿನ ಪ್ಯಾರಾಮೀಟರ್ ಸೇರಿಸಿ.",
+      "link": "ಬಳಕೆಯ ಮಿತಿ ಮತ್ತು ಗುಣಮಟ್ಟ",
+      "local": "ಈ ಸಾಧನದಲ್ಲಿ ಮಾತ್ರ",
+      "window": "ಬಳಕೆಯ ಮಿತಿಯ ಅವಧಿ",
+      "guide": "ರಫ್ತು ಮಾಡುವ ವಿಧಾನ ನೋಡಿ"
+    }
   },
   "ml": {
     "lab": "ചെലവിനൊത്ത ഫലവും ശീലങ്ങളും",
@@ -10240,6 +11022,7 @@ window.YearValueText = {
     },
     "mission": {
       "title": "ഞങ്ങൾ എന്തിനാണ് ModelCost ഒരുക്കിയത്?",
+      "research": "789 ഫീൽഡുകളുടെ പ്രിവ്യൂ",
       "story": "യഥാർഥ ജോലികളിൽ എഐ മോഡലുകളുടെ ചെലവും ഫലവും അളക്കുകയാണ് ഞങ്ങളുടെ ലക്ഷ്യം. ചെലവിനൊത്ത ഏറ്റവും നല്ല ഫലം നൽകുന്ന എഐ ഏതെന്ന് എല്ലാവർക്കും മനസ്സിലാക്കാനും താങ്ങാവുന്ന വിലയ്ക്ക് അത് ഉപയോഗിക്കാനും കഴിയണം.",
       "mission": "ആളുകൾ മനസ്സോടെ പങ്കിടുന്ന സമാന ജോലികളുടെ വിവരങ്ങൾ ModelCost ഒരുമിച്ചുചേർക്കുന്നു. ഓരോ മോഡലിലും എത്ര ശതമാനം ജോലികൾ പരിശോധനയിൽ അംഗീകാരം നേടി എന്ന് താരതമ്യം ചെയ്യുന്നു. പരാജയപ്പെട്ട ശ്രമങ്ങളുടെയും പുനഃശ്രമങ്ങളുടെയും ചെലവുകൂടി കൂട്ടിയാലേ ഒരു ജോലി വിജയകരമായി പൂർത്തിയാക്കാൻ ശരാശരി എത്ര ചെലവാകുമെന്ന് അറിയൂ.",
       "invite": "മോഡൽ തിരഞ്ഞെടുക്കാൻ പലതും പരീക്ഷിക്കുമ്പോൾ നിങ്ങളുടെ ചെലവ് കുറയണമെന്നാണ് ഞങ്ങളുടെ ആഗ്രഹം. ഇന്ന് നിങ്ങൾ പരീക്ഷിച്ചറിഞ്ഞ കാര്യം നാളെ മറ്റൊരാൾക്ക് ഉപകരിച്ചേക്കാം.",
@@ -10251,9 +11034,31 @@ window.YearValueText = {
       "model": "ഉപകരണത്തിൽ വിവരങ്ങൾ ശേഖരിക്കുന്നതും രഹസ്യവിവരങ്ങൾ നീക്കുന്നതും എങ്ങനെയെന്ന് കാണുക",
       "rates": "ഓപ്പൺ സോഴ്‌സ് ബില്ലിങ് എൻജിൻ ഉപയോഗിച്ച് ചെലവ് വീണ്ടും കണക്കാക്കുക",
       "source": "സോഴ്‌സ് കോഡ് കാണുക",
-      "calculator": "ചെലവ് കണക്കാക്കാനുള്ള ഉപകരണം തുറക്കുക"
+      "calculator": "ചെലവ് കണക്കാക്കാനുള്ള ഉപകരണം തുറക്കുക",
+      "preview": "ഗ്രൂപ്പുകളായി തിരിച്ച കണക്കുകളുടെ പ്രിവ്യൂ ബ്രൗസറിൽ കാണുക. നിങ്ങൾ സ്ഥിരീകരിച്ച ശേഷം മാത്രമേ അവ സമർപ്പിക്കൂ."
     },
-    "githubAccount": "GitHub അക്കൗണ്ട്"
+    "githubAccount": "GitHub അക്കൗണ്ട്",
+    "monitor": {
+      "quota": "ക്വോട്ട നിരീക്ഷണം",
+      "note": "ഈ ഉപകരണത്തിൽ വിവിധ സമയങ്ങളിൽ രേഖപ്പെടുത്തിയ ഉപയോഗത്തെ അടിസ്ഥാനമാക്കിയാണ് കണക്കുകൾ. ക്വോട്ട പുതുക്കിയ ശേഷം ഏറ്റവും പുതിയ രേഖകൾ കാണാൻ വാർഷിക റിപ്പോർട്ട് വീണ്ടും തയ്യാറാക്കുക.",
+      "remaining": "അപ്പോൾ ബാക്കിയുണ്ടായിരുന്നത്",
+      "observed": "രേഖപ്പെടുത്തിയ സമയം",
+      "reset": "ക്വോട്ട പുതുക്കുന്ന സമയം",
+      "expired": "പുതുക്കേണ്ട സമയം കഴിഞ്ഞു",
+      "high": "ക്വോട്ടയുടെ 90% എങ്കിലും ഉപയോഗിച്ച ദിവസങ്ങൾ",
+      "full": "ക്വോട്ട മുഴുവനും ഉപയോഗിച്ച ദിവസങ്ങൾ",
+      "quality": "മോഡലിന്റെ ഗുണനിലവാരത്തിലെ മാറ്റങ്ങൾ",
+      "basis": "ഒരേ മോഡൽ സമാന ജോലികൾ ചെയ്യുമ്പോൾ ഫലം അംഗീകരിക്കുന്ന നിരക്കും വീണ്ടും ശ്രമിക്കുന്ന നിരക്കും താരതമ്യം ചെയ്യുന്നു. ജോലികളോ ഉപകരണങ്ങളോ കാരണവും ഈ നിരക്കുകൾ മാറാം. ഈ മാറ്റം മാത്രം കണ്ട് മോഡലിന്റെ ഗുണനിലവാരം കുറഞ്ഞെന്ന് തീരുമാനിക്കാനാവില്ല.",
+      "pass": "അംഗീകാര നിരക്ക്",
+      "retry": "വീണ്ടും ശ്രമിക്കുന്ന നിരക്ക്",
+      "tasks": "ജോലികളുടെ എണ്ണം",
+      "watch": "അംഗീകാര നിരക്ക് കുറഞ്ഞു. ഫലങ്ങൾ വീണ്ടും പരിശോധിക്കുന്നത് നല്ലതാണ്.",
+      "how": "ഒരേ തരത്തിലുള്ള ജോലികളുടെ കുറഞ്ഞത് രണ്ട് മാസത്തെ അംഗീകാര രേഖകൾ ModelCost വഴി കയറ്റുമതി ചെയ്യുക. വാർഷിക റിപ്പോർട്ട് തയ്യാറാക്കുമ്പോൾ ചുവടെയുള്ള പരാമീറ്റർ ചേർക്കുക.",
+      "link": "ക്വോട്ടയും ഗുണനിലവാരവും",
+      "local": "ഈ ഉപകരണത്തിൽ മാത്രം",
+      "window": "ക്വോട്ട കാലയളവ്",
+      "guide": "കയറ്റുമതി ചെയ്യുന്നതെങ്ങനെയെന്ന് കാണുക"
+    }
   },
   "am": {
     "lab": "ዋጋና የአጠቃቀም ልምድ",
@@ -10533,6 +11338,7 @@ window.YearValueText = {
     },
     "mission": {
       "title": "ModelCostን ለምን ሠራን?",
+      "research": "የ789 መስኮች ቅድመ ዕይታ",
       "story": "ዓላማችን የAI ሞዴሎችን ወጪና ውጤት በተጨባጭ ሥራዎች ላይ መለካት ነው። በዚህም ሁሉም ሰው ለሚከፍለው ገንዘብ የተሻለ ውጤት የሚሰጠውን AI ለይቶ በተመጣጣኝ ዋጋ መጠቀም ይችላል።",
       "mission": "ModelCost ሰዎች በፈቃዳቸው ያጋሩትን ተመሳሳይ ሥራዎች ሰብስቦ ለእያንዳንዱ ሞዴል ምን ያህሉ ሥራ ምርመራውን አልፎ ተቀባይነት እንዳገኘ በመቶኛ ያነጻጽራል። አንድን ሥራ በስኬት ማጠናቀቅ በአማካይ ስንት እንደሚያስወጣ የምናውቀው ያልተሳኩና የተደገሙ ሙከራዎችን ወጪ ስንጨምር ነው።",
       "invite": "ሞዴል ሲመርጡ የተለያዩ ሞዴሎችን ለመሞከር የሚያወጡት ወጪ እንዲቀንስልዎ እንፈልጋለን። ዛሬ ሞክረው ያወቁት ነገር ነገ ለሌላ ሰው ያስፈልገው ይሆናል።",
@@ -10544,9 +11350,31 @@ window.YearValueText = {
       "model": "መረጃ በመሣሪያዎ ላይ እንዴት እንደሚሰበሰብና ምስጢራዊ ዝርዝሮች እንደሚወገዱ ይመልከቱ",
       "rates": "በክፍት ምንጭ የክፍያ ማስያ ወጪውን እንደገና ያስሉ",
       "source": "ምንጭ ኮድ ይመልከቱ",
-      "calculator": "የክፍያ ማስያውን ይክፈቱ"
+      "calculator": "የክፍያ ማስያውን ይክፈቱ",
+      "preview": "በቡድን የተጠቃለለውን ስታቲስቲክስ በአሳሹ ውስጥ አስቀድመው ይመልከቱ። የሚላከው እርስዎ ካረጋገጡ በኋላ ብቻ ነው።"
     },
-    "githubAccount": "የGitHub መለያ"
+    "githubAccount": "የGitHub መለያ",
+    "monitor": {
+      "quota": "የአጠቃቀም ገደብ ክትትል",
+      "note": "ስሌቱ በዚህ መሣሪያ ላይ በየጊዜው በተመዘገበው የአጠቃቀም ሁኔታ ላይ ይመሠረታል። ገደቡ ከታደሰ በኋላ አዳዲስ መዝገቦችን ለማየት ዓመታዊ ሪፖርቱን እንደገና ያዘጋጁ።",
+      "remaining": "በዚያ ጊዜ የቀረው",
+      "observed": "የተመዘገበበት ጊዜ",
+      "reset": "የእድሳት ጊዜ",
+      "expired": "የእድሳት ጊዜው አልፏል",
+      "high": "ቢያንስ 90% ጥቅም ላይ የዋለባቸው ቀናት",
+      "full": "የተፈቀደው መጠን በሙሉ ጥቅም ላይ የዋለባቸው ቀናት",
+      "quality": "የሞዴሉ ጥራት አዝማሚያ",
+      "basis": "ለአንድ ሞዴል በተመሳሳይ ተግባራት የውጤት ተቀባይነት ምጣኔንና የድጋሚ ሙከራ ምጣኔን እናነጻጽራለን። ለውጡ ከተግባራቱ ወይም ከመሣሪያዎቹ ሊመጣ ስለሚችል ይህ ብቻውን የሞዴሉ ጥራት መቀነሱን አያረጋግጥም።",
+      "pass": "የተቀባይነት ምጣኔ",
+      "retry": "የድጋሚ ሙከራ ምጣኔ",
+      "tasks": "የተግባራት ብዛት",
+      "watch": "የተቀባይነት ምጣኔው ቀንሷል። እንደገና ቢያጣሩ ይመከራል።",
+      "how": "በModelCost የተመሳሳይ ተግባራትን የተቀባይነት መዝገቦች ቢያንስ ለሁለት ወራት ያህል ወደ ፋይል ያውጡ። ዓመታዊ ሪፖርቱን ሲያዘጋጁ ከታች ያለውን ግቤት ያክሉ።",
+      "link": "የአጠቃቀም ገደብና ጥራት",
+      "local": "በዚህ መሣሪያ ብቻ",
+      "window": "የአጠቃቀም ገደብ ዑደት",
+      "guide": "መዝገቦችን ወደ ፋይል የማውጣት ዘዴ ይመልከቱ"
+    }
   },
   "ro": {
     "lab": "Raport calitate-preț și obiceiuri",
@@ -10826,6 +11654,7 @@ window.YearValueText = {
     },
     "mission": {
       "title": "De ce am creat ModelCost",
+      "research": "Previzualizează 789 de câmpuri",
       "story": "Misiunea noastră este să măsurăm costurile și rezultatele modelelor în sarcini reale, ca oricine să poată afla ce AI oferă cel mai bun raport calitate-preț și să își permită să îl folosească.",
       "mission": "ModelCost grupează datele pe care oamenii aleg să le împărtășească despre sarcini similare și compară procentul de rezultate acceptate pentru fiecare model. Abia când includem și costul încercărilor nereușite și al reluărilor vedem cât costă, în medie, să ducem o sarcină la bun sfârșit.",
       "invite": "Sperăm să cheltuiești mai puțin încercând să găsești modelul potrivit. Ce ai aflat azi pe cont propriu s-ar putea să-i prindă bine cuiva chiar mâine.",
@@ -10837,9 +11666,31 @@ window.YearValueText = {
       "model": "Vezi cum se colectează datele local și cum se elimină informațiile sensibile",
       "rates": "Recalculează costurile cu motorul de tarifare open-source",
       "source": "Vezi codul sursă",
-      "calculator": "Deschide calculatorul de costuri"
+      "calculator": "Deschide calculatorul de costuri",
+      "preview": "Previzualizează statisticile grupate în browser. Acestea vor fi trimise numai după ce confirmi."
     },
-    "githubAccount": "Cont GitHub"
+    "githubAccount": "Cont GitHub",
+    "monitor": {
+      "quota": "Monitorizarea cotei",
+      "note": "Statisticile se bazează pe înregistrări ale consumului salvate la diferite momente pe acest dispozitiv. După resetarea cotei, generează din nou raportul anual pentru a vedea cele mai recente înregistrări.",
+      "remaining": "Sold la momentul înregistrării",
+      "observed": "Ora înregistrării",
+      "reset": "Ora resetării",
+      "expired": "Ora resetării a trecut",
+      "high": "Zile în care s-a folosit cel puțin 90% din cotă",
+      "full": "Zile în care s-a epuizat cota",
+      "quality": "Evoluția calității modelului",
+      "basis": "Comparăm ratele de acceptare și de reîncercare pentru același model la sarcini similare. Și sarcinile sau instrumentele pot influența aceste rate. O schimbare nu dovedește, în sine, o scădere a calității modelului.",
+      "pass": "Rata de acceptare",
+      "retry": "Rata de reîncercare",
+      "tasks": "Număr de sarcini",
+      "watch": "Rata de acceptare a scăzut. Îți recomandăm să verifici din nou rezultatele.",
+      "how": "Folosește ModelCost pentru a exporta cel puțin două luni de înregistrări privind acceptarea rezultatelor la sarcini de același tip. Adaugă parametrul de mai jos când generezi raportul anual.",
+      "link": "Cotă și calitate",
+      "local": "Doar pe acest dispozitiv",
+      "window": "Perioada cotei",
+      "guide": "Vezi cum se exportă datele"
+    }
   },
   "my": {
     "lab": "ဈေးနှုန်းနှင့် တန်ဖိုး၊ သုံးစွဲမှုအလေ့အထများ",
@@ -11119,6 +11970,7 @@ window.YearValueText = {
     },
     "mission": {
       "title": "ModelCost ကို ဘာကြောင့် ဖန်တီးခဲ့တာလဲ",
+      "research": "အချက် 789 ကို ကြိုကြည့်ရန်",
       "story": "ကျွန်ုပ်တို့၏ ရည်ရွယ်ချက်မှာ လက်တွေ့အလုပ်များတွင် AI မော်ဒယ်တစ်ခုစီ၏ ကုန်ကျစရိတ်နှင့် ရလဒ်ကို တိုင်းတာရန် ဖြစ်ပါသည်။ သို့မှသာ လူတိုင်း မည်သည့် AI က အတန်ဆုံးဖြစ်ကြောင်း သိနိုင်ပြီး တတ်နိုင်သည့်ဈေးဖြင့် သုံးနိုင်မည် ဖြစ်ပါသည်။",
       "mission": "ModelCost က လူတွေ ကိုယ်တိုင်မျှဝေချင်တဲ့ အမျိုးအစားတူအလုပ်တွေကို စုစည်းပြီး မော်ဒယ်တစ်ခုစီရဲ့ စစ်ဆေးလက်ခံမှု အောင်မြင်နှုန်းကို နှိုင်းယှဉ်ပေးပါတယ်။ မအောင်မြင်တဲ့အကြိမ်တွေနဲ့ ထပ်ကြိုးစားရတဲ့အကြိမ်တွေအတွက် ကုန်ကျငွေကိုပါ ထည့်တွက်မှ အလုပ်တစ်ခု အောင်မြင်ဖို့ ပျမ်းမျှ ဘယ်လောက်ကုန်လဲ သိနိုင်ပါတယ်။",
       "invite": "မော်ဒယ်ရွေးတဲ့အခါ စမ်းကြည့်ရင်း ကုန်တဲ့ငွေကို နည်းနည်းဖြစ်ဖြစ် သက်သာစေချင်ပါတယ်။ ဒီနေ့ သင်စမ်းကြည့်လို့ သိလာတာက မနက်ဖြန် တစ်ယောက်ယောက်အတွက် အသုံးတည့်နိုင်ပါတယ်။",
@@ -11130,9 +11982,31 @@ window.YearValueText = {
       "model": "စက်ထဲမှာ ဒေတာစုဆောင်းပုံနဲ့ အထိခိုက်မခံတဲ့ အချက်အလက်တွေ ဖယ်ရှားပုံကို ကြည့်ပါ",
       "rates": "အရင်းအမြစ်ဖွင့် ငွေတွက်စနစ်နဲ့ ကုန်ကျစရိတ် ပြန်တွက်ပါ",
       "source": "ရင်းမြစ်ကုဒ် ကြည့်ရန်",
-      "calculator": "ကုန်ကျစရိတ် တွက်စက်ဖွင့်ရန်"
+      "calculator": "ကုန်ကျစရိတ် တွက်စက်ဖွင့်ရန်",
+      "preview": "အုပ်စုခွဲထားသော စာရင်းအင်းများကို ဘရောက်ဇာတွင် အစမ်းကြည့်ပါ။ သင်အတည်ပြုပြီးမှသာ ပေးပို့မည်။"
     },
-    "githubAccount": "GitHub အကောင့်"
+    "githubAccount": "GitHub အကောင့်",
+    "monitor": {
+      "quota": "သုံးစွဲခွင့်ပမာဏ စောင့်ကြည့်ခြင်း",
+      "note": "ဤစက်တွင် အချိန်အလိုက် မှတ်တမ်းတင်ထားသော သုံးစွဲမှုအခြေအနေများကို အခြေခံ၍ တွက်ချက်ထားသည်။ သုံးစွဲခွင့်ပမာဏ ပြန်လည်သတ်မှတ်ပြီးနောက် နောက်ဆုံးမှတ်တမ်းများကို ကြည့်ရန် နှစ်ပတ်လည်အစီရင်ခံစာကို ထပ်မံထုတ်ပါ။",
+      "remaining": "ထိုအချိန်က လက်ကျန်",
+      "observed": "မှတ်တမ်းတင်ချိန်",
+      "reset": "ပြန်လည်သတ်မှတ်ချိန်",
+      "expired": "ပြန်လည်သတ်မှတ်ချိန် ကျော်လွန်သွားပါပြီ",
+      "high": "သုံးစွဲခွင့်ပမာဏ၏ 90% နှင့်အထက် သုံးခဲ့သည့်ရက်အရေအတွက်",
+      "full": "သုံးစွဲခွင့်ပမာဏ ကုန်သွားသည့်ရက်အရေအတွက်",
+      "quality": "မော်ဒယ်အရည်အသွေး ပြောင်းလဲမှု",
+      "basis": "မော်ဒယ်တစ်ခုတည်းဖြင့် ဆင်တူသောလုပ်ငန်းများ လုပ်ဆောင်ရာတွင် ရလဒ်လက်ခံနှုန်းနှင့် ပြန်လည်ကြိုးစားနှုန်းတို့ကို နှိုင်းယှဉ်ထားသည်။ လုပ်ငန်း သို့မဟုတ် ကိရိယာများကြောင့်လည်း ထိုနှုန်းများ ပြောင်းလဲနိုင်သဖြင့် ဤအချက်တစ်ခုတည်းဖြင့် မော်ဒယ်အရည်အသွေး ကျဆင်းသည်ဟု မဆုံးဖြတ်နိုင်ပါ။",
+      "pass": "ရလဒ်လက်ခံနှုန်း",
+      "retry": "ပြန်လည်ကြိုးစားနှုန်း",
+      "tasks": "လုပ်ငန်းအရေအတွက်",
+      "watch": "ရလဒ်လက်ခံနှုန်း ကျဆင်းသွားသည်။ ပြန်လည်စစ်ဆေးရန် အကြံပြုပါသည်။",
+      "how": "ModelCost ဖြင့် အမျိုးအစားတူလုပ်ငန်းများ၏ အနည်းဆုံး နှစ်လစာ ရလဒ်လက်ခံမှုမှတ်တမ်းများကို ထုတ်ယူပါ။ နှစ်ပတ်လည်အစီရင်ခံစာ ထုတ်သည့်အခါ အောက်ပါ ပါရာမီတာကို ထည့်ပါ။",
+      "link": "သုံးစွဲခွင့်ပမာဏနှင့် အရည်အသွေး",
+      "local": "ဤစက်တွင်သာ",
+      "window": "သုံးစွဲခွင့်ကာလ",
+      "guide": "မှတ်တမ်းထုတ်ယူနည်း ကြည့်ရန်"
+    }
   },
   "ne": {
     "lab": "खर्च, कार्यक्षमता र बानी",
@@ -11412,6 +12286,7 @@ window.YearValueText = {
     },
     "mission": {
       "title": "हामीले ModelCost किन बनायौँ?",
+      "research": "789 फिल्डको पूर्वावलोकन",
       "story": "वास्तविक काममा एआई मोडेलको खर्च र नतिजा मापन गर्नु हाम्रो उद्देश्य हो। यसबाट सबैले खर्चअनुसार सबैभन्दा राम्रो नतिजा दिने एआई चिन्न र आफूले धान्न सक्ने मूल्यमा चलाउन सकून्।",
       "mission": "ModelCost ले मानिसहरूले स्वेच्छाले साझा गरेका उस्तै कामका विवरण एकै ठाउँमा राखेर हरेक मोडेलको कति प्रतिशत काम जाँचपछि स्वीकृत भयो भनेर तुलना गर्छ। असफल प्रयास र फेरि प्रयास गर्दाको खर्चसमेत जोड्दा मात्र एउटा काम सफलतापूर्वक सक्न औसतमा कति लाग्छ भन्ने थाहा हुन्छ।",
       "invite": "मोडेल छान्दा तपाईंले अनेक विकल्प जाँच्न खर्च गर्ने पैसा केही भए पनि जोगियोस् भन्ने हाम्रो चाहना हो। तपाईंले आज आफैँले प्रयोग गरेर थाहा पाएको कुरा भोलि अरू कसैलाई काम लाग्न सक्छ।",
@@ -11423,8 +12298,30 @@ window.YearValueText = {
       "model": "डिभाइसमा डाटा सङ्कलन गर्ने र संवेदनशील विवरण हटाउने तरिका हेर्नुहोस्",
       "rates": "खुला स्रोतको बिलिङ इन्जिनबाट खर्च फेरि हिसाब गर्नुहोस्",
       "source": "सोर्स कोड हेर्नुहोस्",
-      "calculator": "खर्च गणक खोल्नुहोस्"
+      "calculator": "खर्च गणक खोल्नुहोस्",
+      "preview": "समूहमा छुट्याइएको तथ्याङ्कको पूर्वावलोकन ब्राउजरमा हेर्नुहोस्। तपाईंले पुष्टि गरेपछि मात्र यो पठाइन्छ।"
     },
-    "githubAccount": "GitHub खाता"
+    "githubAccount": "GitHub खाता",
+    "monitor": {
+      "quota": "कोटाको अनुगमन",
+      "note": "यी तथ्याङ्क यस डिभाइसमा विभिन्न समयमा रेकर्ड गरिएको प्रयोगमा आधारित छन्। कोटा रिसेट भएपछि पछिल्ला रेकर्ड हेर्न वार्षिक प्रतिवेदन फेरि तयार गर्नुहोस्।",
+      "remaining": "त्यतिबेला बाँकी",
+      "observed": "रेकर्ड गरिएको समय",
+      "reset": "रिसेट हुने समय",
+      "expired": "रिसेट हुने समय बितिसकेको छ",
+      "high": "कम्तीमा 90% कोटा प्रयोग भएका दिन",
+      "full": "पूरै कोटा सकिएका दिन",
+      "quality": "मोडेलको गुणस्तरमा आएको परिवर्तन",
+      "basis": "एउटै मोडेलले उस्तै प्रकारका कार्य गर्दा नतिजा स्वीकृत हुने दर र पुनः प्रयासको दर तुलना गरिन्छ। कार्य वा उपकरणका कारण पनि यी दर बदलिन सक्छन्। यसैका आधारमा मात्र मोडेलको गुणस्तर खस्किएको निष्कर्ष निकाल्न मिल्दैन।",
+      "pass": "स्वीकृति दर",
+      "retry": "पुनः प्रयासको दर",
+      "tasks": "कार्यको सङ्ख्या",
+      "watch": "स्वीकृति दर घटेको छ। नतिजा फेरि जाँच्नु राम्रो हुन्छ।",
+      "how": "ModelCost प्रयोग गरेर एउटै प्रकारका कार्यका कम्तीमा दुई महिनाका स्वीकृति रेकर्ड निर्यात गर्नुहोस्। वार्षिक प्रतिवेदन तयार गर्दा तलको प्यारामिटर थप्नुहोस्।",
+      "link": "कोटा र गुणस्तर",
+      "local": "यस डिभाइसमा मात्र",
+      "window": "कोटाको अवधि",
+      "guide": "निर्यात गर्ने तरिका हेर्नुहोस्"
+    }
   }
 };

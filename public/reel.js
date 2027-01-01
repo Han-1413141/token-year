@@ -1,5 +1,5 @@
 // Full-bleed artwork. Only known local asset keys are ever used to build URLs.
-(() => {
+export const ModelReel = (() => {
   'use strict';
   // Provider, portrait, landscape, glow, shadow, particle motif.
   const cast = [
@@ -22,10 +22,67 @@
   function scene(name) {
     const id = name.toLowerCase().split('/').at(-1);
     const [, actor, backdrop, accent, shadow, motif] = cast.find(([test]) => test.test(id)) || narrator;
-    // Variants of one family share a face but have different framing and sky colours.
+    // Version-specific framing and sky colour are independent of the portrait.
     let seed = 5381;
     for (const ch of name) seed = (Math.imul(seed, 33) ^ ch.codePointAt(0)) >>> 0;
     return { actor, backdrop, accent, shadow, motif, seed };
+  }
+
+  // Keep the classic portrait for the most-used version in each family.
+  // Siblings take distinct costumes before borrowing a neutral crew portrait.
+  // Public and private films share only the original, project-owned extras.
+  const set = (sheet, first, count) =>
+    Array.from({ length: count }, (_, n) => 'cast-' + sheet + '-' + (first + n));
+  const costumes = {
+    gpt: [...set('astra', 0, 6), ...set('sol', 0, 6), ...set('forge', 0, 3),
+      ...set('frost', 0, 6), ...set('spring', 0, 6)],
+    gemini: [...set('sky', 0, 6), ...set('star', 0, 4)],
+    deepseek: [...set('sea', 0, 6), ...set('ink', 4, 2)],
+    hunyuan: set('forge', 3, 3),
+    claude: [...set('book', 0, 4), ...set('ink', 0, 4)],
+    glm: [...set('book', 4, 2), ...set('star', 4, 2)],
+    kimi: [...set('moon', 0, 2), ...set('jade', 5, 1)],
+    qwen: set('jade', 0, 5), grok: set('amber', 0, 2),
+    minimax: set('amber', 2, 3), mistral: set('amber', 5, 1), mimo: set('mint', 0, 2),
+  };
+  const crew = [...set('moon', 2, 4), ...set('train', 0, 6), ...set('mint', 2, 4)];
+
+  function portraits(models) {
+    const parts = new Map();
+    const choices = new Map();
+    const overflow = [];
+    // A stable tie-break keeps the same characters in both documents even
+    // when prices or the report language change their display order.
+    const sorted = [...models].sort((a, b) => b.total - a.total ||
+      (a.name === b.name ? 0 : a.name < b.name ? -1 : 1));
+    for (const { name } of sorted) {
+      const { actor } = scene(name);
+      if (!parts.has(actor)) parts.set(actor, []);
+      parts.get(actor).push(name);
+    }
+    for (const [actor, names] of parts) {
+      if (actor === 'guide' && names.includes('unknown')) {
+        names.splice(names.indexOf('unknown'), 1);
+        names.unshift('unknown');
+      }
+      choices.set(names[0], 'portrait-' + actor);
+      const variants = [...(costumes[actor] || [])];
+      for (const name of names.slice(1)) {
+        const preferred = actor === 'gpt' &&
+          (/sol|pro/i.test(name) ? 'sol' : /codex|oss/i.test(name) ? 'forge' : 'astra');
+        const index = preferred ? variants.findIndex(x => x.startsWith('cast-' + preferred + '-')) : 0;
+        if (variants.length) choices.set(name, variants.splice(Math.max(index, 0), 1)[0]);
+        else overflow.push(name);
+      }
+    }
+    // Aliases and routers do not imply a provider identity. Crew members
+    // intentionally carry no provider-specific icon.
+    // Only after exhausting the crew, use spare original artwork. Never
+    // substitute another provider's classic portrait or brand mark.
+    const assigned = new Set(choices.values());
+    const spare = [...crew, ...Object.values(costumes).flat().filter(key => !assigned.has(key))];
+    for (const [i, name] of overflow.entries()) choices.set(name, spare[i % spare.length]);
+    return choices;
   }
 
   // All shapes are bundled with the report. An identifier only selects a
@@ -174,7 +231,7 @@
         if (i === index) lamp = x;
       }
     }
-    return { layout, wave, lamps: () => anchors, target: () => overview ? 1.04 : lamp };
+    return { layout, wave, portraits: portraits(entries.map(entry => entry.model)), lamps: () => anchors, target: () => overview ? 1.04 : lamp };
   }
 
   function create(stage, asset, reduced, route) {
@@ -194,9 +251,9 @@
       image.src = asset(key);
       return image;
     };
-    const images = (s) => ({
+    const images = (s, name) => ({
       background: picture(s.backdrop, 'reelLand'),
-      portrait: picture('portrait-' + s.actor, 'reelActor'),
+      portrait: picture(route.portraits.get(name) || 'portrait-' + s.actor, 'reelActor'),
     });
     function resize() {
       const scale = Math.min(1.5, window.devicePixelRatio || 1);
@@ -219,7 +276,7 @@
       frame.style.setProperty('--focus', (40 + seed % 50) + '%');
       const { background, portrait } = !name
         ? { background: picture('cover', 'reelLand') }
-        : warm?.name === name ? warm : images(style);
+        : warm?.name === name ? warm : images(style, name);
       const orbit = document.createElement('div');
       orbit.className = 'reelOrbit';
       frame.append(background);
@@ -236,7 +293,7 @@
       }
       current = frame;
       sceneBox.insertBefore(frame, sky);
-      warm = next ? { name: next, ...images(scene(next)) } : null;
+      warm = next ? { name: next, ...images(scene(next), next) } : null;
     }
     function star(x, y, r) {
       ctx.beginPath();
@@ -340,5 +397,6 @@
     }
     return { resize, switchScene, draw };
   }
-  window.ModelReel = { create, scene, route, mark, decorate, planFriend, friend, installFriends };
+  return { create, scene, portraits, route, mark, decorate, planFriend, friend, installFriends };
 })();
+if (typeof window !== 'undefined') window.ModelReel = ModelReel;

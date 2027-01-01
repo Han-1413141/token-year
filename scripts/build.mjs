@@ -21,6 +21,7 @@ const assets = getWorkerAssetsDir(root);
 await cleanBuildOutputDir(root);
 mkdirSync(bundle, { recursive: true });
 mkdirSync(join(assets, 'art'), { recursive: true });
+mkdirSync(join(assets, 'research'), { recursive: true });
 // Keep the entry validator identical to the browser version. A single ESM file also
 // avoids resolving a ../public import against the Workers upload's virtual root.
 const server = readFileSync(join(root, worker.entrypoint), 'utf8');
@@ -30,7 +31,7 @@ if (!server.startsWith(dependency) || !validator.includes('export const YearEntr
   throw new Error('Unexpected leaderboard entry module structure');
 const entry = validator.replace('export const YearEntry = ', 'const YearEntry = ');
 let singleModule = entry + '\n' + server.slice(dependency.length);
-for (const [name, file] of [['handlePeers', 'peers'], ['handleIdentity', 'identity']]) {
+for (const [name, file] of [['handlePeers', 'peers'], ['handleIdentity', 'identity'], ['handleResearch', 'research']]) {
   const statement = `import { ${name} } from './${file}.js';`;
   const source = readFileSync(join(root, 'worker', file + '.js'), 'utf8');
   if (!singleModule.includes(statement) || !source.includes('export async function ' + name))
@@ -49,6 +50,11 @@ if (!singleModule.includes(factImport) || !facts.includes('export function build
 singleModule = singleModule.replace(factImport, () => 'const buildFactBoards = (() => {\n' +
   facts.replace('export function buildFactBoards', 'function buildFactBoards') +
   '\nreturn buildFactBoards;\n})();');
+const researchImport = "import { ResearchSchema } from '../public/research-schema.js';";
+const schema = readFileSync(join(root, 'public', 'research-schema.js'), 'utf8');
+if (!singleModule.includes(researchImport) || !schema.includes('export const ResearchSchema = '))
+  throw Error('Missing research schema');
+singleModule = singleModule.replace(researchImport, () => schema.replace('export const ResearchSchema', 'const ResearchSchema'));
 const output = join(bundle, 'index.js');
 writeFileSync(output, singleModule);
 const bundled = await import(pathToFileURL(output));
@@ -56,6 +62,13 @@ if (typeof bundled.default?.fetch !== 'function') throw new Error('Invalid Worke
 for (const name of [
   'index.html',
   'style.css',
+  'research-schema.js',
+  'research-bridge.js',
+  'research/index.html',
+  'research/strings.js',
+  'research/study.js',
+  'research/study.css',
+  'research/transport.js',
   'history.css',
   'reel.js',
   'history.js',

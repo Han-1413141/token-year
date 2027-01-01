@@ -51,3 +51,24 @@ node cli.mjs --out my-year/illustration --outcomes examples/outcomes.json
 - 月份采用 `2026-MM`，币种限 CNY、USD、EUR。API 实付仅用 `direct` 或 `itemized`，套餐和混合付费用 `equal`、`tokens` 或 `itemized`。所有计数与金额均用非负十进制整数。
 - [解析器中的枚举](../src/outcomes.mjs) 规定允许的任务、产品及其他字段。禁止添加任意文本、来源路径、任务编号或人员姓名。公开产品名不在名单中，或同一模型名对应另一供应商或版本时，导出器按该产品组合首次出现的顺序使用 `model-数字`。未列出的 Harness 使用 `harness-数字`。编号仅用于本批次，可按文件顺序和任务顺序在本地对照，年报不保存对照表。
 - 仅年报导入汇总时无需安装 ModelCost。可在 Token Year 运行 `node --test test/outcomes.test.mjs`。跨项目测试可在 ModelCost 根目录设置环境变量 `TOKEN_YEAR_TEST_MODELCOST=1`，然后运行 `node --import tsx --test ../token-year/test/outcomes.test.mjs`。该测试只用合成夹具。
+
+<a id="quality"></a>
+## 额度与质量
+
+打开任一份个人年报，选择「额度与质量」。两项分析都在本机完成，年榜、匿名对比和 600 项研究摘要都不会附带这个页面的数据。
+
+**额度监控**随常规年报一起生成。支持本地 Codex 日志中明示的额度窗口、已用百分比和重置时间。按额度池、套餐、主副窗口及周期分开显示最近一次记录。当天有一次已用达到 90% 就记为高用量日，用尽日也计在内。多条快照不会重复算天，不同周期的天数可能重叠。未标套餐的记录单列，不能从记录推断账号总数。重置后请重新生成以查看新快照，历史比例不代表当前余额。
+
+**模型质量趋势**需要能核对验收结果的 ModelCost 结算。在上文的第 2 步，把 `--export` 换成 `--export-quality`，同时提供至少两个月的结算。旧格式仍可算验收成本。新版在本地保留匿名比较组号和有评定、发生过重试的目标数。
+
+```sh
+# 在 ModelCost 目录下导出
+node --import tsx ../token-year/src/outcomes.mjs --export-quality .local/quality.json .local/period-a.json .local/period-b.json
+# 切换到年报仓库后生成
+cd ../token-year
+node cli.mjs --out my-year/with-quality --outcomes ../ModelCost/.local/quality.json
+```
+
+比较同批次内同一模型版本、工具配置、工作类型、任务规模、依赖、约束和验收条件相符的最近两个有评定月份。验收率按通过的目标数除以有评定的目标数计算。重试率按至少重试过一次的已评目标所占比例计算。费用统计继续计入未通过和放弃的任务。
+
+两个月各至少 10 个已评目标，验收率下降至少 10 个百分点，且两个 95% Wilson 区间不重叠时，页面提示复查。样本不足、缺少匹配条件和合成示例均不触发提醒。重试率单独上升也不会触发提醒。这项筛查无法分离所有任务差异、工具变化和评估偏差，不能证明厂商降低了模型质量。

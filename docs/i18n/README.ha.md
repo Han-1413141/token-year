@@ -82,6 +82,7 @@ Ka buɗe `my-year/token-year-2026.html` a Chrome ko Edge. Ka yi amfani da maɓal
 | `cost-year-2026.html` | Ƙiyasin kuɗin shekara · AgentRates · Na zaɓi (`--outcomes`) · Jimillar kuɗin da aka kashe · Kuɗin kowane aiki da aka karɓa |
 | `token-year-2026.json` | Cikakkun ƙididdiga da rubutun sirri |
 | `token-year-2026.entry.json` | Jimillar shekara, ta samfuran AI da ta ayyuka da suka cancanci shiga jerin masu kan gaba na zaɓi kaɗai |
+| `modelcost-summary.json` | Filaye 789 a sassa 31 · Python 3.11+ |
 
 **Tarihin amfani da samfura** · Rahoton Token na shekara + Rahoton kuɗin shekara
 
@@ -97,6 +98,21 @@ node cli.mjs --home /path/to/profile --out ./my-year/another
 ```
 
 A saitin farko, mai binciken fayiloli yana amfani da babban kundin mai amfani a kwamfuta kuma yana bin `CODEX_HOME` don Codex. Yi amfani da `--home` don zaɓen bayanin mai amfani da ake da shi. Yi amfani da `--no-text` don tsallake nazarin saƙonni, har da ƙirga haruffa, jimloli, nau'o'in buƙatun farko da ma'aunan kundin ayyuka masu alaƙa. Ƙirga token har yanzu yana buƙatar karanta tsarin abubuwan da suka faru a zaman aiki.
+
+### Ba da gudummawar ƙididdigar ayyukan AI
+
+[Filaye 600 na asali + ƙarin filaye 189.](../../docs/research-fields.csv)
+
+A saitin asali, rahoton shekara yana shirya ƙididdigar filaye 789 a na'urarka kai tsaye. Ba sai ka sake gudanar da wani umarni ba. Ana ƙirga kowane babban zama da ya cika sharuɗɗa a bayanan Codex da Claude Code na na'urarka sau ɗaya. Taƙaitawar tana buƙatar Python 3.11 ko sabuwar siga da aƙalla zaman aiki 10 da suka cika sharuɗɗa. Idan ka yi amfani da `--no-text` ko `--extra-only`, za a tsallake wannan mataki.
+
+Danna “[Duba samfotin filaye 789](https://year.modelcost-ai.com/research/?lang=ha)” a ɗaya daga cikin rahotannin biyu. Idan samfotin babu komai, zaɓi `modelcost-summary.json` daga babban fayil ɗin rahoton. Buɗe “Nemi wakilin AI ya binciki yadda ake aikawa” don kwafi umarnin bincike. Duba abin da ke cikin JSON. Sai ka danna “Tabbatar ka aika” sau ɗaya kafin a aika wa ModelCost taƙaitaccen bayanin kowane rukuni.
+
+- **Abin da za a aika** · Nau'in bayanan da aka shigar, rukunin aiki, ƙiyasin wahala kafin fara aiki da dangin samfurin AI, tare da ƙididdiga bisa rukunai na kiran kayan aiki, sake gwadawa, amfani da albarkatu, kuɗi, amincewa da sakamako da sauran ma'aunai. Ƙididdigar ta kuma haɗa da adadin da aka rarraba bisa rukuni don lambobin sigar samfurin AI da aka bayyana a fili kuma aka iya ganewa. An haɗa ƙididdiga bisa rukunai na ƙananan nau’o’in aiki, tsarin lambar shiri da sunayen API na jama’a da aka iya ganewa. Ba a aika sunayen ayyukan lamba ko masu canji da aka ayyana a cikin aikin ba.
+- **Abin da zai zauna a na'urarka** · Tattaunawa, lambar shiri, hanyoyin fayiloli, maɓallan API, asusu, lambobin shaidar zama, ainihin lokuta, bayanan kowane caji, bayanan kowane aiki da cikakken rahoton shekara.
+
+Kowane rukuni yana da aƙalla bayanai 10. Ana raba ƙimomi zuwa zanguna. Ana rage adadin bayanai na kowane rukuni da kowane zango zuwa lamba mafi kusa a ƙasa da 5 ke rabawa ba tare da saura ba. Ana ɓoye adadin da bai kai 5 ba. `[]` na nufin babu bayanai ko ba a kai ƙa'idar da aka sa ba.
+
+Kai da kanka za ka bayar da bayanan bisa son rai. Ba za a bayyana su ga jama'a ba. Za ka iya janye su. Hakan ba zai shafi matsayinka a jerin shekara ba. Wannan burauzar tana adana maɓalli na musamman don sarrafa bayanan da ka aika. Idan ka goge bayanan shafin ko ka rasa damar amfani da burauzar, ƙila ba za ka iya maye gurbin bayanan ko janye su ba.
 
 ### Kwafi wannan umarni zuwa mataimakin AI
 

@@ -82,6 +82,7 @@ Chrome veya Edge’de `my-year/token-year-2026.html` dosyasını açın. Bölüm
 | `cost-year-2026.html` | Tahmini yıllık maliyet · AgentRates · İsteğe bağlı (`--outcomes`) · Toplam harcama · Kabul edilen görev başına maliyet |
 | `token-year-2026.json` | Tüm istatistikler ve özel notlar |
 | `token-year-2026.entry.json` | Yalnızca isteğe bağlı liderlik tablosuna uygun yıllık toplamlar, model ve etkinlik toplamları |
+| `modelcost-summary.json` | 31 bölümde 789 alan · Python 3.11+ |
 
 **Model kullanım geçmişi** · Yıllık Token raporu + Yıllık maliyet raporu
 
@@ -97,6 +98,21 @@ node cli.mjs --home /path/to/profile --out ./my-year/another
 ```
 
 Tarayıcı varsayılan olarak kullanıcı ana dizininizi kullanır ve Codex için `CODEX_HOME` ayarını dikkate alır. Mevcut bir profili seçmek için `--home` kullanın. Karakter sayıları, ifadeler, ilk istek kategorileri ve ilgili günlük ölçümleri dahil mesaj analizini atlamak için `--no-text` kullanın. Token sayımı için yine de oturum olaylarının ayrıştırılması gerekir.
+
+### Yapay zekâ görev istatistiklerini paylaş
+
+[600 temel alan + 189 ek alan.](../../docs/research-fields.csv)
+
+Yıllık rapor varsayılan olarak 789 alanın özetini cihazında hazırlar. Ek bir komut çalıştırman gerekmez. Cihazındaki Codex ve Claude Code kayıtlarında koşulları sağlayan her ana oturum bir kez sayılır. Özet için Python 3.11 veya sonraki bir sürüm ve koşulları sağlayan en az 10 oturum gerekir. `--no-text` veya `--extra-only` seçeneğini kullanırsan özet oluşturulmaz.
+
+İki rapordan birinde “[789 alanı önizle](https://year.modelcost-ai.com/research/?lang=tr)” bağlantısına tıkla. Önizleme boşsa rapor klasöründen `modelcost-summary.json` dosyasını seç. Denetim talimatlarını kopyalamak için “Bir yapay zekâ aracısından yükleme sürecini denetlemesini iste” bölümünü aç. JSON içeriğini kontrol et. Gruplandırılmış özet yalnızca “Onayla ve gönder” düğmesine bir kez tıkladığında ModelCost’a gönderilir.
+
+- **Gönderilenler** · Kaynak türü, görev kategorisi, önceden tahmin edilen karmaşıklık ve model ailesi ile araç çağrıları, yeniden denemeler, kullanım, maliyet, sonuçların kabulü ve diğer ölçütler için aralıklara göre kayıt sayıları. İstatistikler, tanınabilen ve kamuya açık olan model sürüm kodlarına ait aralıklara göre gruplandırılmış sayıları da içerir. İstatistikler, görev alt türleri, kod yapıları ve tanınabilen herkese açık API adları için aralıklara göre gruplandırılmış sayıları içerir. Projede özel olarak tanımlanan işlevlerin veya değişkenlerin adları gönderilmez.
+- **Cihazında kalanlar** · Sohbetler, kod, dosya yolları, API anahtarları, hesaplar, oturum kimlikleri, kesin zaman damgaları, ayrıntılı faturalar, tek tek görev kayıtları ve yıllık raporun tamamı.
+
+Her grupta en az 10 kayıt bulunur. Değerler aralıklara ayrılır. Her gruptaki ve her aralıktaki kayıt sayısı, 5’in en yakın katına aşağı yuvarlanır. 5’ten küçük sayılar gizlenir. `[]` verinin eksik olduğunu veya eşiğe ulaşılmadığını gösterir.
+
+İstatistiklerini kendi beyanınla, gönüllü olarak paylaşırsın. Verilerin yayımlanmaz ve onları geri çekebilirsin. Yıllık sıralaman etkilenmez. Bu tarayıcı, gönderimini yönetmen için ayrı bir anahtar saklar. Site verilerini silersen veya bu tarayıcıya erişimini kaybedersen gönderdiğin istatistikleri değiştiremeyebilir ya da geri çekemeyebilirsin.
 
 ### Bu istemi bir yapay zekâ asistanına kopyalayın
 

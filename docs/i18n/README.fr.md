@@ -82,6 +82,7 @@ Ouvrez `my-year/token-year-2026.html` dans Chrome ou Edge. Passez d’un chapitr
 | `cost-year-2026.html` | Estimation des coûts annuels · AgentRates · Facultatif (`--outcomes`) · Dépenses totales · Coût par tâche validée |
 | `token-year-2026.json` | Statistiques complètes et notes privées |
 | `token-year-2026.entry.json` | Uniquement les totaux annuels, par modèle et d’activité admissibles au classement facultatif |
+| `modelcost-summary.json` | 789 champs répartis en 31 rubriques · Python 3.11+ |
 
 **Historique d’utilisation des modèles** · Bilan annuel des Tokens + Rapport annuel des coûts
 
@@ -97,6 +98,21 @@ node cli.mjs --home /path/to/profile --out ./my-year/another
 ```
 
 Par défaut, l’analyseur utilise votre répertoire personnel et tient compte de `CODEX_HOME` pour Codex. Choisissez un profil existant avec `--home`. Utilisez `--no-text` pour ignorer l’analyse des messages, y compris le décompte des caractères, les expressions, les catégories de premières demandes et les indicateurs associés du journal. Le décompte des tokens nécessite toujours la lecture des événements de session.
+
+### Partagez vos statistiques sur les tâches d’IA
+
+[600 champs de base + 189 champs supplémentaires.](../../docs/research-fields.csv)
+
+Par défaut, le bilan annuel prépare un récapitulatif de 789 champs sur votre appareil. Aucune commande supplémentaire n’est nécessaire. Chaque session principale admissible dans les journaux locaux de Codex et de Claude Code compte une seule fois. Le récapitulatif nécessite Python 3.11 ou une version ultérieure et au moins 10 sessions admissibles. Les options `--no-text` et `--extra-only` désactivent chacune sa création.
+
+Dans l’un ou l’autre des rapports, cliquez sur « [Aperçu des 789 champs](https://year.modelcost-ai.com/research/?lang=fr) ». Si l’aperçu est vide, sélectionnez `modelcost-summary.json` dans le dossier du rapport. Dépliez « Demander à un agent d’auditer l’envoi » pour copier les consignes d’audit. Vérifiez le JSON. Seul un clic sur « Confirmer et envoyer » transmet les statistiques regroupées à ModelCost.
+
+- **Données transmises** · Type d’entrée, catégorie de tâche, complexité estimée au départ et famille de modèles, ainsi que les décomptes par tranche pour les appels d’outils, les nouvelles tentatives, la consommation, le coût, l’acceptation et d’autres mesures. Les statistiques incluent aussi les décomptes par tranche pour les identifiants publics de version des modèles qui ont pu être reconnus. Les statistiques comprennent les décomptes par tranche pour les sous-types de tâches, les structures du code et les noms d’API publiques reconnus. Les noms des fonctions et des variables définies dans le projet ne sont pas envoyés.
+- **Données conservées sur votre appareil** · Conversations, code, chemins de fichiers, clés d’API, comptes, identifiants de session, horodatages précis, factures détaillées, enregistrements de chaque tâche et bilan annuel complet.
+
+Chaque groupe contient au moins 10 enregistrements. Les valeurs sont réparties par tranches. Les effectifs par groupe et par tranche sont arrondis au multiple de 5 inférieur. Les effectifs inférieurs à 5 sont masqués. `[]` indique des données manquantes ou un seuil non atteint.
+
+Vous êtes libre de transmettre vos données et de les retirer. Elles restent confidentielles. Votre classement annuel ne change pas. Ce navigateur conserve une clé distincte pour gérer votre envoi. Si vous effacez les données du site ou perdez l’accès à ce navigateur, vous risquez de ne plus pouvoir remplacer ou retirer votre envoi.
 
 ### Copiez cette consigne dans un assistant IA
 

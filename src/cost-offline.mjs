@@ -1,17 +1,18 @@
 import { boardOrigin } from '../public/site.js';
 import { readFileSync } from 'node:fs';
 import { annualArt } from './annual-art.mjs';
+import { researchPreviewScript } from './offline.mjs';
 
 const load = (file, encoding = 'utf8') => readFileSync(new URL(file, import.meta.url), encoding);
 
-// This renderer only receives the aggregates returned by annualCost, never
-// the activity profile, journals, source events or the leaderboard entry.
-export function costOffline(cost, { scenes } = {}) {
-  const { assets, attribution } = annualArt({ classic: !cost.demo, scenes });
+// Only aggregates enter this renderer, never journals, source events or a leaderboard entry.
+export function costOffline(cost, { scenes, preview = false, research, monitor } = {}) {
+  const { assets, attribution } = annualArt({ classic: !cost.demo, scenes, models: cost.models });
   // Reuse the hero image on the timeline without embedding the same file twice.
   const { dawn, ...landscapes } = assets;
   const payload = JSON.stringify({
     cost,
+    monitor: !cost.demo && !preview ? monitor : undefined,
     boardOrigin,
     assets: landscapes,
     attribution: attribution + '\n' + load('../public/icons.LICENSE.txt'),
@@ -26,9 +27,10 @@ export function costOffline(cost, { scenes } = {}) {
     .replace(
       '<!--app-->',
       () =>
+        (!cost.demo && !preview && !cost.preview ? researchPreviewScript(research) : '') +
         ['../public/icons.js', '../public/reel.js', '../public/history.js', '../public/value-text.js', '../public/peers.js', '../public/value.js', './cost/app.js']
           .map((name) => (name === '../public/peers.js' ? `<script data-report-origin="${boardOrigin}">` : '<script>') +
-            load(name) + '</script>').join('\n'),
+            (name === '../public/reel.js' ? load(name).replace(/^export /m, '') : load(name)) + '</script>').join('\n'),
     )
     .replace('<!--payload-->', () => payload);
 }

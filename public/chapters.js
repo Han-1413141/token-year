@@ -15,6 +15,8 @@ window.yearChapters = ({ $, get, intro, full, fmt, pct, esc, safeModel, arrow, m
   };
   const open = (hash, text) =>
     `<a class="portal" href="${siteURL(hash)}" target="_blank" rel="noopener noreferrer">${text} ↗</a>`;
+  const researchLink = () => open((window.YearPeers?.destination || 'https://year.modelcost-ai.com') + '/research/',
+    esc(window.YearValueText[window.YearLocale.code].mission.research));
   const action = (name, label) => `<button class="minor" data-act="${name}">${label} ${arrow}</button>`;
   const costLink = () => costText
     ? `<a class="portal" href="./cost-year-2026.html?lang=${window.YearLocale.code}">${esc(costText.title)} →</a>`
@@ -57,7 +59,7 @@ window.yearChapters = ({ $, get, intro, full, fmt, pct, esc, safeModel, arrow, m
              ? `<button class="primary" data-act="generate">${L('生成我的年报', 'Create my report', '年次レポートを作成')} ${arrow}</button>`
              : `<span>${L('这份报告没有可导出的 Codex 单日记录。', 'This report has no daily Codex records to export.', 'エクスポートできる Codex の日別記録がありません。')}</span>`
        }
-       ${action('features', d?.activity?.requestStats ? L('查看我的首问统计', 'My opening prompts', '最初の依頼を集計') : L('了解 600 项本地统计', 'Explore 600 local metrics', '端末で集計する600項目'))}
+       ${action('features', d?.activity?.requestStats ? L('查看我的首问统计', 'My opening prompts', '最初の依頼を集計') : L('了解 789 项本地统计', 'Explore 789 local metrics', '端末で集計する789項目'))}
        <button class="portal" data-act="contributeInfo">${L('怎样用 ModelCost 比较成本？', 'How does ModelCost compare costs?', 'ModelCost で費用を比べるには？')}</button></div>
        <p class="fine">${L('ModelCost 会保存你提交的私人日记。绑定 GitHub 后，日记可关联到该账号。日记不参与公开排名或共享统计。', 'ModelCost saves the private journals you submit. Entries can be associated with a linked GitHub account. Journals are excluded from public rankings and shared statistics.', '送信した日記は ModelCost に非公開で保存されます。GitHub と連携すると日記をそのアカウントに紐付けられます。公開ランキングや共有統計には含まれません。')}</p>
       </div>`,
@@ -88,6 +90,8 @@ window.yearChapters = ({ $, get, intro, full, fmt, pct, esc, safeModel, arrow, m
       </div>
       <h3>${L('分享任务数据前，你会看到什么', 'Sharing work data requires separate consent', '作業データの提供には別途同意が必要です')}</h3>
       <p>${L('任务摘要需要单独确认。预览里会列出准备提交的内容，可能包括时间范围、随机编号、任务类别、验收结果、代理与轮次、模型、用量和费用。提交前请检查摘要里有没有对话原文、源码、路径、原始账单或密钥。', 'A submission may include dates and times, random IDs, task categories and acceptance results, agents and turns, models and usage, resources and costs. Check each field. Leave out conversations, source code, paths, raw bills and keys.', '送信内容には期間、ランダム ID、タスク分類と検収結果、エージェントとターン数、モデルと使用量、リソースと費用などが含まれる場合があります。各項目を確認し、会話、ソースコード、パス、請求書の原本、鍵は含めないでください。')}</p>
+      <p>${esc(copy.preview)}</p>
+      <div class="actions">${researchLink()}</div>
       <p class="fine">${L('也可以先用仓库自带的虚构任务离线试跑，不需要登录或提供自己的记录。下方外链不附带年报数据。', 'Try the sample task in the repository offline. No sign-in or personal records needed. The links below carry no report data.', 'リポジトリの架空のタスクをオフラインで試せます。ログインや自分の記録は不要です。下のリンクにレポートのデータは含まれません。')}</p>
       <div class="actions"><a class="portal" href="${collectorGuide}" target="_blank" rel="noopener noreferrer">${L('试跑一份合成任务 ↗', 'Try a sample task ↗', 'サンプルタスクを試す ↗')}</a>
       <a class="portal" href="${contributionGuide}" target="_blank" rel="noopener noreferrer">${L('查看参与步骤 ↗', 'How to contribute ↗', '参加手順を見る ↗')}</a>
@@ -131,9 +135,9 @@ window.yearChapters = ({ $, get, intro, full, fmt, pct, esc, safeModel, arrow, m
               '今年、AI にどう切り出しましたか？',
             )
           : L(
-              '了解 600 项本地统计',
-              'Explore 600 local metrics',
-              '端末で集計する600項目',
+              '了解 789 项本地统计',
+              'Explore 789 local metrics',
+              '端末で集計する789項目',
             )),
       `${
         s
@@ -144,11 +148,12 @@ window.yearChapters = ({ $, get, intro, full, fmt, pct, esc, safeModel, arrow, m
         <div><small>${L('过程中', 'Along the way', '作業中')}</small><b>${L('花了多少？', 'What did it take?', 'どれだけ使った？')}</b>${L('工具调用、模型切换、重试、耗时和 Token。', 'Tool calls, model switches, retries, time and tokens.', 'ツール呼び出し、モデル切り替え、再試行、時間、トークン数。')}</div>
         <div><small>${L('结束后', 'At the end', '終了後')}</small><b>${L('结果如何？', 'Did it work?', '結果は？')}</b>${L('分别看检查结果、独立验收和有依据的费用。', 'Review checks, independent acceptance and documented costs separately.', 'チェック結果、第三者の検収、根拠のある費用を別々に確認します。')}</div></div>`
       }
-      <h3>${L('为什么有 600 项？这些会上传吗？', 'Why 600 fields? Are they uploaded?', 'なぜ600項目？ 送信されるの？')}</h3>
-      <p>${L('ModelCost 的本地采集器有 600 项字段，其中 207 项只用提问当时能获得的信息。 其余要靠后续记录，缺少证据就留空。', 'Of the 600 fields in the local ModelCost collector, 207 use only information available at the time of the request. The rest need later records and stay blank without evidence.', 'ModelCost が端末で集計する600項目のうち、207項目は依頼時の情報だけを使います。 残りはその後の記録が必要で、根拠がなければ空欄です。')}</p>
+      <h3>${L('为什么有 789 项？这些会上传吗？', 'Why 789 fields? Are they uploaded?', 'なぜ789項目？ 送信されるの？')}</h3>
+      <p>${L('ModelCost 的本地采集器有 789 项字段，其中 258 项只用提问当时能获得的信息。 其余要靠后续记录，缺少证据就留空。', 'Of the 789 fields in the local ModelCost collector, 258 use only information available at the time of the request. The rest need later records and stay blank without evidence.', 'ModelCost が端末で集計する789項目のうち、258項目は依頼時の情報だけを使います。 残りはその後の記録が必要で、根拠がなければ空欄です。')}</p>
+      <p>${esc(window.YearValueText[window.YearLocale.code].mission.preview)}</p>
       <p>${esc(window.YearValueText[window.YearLocale.code].summary)}</p>
       <p class="fine">${L('要逐项核算，可用采集器读取自己选的任务文件。想让其他人参考同类工作的费用，可另走 ModelCost 的工作贡献流程，先看预览再决定是否参与统计。', 'To check each field, run the collector on task files you choose. To share cost data for similar jobs, use the separate ModelCost contribution flow. Preview the data before opting in.', '項目ごとの確認には、選んだタスクファイルを収集ツールで読み込みます。同じ作業の費用を他の人に役立てたい場合は、ModelCost の作業データ提供画面で内容を確認してから統計への参加を決められます。')}</p>
-      <div class="actions">${action('summary', L('返回脱敏摘要', 'Back to redacted summaries', '匿名化した概要に戻る'))}<a class="portal" href="${collectorGuide}" target="_blank" rel="noopener noreferrer">${L('试用本地采集器 ↗', 'Try the local collector ↗', 'ローカル収集ツールを試す ↗')}</a>${action('contributeInfo', L('怎样比较成本？', 'How do I compare costs?', '費用を比べるには？'))}</div>`,
+      <div class="actions">${action('summary', L('返回脱敏摘要', 'Back to redacted summaries', '匿名化した概要に戻る'))}<a class="portal" href="${collectorGuide}" target="_blank" rel="noopener noreferrer">${L('试用本地采集器 ↗', 'Try the local collector ↗', 'ローカル収集ツールを試す ↗')}</a>${researchLink()}${action('contributeInfo', L('怎样比较成本？', 'How do I compare costs?', '費用を比べるには？'))}</div>`,
       'summaryGuide featureGuide',
     );
   }

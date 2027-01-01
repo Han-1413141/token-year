@@ -82,6 +82,7 @@ Buka `my-year/token-year-2026.html` dalam Chrome atau Edge. Gunakan kekunci anak
 | `cost-year-2026.html` | Anggaran kos tahunan · AgentRates · Pilihan (`--outcomes`) · Jumlah perbelanjaan · Kos bagi setiap tugasan yang diterima |
 | `token-year-2026.json` | Statistik penuh dan catatan peribadi |
 | `token-year-2026.entry.json` | Hanya jumlah tahunan, jumlah mengikut model dan jumlah aktiviti yang layak untuk penyertaan sukarela dalam papan kedudukan |
+| `modelcost-summary.json` | 789 medan dalam 31 bahagian · Python 3.11+ |
 
 **Sejarah penggunaan model** · Laporan Token tahunan + Laporan kos tahunan
 
@@ -97,6 +98,21 @@ node cli.mjs --home /path/to/profile --out ./my-year/another
 ```
 
 Secara lalai, pengimbas menggunakan direktori utama anda dan mengikut tetapan `CODEX_HOME` untuk Codex. Gunakan `--home` untuk memilih profil sedia ada. Gunakan `--no-text` untuk melangkau analisis mesej, termasuk bilangan aksara, frasa, kategori permintaan pertama dan metrik jurnal yang berkaitan. Pengiraan token masih memerlukan penghuraian peristiwa sesi.
+
+### Kongsi statistik tugasan AI
+
+[600 medan asas + 189 medan tambahan.](../../docs/research-fields.csv)
+
+Secara lalai, laporan tahunan menyediakan ringkasan 789 medan pada peranti anda. Tiada arahan tambahan diperlukan. Setiap sesi utama yang layak dalam log tempatan Codex dan Claude Code dikira sekali. Ringkasan memerlukan Python 3.11 atau versi yang lebih baharu serta sekurang-kurangnya 10 sesi yang layak. Pilihan `--no-text` atau `--extra-only` melangkau langkah ini.
+
+Dalam mana-mana satu daripada dua laporan, klik “[Pratonton 789 medan](https://year.modelcost-ai.com/research/?lang=ms)”. Jika pratonton kosong, pilih `modelcost-summary.json` daripada folder laporan. Buka bahagian “Minta ejen mengaudit proses muat naik” untuk menyalin arahan audit. Semak kandungan JSON. Ringkasan mengikut kumpulan hanya dihantar kepada ModelCost apabila anda mengklik “Sahkan dan hantar” sekali.
+
+- **Yang dihantar** · Jenis input, kategori tugasan, anggaran awal kerumitan dan keluarga model, serta bilangan mengikut julat bagi panggilan alat, percubaan semula, penggunaan, kos, penerimaan hasil dan ukuran lain. Statistik turut merangkumi bilangan mengikut julat bagi kod versi model yang tersedia kepada umum dan dapat dikenal pasti. Statistik merangkumi bilangan mengikut julat bagi subjenis tugasan, struktur kod dan nama API awam yang dapat dikenal pasti. Nama fungsi atau pemboleh ubah yang ditakrifkan sendiri dalam projek tidak dihantar.
+- **Yang kekal pada peranti** · Perbualan, kod, laluan fail, kunci API, akaun, ID sesi, cap masa tepat, butiran bil setiap transaksi, rekod setiap tugasan dan laporan penuh.
+
+Setiap kumpulan mempunyai sekurang-kurangnya 10 rekod. Nilai dibahagikan mengikut julat. Bilangan rekod bagi setiap kumpulan dan setiap julat dibundarkan ke bawah kepada gandaan 5. Bilangan kurang daripada 5 disembunyikan. `[]` bermaksud data tiada atau di bawah nilai ambang.
+
+Anda melaporkan sendiri data ini secara sukarela. Data tidak didedahkan kepada umum dan boleh ditarik balik. Kedudukan tahunan anda tidak terjejas. Pelayar ini menyimpan kunci berasingan untuk mengurus penghantaran anda. Jika anda memadamkan data laman atau kehilangan akses kepada pelayar ini, anda mungkin tidak dapat menggantikan atau menarik balik statistik yang dihantar.
 
 ### Salin arahan ini ke dalam pembantu AI
 

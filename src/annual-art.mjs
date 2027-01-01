@@ -1,3 +1,4 @@
+import { ModelReel } from '../public/reel.js';
 import { readFileSync, readdirSync } from 'node:fs';
 
 const publicRoot = new URL('../public/', import.meta.url);
@@ -6,12 +7,16 @@ const fanArt = new URL('../classic/', import.meta.url);
 // Classic community portraits are confined to the personal offline reports.
 // Public examples, including the downloadable example, use the independent cast.
 // Optional local scene art never enters the input records, JSON exports or site build.
-export function annualArt({ classic = true, includePersonas = false, scenes } = {}) {
+export function annualArt({ classic = true, includePersonas = false, scenes, models } = {}) {
   const art = new URL('art/', publicRoot);
   const assets = {};
+  // Retain the primary cast for the gallery. Only pack extra costumes that
+  // this film will use. Reuse the exact same selection as the browser.
+  const selected = models ? new Set(ModelReel.portraits(models).values()) : null;
   for (const name of readdirSync(art)) {
     if (!name.endsWith('.webp') || (!includePersonas && name.startsWith('personas-'))) continue;
     const key = name.slice(0, -5);
+    if (key.startsWith('cast-') && selected && !selected.has(key)) continue;
     const character = name.startsWith('portrait-') && key !== 'portrait-guide';
     const source = classic && character ? fanArt : art;
     const image = readFileSync(new URL(name, source));

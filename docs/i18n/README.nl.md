@@ -82,6 +82,7 @@ Open `my-year/token-year-2026.html` in Chrome of Edge. Ga met de pijltjestoetsen
 | `cost-year-2026.html` | Geschatte jaarkosten · AgentRates · Optioneel (`--outcomes`) · Totale uitgaven · Kosten per goedgekeurde taak |
 | `token-year-2026.json` | Volledige statistieken en privénotities |
 | `token-year-2026.entry.json` | Alleen de jaar-, model- en activiteitstotalen die je desgewenst op de ranglijst kunt delen |
+| `modelcost-summary.json` | 789 velden in 31 rubrieken · Python 3.11+ |
 
 **Gebruiksgeschiedenis van modellen** · Token-jaaroverzicht + Jaarlijks kostenoverzicht
 
@@ -97,6 +98,21 @@ node cli.mjs --home /path/to/profile --out ./my-year/another
 ```
 
 De scanner gebruikt standaard je persoonlijke map en houdt voor Codex rekening met `CODEX_HOME`. Kies een bestaand profiel met `--home`. Gebruik `--no-text` om berichtanalyse over te slaan, inclusief het tellen van tekens, woordgroepen, categorieën van eerste verzoeken en bijbehorende dagboekstatistieken. Om tokens te tellen moet de scanner nog steeds sessiegebeurtenissen uitlezen.
+
+### Statistieken over AI-taken delen
+
+[600 basisvelden + 189 extra velden.](../../docs/research-fields.csv)
+
+Bij het maken van je jaaroverzicht worden standaard 789 statistiekvelden lokaal voorbereid. Je hoeft geen extra opdracht uit te voeren. Elke hoofdsessie in de lokale logboeken van Codex en Claude Code die aan de voorwaarden voldoet, telt één keer mee. Voor de samenvatting heb je Python 3.11 of hoger en minstens 10 geschikte sessies nodig. Met `--no-text` of `--extra-only` sla je deze stap over.
+
+Klik in een van beide rapporten op ‘[Voorbeeld van 789 velden](https://year.modelcost-ai.com/research/?lang=nl)’. Blijft het voorbeeld leeg, kies dan `modelcost-summary.json` in de map van het rapport. Klap ‘Laat een agent de upload controleren’ open om de controle-instructies te kopiëren. Controleer de JSON. Pas als je één keer op ‘Bevestigen en verzenden’ klikt, ontvangt ModelCost de gegroepeerde statistieken.
+
+- **Wat wordt verzonden** · Het type invoer, de taakcategorie, de vooraf geschatte complexiteit en de modelfamilie, plus gegroepeerde aantallen voor toolaanroepen, nieuwe pogingen, verbruik, kosten, acceptatie en andere kenmerken. De statistieken bevatten ook aantallen per interval voor herkende openbare versiecodes van modellen. De statistieken bevatten aantallen per interval voor taaksubtypen, codestructuren en herkende namen van openbare API’s. Namen van functies en variabelen die in het project zelf zijn gedefinieerd, worden niet verstuurd.
+- **Wat lokaal blijft** · Chats, code, bestandspaden, API-sleutels, accounts, sessie-ID’s, exacte tijdstippen, afzonderlijke factuurposten, individuele taken en het volledige jaaroverzicht.
+
+Elke groep bevat minstens 10 records. Waarden worden ingedeeld in intervallen. De groepsgrootte en het aantal per interval worden naar beneden afgerond op een veelvoud van 5. Aantallen onder 5 blijven verborgen. `[]` betekent dat gegevens ontbreken of de drempel niet is gehaald.
+
+Je verstrekt de gegevens zelf en vrijwillig. Ze blijven privé en je kunt je inzending intrekken. Je plaats op de jaarranglijst blijft gelijk. Deze browser bewaart een aparte sleutel om je inzending te beheren. Als je de sitegegevens wist of geen toegang meer hebt tot deze browser, kun je je inzending mogelijk niet meer vervangen of intrekken.
 
 ### Kopieer deze prompt naar een AI-assistent
 

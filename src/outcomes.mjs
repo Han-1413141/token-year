@@ -3,6 +3,7 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const format = 'token-year-outcomes-1';
+const qualityFormat = 'token-year-outcomes-2';
 const MiB = 1024 * 1024;
 
 export const outcomeKindLabels = Object.freeze({
@@ -64,7 +65,31 @@ function compareCost(a, b) {
   return diff < 0n ? -1 : diff > 0n ? 1 : 0;
 }
 
-function parseGroup(g, index) {
+// The comparison numbers are meaningful only within one export. Keep them out
+// of the serialized cost tables and never join batches using visible labels.
+const comparisons = new WeakMap();
+export function qualitySeries(outcomes) {
+  return comparisons.get(outcomes)?.values() ?? [];
+}
+
+function collectQuality(series, g, row, at) {
+  if (row.quality === null) return;
+  exact(row.quality, ['group', 'assessed', 'retried'], at + ' 质量统计');
+  const { group, assessed, retried } = row.quality;
+  const { model, tasks, accepted, retries } = row;
+  ensure(count(group, 1) && count(assessed, accepted, tasks) &&
+    count(retried, 0, Math.min(assessed, retries)) && retries <= (tasks - assessed + retried) * 999,
+    at + ' 请核对比较组、已评定目标数和重试过的目标数');
+  const labels = JSON.stringify([model, g.harness, g.acceptanceTotal, ...Object.keys(choices).map(k => g[k])]);
+  if (!series.has(group)) {
+    series.set(group, { labels, model, kind: g.kind, harness: g.harness, months: new Map() });
+  }
+  const entry = series.get(group);
+  ensure(entry.labels === labels && !entry.months.has(g.month), at + ' 同一比较组条件不符或月份重复');
+  entry.months.set(g.month, { month: g.month, tasks: assessed, accepted, retried });
+}
+
+function parseGroup(g, index, series) {
   const where = '验收组 ' + (index + 1);
   exact(g, [...Object.keys(choices), 'month', 'acceptanceTotal', 'harness', 'rows'], where);
   for (const [key, values] of Object.entries(choices)) {
@@ -81,7 +106,9 @@ function parseGroup(g, index) {
   const seen = new Set();
   const rows = g.rows.map((r, i) => {
     const at = where + ' 第 ' + (i + 1) + ' 行';
-    exact(r, ['model', 'tasks', 'accepted', 'retries', 'spendMinor'], at);
+    const keys = ['model', 'tasks', 'accepted', 'retries', 'spendMinor'];
+    if (series) keys.push('quality');
+    exact(r, keys, at);
     const { model, tasks, accepted, retries, spendMinor } = r;
     ensure(typeof model === 'string' && (models.has(model) || /^model-[1-9]\d{0,3}$/.test(model)),
       at + ' 仅支持公开模型名或编号别名');
@@ -89,6 +116,7 @@ function parseGroup(g, index) {
     seen.add(model);
     ensure(count(tasks, 1) && count(accepted, 0, tasks) && count(retries, 0, 999 * tasks) && count(spendMinor),
       at + ' 请核对任务数、验收数、重试次数及净支出（分）');
+    if (series) collectQuality(series, g, r, at);
     return {
       model, tasks, accepted, retries, spendMinor,
       costPerAcceptedMinor: accepted ? spendMinor / accepted : null,
@@ -116,11 +144,20 @@ export function parseOutcomes(text) {
     throw new OutcomeError('验收汇总 JSON 无效，数值须用非负十进制整数');
   }
   exact(data, ['format', 'synthetic', 'groups'], '验收汇总');
-  ensure(data.format === format && typeof data.synthetic === 'boolean', '验收汇总版本或来源标记无效');
+  const series = data.format === qualityFormat ? new Map() : null;
+  ensure((data.format === format || series) && typeof data.synthetic === 'boolean', '验收汇总版本或来源标记无效');
+  // V2's ASCII labels and decimal counts also permit rejecting duplicate keys.
+  if (series) ensure(text.replace(/^\uFEFF/, '').replace(/[ \t\r\n]/g, '') === JSON.stringify(data),
+    '质量汇总 JSON 无效，请使用导出的原始汇总');
   ensure(Array.isArray(data.groups) && data.groups.length, '验收汇总没有可用任务组');
   // Each group represents one complete condition. Its visible labels are only a
   // projection. Never join groups by those labels, even if they look identical.
-  return { year: 2026, synthetic: data.synthetic, groups: data.groups.map(parseGroup) };
+  const result = {
+    year: 2026, synthetic: data.synthetic,
+    groups: data.groups.map((g, i) => parseGroup(g, i, series)),
+  };
+  if (series) comparisons.set(result, series);
+  return result;
 }
 
 // Optional local exporter. Run explicitly from a trusted ModelCost source checkout
@@ -138,7 +175,28 @@ function productNames(allowed, prefix) {
   };
 }
 
-export async function exportModelCost(inputs) {
+// Match every work, configuration and billing condition used above except
+// month. Use the structured provider/model/version identity, never a slug.
+function comparisonFor(ids, canonical, condition, modelIdentity, acceptanceTotal) {
+  const { month, ...fixed } = condition;
+  if (!modelIdentity || fixed.harnessVariant === 'unknown' ||
+    [fixed.harnessSurface, fixed.useContext, fixed.mode, fixed.tools, fixed.reasoning, fixed.cache]
+      .some(value => !value || value === 'unknown')) return null;
+  const key = canonical({ ...fixed, modelIdentity, acceptanceTotal });
+  if (!ids.has(key)) ids.set(key, ids.size + 1);
+  return { group: ids.get(key), assessed: 0, retried: 0 };
+}
+
+// An abandoned goal or a run stopped for a known external reason still costs
+// money. It does not, by itself, establish a failed model assessment.
+const externalStops = new Set(['tool_failure', 'environment', 'resource_limit', 'user_cancelled', 'requirement_changed']);
+function hasAssessment(task) {
+  return task.status === 'accepted' ||
+    (['failed', 'partial'].includes(task.status) && !externalStops.has(task.progress?.reason) &&
+      !externalStops.has(task.observations?.history?.reason));
+}
+
+export async function exportModelCost(inputs, { quality = false } = {}) {
   const load = file => import(pathToFileURL(resolve(file + '.ts')).href);
   const { prepareDraft } = await load('client/sdk');
   const { canonical } = await load('shared/schema');
@@ -150,6 +208,7 @@ export async function exportModelCost(inputs) {
   const identifyModel = productNames(models, 'model');
   const identifyHarness = productNames(harnesses, 'harness');
   const groups = new Map();
+  const identities = new Map();
   const periods = new Set(), roots = new Set();
   let synthetic;
   let file = 0;
@@ -199,16 +258,24 @@ export async function exportModelCost(inputs) {
       }
       const { rows } = groups.get(key);
       const name = identifyModel(canonical(modelIdentity), model);
-      if (!rows.has(name)) rows.set(name, { model: name, tasks: 0, accepted: 0, retries: 0, spendMinor: 0 });
+      if (!rows.has(name)) {
+        const row = { model: name, tasks: 0, accepted: 0, retries: 0, spendMinor: 0 };
+        if (quality) row.quality = comparisonFor(identities, canonical, condition, modelIdentity, t.acceptanceTotal);
+        rows.set(name, row);
+      }
       const row = rows.get(name);
       row.tasks++;
       row.accepted += Number(t.status === 'accepted');
       row.retries += t.attempts - 1;
       row.spendMinor += draft.analysis.costs[i];
+      if (row.quality && hasAssessment(t)) {
+        row.quality.assessed++;
+        row.quality.retried += Number(t.attempts > 1);
+      }
     }
   }
   const result = JSON.stringify({
-    format, synthetic,
+    format: quality ? qualityFormat : format, synthetic,
     groups: Array.from(groups.values(), g => ({ ...g, rows: [...g.rows.values()] })),
   });
   parseOutcomes(result);
@@ -225,8 +292,10 @@ if (import.meta.main) {
     }
   }
   try {
-    ensure(command === '--export' && output && paths.length, '用法：--export OUT.json RECORD.json [...]');
-    writeFileSync(output, await exportModelCost(readInputs()) + '\n', { flag: 'wx', mode: 0o600 });
+    const quality = command === '--export-quality';
+    ensure((quality || command === '--export') && output && paths.length,
+      '用法：--export 或 --export-quality OUT.json RECORD.json [...]');
+    writeFileSync(output, await exportModelCost(readInputs(), { quality }) + '\n', { flag: 'wx', mode: 0o600 });
   } catch (error) {
     console.error(error instanceof OutcomeError ? error.message :
       '未能导出，请核对 ModelCost 项目目录、输入 JSON 和新的输出文件路径');

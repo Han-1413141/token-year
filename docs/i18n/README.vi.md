@@ -82,6 +82,7 @@ Mở `my-year/token-year-2026.html` trong Chrome hoặc Edge. Dùng các phím m
 | `cost-year-2026.html` | Chi phí ước tính cả năm · AgentRates · Tùy chọn (`--outcomes`) · Tổng chi phí · Chi phí mỗi tác vụ được nghiệm thu |
 | `token-year-2026.json` | Số liệu thống kê đầy đủ và ghi chú riêng tư |
 | `token-year-2026.entry.json` | Chỉ gồm số liệu tổng hợp theo năm, mô hình và hoạt động đủ điều kiện tham gia bảng xếp hạng tự nguyện |
+| `modelcost-summary.json` | 789 trường thuộc 31 mục · Python 3.11+ |
 
 **Lịch sử sử dụng mô hình** · Báo cáo Token năm + Báo cáo chi phí năm
 
@@ -97,6 +98,21 @@ node cli.mjs --home /path/to/profile --out ./my-year/another
 ```
 
 Theo mặc định, trình quét dùng thư mục cá nhân của bạn và tuân theo thiết lập `CODEX_HOME` đối với Codex. Dùng `--home` để chọn một hồ sơ hiện có. Dùng `--no-text` để bỏ qua phân tích tin nhắn, bao gồm số ký tự, cụm từ, phân loại yêu cầu đầu tiên và các chỉ số nhật ký liên quan. Việc đếm token vẫn cần phân tích các sự kiện trong phiên.
+
+### Đóng góp số liệu thống kê về tác vụ AI
+
+[600 trường cơ bản + 189 trường mở rộng.](../../docs/research-fields.csv)
+
+Theo mặc định, báo cáo năm tổng hợp 789 trường trên máy. Bạn không cần chạy thêm lệnh nào. Mỗi phiên chính đủ điều kiện trong nhật ký Codex và Claude Code trên máy được tính một lần. Để tạo bản tổng hợp, bạn cần Python 3.11 trở lên và ít nhất 10 phiên đủ điều kiện. Tùy chọn `--no-text` hoặc `--extra-only` sẽ bỏ qua bước này.
+
+Trong một trong hai báo cáo, nhấn “[Xem trước 789 trường](https://year.modelcost-ai.com/research/?lang=vi)”. Nếu phần xem trước trống, hãy chọn `modelcost-summary.json` trong thư mục báo cáo. Mở mục “Nhờ tác nhân AI kiểm tra cách gửi dữ liệu” để sao chép hướng dẫn kiểm tra. Hãy kiểm tra nội dung JSON. Bản tổng hợp theo nhóm chỉ được gửi đến ModelCost khi bạn nhấn “Xác nhận và gửi” một lần.
+
+- **Dữ liệu được gửi** · Loại nguồn đầu vào, loại tác vụ, độ phức tạp ước tính trước và họ mô hình, cùng số liệu phân theo khoảng về lượt gọi công cụ, lần thử lại, mức sử dụng, chi phí, kết quả nghiệm thu và các chỉ số khác. Số liệu thống kê cũng bao gồm số đếm theo khoảng cho các mã phiên bản mô hình đã công bố mà hệ thống nhận diện được. Thống kê bao gồm số liệu phân theo khoảng cho các loại tác vụ chi tiết, cấu trúc mã và tên API công khai nhận diện được. Tên hàm và tên biến do dự án tự định nghĩa sẽ không được gửi.
+- **Dữ liệu chỉ lưu trên máy** · Nội dung trò chuyện, mã nguồn, đường dẫn tệp, khóa API, tài khoản, ID phiên, dấu thời gian chính xác, chi tiết từng khoản phí, bản ghi từng tác vụ và toàn bộ báo cáo năm.
+
+Mỗi nhóm cần ít nhất 10 bản ghi. Các giá trị được chia theo khoảng. Số bản ghi trong từng nhóm và từng khoảng được làm tròn xuống đến bội số của 5. Số đếm dưới 5 sẽ bị ẩn. `[]` nghĩa là thiếu dữ liệu hoặc chưa đạt ngưỡng.
+
+Bạn tự nguyện cung cấp số liệu và có thể rút lại. Dữ liệu không được công khai. Việc tham gia không ảnh hưởng đến thứ hạng hằng năm của bạn. Trình duyệt này lưu một khóa riêng để bạn quản lý dữ liệu đã gửi. Nếu xóa dữ liệu trang web hoặc mất quyền truy cập vào trình duyệt này, bạn có thể không thay thế hoặc rút lại được dữ liệu đã gửi.
 
 ### Sao chép lời nhắc này vào trợ lý AI
 

@@ -249,7 +249,7 @@ def _timing(turns):
 
 
 def task(turns, *, continuation=False, family=None, branches=None, previous=None, incomplete=False):
-    from . import patterns, workload
+    from . import followup_evidence, patterns, process_evidence, workload
     turns = list(turns)
     counts = Counter()
     messages, tools, calls = [], [], []
@@ -297,6 +297,9 @@ def task(turns, *, continuation=False, family=None, branches=None, previous=None
     values.update(workload.extract(turns, branches))
     values.update(cadence.extract(turns))
     values.update(phases.extract(turns))
+    # 独立扩展只保留在 Signals 中，features() 仍按原有字段白名单投影。
+    values.update(process_evidence.summarize(turns, incomplete=incomplete))
+    values.update(followup_evidence.adjacency(turns, incomplete=incomplete))
     first = next((m for m in messages if m["role"] == "user"), {})
     raw = {"messages": messages, "calls": calls, "tools": tools, "status": "unknown", "mode": "agent",
            "started_at": turns[0].start.isoformat(), "_codex": Signals(values, continuation or first.get("_answer", False)),

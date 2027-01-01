@@ -6,6 +6,8 @@ public/art/plan-friends.webp 为独立生成的六款 Q 版小龙票签插画，
 The six chibi dragon ticket illustrations were generated separately for the plan cards.
 public/art/friends-0.webp 至 friends-2.webp 为本项目生成的 18 款模型、工具及旅途伙伴贴纸。
 The additional 18 model, tool and train companion stickers were generated for this project.
+public/art/cast-*.webp 为本项目独立生成的模型版本服装与旅途伙伴。主力版本保留基础立绘，其余版本依次分配不同服装和中性旅伴，形象不表示厂商身份或背书。
+The original costume variants and railway crew in cast-*.webp were created for this project. They do not imply a provider identity or endorsement.
 网站版未使用第三方角色参考图。插画使用 ImageGen 生成，转为透明 WebP。
 These independent AI-generated illustrations are not official provider characters or endorsements.
 The project makes its own artwork available under the project MIT license to the extent it holds rights.

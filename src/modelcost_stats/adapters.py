@@ -520,10 +520,14 @@ class _ResponseUsage:
 
 
 def iter_sessions(lines: Iterable[str], *, source: str, user_id: str,
-                  session_id: str | None = None) -> Iterator[dict]:
+                  session_id: str | None = None, capture_edits: bool = False) -> Iterator[dict]:
     """Consume a single bounded JSONL stream. Fail closed before yielding on bad input."""
     try:
         from .native import NativeLog, task as native_task
+        edits = None
+        if capture_edits:
+            from .patch_evidence import PatchCollector
+            edits = PatchCollector(source)
         parser = {"codex": _Codex, "claude": _Claude}[source]()
         native = NativeLog() if source == "codex" else None
         responses = _ResponseUsage() if native else None
@@ -547,6 +551,8 @@ def iter_sessions(lines: Iterable[str], *, source: str, user_id: str,
             row = json.loads(line)
             if not isinstance(row, dict):
                 raise ValueError(_BAD_SESSION)
+            if edits is not None:
+                edits.observe(row)
             if native:
                 if row.get("type") == "token_usage_record":
                     responses.observe(row, parser, native)
@@ -577,6 +583,8 @@ def iter_sessions(lines: Iterable[str], *, source: str, user_id: str,
                 task["ended_at"] = parser.ended.isoformat()
             if parser.incomplete or gap:
                 task["usage_incomplete"] = True
+        if edits is not None:
+            task["_edits"] = edits.finish()
     except Exception:
         task = None
     if task is None:

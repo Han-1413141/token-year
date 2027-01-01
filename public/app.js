@@ -1,3 +1,4 @@
+import './reel.js';
 import { YearEntry } from './entry.js';
 import { boardOrigin } from './site.js';
 
@@ -8,6 +9,8 @@ import { boardOrigin } from './site.js';
   const enCount = (n, unit) => n + ' ' + window.YearLocale.msg(unit + (n === 1 ? '' : 's'));
   const $ = (s) => document.querySelector(s);
   const boot = JSON.parse($('#payload')?.textContent || 'null');
+  // Local monitoring is deliberately outside both the report JSON and the board entry.
+  if (boot?.report && boot.monitor) boot.report.monitor = boot.monitor;
   const modelHistory = window.ModelHistory.forLocale(window.YearLocale.code);
   const historyButton = () => `<button class="portal" data-act="history">▷　${esc(modelHistory.title)}</button>`;
   const offline = !!boot || location.protocol === 'file:';
@@ -475,7 +478,7 @@ import { boardOrigin } from './site.js';
     <div class="actions"><button class="primary" data-act="${data ? 'enter' : 'generate'}">${data ? L('开启我的回顾', 'Start my recap', '振り返りを始める') : L('生成我的年报', 'Create my report', 'レポートを作成')}${arrow}</button>
     ${data ? (data.demo ? `<button class="textbtn" data-act="generate">${L('换成我的数据', 'Use my data', '自分のデータで作成')}</button>` : `<button class="textbtn" data-go="2">${L('直接看用量', 'See usage', '使用量を見る')}</button>`) : `<button class="textbtn" data-act="sample">${L('先看示例', 'View sample', 'サンプルを見る')}</button>`}</div>
     ${!offline && !data ? toDesktop() : ''}
-    <div class="outbound">${valueLink()}${chapters.costLink()}${data ? historyButton() : ''}${data ? `<button class="portal" data-act="share">${L('微信分享', 'Share on WeChat', 'WeChat で共有')} ↗</button>` : ''}${chapters.summaryLink()}${!data ? chapters.open('vbti/', L('去测 VBTI', 'Take the VBTI test', 'VBTI 診断')) + chapters.open('', L('ModelCost 首页', 'ModelCost home', 'ModelCost ホーム')) : ''}${!data?.demo ? `<button class="footlink entryLaunch" data-act="join">${L('直接上榜', 'Join leaderboard', 'ランキングに参加')} ↗</button>` : ''}</div>
+    <div class="outbound">${valueLink()}${data?.monitor ? `<button class="portal" data-act="monitor">◷　${esc(valueText.monitor.link)}</button>` : ''}${chapters.costLink()}${data ? historyButton() : ''}${data ? `<button class="portal" data-act="share">${L('微信分享', 'Share on WeChat', 'WeChat で共有')} ↗</button>` : ''}${chapters.summaryLink()}${!data ? chapters.open('vbti/', L('去测 VBTI', 'Take the VBTI test', 'VBTI 診断')) + chapters.open('', L('ModelCost 首页', 'ModelCost home', 'ModelCost ホーム')) : ''}${!data?.demo ? `<button class="footlink entryLaunch" data-act="join">${L('直接上榜', 'Join leaderboard', 'ランキングに参加')} ↗</button>` : ''}</div>
     ${data?.warnings.length ? `<button class="warning" data-act="help">${L('部分记录需要核对 · 查看说明', 'Some records need review · See details', '一部の記録に要確認の項目があります · 詳細')}</button>` : ''}`;
   }
   function journey() {
@@ -1227,6 +1230,7 @@ npm start</textarea>
   }
   const actions = {
     ...chapters.actions,
+    monitor: () => window.YearValue.open(data, { origin: boardOrigin, tab: 'monitor' }),
     value: () => window.YearValue.open(data || window.SAMPLE, { origin: boardOrigin }),
     peers: () => { box.close(); window.YearValue.open(null, { origin: boardOrigin, tab: 'peers' }); },
     invite: () => invite(),
@@ -1372,7 +1376,7 @@ npm start</textarea>
   acceptReport();
   if (!offline) window.YearPeers.receive(entry =>
     window.YearValue.open(null, { origin: boardOrigin, tab: 'peers', entry }));
-  if (['#value','#habits','#execution','#business','#community','#tasks'].includes(location.hash)) {
+  if (['#value','#monitor','#habits','#execution','#business','#community','#tasks'].includes(location.hash)) {
     window.YearValue.open(data || window.SAMPLE, { origin: boardOrigin, tab: location.hash.slice(1) });
   } else if (location.hash === '#peers') {
     window.YearValue.open(data, { origin: boardOrigin, tab: 'peers' });

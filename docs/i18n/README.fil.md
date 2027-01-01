@@ -82,6 +82,7 @@ Buksan ang `my-year/token-year-2026.html` sa Chrome o Edge. Gamitin ang mga arro
 | `cost-year-2026.html` | Tinatayang taunang gastos · AgentRates · Opsyonal (`--outcomes`) · Kabuuang gastos · Gastos bawat tinanggap na gawain |
 | `token-year-2026.json` | Kumpletong estadistika at mga pribadong tala |
 | `token-year-2026.entry.json` | Mga kabuuan lang para sa taon, modelo at aktibidad na puwedeng isama sa opsiyonal na ranggo |
+| `modelcost-summary.json` | 789 field sa 31 seksyon · Python 3.11+ |
 
 **Kasaysayan ng paggamit ng mga modelo** · Taunang ulat sa Token + Taunang ulat sa gastos
 
@@ -97,6 +98,21 @@ node cli.mjs --home /path/to/profile --out ./my-year/another
 ```
 
 Bilang default, ginagamit ng scanner ang home directory mo at sinusunod nito ang `CODEX_HOME` para sa Codex. Gamitin ang `--home` para pumili ng dati nang profile. Gamitin ang `--no-text` para laktawan ang pagsusuri ng mga mensahe, kabilang ang bilang ng mga karakter, mga parirala, kategorya ng unang kahilingan at mga kaugnay na sukatan sa talaan. Kailangan pa ring suriin ang mga event ng session para mabilang ang mga token.
+
+### Magbahagi ng estadistika ng mga gawain sa AI
+
+[600 pangunahing field + 189 karagdagang field.](../../docs/research-fields.csv)
+
+Awtomatikong inihahanda sa device na ito ang buod ng 789 field ng taunang ulat. Hindi na kailangang magpatakbo ng ibang command. Isang beses lang binibilang ang bawat kwalipikadong pangunahing session sa mga lokal na log ng Codex at Claude Code. Kailangan ng Python 3.11 o mas bago at hindi bababa sa 10 kwalipikadong session para sa buod. Nilalaktawan ito kapag ginamit ang `--no-text` o `--extra-only`.
+
+I-click ang “[I-preview ang 789 field](https://year.modelcost-ai.com/research/?lang=fil)” sa alinman sa dalawang ulat. Kung blangko ang preview, piliin ang `modelcost-summary.json` sa folder ng ulat. Buksan ang “Ipa-audit sa agent ang pag-upload” para kopyahin ang mga tagubilin sa pag-audit. Suriin ang JSON. Ipapadala lang sa ModelCost ang buod ayon sa grupo kapag isang beses mong na-click ang “Kumpirmahin at ipasa”.
+
+- **Mga ipapadala** · Uri ng input, kategorya ng gawain, paunang tantiya sa pagiging kumplikado at pamilya ng modelo, pati mga bilang ayon sa saklaw para sa pagtawag sa mga tool, muling pagsubok, paggamit, gastos, pagtanggap sa resulta at iba pang sukatan. Kasama rin sa estadistika ang mga bilang ayon sa saklaw para sa mga natukoy na pampublikong kodigo ng bersiyon ng modelo. Kasama ang mga bilang ayon sa saklaw para sa mga subkategorya ng gawain, estruktura ng code at mga natukoy na pangalan ng pampublikong API. Hindi ipinapadala ang mga pangalan ng function o variable na tinukoy sa mismong proyekto.
+- **Mga mananatili sa device** · Mga chat, code, path ng file, API key, account, session ID, eksaktong oras at petsa, detalyadong singil kada transaksyon, tala ng bawat gawain at ang buong ulat.
+
+May hindi bababa sa 10 tala bawat pangkat. Pinapangkat ang mga halaga ayon sa saklaw. Ang bilang ng mga tala sa bawat pangkat at saklaw ay niro-round down sa pinakamalapit na multiple ng 5. Itinatago ang mga bilang na mas mababa sa 5. Ang `[]` ay nangangahulugang walang datos o kulang ito sa minimum.
+
+Kusang-loob mong iuulat ang sarili mong datos. Mananatili itong pribado at maaari mo itong bawiin. Hindi maaapektuhan ang ranggo mo para sa taon. May hiwalay na key na nakaimbak sa browser na ito para mapamahalaan mo ang ipinasa mo. Kung buburahin mo ang datos ng site o mawawalan ka ng access sa browser na ito, baka hindi mo na mapalitan o mabawi ang ipinasa mo.
 
 ### Kopyahin ang prompt na ito sa isang AI assistant
 

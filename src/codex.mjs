@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto';
 import { pipeline } from 'node:stream/promises';
 import { codexParts } from './activity.mjs';
 import { subscriptionPlan } from './plans.mjs';
+import { createQuota } from './quota.mjs';
 import { includesUsage } from './report.mjs';
 import { inputKind, marker } from './delivery.mjs';
 
@@ -35,6 +36,29 @@ function* walk(folder, seen, fail) {
   }
 }
 
+function logFiles(root, fail) {
+  const dirs = new Set();
+  return ['sessions', 'archived_sessions'].flatMap((n) => [...walk(join(root, n), dirs, fail)]);
+}
+
+async function scanFiles(files, scan, progress, suffix = () => '') {
+  let errors = 0, done = 0, next = 0;
+  async function run() {
+    while (next < files.length) {
+      try {
+        await scan(next++);
+      } catch (err) {
+        errors++;
+        if (errors < 4) progress('读取异常 ' + (err.code || err.name));
+      }
+      if (++done % 250 === 0 || done === files.length)
+        progress('Codex ' + done + '/' + files.length + suffix());
+    }
+  }
+  await Promise.all(Array.from({ length: 3 }, run));
+  return errors;
+}
+
 const filter =
   /"type"\s*:\s*"(?:session_meta|turn_context|token_usage_record|token_count|user_message|turn_started|task_started|task_complete|turn_complete|turn_aborted|function_call(?:_output)?|custom_tool_call(?:_output)?|web_search_call|file_search_call|computer_call|local_shell_call|code_interpreter_call|exec_command_end|patch_apply_end|mcp_tool_call_end|tool_call_end|turn_retry|request_retry|response_retry|stream_retry|tool_retry)"|"role"\s*:\s*"user"/;
 const digest = (key) => createHash('sha256').update(key).digest('base64url').slice(0, 22);
@@ -45,11 +69,11 @@ const block = 512 * 1024;
 // an explicit status. Scanner and deferred-message replay must visit identical lines.
 const toolOutput = /"type"\s*:\s*"(?:function_call_output|custom_tool_call_output)"/;
 const statusFields = ['"is_error"', '"isError"', '"status"', '"exit_code"', '"success"', '"Err"'];
-function relevant(line) {
+function relevant(line, events) {
   const header = line.toString('latin1', 0, 512);
-  return filter.test(header) && (!toolOutput.test(header) || statusFields.some(key => line.includes(key)));
+  return events.test(header) && (!toolOutput.test(header) || statusFields.some(key => line.includes(key)));
 }
-async function readLog(path, visit) {
+async function readLog(path, visit, events = filter) {
   const stages = [createReadStream(path, { highWaterMark: block })];
   if (!path.endsWith('.jsonl')) stages.push(createZstdDecompress({ chunkSize: block }));
   await pipeline(...stages, async (chunks) => {
@@ -62,12 +86,12 @@ async function readLog(path, visit) {
         const part = chunk.subarray(i, end < 0 ? chunk.length : end);
         if (!skip) {
           const line = rest.length ? Buffer.concat([rest, part]) : part;
-          const match = filter.test(line.toString('latin1', 0, 512));
           if (end < 0) {
-            skip = (!match && line.length >= 512) || line.length > 4 * 1024 * 1024;
+            skip = (line.length >= 512 && !events.test(line.toString('latin1', 0, 512))) ||
+              line.length > 4 * 1024 * 1024;
             rest = skip ? Buffer.alloc(0) : Buffer.from(line);
           } else {
-            if (match && relevant(line)) visit(line);
+            if (relevant(line, events)) visit(line);
             if (rest.length) rest = Buffer.alloc(0);
           }
         }
@@ -76,8 +100,29 @@ async function readLog(path, visit) {
         i = end + 1;
       }
     }
-    if (rest.length && relevant(rest)) visit(rest);
+    if (rest.length && relevant(rest, events)) visit(rest);
   });
+}
+
+// Replay only the structured meter events, without collecting usage, prompts
+// or tool data. Regular annual scans collect the same snapshots in one pass.
+const meterEvents = /"type"\s*:\s*"(?:token_usage_record|token_count)"/;
+export async function scanCodexQuota(root, year, progress = () => {}) {
+  let errors = 0, invalid = 0;
+  const files = logFiles(root, () => errors++);
+  const quota = createQuota(year);
+  errors += await scanFiles(files, file => readLog(files[file], line => {
+    if (!line.includes('"rate_limits"')) return;
+    let entry;
+    try {
+      entry = JSON.parse(line.toString());
+    } catch {
+      invalid++;
+      return;
+    }
+    quota.add(entry);
+  }, meterEvents), progress);
+  return { quota: quota.finish(), files: files.length, errors, invalid };
 }
 
 export function countText(counts, text, activity, time, session, turnId, client = 'codex', kind) {
@@ -194,13 +239,9 @@ function matchPlans(records, snapshots) {
 export async function scanCodex(root, year, progress = () => {}, withText = true, yesterday, activity, taskUsage) {
   let errors = 0,
     mixedSnapshots = false,
-    invalid = 0,
-    done = 0,
-    next = 0;
-  const dirs = new Set();
-  const files = ['sessions', 'archived_sessions'].flatMap((n) => [
-    ...walk(join(root, n), dirs, () => errors++),
-  ]);
+    invalid = 0;
+  const files = logFiles(root, () => errors++);
+  const meter = createQuota(year);
   const ids = new Map(),
     chars = {},
     messages = new Map(),
@@ -247,6 +288,7 @@ export async function scanCodex(root, year, progress = () => {}, withText = true
       }
       const { type, timestamp, payload: p } = entry;
       if (!p) return;
+      if (p.rate_limits) meter.add(entry);
       if (type === 'session_meta') {
         // A cluster of child threads can share session_id with its parent. The thread id stays unique.
         session = p.id || p.session_id || '';
@@ -440,19 +482,7 @@ export async function scanCodex(root, year, progress = () => {}, withText = true
       rows.set(k, row);
     }
   }
-  async function run() {
-    while (next < files.length) {
-      try {
-        await scan(next++);
-      } catch (err) {
-        errors++;
-        if (errors < 4) progress('读取异常 ' + (err.code || err.name));
-      }
-      if (++done % 250 === 0 || done === files.length)
-        progress('Codex ' + done + '/' + files.length + ' · ' + ids.size + ' 条用量');
-    }
-  }
-  await Promise.all(Array.from({ length: 3 }, run));
+  errors += await scanFiles(files, scan, progress, () => ' · ' + ids.size + ' 条用量');
   for (const thread of threads.values()) {
     const snapshots = firstSnapshots(thread.snapshots);
     if (thread.modern) {
@@ -502,6 +532,7 @@ export async function scanCodex(root, year, progress = () => {}, withText = true
   }
   return {
     rows: [...rows.values()],
+    quota: meter.finish(),
     chars,
     errors,
     invalid,

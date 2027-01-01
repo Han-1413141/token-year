@@ -707,6 +707,15 @@
   "my": ["အစီရင်ခံစာသို့ ပြန်ရန်", "မော်ဒယ်အသေးစိတ်", "နှစ်ချုပ်ကို ဆက်ကြည့်ရန်", "အဆုံးသို့ ကျော်သွားရန်", "သရုပ်ဖော်ပန်းချီဆရာများ", "ဒီနှစ်မှာ မော်ဒယ် {n} ခု အသုံးပြုခဲ့ပါတယ်", "အတူဖြတ်သန်းခဲ့တဲ့ ရက်တွေ", "ပထမဆုံး တွေ့ဆုံမှု"],
   "ne": ["प्रतिवेदनमा फर्कनुहोस्", "मोडेलको विवरण", "वर्षको समीक्षा जारी राख्नुहोस्", "अन्त्यमा जानुहोस्", "चित्रकारहरूको नाम", "यस वर्ष तपाईंले {n} वटा मोडेल प्रयोग गर्नुभयो", "सँगै बिताएका दिनहरू", "पहिलो भेट"]
 };
+  const skipText = {
+    'zh-CN': '跳过', 'zh-TW': '跳過', en: 'Skip', es: 'Saltar', hi: 'छोड़ें', ar: 'تخطّي',
+    fr: 'Passer', bn: 'এড়িয়ে যান', pt: 'Pular', ru: 'Пропустить', id: 'Lewati', ur: 'چھوڑیں',
+    de: 'Überspringen', ja: 'スキップ', pa: 'ਛੱਡੋ', mr: 'वगळा', te: 'దాటవేయి', tr: 'Atla',
+    ta: 'தவிர்', vi: 'Bỏ qua', ko: '건너뛰기', it: 'Salta', fa: 'رد کردن', sw: 'Ruka',
+    gu: 'છોડો', th: 'ข้าม', pl: 'Pomiń', uk: 'Пропустити', ms: 'Langkau', fil: 'Lumaktaw',
+    nl: 'Overslaan', he: 'דילוג', ha: 'Tsallaka', kn: 'ಬಿಟ್ಟುಬಿಡಿ', ml: 'ഒഴിവാക്കുക',
+    am: 'ዝለል', ro: 'Sari', my: 'ကျော်ရန်', ne: 'छोड्नुहोस्',
+  };
   const planText = {
     "zh-CN": ["订阅套餐", "按实际使用天数统计。一天用过两种套餐，两边各记一天。"],
     "zh-TW": ["訂閱方案", "按實際使用天數統計。一天用過兩種方案，兩邊各計一天。"],
@@ -903,7 +912,17 @@
       const prev = icon(previous, 'reelPrev', () => move(-1), 'M15 5l-7 7 7 7');
       const toggle = icon(play, 'reelToggle', togglePlayback, '');
       const forward = icon(next, 'reelNext', () => move(1), 'M9 5l7 7-7 7');
-      const finish = icon(skip, 'reelSkip', end, 'M5 5l10 7-10 7zM19 5v14');
+      const skipPath = 'M5 5l10 7-10 7zM19 5v14';
+      const finish = icon(skip, 'reelSkip', end, skipPath);
+      const shortSkip = skipText[code] || skipText.en;
+      const routeSkip = icon(shortSkip, 'reelRouteSkip', end, skipPath);
+      routeSkip.title = skip;
+      routeSkip.prepend(shortSkip);
+      const band = make('div', null, 'reelRouteBand');
+      const track = make('div', null, 'reelTrack');
+      band.dir = 'ltr';
+      // Keep the shortcut ahead of the star buttons in the tab order.
+      band.append(routeSkip, track);
       const listButton = button(details, 'reelList', () => showDetails(false));
       const plans = data.plans?.length ? planSheet(data.plans) : null;
       const tiers = button(plansTitle, 'reelPlans', () => showDetails(true));
@@ -935,7 +954,7 @@
       const known = entries.filter(({ model }) => model.name !== 'unknown').length;
       const totalModels = known > 1 ? recap.replace('{n}', known.toLocaleString(code)) : '';
       epilogue.append(again, slider, number);
-      stage.append(chapter, epilogue);
+      stage.append(chapter, epilogue, band);
       page.append(bar, stage, root);
       if (plans) {
         plans.hidden = true;
@@ -965,7 +984,7 @@
       const digits = (n) => n.toLocaleString(code);
       const symbol = currency === 'USD' ? '$' : '¥';
       const moneyLabel = (entry) => (entry.percent ? '≈ ' : '') + symbol + entry.money.textContent;
-      const route = window.ModelReel.route(stage, entries, {
+      const route = window.ModelReel.route(track, entries, {
         select: (i) => {
           complete = false;
           seek(i);
@@ -1000,11 +1019,18 @@
         }
         return header;
       }
+      function layoutRoute() {
+        routeSkip.hidden = complete;
+        // The canvas and star buttons must share the same width in every language.
+        stage.style.setProperty('--route-width', track.clientWidth + 'px');
+        route.layout(index, overview());
+        routeSkip.style.top = route.wave(1) * 100 + '%';
+      }
       function render() {
         const wide = overview();
         stage.classList.toggle('wideShot', wide);
         stage.classList.toggle('fastCut', !running);
-        route.layout(index, wide);
+        layoutRoute();
         scene.switchScene(entries[index]?.model.name || '', entries[index + 1]?.model.name);
         const content = wide ? showMap() : showModel();
         chapter.replaceWith(content);
@@ -1099,6 +1125,7 @@
         if (complete) {
           complete = false;
           elapsed = 0;
+          layoutRoute();
         }
         running = !running;
         sync();
@@ -1162,7 +1189,7 @@
       function resize() {
         if (detail) return;
         scene.resize();
-        route.layout(index, overview());
+        layoutRoute();
         scene.draw(elapsed / 1000);
       }
       function leave() {

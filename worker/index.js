@@ -1,6 +1,7 @@
 import { YearEntry } from '../public/entry.js';
 import { buildFactBoards } from '../public/fact-boards.js';
 import { handlePeers } from './peers.js';
+import { handleResearch } from './research.js';
 import { hasPayload } from './body.js';
 import { handleIdentity } from './identity.js';
 const MAX_BYTES = YearEntry.maxBytes;
@@ -222,6 +223,7 @@ async function handle(request, env) {
   const url = new URL(request.url);
   const { headers, method } = request;
   if (url.pathname === '/api/community') return community(request, env, url);
+  if (url.pathname === '/api/research') return handleResearch(request, env);
   if (url.pathname === '/api/peers') return handlePeers(request, env);
   const identity = url.pathname === '/api/identity';
   if (!identity && url.pathname !== '/api/board') return reply({ error: '接口不存在。' }, 404);

@@ -80,6 +80,7 @@ Open `my-year/token-year-2026.html` in Chrome or Edge. Use the arrow keys or the
 | `cost-year-2026.html` | Annual cost estimate · AgentRates · Optional (`--outcomes`) · Total spend · Cost per accepted task |
 | `token-year-2026.json` | Full statistics and private notes |
 | `token-year-2026.entry.json` | Only the annual, model and activity totals eligible for the optional leaderboard |
+| `modelcost-summary.json` | 789 fields in 31 sections · Python 3.11+ |
 
 **Model usage history** · Annual Token report + Annual cost report
 
@@ -95,6 +96,21 @@ node cli.mjs --home /path/to/profile --out ./my-year/another
 ```
 
 By default the scanner uses your home directory and honors `CODEX_HOME` for Codex. Use `--home` to select an existing profile. Use `--no-text` to skip message analysis, including character counts, phrases, first-request categories and related journal metrics. Counting tokens still requires parsing session events.
+
+### Contribute AI task statistics
+
+[600 core fields + 189 additional fields.](../../docs/research-fields.csv) · [Data sources, evidence and settlements](../research.md)
+
+The annual report prepares 789 fields locally by default. No extra command is needed. Each eligible main session in your local Codex and Claude Code logs counts once. The summary requires Python 3.11+ and at least 10 eligible sessions. Either `--no-text` or `--extra-only` skips this step.
+
+In either report, click [Preview 789 fields](https://year.modelcost-ai.com/research/?lang=en). If the preview is empty, choose `modelcost-summary.json` from the report folder. Expand **Ask an agent to audit the upload** to copy the audit prompt. Review the JSON first. The preview does not submit your data. A single click on **Confirm and submit** sends the grouped summary to ModelCost.
+
+- **What is sent** · Input type, task category, estimated complexity and model family, with grouped counts for tools, retries, usage, cost, acceptance and other measures. The statistics also include counts by range for recognized public model version IDs. Includes counts grouped by range for task subtypes, code structures and recognized public API names. Names of functions and variables defined in your project are not sent.
+- **What stays local** · Chats, code, paths, API keys, accounts, session IDs, exact timestamps, itemized bills, individual tasks and the full report.
+
+At least 10 records per group. Values are binned. Group sizes and bin counts are rounded down to multiples of 5. Counts below 5 are hidden. `[]` means missing or below threshold.
+
+Voluntary, self-reported and private. You can withdraw. Your annual ranking is unaffected. This browser keeps a separate key to manage your submission. Clearing site data or losing access to this browser may prevent replacement or withdrawal.
 
 ### Copy this prompt into an AI assistant
 

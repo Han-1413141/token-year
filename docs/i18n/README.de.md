@@ -82,6 +82,7 @@ npm start
 | `cost-year-2026.html` | Geschätzte Jahreskosten · AgentRates · Optional (`--outcomes`) · Gesamtausgaben · Kosten je abgenommener Aufgabe |
 | `token-year-2026.json` | Vollständige Statistiken und private Notizen |
 | `token-year-2026.entry.json` | Nur die Jahres-, Modell- und Aktivitätssummen, die für die freiwillige Rangliste infrage kommen |
+| `modelcost-summary.json` | 789 Felder in 31 Bereichen · Python 3.11+ |
 
 **Nutzungsverlauf der Modelle** · Token-Jahresbericht + Jahreskostenbericht
 
@@ -97,6 +98,21 @@ node cli.mjs --home /path/to/profile --out ./my-year/another
 ```
 
 Standardmäßig verwendet der Scanner dein Home-Verzeichnis und berücksichtigt für Codex `CODEX_HOME`. Mit `--home` wählst du ein vorhandenes Profil aus. Mit `--no-text` überspringst du die Nachrichtenanalyse einschließlich Zeichenzählung, Formulierungen, Kategorien der ersten Anfragen und zugehöriger Tagebuchkennzahlen. Zum Zählen der Token müssen die Sitzungsereignisse weiterhin ausgewertet werden.
+
+### Statistiken zu KI-Aufgaben beitragen
+
+[600 Basisfelder + 189 Zusatzfelder.](../../docs/research-fields.csv)
+
+Beim Erstellen des Jahresrückblicks werden standardmäßig 789 Statistikfelder lokal aufbereitet. Du brauchst keinen weiteren Befehl. Jede geeignete Hauptsitzung in den lokalen Protokollen von Codex und Claude Code zählt einmal. Die Zusammenfassung erfordert Python 3.11 oder neuer und mindestens 10 geeignete Sitzungen. Mit `--no-text` oder `--extra-only` entfällt sie.
+
+Klicke in einem der beiden Berichte auf „[Vorschau auf 789 Felder](https://year.modelcost-ai.com/research/?lang=de)“. Bleibt die Vorschau leer, wähle `modelcost-summary.json` im Berichtsordner aus. Unter „Upload von einem Agenten prüfen lassen“ kannst du die Prüfanweisung kopieren. Prüfe die JSON-Daten. Erst ein Klick auf „Bestätigen und senden“ übermittelt die gruppierten Statistiken an ModelCost.
+
+- **Was gesendet wird** · Art der Eingabe, Aufgabenkategorie, vorab geschätzte Komplexität und Modellfamilie sowie gruppierte Häufigkeiten für Werkzeugaufrufe, Wiederholungsversuche, Verbrauch, Kosten, Abnahme und weitere Merkmale. Die Statistik enthält auch nach Intervallen gruppierte Häufigkeiten für erkannte öffentliche Versionskennungen der Modelle. Enthalten sind nach Intervallen gruppierte Häufigkeiten für Aufgabenuntertypen, Codestrukturen und erkannte Namen öffentlicher APIs. Namen von Funktionen oder Variablen, die im Projekt selbst definiert wurden, werden nicht übertragen.
+- **Was lokal bleibt** · Chats, Code, Dateipfade, API-Schlüssel, Konten, Sitzungs-IDs, genaue Zeitstempel, einzelne Rechnungsposten, einzelne Aufgaben und der vollständige Jahresrückblick.
+
+Jede Gruppe umfasst mindestens 10 Einträge. Werte werden in Intervalle eingeteilt. Gruppengrößen und Anzahlen je Intervall werden auf Vielfache von 5 abgerundet. Anzahlen unter 5 werden ausgeblendet. `[]` bedeutet, dass Daten fehlen oder der Schwellenwert nicht erreicht wurde.
+
+Deine Angaben sind freiwillig und bleiben vertraulich. Du kannst sie zurückziehen. Dein Platz in der Jahresrangliste bleibt unverändert. Dieser Browser speichert einen separaten Schlüssel zur Verwaltung deiner Einreichung. Wenn du die Websitedaten löschst oder den Zugriff auf diesen Browser verlierst, kannst du die Daten möglicherweise nicht mehr ersetzen oder zurückziehen.
 
 ### Kopiere diesen Prompt in einen KI-Assistenten
 

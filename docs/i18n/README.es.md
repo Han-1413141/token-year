@@ -82,6 +82,7 @@ Abre `my-year/token-year-2026.html` en Chrome o Edge. Usa las flechas del teclad
 | `cost-year-2026.html` | Estimación del coste anual · AgentRates · Opcional (`--outcomes`) · Gasto total · Coste por tarea aceptada |
 | `token-year-2026.json` | Estadísticas completas y notas privadas |
 | `token-year-2026.entry.json` | Solo los totales anuales, por modelo y de actividad que se pueden compartir en la clasificación opcional |
+| `modelcost-summary.json` | 789 campos en 31 secciones · Python 3.11+ |
 
 **Historial de uso de modelos** · Informe anual de Tokens + Informe anual de costes
 
@@ -97,6 +98,21 @@ node cli.mjs --home /path/to/profile --out ./my-year/another
 ```
 
 Por defecto, el analizador usa tu directorio personal y respeta `CODEX_HOME` para Codex. Usa `--home` para elegir un perfil existente. Con `--no-text` puedes omitir el análisis de mensajes, incluidos los recuentos de caracteres, las frases, las categorías de las primeras solicitudes y las métricas asociadas del diario. El recuento de tokens sigue requiriendo el análisis de los eventos de sesión.
+
+### Comparte estadísticas de tareas de IA
+
+[600 campos básicos + 189 campos adicionales.](../../docs/research-fields.csv)
+
+Por defecto, el informe anual genera un resumen de 789 campos en tu equipo. No hace falta ejecutar otro comando. Cada sesión principal válida de los registros locales de Codex y Claude Code cuenta una sola vez. El resumen requiere Python 3.11 o posterior y al menos 10 sesiones válidas. Si usas `--no-text` o `--extra-only`, se omite el resumen.
+
+En cualquiera de los dos informes, pulsa «[Previsualizar 789 campos](https://year.modelcost-ai.com/research/?lang=es)». Si la vista previa está vacía, elige `modelcost-summary.json` en la carpeta del informe. Abre «Pedir a un agente que audite el envío» para copiar las instrucciones de auditoría. Revisa el JSON. El resumen agrupado solo se envía a ModelCost al pulsar una vez «Confirmar y enviar».
+
+- **Qué se envía** · Tipo de entrada, categoría de la tarea, complejidad estimada de antemano y familia del modelo, además de recuentos por intervalos de llamadas a herramientas, reintentos, consumo, coste, aceptación y otras medidas. Las estadísticas también incluyen recuentos por intervalos de los códigos públicos de versión del modelo que se han reconocido. Se incluyen recuentos por intervalos de los subtipos de tareas, las estructuras del código y los nombres de API públicas que se hayan reconocido. No se envían los nombres de funciones ni de variables definidas en el propio proyecto.
+- **Qué se queda en tu equipo** · Conversaciones, código, rutas de archivos, claves de API, cuentas, identificadores de sesión, marcas de tiempo exactas, facturas desglosadas, registros de tareas individuales y el informe anual completo.
+
+Cada grupo contiene al menos 10 registros. Los valores se agrupan en intervalos. Los recuentos por grupo y por intervalo se redondean hacia abajo a múltiplos de 5. Los recuentos inferiores a 5 se ocultan. `[]` indica que faltan datos o que no se alcanza el umbral.
+
+Tú decides si envías tus datos. No se publican y puedes retirarlos. Tu posición en la clasificación anual no cambia. Este navegador guarda una clave aparte para gestionar tu envío. Si borras los datos del sitio o pierdes el acceso a este navegador, es posible que no puedas sustituir ni retirar el envío.
 
 ### Copia estas instrucciones en un asistente de IA
 

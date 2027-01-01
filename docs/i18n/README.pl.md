@@ -83,6 +83,7 @@ Otwórz `my-year/token-year-2026.html` w Chrome lub Edge. Przechodź między roz
 | `cost-year-2026.html` | Szacunkowe koszty roczne · AgentRates · Opcjonalnie (`--outcomes`) · Łączne wydatki · Koszt zaakceptowanego zadania |
 | `token-year-2026.json` | Pełne statystyki i prywatne notatki |
 | `token-year-2026.entry.json` | Wyłącznie roczne sumy i zbiorcze dane o modelach i aktywności, które można zgłosić do opcjonalnego rankingu |
+| `modelcost-summary.json` | 789 pól w 31 sekcjach · Python 3.11+ |
 
 **Historia użycia modeli** · Roczne zużycie tokenów + Roczny raport kosztów
 
@@ -98,6 +99,21 @@ node cli.mjs --home /path/to/profile --out ./my-year/another
 ```
 
 Domyślnie skaner korzysta z katalogu domowego, a w przypadku Codex uwzględnia `CODEX_HOME`. Opcja `--home` pozwala wybrać istniejący profil. Użyj `--no-text`, aby pominąć analizę wiadomości, w tym liczenie znaków, analizę fraz, kategoryzację pierwszych próśb i powiązane wskaźniki dziennika. Liczenie tokenów nadal wymaga odczytu struktury zdarzeń sesji.
+
+### Udostępnij statystyki zadań AI
+
+[Pola podstawowe (600) + pola dodatkowe (189).](../../docs/research-fields.csv)
+
+Podczas tworzenia podsumowania roku domyślnie powstaje lokalne zestawienie 789 pól statystycznych. Nie trzeba uruchamiać dodatkowego polecenia. Każda kwalifikująca się sesja główna w lokalnych dziennikach Codex i Claude Code liczy się raz. Zestawienie wymaga Pythona w wersji 3.11 lub nowszej i co najmniej 10 takich sesji. Użycie `--no-text` lub `--extra-only` pomija ten krok.
+
+W dowolnym z obu raportów kliknij „[Podgląd 789 pól](https://year.modelcost-ai.com/research/?lang=pl)”. Jeśli podgląd jest pusty, wybierz `modelcost-summary.json` z folderu raportu. Rozwiń „Zleć agentowi audyt wysyłki”, aby skopiować instrukcje audytu. Sprawdź dane JSON. Zestawienie grupowe trafi do ModelCost dopiero po jednokrotnym kliknięciu „Potwierdź i wyślij”.
+
+- **Co zostanie wysłane** · Typ danych wejściowych, kategoria zadania, wstępnie oszacowana złożoność i rodzina modeli oraz liczebności w przedziałach dotyczących m.in. wywołań narzędzi, ponownych prób, zużycia, kosztów i akceptacji wyników. Statystyki obejmują też liczebności w przedziałach dla rozpoznanych publicznych identyfikatorów wersji modeli. Statystyki obejmują liczebności w przedziałach dla podtypów zadań, struktur kodu i rozpoznanych nazw publicznych interfejsów API. Nazwy funkcji i zmiennych zdefiniowanych w samym projekcie nie są wysyłane.
+- **Co zostaje na urządzeniu** · Rozmowy, kod, ścieżki plików, klucze API, konta, identyfikatory sesji, dokładne znaczniki czasu, poszczególne pozycje rozliczeń, pojedyncze zadania i pełne podsumowanie roku.
+
+Każda grupa zawiera co najmniej 10 rekordów. Wartości dzielimy na przedziały. Liczebność grup i liczbę rekordów w każdym przedziale zaokrąglamy w dół do wielokrotności 5. Ukrywamy liczebności poniżej 5. Zapis `[]` oznacza brak danych lub nieosiągnięcie progu.
+
+Dane podajesz samodzielnie i dobrowolnie. Pozostają poufne i możesz je wycofać. Udział nie wpływa na Twoje miejsce w rankingu rocznym. Ta przeglądarka przechowuje osobny klucz do zarządzania zgłoszeniem. Po wyczyszczeniu danych witryny lub utracie dostępu do tej przeglądarki zastąpienie lub wycofanie zgłoszenia może być niemożliwe.
 
 ### Skopiuj ten prompt do asystenta AI
 

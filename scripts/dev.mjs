@@ -7,7 +7,7 @@ import worker from '../worker/index.js';
 
 const sqlite = new DatabaseSync(':memory:');
 sqlite.exec(
-  ['0001', '0002', '0003', '0004', '0005', '0006']
+  ['0001', '0002', '0003', '0004', '0005', '0006', '0007']
     .map((name) => readFileSync(new URL('../migrations/' + name + '.sql', import.meta.url), 'utf8'))
     .join('\n'),
 );
@@ -37,7 +37,7 @@ const mime = {
   txt: 'text/plain; charset=UTF-8',
 };
 const files = new Map();
-for (const sub of ['', 'art/']) {
+for (const sub of ['', 'art/', 'research/']) {
   for (const f of readdirSync(new URL(sub, publicURL), { withFileTypes: true })) {
     if (!f.isFile() || !Object.hasOwn(mime, f.name.split('.').pop())) continue;
     files.set('/' + sub + f.name, new URL(sub + f.name, publicURL));
@@ -53,7 +53,7 @@ const server = createServer(async (req, res) => {
       return;
     }
     const url = new URL('http://' + host + ':' + port + req.url);
-    if (['/api/board', '/api/peers', '/api/identity', '/api/community'].includes(url.pathname)) {
+    if (['/api/board', '/api/peers', '/api/research', '/api/identity', '/api/community'].includes(url.pathname)) {
       const init = { headers: req.headers, method: req.method };
       if (req.headers['transfer-encoding'] || Number(req.headers['content-length']) > 0) {
         init.body = Readable.toWeb(req);
@@ -64,7 +64,7 @@ const server = createServer(async (req, res) => {
       res.end(Buffer.from(await reply.arrayBuffer()));
       return;
     }
-    const target = files.get(url.pathname === '/' ? '/index.html' : url.pathname);
+    const target = files.get(url.pathname.endsWith('/') ? url.pathname + 'index.html' : url.pathname);
     if (!target || !['GET', 'HEAD'].includes(req.method)) {
       res.writeHead(404);
       res.end();

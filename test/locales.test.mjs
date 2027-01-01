@@ -81,6 +81,8 @@ test('report panels link to the selected language without passing any report dat
     const contribution = root + 'docs/i18n/README.' + code + '.md#contribute';
     const links = () => [...body.matchAll(/href="(https:\/\/github\.com[^"]+)"/g)].map(match => match[1]);
     const labels = context.window.YearValueText[code];
+    assert.ok(labels.monitor.link && labels.monitor.watch && labels.monitor.high && labels.monitor.reset, code);
+    assert.equal(Object.keys(labels.monitor).length, 19, code);
     assert.ok(labels.githubAccount && labels.githubAccount !== labels.hide, code);
     for (const field of ['title','story','mission','invite','separate','review','contribute','year','model','rates','calculator']) {
       assert.ok(labels.mission[field]?.trim(), code + ' ' + field);
@@ -89,6 +91,7 @@ test('report panels link to the selected language without passing any report dat
     assert.ok(body.includes(labels.mission.story) && body.includes(labels.mission.contribute), code);
     assert.ok(body.includes('https://modelcost-ai.com/?lang=' + code + '#contribute'), code);
     assert.ok(body.includes('https://modelcost-ai.com/rates/?lang=' + code + '#prices'), code);
+    assert.ok(body.includes('https://year.modelcost-ai.com/research/?lang=' + code), code);
     assert.deepEqual(links(), [collector, contribution]);
     actions.features();
     assert.deepEqual(links(), [collector]);

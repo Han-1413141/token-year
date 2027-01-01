@@ -1,6 +1,8 @@
 #!/usr/bin/env node
-import { statSync } from 'node:fs';
+import { lstatSync, statSync } from 'node:fs';
+import { annualResearch } from './scripts/prepare-stats.mjs';
 import { parseDeliveryBoards } from './src/delivery-boards.mjs';
+import { qualityTrend } from './src/quality.mjs';
 import { parseOutcomes } from './src/outcomes.mjs';
 import { homedir } from 'node:os';
 import { readFileSync, writeFileSync, mkdirSync, existsSync, openSync, closeSync, unlinkSync } from 'node:fs';
@@ -42,6 +44,8 @@ function writeReports(files) {
   for (const fd of created.values()) closeSync(fd);
 }
 
+const pending = new AbortController();
+
 async function main() {
   const { values: v } = parseArgs({
     options: {
@@ -66,7 +70,7 @@ async function main() {
   if (v.help) {
     console.log('一次本地扫描，生成用量和费用两份 HTML 年报。');
     console.log(
-      'Token Year · 2026\nnode cli.mjs [--out 输出目录] [--home 用户目录] [--no-text] [--extra 补充记录.json] [--extra-only] [--memories 本地回忆.json] [--outcomes 验收汇总.json] [--delivery-boards 同类任务.json] [--timings]\n默认离线扫描并按可识别的发言生成任务手记。--extra-only 仅使用补充文件，--no-text 跳过字频、常用短句与基于输入的分析。--memories 可补充已核对的本地手记。',
+      'Token Year · 2026\nnode cli.mjs [--out 输出目录] [--home 用户目录] [--no-text] [--extra 补充记录.json] [--extra-only] [--memories 本地回忆.json] [--outcomes 验收汇总.json] [--delivery-boards 同类任务.json] [--timings]\n默认离线生成任务手记，并在合格根会话达到 10 条时准备 789 项指标的分组摘要 modelcost-summary.json，不自动上传。--extra-only 和 --no-text 均不准备摘要。--extra-only 仅使用补充文件，--no-text 跳过字频、常用短句与基于输入的分析。--memories 可补充已核对的本地手记。',
     );
     return;
   }
@@ -75,8 +79,11 @@ async function main() {
   const html = join(dir, 'token-year-2026.html'),
     costFile = join(dir, 'cost-year-2026.html'),
     json = join(dir, 'token-year-2026.json'),
-    entryFile = join(dir, 'token-year-2026.entry.json');
-  if ([html, costFile, json, entryFile].some((file) => existsSync(file)))
+    entryFile = join(dir, 'token-year-2026.entry.json'),
+    summaryFile = join(dir, 'modelcost-summary.json');
+  const withResearch = !v['extra-only'] && !v['no-text'];
+  if ([html, costFile, json, entryFile, ...(withResearch ? [summaryFile] : [])]
+    .some(file => lstatSync(file, { throwIfNoEntry: false })))
     throw Error('已有报告，请用 --out 指定新目录以保留旧版。');
   const asOf = dayKey(new Date()),
     input = v.extra ? customRows(readFileSync(v.extra, 'utf8').replace(/^\uFEFF/, '')) : [];
@@ -95,6 +102,8 @@ async function main() {
     args.deliveryBoards = parseDeliveryBoards(readFileSync(v['delivery-boards'], 'utf8'));
   }
   if (v.memories) args.notes = parseNotes(readFileSync(v.memories, 'utf8'));
+  const monitor = { quality: qualityTrend(args.outcomes) };
+  let researchJob;
   if (!v['extra-only']) {
     const home = v.home ? resolve(v.home) : homedir();
     if (!existsSync(home)) throw Error('找不到用户目录');
@@ -111,8 +120,16 @@ async function main() {
     const taskUsage = requests && createTaskUsage(YEAR, asOf);
     const workloads = requests ? taskProfile() : null;
     const profile = activity(YEAR, requests, asOf, { execution: tracker, dialogue, taskUsage });
+    const codexHome = resolve((!v.home && process.env.CODEX_HOME) || join(home, '.codex'));
+    if (withResearch) {
+      const start = performance.now();
+      researchJob = annualResearch({ home, codexHome, year: YEAR, signal: pending.signal, log })
+        .finally(() => {
+          if (v.timings) log('[time] ModelCost fields (concurrent) · ' + ((performance.now() - start) / 1000).toFixed(3) + ' s');
+        });
+    }
     const codex = await scanCodex(
-      (!v.home && process.env.CODEX_HOME) || join(home, '.codex'),
+      codexHome,
       YEAR,
       log,
       !v['no-text'],
@@ -121,6 +138,7 @@ async function main() {
       taskUsage,
     );
     mark('Codex');
+    if (codex.quota) monitor.quota = codex.quota;
     args.mixedSnapshots = codex.mixedSnapshots;
     const extra = await scanExtra(home, YEAR, !v['no-text'], yesterday, profile);
     attachPlans(args.daily, extra.planUsage);
@@ -146,14 +164,19 @@ async function main() {
   mark('Usage and costs');
   const entry = YearEntry.fromReport(report);
   if (!entry) throw Error('年报汇总数字不在有效范围内。');
+  const research = await researchJob;
+  if (withResearch) mark('Waiting for research summary');
   mkdirSync(dir, { recursive: true });
   writeReports([
-    [html, offline(report)],
-    [costFile, costOffline(cost)],
+    [html, offline(report, { research, monitor })],
+    [costFile, costOffline(cost, { research, monitor })],
     [json, JSON.stringify(report)],
     [entryFile, JSON.stringify(entry)],
+    ...(research ? [[summaryFile, JSON.stringify(research)]] : []),
   ]);
   mark('Report files');
+  if (research) log('已在本机准备 789 项指标的分组摘要 modelcost-summary.json，未上传。请在年报中核对后自行决定是否提交。');
+  else log('本次未生成研究摘要，未上传数据。');
   log(
     `合计 ${report.total.toLocaleString('en-US')} tokens · ${report.clients.length} 个工具。${report.warnings.join(' ')}`,
   );
@@ -164,6 +187,7 @@ async function main() {
   log('想参加年度榜单？打开年报，点「直接上榜」即可预览要分享的数据。');
 }
 main().catch((e) => {
+  pending.abort();
   log(e.code || e instanceof SyntaxError ? '读取或写入失败，请检查文件格式、权限和剩余空间。' : e.message);
   process.exitCode = 1;
 });

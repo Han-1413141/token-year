@@ -1,0 +1,245 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { DatabaseSync } from 'node:sqlite';
+import { test } from 'node:test';
+import { ResearchSchema } from '../public/research-schema.js';
+import { handleResearch } from '../worker/research.js';
+
+const origin = 'https://year.example';
+const empty = { saved: false, groups: 0, tasks: 0 };
+const saved = { saved: true, groups: 1, tasks: 10 };
+const migration = name => readFileSync(new URL('../migrations/' + name + '.sql', import.meta.url), 'utf8');
+const sha = text => createHash('sha256').update(text).digest('hex');
+
+function summary(tasks = 10, model = 'gpt', version = 1) {
+  const labels = { category: 'coding', difficulty: 'medium', model_label: model };
+  const fields = version === 1 ? ResearchSchema.fields.slice(0, ResearchSchema.baseCount) : ResearchSchema.fields;
+  const columns = fields.map(({ key, bins }) =>
+    Object.hasOwn(labels, key) ? bins.map(label => label === labels[key] ? tasks : 0) : []);
+  return { version, basis: 'features', groups: [{ category: 'coding', difficulty: 'medium', model, tasks, columns }] };
+}
+
+function setup(t) {
+  const sql = new DatabaseSync(':memory:');
+  t.after(() => sql.close());
+  for (const name of ['0001', '0002', '0003', '0004', '0005', '0006', '0007']) sql.exec(migration(name));
+  const env = { DB: {
+    prepare(text) {
+      const statement = sql.prepare(text);
+      return { bind: (...args) => ({ statement, args }) };
+    },
+    async batch(queries) {
+      sql.exec('BEGIN');
+      try {
+        const results = queries.map(({ statement, args }) => ({ success: true, results: statement.all(...args) }));
+        sql.exec('COMMIT');
+        return results;
+      } catch (error) {
+        sql.exec('ROLLBACK');
+        throw error;
+      }
+    },
+  } };
+  async function call(method, key, options = {}) {
+    const headers = new Headers(options.headers);
+    if (key) headers.set('Authorization', 'Bearer ' + key);
+    if (method !== 'GET' && !headers.has('Origin') && !options.omitOrigin) headers.set('Origin', origin);
+    if (method === 'POST' && !headers.has('Content-Type')) headers.set('Content-Type', 'application/json');
+    const request = new Request(origin + (options.path ?? '/api/research'), {
+      method, headers, body: options.body, duplex: 'half',
+    });
+    const response = await handleResearch(request, env);
+    assert.match(response.headers.get('Cache-Control'), /no-store/);
+    assert.equal(response.headers.get('Cross-Origin-Resource-Policy'), 'same-origin');
+    assert.equal(response.headers.get('Access-Control-Allow-Origin'), null);
+    assert.equal(response.headers.get('Set-Cookie'), null);
+    const data = await response.json();
+    assert.equal(response.status, options.status ?? 200, JSON.stringify(data));
+    if (options.code) assert.deepEqual(data, { code: options.code });
+    if (response.status === 429) assert.equal(response.headers.get('Retry-After'), '60');
+    return data;
+  }
+  const post = (key, data = summary(), options) => call('POST', key, { body: JSON.stringify(data), ...options });
+  const budget = () => ({ ...sql.prepare('SELECT records, payload_bytes FROM research_capacity').get() });
+  return { sql, env, call, post, budget };
+}
+
+test('研究贡献与榜单、年度对比隔离，仅凭独立凭据检查、替换和撤回', async t => {
+  const { sql, call, post, budget } = setup(t);
+  const key = crypto.randomUUID();
+  const other = crypto.randomUUID();
+  sql.prepare('INSERT INTO board_2026 (digest,total) VALUES (?,99)').run(sha(key));
+  assert.deepEqual(await call('GET', key), empty);
+  assert.deepEqual(await post(key), saved);
+  sql.exec(migration('0007'));
+  assert.deepEqual(await call('GET', key.toUpperCase()), saved);
+  assert.deepEqual(await call('GET', other), empty);
+  assert.deepEqual(await call('DELETE', other), empty);
+  const before = { records: 1, payload_bytes: Buffer.byteLength(JSON.stringify(summary())) };
+  assert.deepEqual(budget(), before);
+  assert.deepEqual(await post(key), saved);
+  assert.deepEqual(budget(), before);
+  const replacement = summary(15);
+  replacement.groups.push(summary(20, 'claude').groups[0]);
+  assert.deepEqual(await post(key, replacement), { saved: true, groups: 2, tasks: 35 });
+  const payload = JSON.stringify(replacement);
+  const rows = sql.prepare('SELECT * FROM research_contributions').all();
+  assert.equal(rows.length, 1);
+  const digest = sha('modelcost:research:v1:' + key);
+  assert.notEqual(digest, sha(key));
+  assert.notEqual(digest, sha('modelcost:peers:2026:' + key));
+  assert.deepEqual({ ...rows[0] }, { digest, payload, group_count: 2, task_count: 35 });
+  assert.deepEqual(budget(), { records: 1, payload_bytes: Buffer.byteLength(payload) });
+  assert.deepEqual(await call('DELETE', key), empty);
+  assert.deepEqual(await call('DELETE', key), empty);
+  assert.deepEqual(await call('GET', key), empty);
+  assert.deepEqual(budget(), { records: 0, payload_bytes: 0 });
+  assert.equal(sql.prepare('SELECT count(*) n FROM research_contributions').get().n, 0);
+  assert.equal(sql.prepare('SELECT total FROM board_2026').get().total, 99);
+  assert.equal(sql.prepare('SELECT count(*) n FROM peers_2026').get().n, 0);
+});
+
+test('v1 贡献可以用原凭据替换为 v2，相同计数也会更新内容和容量，撤回只扣一次', async t => {
+  const { sql, post, call, budget } = setup(t);
+  const key = crypto.randomUUID();
+  const legacy = summary();
+  const updated = summary(10, 'gpt', 2);
+  const index = ResearchSchema.fields.findIndex(f => f.key === 'after_adoption');
+  assert.ok(index >= ResearchSchema.baseCount);
+  updated.groups[0].columns[index] = ResearchSchema.fields[index].bins.map((_, i) => i ? 0 : 5);
+  const record = sql.prepare('SELECT digest, payload FROM research_contributions');
+  const snapshot = data => {
+    const payload = JSON.stringify(data);
+    const rows = record.all();
+    assert.equal(rows.length, 1);
+    assert.deepEqual({ ...rows[0] }, { digest: sha('modelcost:research:v1:' + key), payload });
+    assert.deepEqual(budget(), { records: 1, payload_bytes: Buffer.byteLength(payload) });
+  };
+  assert.deepEqual(await post(key, legacy), saved);
+  snapshot(legacy);
+  assert.deepEqual(await post(key, updated), saved);
+  snapshot(updated);
+  assert.deepEqual(await call('GET', key), saved);
+  for (const invalid of [{ ...legacy, version: 2 }, { ...updated, version: 1 },
+    { ...updated, version: 3 }, { ...legacy, basis: 'settlement' }])
+    await post(key, invalid, { status: 400, code: 'INVALID_DATA' });
+  for (const n of [-5, 4, 5.1, '5', 15, null]) {
+    const invalid = structuredClone(updated);
+    invalid.groups[0].columns[index][0] = n;
+    await post(key, invalid, { status: 400, code: 'INVALID_DATA' });
+  }
+  snapshot(updated);
+  assert.deepEqual(await call('DELETE', key), empty);
+  assert.deepEqual(await call('DELETE', key), empty);
+  assert.deepEqual(record.all(), []);
+  assert.deepEqual(budget(), { records: 0, payload_bytes: 0 });
+});
+
+test('仅接受同源操作和 UUIDv4，忽略环境 Cookie，禁止查询参数和读删正文', async t => {
+  const { call, post } = setup(t);
+  const key = crypto.randomUUID();
+  await call('GET', null, { headers: { Cookie: 'test=ignored' }, status: 401, code: 'CREDENTIAL' });
+  await call('GET', key.slice(0, 14) + '1' + key.slice(15), { status: 401, code: 'CREDENTIAL' });
+  await call('GET', key, { path: '/api/peers', status: 404, code: 'NOT_FOUND' });
+  await call('GET', key, { path: '/api/research?year=2026', status: 400, code: 'QUERY' });
+  await call('PATCH', key, { status: 405, code: 'METHOD' });
+  for (const method of ['GET', 'POST', 'DELETE']) {
+    await call(method, key, { headers: { Origin: 'https://other.example' }, status: 403, code: 'ORIGIN' });
+    if (method !== 'GET') await call(method, key, { omitOrigin: true, status: 403, code: 'ORIGIN' });
+  }
+  await call('GET', key, { headers: { 'Sec-Fetch-Site': 'same-site' }, status: 403, code: 'ORIGIN' });
+  await call('GET', key, { headers: { 'Content-Length': '1' }, status: 400, code: 'BODY' });
+  assert.deepEqual(await post(key, summary(), { headers: { Cookie: 'test=ignored' } }), saved);
+  await call('DELETE', key, { body: 'unexpected', status: 400, code: 'BODY' });
+  assert.deepEqual(await call('GET', key), saved);
+  assert.deepEqual(await call('DELETE', key, { body: '' }), empty);
+});
+
+test('写入前拒绝非规范 JSON、重复键、额外字段、伪造分组和超限流', async t => {
+  const { call, post, env } = setup(t);
+  const key = crypto.randomUUID();
+  const text = JSON.stringify(summary());
+  const long = ResearchSchema.limit + 1;
+  const db = env.DB;
+  env.DB = null; // An attempt to query D1 during rejection would produce 503.
+  for (const body of [
+    undefined, 'null', '[]', ' ' + text, '\uFEFF' + text, Uint8Array.of(0xff), text.slice(0, -1),
+    text.replace('"version":1', '"version":1,"version":1'),
+    text.replace('"tasks":10', '"tasks":10,"tasks":10'),
+    text.replace('"tasks":10', '"tasks":1e1'),
+    text.replace('"tasks":10', '"tasks":10.0000000000000001'),
+    text.replace('"tasks":10', '"tasks":10,"prompt":"omitted"'),
+    JSON.stringify(summary(5)), JSON.stringify(summary(11)), JSON.stringify(summary(10, 'private-model')),
+  ]) await call('POST', key, { body, status: 400, code: 'INVALID_DATA' });
+  for (const headers of [{ 'Content-Type': 'text/plain' }, { 'Content-Encoding': 'gzip' }]) {
+    await post(key, summary(), { headers, status: 415, code: 'MEDIA_TYPE' });
+  }
+  for (const size of ['NaN', '1']) {
+    await post(key, summary(), { headers: { 'Content-Length': size }, status: 400, code: 'INVALID_DATA' });
+  }
+  await call('POST', key, { headers: { 'Content-Length': String(long) }, status: 413, code: 'TOO_LARGE' });
+  let cancelled = false;
+  const body = new ReadableStream({
+    start(controller) {
+      controller.enqueue(new Uint8Array(ResearchSchema.limit));
+      controller.enqueue(new Uint8Array(1));
+    },
+    cancel() { cancelled = true; },
+  });
+  await call('POST', key, { body, status: 413, code: 'TOO_LARGE' });
+  assert.equal(cancelled, true);
+  env.DB = db;
+  const chunks = new ReadableStream({ start(controller) {
+    controller.enqueue(Buffer.from(text.slice(0, 11)));
+    controller.enqueue(Buffer.from(text.slice(11)));
+    controller.close();
+  } });
+  assert.deepEqual(await call('POST', key, { body: chunks, headers: { 'Content-Length': String(text.length) } }), saved);
+});
+
+test('限流按操作隔离，无 IP 或凭据，写入受限时仍可撤回', async t => {
+  const { call, post, env } = setup(t);
+  const key = crypto.randomUUID();
+  await post(key);
+  const calls = [];
+  env.LIMITER = { async limit(args) {
+    calls.push(args);
+    return { success: args.key !== 'research:v1:POST' };
+  } };
+  await post(key, summary(15), { headers: { 'CF-Connecting-IP': '192.0.2.1' }, status: 429, code: 'RATE_LIMIT' });
+  assert.deepEqual(await call('GET', key), saved);
+  assert.deepEqual(await call('DELETE', key), empty);
+  assert.deepEqual(calls, [
+    { key: 'research:v1:POST', delta: 60 },
+    { key: 'research:v1:GET', delta: 3 },
+    { key: 'research:v1:DELETE', delta: 5 },
+  ]);
+});
+
+test('容量按净增量计费，超额保留原记录，满额可重试和撤回，事务失败回滚', async t => {
+  const { call, post, sql, budget } = setup(t);
+  const key = crypto.randomUUID();
+  const other = crypto.randomUUID();
+  const full = { records: 4096, payload_bytes: 64 * 1024 * 1024 };
+  const blocked = { status: 503, code: 'CAPACITY' };
+  await post(key);
+  // Simulate other tenants occupying the remaining allowance without allocating 64 MiB.
+  sql.prepare('UPDATE research_capacity SET records = ?').run(full.records);
+  await post(other, summary(), blocked);
+  sql.prepare('UPDATE research_capacity SET payload_bytes = ?').run(full.payload_bytes);
+  assert.deepEqual(await post(key), saved);
+  await post(key, summary(10000), blocked);
+  await post(key, summary(10, 'gpt', 2), blocked);
+  assert.equal(sql.prepare('SELECT payload FROM research_contributions').get().payload, JSON.stringify(summary()));
+  assert.deepEqual(await call('GET', key), saved);
+  assert.deepEqual(budget(), full);
+  assert.deepEqual(await call('DELETE', key), empty);
+  await post(other, summary(10000), blocked);
+  assert.deepEqual(await post(other), saved);
+  assert.deepEqual(budget(), full);
+  sql.exec("CREATE TRIGGER fail_delete BEFORE DELETE ON research_contributions BEGIN SELECT RAISE(ABORT,'failure'); END;");
+  await call('DELETE', other, { status: 503, code: 'UNAVAILABLE' });
+  assert.deepEqual(budget(), full);
+  assert.deepEqual(await call('GET', other), saved);
+});

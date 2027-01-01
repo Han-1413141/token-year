@@ -82,6 +82,7 @@ Buka `my-year/token-year-2026.html` di Chrome atau Edge. Gunakan tombol panah at
 | `cost-year-2026.html` | Estimasi biaya tahunan · AgentRates · Opsional (`--outcomes`) · Total pengeluaran · Biaya per tugas yang diterima |
 | `token-year-2026.json` | Statistik lengkap dan catatan pribadi |
 | `token-year-2026.entry.json` | Hanya total tahunan, total per model, dan total aktivitas yang memenuhi syarat untuk dibagikan secara sukarela di papan peringkat |
+| `modelcost-summary.json` | 789 kolom dalam 31 bagian · Python 3.11+ |
 
 **Riwayat penggunaan model** · Laporan Token tahunan + Laporan biaya tahunan
 
@@ -97,6 +98,21 @@ node cli.mjs --home /path/to/profile --out ./my-year/another
 ```
 
 Secara default, pemindai menggunakan direktori beranda Anda dan mengikuti pengaturan `CODEX_HOME` untuk Codex. Gunakan `--home` untuk memilih profil yang sudah ada. Gunakan `--no-text` untuk melewati analisis pesan, termasuk jumlah karakter, frasa, kategori permintaan pertama, dan metrik jurnal terkait. Penghitungan token tetap memerlukan penguraian peristiwa sesi.
+
+### Bagikan statistik tugas AI
+
+[600 kolom dasar + 189 kolom tambahan.](../../docs/research-fields.csv)
+
+Secara default, laporan tahunan menyiapkan 789 kolom statistik di perangkat ini. Anda tidak perlu menjalankan perintah tambahan. Setiap sesi utama yang memenuhi syarat di log lokal Codex dan Claude Code dihitung sekali. Ringkasan memerlukan Python 3.11 atau lebih baru dan minimal 10 sesi yang memenuhi syarat. Opsi `--no-text` atau `--extra-only` akan melewati pembuatan ringkasan.
+
+Di salah satu dari kedua laporan, klik “[Pratinjau 789 kolom](https://year.modelcost-ai.com/research/?lang=id)”. Jika pratinjau kosong, pilih `modelcost-summary.json` di folder laporan. Buka bagian “Minta agen mengaudit proses unggah” untuk menyalin petunjuk audit. Periksa isi JSON. Ringkasan per kelompok baru dikirim ke ModelCost saat Anda mengeklik “Konfirmasi dan kirim” satu kali.
+
+- **Yang dikirim** · Jenis masukan, kategori tugas, perkiraan kompleksitas awal, dan keluarga model, serta jumlah per rentang untuk pemanggilan alat, percobaan ulang, penggunaan, biaya, penerimaan hasil, dan ukuran lainnya. Statistik juga mencakup jumlah per rentang untuk kode versi model yang tersedia bagi publik dan dapat dikenali. Statistik mencakup jumlah per rentang untuk subjenis tugas, struktur kode, dan nama API publik yang dikenali. Nama fungsi atau variabel yang didefinisikan sendiri dalam proyek tidak dikirim.
+- **Yang tetap di perangkat** · Percakapan, kode, jalur berkas, kunci API, akun, ID sesi, waktu persis, rincian tagihan per transaksi, catatan tiap tugas, dan laporan lengkap.
+
+Tiap kelompok berisi minimal 10 entri. Nilai dikelompokkan menurut rentang. Jumlah entri per kelompok dan per rentang dibulatkan ke bawah ke kelipatan 5. Jumlah di bawah 5 disembunyikan. `[]` berarti data tidak tersedia atau di bawah ambang batas.
+
+Anda melaporkan sendiri data ini secara sukarela. Data tidak dipublikasikan dan dapat ditarik kembali. Peringkat tahunan Anda tidak terpengaruh. Peramban ini menyimpan kunci terpisah untuk mengelola kiriman Anda. Jika Anda menghapus data situs atau kehilangan akses ke peramban ini, Anda mungkin tidak dapat mengganti atau menarik kembali kiriman.
 
 ### Salin prompt ini ke asisten AI
 
