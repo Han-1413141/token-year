@@ -63,6 +63,10 @@ Sıralamaya katılıp katılmayacağıma ben karar vereceğim.
 
 ## Raporunuzu oluşturun
 
+**Davet metnini kopyala** · [Bilgisayarda aç](https://year.modelcost-ai.com/?lang=tr#generate)
+
+Önce bir örneğe bakabilirsin. Bu bağlantıyı kendine gönder, ardından geçmişinin kayıtlı olduğu bilgisayarda aç.
+
 Oturum geçmişinizin bulunduğu bilgisayara [Token Year](https://github.com/Han-1413141/token-year) projesini indirin veya klonlayın. Terminalde proje dizinini açın. Node.js 24 ve npm kullanın. İsteğe bağlı ilk istek analizi, Python 3.11+ ve standart kitaplığını kullanır. Bağımlılıkları kurmak için internet bağlantısı gerekir. Rapor oluşturulurken yerel günlükler bulundukları yerde okunur. İşlem çevrimdışı çalışır ve oturum açmayı gerektirmez.
 
 ```sh
@@ -74,8 +78,8 @@ Chrome veya Edge’de `my-year/token-year-2026.html` dosyasını açın. Bölüm
 
 | `my-year/` içindeki dosya | İçerik |
 | --- | --- |
-| `token-year-2026.html` | Kullanım raporu · Tek başına çalışan etkileşimli rapor |
-| `cost-year-2026.html` | Tahmini yıllık maliyet · AgentRates |
+| `token-year-2026.html` | Kullanım raporu · Tek başına çalışan etkileşimli rapor · İsteğe bağlı (`--outcomes`) · Toplam harcama · Kabul edilen görev başına maliyet |
+| `cost-year-2026.html` | Tahmini yıllık maliyet · AgentRates · İsteğe bağlı (`--outcomes`) · Toplam harcama · Kabul edilen görev başına maliyet |
 | `token-year-2026.json` | Tüm istatistikler ve özel notlar |
 | `token-year-2026.entry.json` | Yalnızca isteğe bağlı liderlik tablosuna uygun yıllık toplamlar, model ve etkinlik toplamları |
 
@@ -202,11 +206,54 @@ Başlangıçta kullandığınız `--home` ve `--extra` seçeneklerini tekrar kul
 
 Ana tutar yalnızca fiyatı bilinen kullanımı kapsar. Yıllık hesaplayıcı başlangıçta bu kullanımın ortalama birim fiyatını kullanır. Bu değeri değiştirebilirsiniz. Fiyatı bilinmeyen kullanımda modellerin veya önbellek kullanımının dağılımı farklı olabilir.
 
+## Fiyat/performans ve alışkanlıklar
+
+### Aynı kullanımda liste fiyatı sıralaması · Yalnızca bu cihazda
+
+Milyon token başına liste fiyatlarını Çin yuanı cinsinden karşılaştırıyoruz. Fiyatı bilinen kullanımınızdaki girdi, önbellekten okuma, önbelleğe yazma ve çıktı oranlarını esas alıyoruz. Yazma için her sağlayıcının varsayılan kısa süreli tarifesini kullanıyoruz. Fiyat, yanıt kalitesini göstermez.
+
+**Kullanım alışkanlıklarım** · Aktif gün sayısı · Kullanılan model sayısı · En çok kullanılan modelin payı · En yoğun günün kullanımdaki payı
+
+**Bir dahaki sefere deneyin** · Tekrarlanan uzun metinleri isteğin başına, değişen gereksinimleri sonuna koyun. Bir sonraki istekte önbellek isabet oranını karşılaştırın. Aynı türden birkaç görevi iki modele de verin. Aynı kabul ölçütlerini kullanın, yeniden deneme sayısını ve toplam maliyeti kaydedin.
+
+### Kabul edilen görev başına maliyet · İsteğe bağlı
+
+[ModelCost kabul kayıtlarını içe aktar](../modelcost-outcomes.md) · `--outcomes`
+
+Yalnızca aynı grup içinde karşılaştırın. Başarısız denemeler ve tekrarlar dahil toplam harcamayı kabul edilen görev sayısına bölüyoruz. 10’dan az görev varsa sonuçları dikkatle yorumlayın.
+
+```sh
+node cli.mjs --out my-year/with-outcomes --outcomes ../ModelCost/.local/outcomes.json
+```
+
+### Görevleri nasıl tarif ediyorsunuz?
+
+Yerel özet, 12 temel alan dahil en fazla 168 alan içerir. İlk isteklerin profili, mevcut verilere göre en fazla 10 boyutu gösterir. Codex’te her ana sohbette gönderdiğiniz ilk isteği inceliyoruz. Bir istek birden çok kategoriye girebilir. Oranlara yalnızca ilgili gösterge için yeterli veri içeren kayıtlar dahil edilir.
+
+Kaynak materyal veya örnek verme · Adımları veya sırayı belirleme · Kabul ölçütlerini açıkça belirtme · Değişiklik kapsamını sınırlama · Ön onay isteme veya işlemleri sınırlama · Teslim biçimini belirtme · Kaynak doğrulaması isteme · Seçenekleri veya artı ve eksileri karşılaştırma · Birden çok düzeltme turu isteme · Bağımsız karar vermeye izin verme
+
+[Cihazda hesaplanan özet göstergeler](../../src/request-stats.py) · Yerel göstergeleri dışa aktar · `modelcost-local-2026.json`
+
+### [2026 yıllık karşılaştırması](../../worker/peers.md) · Anonim karşılaştırma
+
+ModelCost yıllık karşılaştırmasına katılım gönüllüdür ve herkese açık yıllık sıralamadan bağımsızdır. Yalnızca aşağıda seçtiğiniz sayısal özetler yüklenir. Sohbetler, dosyalar, hesap bilgileri, kesin harcama tutarları veya tarihler gönderilmez.
+
+- Zorunlu · Aktif gün sayısı · Kullanılan model sayısı · En çok kullanılan modelin payı · En yoğun günün kullanımdaki payı
+- İsteğe bağlı · Girdide önbellek isabet oranı · Ortalama birim fiyatınız + Çıktı payı + Fiyatı bilinen token oranı (≥ 90%) · Kabul ölçütlerini açıkça belirtme (%) + Örneklemdeki ilk istekler (≥ 10)
+
+**Başkalarıyla karşılaştır → Karşılaştırma verilerini önizle → Yüklemeyi onayla ve karşılaştır**
+
+Her gösterge için en az 10 başka kayıt gerekir. Ortalama fiyat karşılaştırmasına yalnızca tokenlarının en az %90’ının fiyatı bilinen ve çıktı payı sizinkiyle aynı aralıkta olan kayıtlar girer. Aşağıdaki oranlar, ilgili değerin sizinkinden düşük olduğu diğer kayıtların payını gösterir. Oranlar en yakın 10 yüzde puanına yuvarlanır. Gönüllü katılımcılar tüm kullanıcıları temsil etmez. Yüksek veya düşük değerler tek başına iyi ya da kötü anlamına gelmez.
+
+Katıldıktan sonra grubunuzdaki yerinizi görebilirsiniz. Verilerinizi bu tarayıcıdan güncelleyebilir veya geri çekebilirsiniz. Site verilerini silerseniz kaydınızı yönetmek için gereken anahtarı kaybedersiniz.
+
+Karşılaştırma dosyasını kaydet · `modelcost-compare-2026.json` · [Karşılaştırma kaydını yönet](https://year.modelcost-ai.com/?lang=tr#peers)
+
 ## ModelCost ve VBTI
 
 Maliyet karşılaştırması için görev paylaşmanın özel günlük tutmaktan nasıl ayrıldığını görmek için ana sayfadaki hassas bilgileri gizlenmiş kurgusal görevi inceleyin. Örnekleri açtığınızda, kategori değiştirdiğinizde veya günlük kaydettiğinizde hiçbir veri gönderilmez.
 
-[ModelCost Stats](https://github.com/Han-1413141/ModelCost/blob/main/modelcost-stats/i18n/README.tr.md) 0.5.0, `task-features/1.3` sürümünü kullanır. Toplam 600 alanın 207’sinde istek anında mevcut kanıtlardan yararlanılabilir. Bağımsız araç ayrıca yürütme, maliyet ve kabul verilerini işler. Token Year, her ana Codex konuşmasında 2026’ya ait tanınabilen ilk isteği filtreler ve bunun en fazla 8.192 UTF-16 kod birimini yerel bir veri kanalı üzerinden Python’a iletir. Yalnızca 12 mantıksal özelliğin her biri için eşleşme ve değerlendirmeye uygun kayıt sayılarını, konuşma ve kırpma sayılarını ve sürüm ayrıntılarını saklar. Özellikler örtüşebilir ve başarıyı kanıtlamaz. Python yüklü olmasa veya ayrıştırma başarısız olsa bile rapor çalışır. `--no-text` bu adımı atlar.
+[ModelCost Stats](https://github.com/Han-1413141/ModelCost/blob/main/modelcost-stats/i18n/README.tr.md) 0.5.0, `task-features/1.3` sürümünü kullanır. Toplam 600 alanın 207’sinde istek anında mevcut kanıtlardan yararlanılabilir. Bağımsız araç ayrıca yürütme, maliyet ve kabul verilerini işler. Token Year, her ana Codex konuşmasında 2026’ya ait tanınabilen ilk isteği filtreler ve bunun en fazla 8.192 UTF-16 kod birimini yerel bir veri kanalı üzerinden Python’a iletir. 12 mantıksal özelliğin her biri için eşleşme ve değerlendirmeye uygun kayıt sayılarını, konuşma ve kırpma sayılarını ve sürüm ayrıntılarını saklar. Özellikler örtüşebilir ve başarıyı kanıtlamaz. Python yüklü olmasa veya ayrıştırma başarısız olsa bile rapor çalışır. `--no-text` bu adımı atlar.
 
 `src/modelcost_stats/` dizinindeki [MIT lisanslı](../../public/opencost.LICENSE.txt) alt küme yerel olarak çalışır. Site derlemesine Python ve kişisel istatistikler dahil edilmez. Gerçek bir karşılaştırma için kapsamı ve kabul ölçütleri benzer görevler seçin. ModelCost’ta kanıtları, maliyetleri ve paylaşım seçeneklerini inceleyin.
 
@@ -222,9 +269,17 @@ Betikler ve görseller HTML dosyasına gömülüdür. Dosya ağ üzerinden veri 
 
 **Liderlik tablosu.** Tabloyu rapor kapağından açın. Rapor, incelemeniz için yeni pencereye yalnızca paylaşıma aday toplu verileri aktarır. Açılır pencereler engelleniyorsa sitede `token-year-2026.entry.json` dosyasını seçin. Tarayıcı bu dosyayı yerel olarak okur. Seçiminiz yalnızca onayınızdan sonra API’ye gönderilir.
 
-Varsayılan seçim yıllık token sayınızın tam değerini, en çok kullandığınız tek modeli ve token sayısını, etkin gün sayısını ve varsa ana Codex konuşma turlarında kaydedilen dakika sayısını içerir. Bekleme süreleri dahildir ve paralel turlar ayrı ayrı sayılır. Yalnızca herkese açık model adları veya tanınabilen model aileleri gösterilir. Yalnızca toplamı paylaşmak için model ve etkinlik seçeneklerinin işaretini kaldırın. Güncellemelerde seçimleriniz korunur. Tarihler, sohbetler, ifadeler, fiyatlar, görev analizi, ModelCost özellikleri ve hesaplar tabloda yer almaz.
+Varsayılan seçim yıllık token sayınızın tam değerini, en çok kullandığınız tek modeli ve token sayısını, etkin gün sayısını ve varsa ana Codex konuşma turlarında kaydedilen dakika sayısını içerir. Bekleme süreleri dahildir ve paralel turlar ayrı ayrı sayılır. Yalnızca herkese açık model adları veya tanınabilen model aileleri gösterilir. Yalnızca toplamı paylaşmak için model ve etkinlik seçeneklerinin işaretini kaldırın. Güncellemelerde seçimleriniz korunur. Tarihler, sohbetler, ifadeler, fiyatlar, görev analizi, ModelCost özellikleri tabloda yer almaz.
 
-Tablo, gönüllü olarak paylaşılan kayıtları yıllık token sayısına göre sıralar. Takma ad ve yılın kesin toplamı herkese gösterilir. Ağ trafiğini barındırma sağlayıcısı yönetir. Uygulama IP adreslerini saklamaz. Her kişinin yalnızca bir kayıt gönderdiği veya faturalandırmanın doğru olduğu doğrulanamaz. Kaydınızı güncellemek veya geri çekmek için aynı tarayıcıyı kullanın. Site verilerini temizlerseniz kaydınızı yönetmek için gereken kimlik bilgisini kaybedebilirsiniz. [Liderlik tablosu kılavuzuna](../../worker/README.md) bakın.
+Tablo, gönüllü olarak paylaşılan kayıtları yıllık token sayısına göre sıralar. Varsayılan olarak takma ad ve yılın kesin toplamı herkese gösterilir. Ağ trafiğini barındırma sağlayıcısı yönetir. Uygulama IP adreslerini saklamaz. Her kişinin yalnızca bir kayıt gönderdiği veya faturalandırmanın doğru olduğu doğrulanamaz. Kaydınızı güncellemek veya geri çekmek için aynı tarayıcıyı kullanın. Site verilerini temizlerseniz kaydınızı yönetmek için gereken kimlik bilgisini kaybedebilirsiniz. [Liderlik tablosu kılavuzuna](../../worker/README.md) bakın.
+
+### [Sıralamada GitHub adımı göster](../../worker/identity.md) · İsteğe bağlı
+
+Varsayılan olarak anonimsiniz. Onay verirseniz GitHub kullanıcı adınızı ve sıralamadaki verilerinizi herkes görebilir. Adınızı dilediğiniz zaman gizleyebilirsiniz.
+
+Sıralamada GitHub adımı göster → ModelCost’a giriş yap → Girişten sonra tekrar kontrol et → GitHub kullanıcı adımın yayımlanmasını onayla
+
+**GitHub adımı sıralamada gizle** · Kullanıcı adınızı gizlediğinizde kaydınız kalır. Kaydı güncelledikten sonra adın görünmesi için yeniden onaylayın.
 
 ## Geliştirme
 
@@ -236,7 +291,7 @@ npm run build
 
 `http://127.0.0.1:4326/` adresini açın. Yerel geliştirme ortamında Worker’ın SQL sorguları SQLite ile bellekte çalıştırılır. Yeniden başlatıldığında veriler sıfırlanır. `npm run demo` sabit bir kurgusal örnek oluşturur. Derleme işlemi Cloudflare Build Output’u doğrular ve herkese açık site ile Worker’ı dağıtıma göndermeden paketler.
 
-[Kendi sunucunuzda barındırmak](../../worker/README.md) için `public/site.js` dosyasındaki `reportHost` değerine yalnızca ana makine adınızı girin. D1’i ve istek hızı sınırlandırma ad alanını `cloudflare.config.ts` dosyasında yapılandırın. Varsayılan adlar Worker için `modelcost-token-year`, D1 için `modelcost-year-2026` şeklindedir. `migrations/0001.sql` ile `0003.sql` arasındaki geçişleri ilk ve son dosya dahil sırayla uygulayın. Daha önce uygulanmış geçişleri atlayın. Derledikten sonra `cf deploy --prebuilt` ile yayımlayın. Ana makine adını değiştirirseniz raporları ve paylaşım kartlarını yeniden oluşturmanız gerekir. Mevcut HTML ve PNG dosyaları eski adrese yönlendirmeye devam eder.
+[Kendi sunucunuzda barındırmak](../../worker/README.md) için `public/site.js` dosyasındaki `reportHost` değerine yalnızca ana makine adınızı girin. D1’i ve istek hızı sınırlandırma ad alanını `cloudflare.config.ts` dosyasında yapılandırın. Varsayılan adlar Worker için `modelcost-token-year`, D1 için `modelcost-year-2026` şeklindedir. `migrations/0001.sql` ile `0005.sql` arasındaki geçişleri ilk ve son dosya dahil sırayla uygulayın. Daha önce uygulanmış geçişleri atlayın. Derledikten sonra `cf deploy --prebuilt` ile yayımlayın. Ana makine adını değiştirirseniz raporları ve paylaşım kartlarını yeniden oluşturmanız gerekir. Mevcut HTML ve PNG dosyaları eski adrese yönlendirmeye devam eder.
 
 ## Katkıda bulunanlar ve lisanslar
 

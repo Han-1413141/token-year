@@ -63,6 +63,10 @@ Eu decid dacă particip la clasament.
 
 ## Generează raportul
 
+**Copiază invitația** · [Deschide pe computer](https://year.modelcost-ai.com/?lang=ro#generate)
+
+Poți vedea mai întâi un exemplu. Trimite-ți acest link, apoi deschide-l pe computerul pe care ai salvat istoricul.
+
 Descarcă sau clonează [Token Year](https://github.com/Han-1413141/token-year) pe computerul unde se află istoricul sesiunilor. Deschide directorul proiectului într-un terminal. Folosește Node.js 24 și npm. Analiza opțională a primelor solicitări folosește Python 3.11+ și biblioteca standard. Instalarea dependențelor necesită acces la internet. Generarea raportului citește jurnalele locale direct din locația lor, funcționează offline și nu necesită autentificare.
 
 ```sh
@@ -74,8 +78,8 @@ Deschide `my-year/token-year-2026.html` în Chrome sau Edge. Folosește tastele 
 
 | Fișier în `my-year/` | Conținut |
 | --- | --- |
-| `token-year-2026.html` | Raport de utilizare · Raport interactiv autonom |
-| `cost-year-2026.html` | Estimarea costurilor anuale · AgentRates |
+| `token-year-2026.html` | Raport de utilizare · Raport interactiv autonom · Opțional (`--outcomes`) · Cheltuieli totale · Cost pe sarcină acceptată |
+| `cost-year-2026.html` | Estimarea costurilor anuale · AgentRates · Opțional (`--outcomes`) · Cheltuieli totale · Cost pe sarcină acceptată |
 | `token-year-2026.json` | Statistici complete și notițe private |
 | `token-year-2026.entry.json` | Doar totalurile anuale, pe model și de activitate eligibile pentru clasamentul opțional |
 
@@ -202,11 +206,54 @@ Ambele rapoarte estimează costurile la tariful API standard de bază, din catal
 
 Cifra principală acoperă doar consumul pentru care se cunosc prețurile. Calculatorul pentru întregul an pornește de la tariful mediu al acestui consum, pe care îl poți modifica. Consumul fără preț cunoscut poate avea o altă distribuție pe modele sau un alt grad de utilizare a cache-ului.
 
+## Raport calitate-preț și obiceiuri
+
+### Clasament după prețul de listă la același consum · Doar pe acest dispozitiv
+
+Comparăm prețurile de listă în CNY pe milion de tokeni, păstrând proporțiile consumului cu preț cunoscut pentru intrare, citire din cache, scriere în cache și ieșire. Pentru scriere folosim tariful standard al fiecărui furnizor pentru stocare pe termen scurt. Prețul nu indică nivelul calitativ al răspunsurilor.
+
+**Obiceiurile mele de utilizare** · Zile active · Număr de modele folosite · Ponderea modelului cel mai folosit în consum · Ponderea zilei cu cel mai mare consum
+
+**Ce poți încerca data viitoare** · Pune materialele lungi pe care le refolosești la începutul cererii și cerințele care se schimbă la final. Compară apoi procentul de tokeni găsiți în cache. Dă ambelor modele aceleași câteva sarcini de același tip. Folosește criterii de acceptare identice și notează numărul de reluări și costul total.
+
+### Cost pe sarcină acceptată · Opțional
+
+[Importă datele de acceptare din ModelCost](../modelcost-outcomes.md) · `--outcomes`
+
+Compară doar în cadrul aceluiași grup. Împărțim costul total, inclusiv costul încercărilor eșuate și al reluărilor, la numărul de sarcini acceptate. Interpretează cu prudență rezultatele pentru mai puțin de 10 sarcini.
+
+```sh
+node cli.mjs --out my-year/with-outcomes --outcomes ../ModelCost/.local/outcomes.json
+```
+
+### Cum descrii sarcinile
+
+Rezumatul local include până la 168 de câmpuri, dintre care 12 sunt de bază. Profilul primelor solicitări arată până la 10 dimensiuni, în funcție de datele disponibile. Analizăm prima ta cerere din fiecare sesiune principală Codex. Categoriile se pot suprapune. Pentru fiecare procent luăm în calcul doar înregistrările cu date suficiente.
+
+Oferi materiale sau exemple · Precizezi pașii sau ordinea lor · Stabilești criterii clare de acceptare · Limitezi amploarea modificărilor · Ceri confirmare prealabilă sau restricționezi acțiunile · Specifici formatul de livrare · Ceri verificarea surselor · Compari soluții sau cântărești avantajele și dezavantajele · Ceri mai multe runde de revizuire · Permiți decizii autonome
+
+[Caracteristici agregate local](../../src/request-stats.py) · Exportă indicatorii locali · `modelcost-local-2026.json`
+
+### [Comparație anuală 2026](../../worker/peers.md) · Comparație anonimă
+
+Participarea la comparația anuală ModelCost este voluntară și independentă de clasamentul anual public. Se încarcă doar cifrele agregate selectate mai jos. Nu se trimit conversații, fișiere, date de cont, costuri exacte sau date calendaristice.
+
+- Obligatoriu · Zile active · Număr de modele folosite · Ponderea modelului cel mai folosit în consum · Ponderea zilei cu cel mai mare consum
+- Opțional · Procentul de tokeni de intrare găsiți în cache · Prețul tău mediu + Ponderea tokenilor de ieșire + Ponderea consumului cu preț cunoscut (≥ 90%) · Stabilești criterii clare de acceptare (%) + Primele cereri analizate (≥ 10)
+
+**Comparație cu alți utilizatori → Previzualizează datele de comparat → Confirmă încărcarea și compară**
+
+Pentru fiecare indicator sunt necesare cel puțin 10 alte înregistrări. Comparăm prețul mediu doar pentru înregistrările în care cel puțin 90% din consum are un preț cunoscut, iar ponderea tokenilor de ieșire se află în același interval. Fiecare procent arată în câte dintre celelalte înregistrări valoarea indicatorului este mai mică decât a ta. Procentele se rotunjesc la cel mai apropiat multiplu de 10 puncte procentuale. Eșantionul de voluntari nu este reprezentativ pentru toți utilizatorii. O valoare mai mare sau mai mică nu înseamnă un rezultat mai bun sau mai slab.
+
+După ce participi, îți poți vedea poziția în grup. Poți actualiza sau retrage datele în acest browser. Dacă ștergi datele site-ului, pierzi accesul la gestionarea înregistrării.
+
+Salvează fișierul de comparație · `modelcost-compare-2026.json` · [Gestionează înregistrarea pentru comparație](https://year.modelcost-ai.com/?lang=ro#peers)
+
 ## ModelCost și VBTI
 
 Explorează pe pagina principală o sarcină fictivă cu date sensibile mascate pentru a vedea diferența dintre partajarea unei sarcini în scopul comparării costurilor și un jurnal privat. Deschiderea exemplelor, schimbarea categoriilor și salvarea unui jurnal nu trimit date.
 
-[ModelCost Stats](https://github.com/Han-1413141/ModelCost/blob/main/modelcost-stats/i18n/README.ro.md) 0.5.0 folosește `task-features/1.3`. Dintre cele 600 de câmpuri, 207 pot folosi dovezi disponibile la momentul solicitării. Instrumentul autonom prelucrează și date despre execuție, cost și acceptare. Pentru fiecare conversație principală Codex, după filtrare, Token Year transmite către Python printr-un canal local cel mult 8 192 de unități de cod UTF-16 din prima solicitare identificabilă din 2026. Păstrează doar numărul de potriviri și de cazuri eligibile pentru 12 caracteristici booleene, numărul de conversații și de trunchieri și detaliile versiunii. Caracteristicile se pot suprapune și nu pot demonstra reușita. Raportul funcționează chiar dacă Python lipsește sau analiza eșuează. `--no-text` omite această etapă.
+[ModelCost Stats](https://github.com/Han-1413141/ModelCost/blob/main/modelcost-stats/i18n/README.ro.md) 0.5.0 folosește `task-features/1.3`. Dintre cele 600 de câmpuri, 207 pot folosi dovezi disponibile la momentul solicitării. Instrumentul autonom prelucrează și date despre execuție, cost și acceptare. Pentru fiecare conversație principală Codex, după filtrare, Token Year transmite către Python printr-un canal local cel mult 8 192 de unități de cod UTF-16 din prima solicitare identificabilă din 2026. Păstrează numărul de potriviri și de cazuri eligibile pentru 12 caracteristici booleene, numărul de conversații și de trunchieri și detaliile versiunii. Caracteristicile se pot suprapune și nu pot demonstra reușita. Raportul funcționează chiar dacă Python lipsește sau analiza eșuează. `--no-text` omite această etapă.
 
 Subsetul [sub licență MIT](../../public/opencost.LICENSE.txt) din `src/modelcost_stats/` rulează local. Versiunea compilată a site-ului exclude Python și statisticile personale. Pentru comparații reale, alege sarcini cu o amploare și criterii de acceptare similare și examinează dovezile, costurile și opțiunile de partajare în ModelCost.
 
@@ -222,9 +269,17 @@ Fișierul HTML include scripturile și imaginile și blochează cererile de date
 
 **Clasament.** Deschide-l de pe coperta raportului. Raportul transmite noii ferestre doar datele agregate propuse pentru înscriere, ca să le poți verifica. Dacă ferestrele pop-up sunt blocate, selectează `token-year-2026.entry.json` pe site. Browserul citește fișierul local. Datele selectate ajung la API doar după confirmarea ta.
 
-Selecția implicită include numărul anual exact de tokeni, modelul individual cel mai folosit și numărul său de tokeni, zilele active și minutele înregistrate pentru rundele principale Codex, dacă există. Minutele includ așteptarea, iar rundele paralele se numără separat. Apar doar denumirile publice ale modelelor sau familiile identificabile. Debifează modelul și activitatea pentru a partaja doar totalul. Opțiunile se păstrează la actualizare. Datele calendaristice, conversațiile, expresiile, prețurile, analiza sarcinilor, caracteristicile ModelCost și conturile nu apar în clasament.
+Selecția implicită include numărul anual exact de tokeni, modelul individual cel mai folosit și numărul său de tokeni, zilele active și minutele înregistrate pentru rundele principale Codex, dacă există. Minutele includ așteptarea, iar rundele paralele se numără separat. Apar doar denumirile publice ale modelelor sau familiile identificabile. Debifează modelul și activitatea pentru a partaja doar totalul. Opțiunile se păstrează la actualizare. Datele calendaristice, conversațiile, expresiile, prețurile, analiza sarcinilor, caracteristicile ModelCost nu apar în clasament.
 
-Clasamentul ordonează înscrierile voluntare după consumul anual de tokeni. Clasamentul afișează pseudonimul și totalul anual exact. Furnizorul de găzduire gestionează traficul de rețea, iar aplicația nu stochează adrese IP. Nu se poate verifica dacă fiecare persoană s-a înscris o singură dată sau dacă datele corespund facturării. Folosește același browser pentru a actualiza sau retrage înscrierea. Dacă ștergi datele site-ului, poți pierde cheia de administrare a înscrierii. Vezi [ghidul clasamentului](../../worker/README.md).
+Clasamentul ordonează înscrierile voluntare după consumul anual de tokeni. În mod implicit, clasamentul afișează pseudonimul și totalul anual exact. Furnizorul de găzduire gestionează traficul de rețea, iar aplicația nu stochează adrese IP. Nu se poate verifica dacă fiecare persoană s-a înscris o singură dată sau dacă datele corespund facturării. Folosește același browser pentru a actualiza sau retrage înscrierea. Dacă ștergi datele site-ului, poți pierde cheia de administrare a înscrierii. Vezi [ghidul clasamentului](../../worker/README.md).
+
+### [Afișează numele de pe GitHub în clasament](../../worker/identity.md) · Opțional
+
+În mod implicit, participi anonim. După confirmare, oricine îți poate vedea numele de utilizator GitHub și datele din clasament. Poți dezactiva afișarea oricând.
+
+Afișează numele de pe GitHub în clasament → Autentifică-te în ModelCost → Verifică din nou după autentificare → Confirmă publicarea numelui de utilizator GitHub
+
+**Ascunde numele de pe GitHub** · Dacă ascunzi numele de utilizator, înscrierea rămâne în clasament. După o actualizare, confirmă din nou numele pentru a-l afișa.
 
 ## Dezvoltare
 
@@ -236,7 +291,7 @@ npm run build
 
 Deschide `http://127.0.0.1:4326/`. Mediul local de dezvoltare execută instrucțiunile SQL ale Worker-ului în memorie cu SQLite și se resetează la repornire. `npm run demo` generează un exemplu fictiv fix. Procesul de compilare validează Cloudflare Build Output și împachetează site-ul public și Worker-ul fără a le publica.
 
-Pentru [găzduirea pe infrastructura proprie](../../worker/README.md), setează `reportHost` în `public/site.js` doar la numele gazdei tale și configurează D1 și spațiul de nume pentru limitarea frecvenței cererilor în `cloudflare.config.ts`. Valorile implicite sunt `modelcost-token-year` pentru Worker și `modelcost-year-2026` pentru D1. Aplică în ordine migrările de la `migrations/0001.sql` până la `0003.sql`, omițându-le pe cele deja aplicate. Compilează proiectul, apoi publică-l cu `cf deploy --prebuilt`. Schimbarea numelui gazdei necesită și regenerarea rapoartelor și a cardurilor de partajare. Fișierele HTML și PNG existente păstrează vechea destinație.
+Pentru [găzduirea pe infrastructura proprie](../../worker/README.md), setează `reportHost` în `public/site.js` doar la numele gazdei tale și configurează D1 și spațiul de nume pentru limitarea frecvenței cererilor în `cloudflare.config.ts`. Valorile implicite sunt `modelcost-token-year` pentru Worker și `modelcost-year-2026` pentru D1. Aplică în ordine migrările de la `migrations/0001.sql` până la `0005.sql`, omițându-le pe cele deja aplicate. Compilează proiectul, apoi publică-l cu `cf deploy --prebuilt`. Schimbarea numelui gazdei necesită și regenerarea rapoartelor și a cardurilor de partajare. Fișierele HTML și PNG existente păstrează vechea destinație.
 
 ## Mulțumiri și licențe
 

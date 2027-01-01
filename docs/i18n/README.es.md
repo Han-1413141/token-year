@@ -63,6 +63,10 @@ Yo decidiré si participo en la clasificación.
 
 ## Genera tu informe
 
+**Copiar invitación** · [Abrir en el ordenador](https://year.modelcost-ai.com/?lang=es#generate)
+
+Puedes ver un ejemplo primero. Envíate este enlace y ábrelo en el ordenador donde guardas el historial.
+
 En el equipo donde guardas el historial de sesiones, descarga o clona [Token Year](https://github.com/Han-1413141/token-year). Abre el directorio del proyecto en una terminal. Usa Node.js 24 y npm. El análisis opcional de las primeras solicitudes utiliza Python 3.11+ con la biblioteca estándar. Para instalar las dependencias necesitas conexión a internet. El informe se genera sin conexión y sin iniciar sesión, leyendo los registros locales en su ubicación original.
 
 ```sh
@@ -74,8 +78,8 @@ Abre `my-year/token-year-2026.html` en Chrome o Edge. Usa las flechas del teclad
 
 | Archivo en `my-year/` | Contenido |
 | --- | --- |
-| `token-year-2026.html` | Informe de uso · Informe interactivo autónomo |
-| `cost-year-2026.html` | Estimación del coste anual · AgentRates |
+| `token-year-2026.html` | Informe de uso · Informe interactivo autónomo · Opcional (`--outcomes`) · Gasto total · Coste por tarea aceptada |
+| `cost-year-2026.html` | Estimación del coste anual · AgentRates · Opcional (`--outcomes`) · Gasto total · Coste por tarea aceptada |
 | `token-year-2026.json` | Estadísticas completas y notas privadas |
 | `token-year-2026.entry.json` | Solo los totales anuales, por modelo y de actividad que se pueden compartir en la clasificación opcional |
 
@@ -202,11 +206,54 @@ Ambos informes estiman los costes con la tarifa base estándar de las API, el ca
 
 La cifra principal solo incluye el uso con precio conocido. La calculadora del año completo parte de la tarifa media de ese uso, que puedes editar. En el consumo sin precio conocido, la proporción de modelos o de uso de caché puede ser distinta.
 
+## Coste y hábitos
+
+### Precios de lista para el mismo uso · Solo en este dispositivo
+
+Compara los precios de lista en CNY por millón de tokens según tu distribución de entrada, lecturas y escrituras en caché y salida con precio conocido. Para las escrituras se usa la tarifa de corta duración predeterminada de cada proveedor. El precio no indica la calidad de las respuestas.
+
+**Mis hábitos de uso** · Días de actividad · Modelos utilizados · Porcentaje de uso del modelo principal · Porcentaje de uso del día de mayor actividad
+
+**Para la próxima vez** · Coloca los textos largos que reutilizas al principio y los requisitos que cambian al final. Compara la tasa de aciertos de caché la próxima vez. Prueba dos modelos con las mismas tareas de un mismo tipo. Aplica los mismos criterios de aceptación y anota los reintentos y el coste total.
+
+### Coste por tarea aceptada · Opcional
+
+[Importar registros de aceptación de ModelCost](../modelcost-outcomes.md) · `--outcomes`
+
+Compara solo dentro del mismo grupo. El gasto total incluye fallos y reintentos y se divide entre las tareas aceptadas. Interpreta con cautela los resultados con menos de 10 tareas.
+
+```sh
+node cli.mjs --out my-year/with-outcomes --outcomes ../ModelCost/.local/outcomes.json
+```
+
+### Cómo planteas las tareas
+
+El resumen local abarca hasta 168 campos, incluidos los 12 básicos. El perfil de las primeras solicitudes muestra hasta 10 dimensiones según los datos disponibles. Se analiza tu primera consulta en cada sesión principal de Codex. Las categorías pueden solaparse. Los porcentajes solo incluyen registros con datos suficientes.
+
+Aportas materiales o ejemplos · Indicas pasos o un orden · Defines criterios de aceptación · Delimitas los cambios · Pides confirmación previa o restringes acciones · Especificas el formato de entrega · Pides verificar las fuentes · Comparas opciones o valoras pros y contras · Pides varias rondas de revisión · Permites tomar decisiones de forma autónoma
+
+[Indicadores calculados localmente](../../src/request-stats.py) · Exportar indicadores locales · `modelcost-local-2026.json`
+
+### [Comparación anual de 2026](../../worker/peers.md) · Comparación anónima
+
+Participar en la comparación anual de ModelCost es voluntario. Solo se suben las cifras agregadas que elijas abajo. La comparación es independiente de la clasificación anual pública. No se envían conversaciones, archivos, cuentas, costes exactos ni fechas.
+
+- Obligatorio · Días de actividad · Modelos utilizados · Porcentaje de uso del modelo principal · Porcentaje de uso del día de mayor actividad
+- Opcional · Aciertos de caché en la entrada · Tu precio medio + Porcentaje de tokens de salida + Uso con precio conocido (≥ 90%) · Defines criterios de aceptación (%) + Consultas iniciales analizadas (≥ 10)
+
+**Compararme con otros → Vista previa de los datos → Confirmar la subida y comparar**
+
+Cada indicador requiere al menos 10 registros de otros participantes. El precio medio solo se compara entre registros con precio conocido para al menos el 90 % del uso y un porcentaje de salida en el mismo intervalo. Cada porcentaje indica qué proporción de los demás registros tiene un valor inferior al tuyo. Se redondea al múltiplo de 10 puntos porcentuales más cercano. La muestra voluntaria no representa a todos los usuarios. Un valor más alto o más bajo no implica un resultado mejor ni peor.
+
+Participa para ver tu posición en el grupo. Puedes actualizar o retirar tus datos desde este navegador. Si borras los datos del sitio, perderás las credenciales para gestionarlos.
+
+Guardar archivo de comparación · `modelcost-compare-2026.json` · [Gestionar mi registro de comparación](https://year.modelcost-ai.com/?lang=es#peers)
+
 ## ModelCost y VBTI
 
 Explora en la página de inicio una tarea ficticia con los datos sensibles ocultos para ver la diferencia entre compartir una tarea para comparar costes y llevar un diario privado. Abrir los ejemplos, cambiar de categoría y guardar un diario no envía ningún dato.
 
-[ModelCost Stats](https://github.com/Han-1413141/ModelCost/blob/main/modelcost-stats/i18n/README.es.md) 0.5.0 usa `task-features/1.3`. De sus 600 campos, 207 pueden usar pruebas disponibles en el momento de la solicitud. La herramienta independiente también procesa datos de ejecución, coste y aceptación. En cada conversación principal de Codex, Token Year filtra la primera solicitud identificable de 2026 y pasa a Python hasta 8,192 unidades de código UTF-16 de esa solicitud por una canalización local. Solo conserva los recuentos de coincidencias y casos evaluables de 12 características booleanas, los recuentos de conversaciones y truncamientos y los datos de versión. Las características pueden solaparse y no demuestran que la tarea haya tenido éxito. El informe sigue funcionando si falta Python o falla el análisis. `--no-text` omite este paso.
+[ModelCost Stats](https://github.com/Han-1413141/ModelCost/blob/main/modelcost-stats/i18n/README.es.md) 0.5.0 usa `task-features/1.3`. De sus 600 campos, 207 pueden usar pruebas disponibles en el momento de la solicitud. La herramienta independiente también procesa datos de ejecución, coste y aceptación. En cada conversación principal de Codex, Token Year filtra la primera solicitud identificable de 2026 y pasa a Python hasta 8,192 unidades de código UTF-16 de esa solicitud por una canalización local. Conserva los recuentos de coincidencias y casos evaluables de 12 características booleanas, los recuentos de conversaciones y truncamientos y los datos de versión. Las características pueden solaparse y no demuestran que la tarea haya tenido éxito. El informe sigue funcionando si falta Python o falla el análisis. `--no-text` omite este paso.
 
 El subconjunto de `src/modelcost_stats/` con [licencia MIT](../../public/opencost.LICENSE.txt) se ejecuta localmente. La compilación del sitio excluye Python y las estadísticas personales. Para hacer comparaciones reales, elige tareas de alcance y criterios de aceptación similares y revisa en ModelCost las pruebas, los costes y las opciones para compartir datos.
 
@@ -222,9 +269,17 @@ El HTML lleva incorporados los scripts y las imágenes y bloquea las solicitudes
 
 **Clasificación.** Ábrela desde la portada del informe. El informe solo pasa a la nueva ventana los datos agregados propuestos para que los revises. Si el navegador bloquea las ventanas emergentes, selecciona `token-year-2026.entry.json` en el sitio. El navegador lee el archivo localmente. Tu selección solo se envía a la API cuando la confirmas.
 
-La selección predeterminada incluye el número exacto de tokens del año, tu modelo individual más usado y sus tokens, los días activos y los minutos registrados de los turnos principales de Codex. Los minutos incluyen las esperas y cuentan los turnos paralelos por separado. Solo aparecen nombres públicos de modelos o familias reconocibles. Desmarca el modelo y la actividad para compartir únicamente el total. Al actualizar se recuerdan tus preferencias. La clasificación excluye fechas, conversaciones, frases, precios, análisis de tareas, características de ModelCost y cuentas.
+La selección predeterminada incluye el número exacto de tokens del año, tu modelo individual más usado y sus tokens, los días activos y los minutos registrados de los turnos principales de Codex. Los minutos incluyen las esperas y cuentan los turnos paralelos por separado. Solo aparecen nombres públicos de modelos o familias reconocibles. Desmarca el modelo y la actividad para compartir únicamente el total. Al actualizar se recuerdan tus preferencias. La clasificación excluye fechas, conversaciones, frases, precios, análisis de tareas y características de ModelCost.
 
-La clasificación ordena las participaciones voluntarias por el total anual de tokens. La clasificación muestra tu alias y el total anual exacto. El proveedor de alojamiento gestiona el tráfico de red y la aplicación no guarda direcciones IP. No se puede verificar si cada persona participa una sola vez ni si las cifras coinciden con la facturación. Usa el mismo navegador para actualizar o retirar tu entrada. Si borras los datos del sitio, puedes perder la credencial de gestión. Consulta la [guía de la clasificación](../../worker/README.md).
+La clasificación ordena las participaciones voluntarias por el total anual de tokens. De forma predeterminada, la clasificación muestra tu alias y el total anual exacto. El proveedor de alojamiento gestiona el tráfico de red y la aplicación no guarda direcciones IP. No se puede verificar si cada persona participa una sola vez ni si las cifras coinciden con la facturación. Usa el mismo navegador para actualizar o retirar tu entrada. Si borras los datos del sitio, puedes perder la credencial de gestión. Consulta la [guía de la clasificación](../../worker/README.md).
+
+### [Mostrar GitHub en la clasificación](../../worker/identity.md) · Opcional
+
+Por defecto, participas de forma anónima. Si confirmas, cualquiera podrá ver tu nombre de usuario de GitHub y tus datos en la clasificación. Puedes ocultarlos en cualquier momento.
+
+Mostrar GitHub en la clasificación → Iniciar sesión en ModelCost → Volver a comprobar tras iniciar sesión → Confirmar la publicación de mi nombre de usuario de GitHub
+
+**Ocultar GitHub** · Ocultar tu nombre de usuario conserva tu participación. Si actualizas los datos, vuelve a confirmar el nombre para que se muestre.
 
 ## Desarrollo
 
@@ -236,7 +291,7 @@ npm run build
 
 Abre `http://127.0.0.1:4326/`. En desarrollo local, el SQL del Worker se ejecuta en memoria con SQLite y los datos se restablecen al reiniciar. `npm run demo` genera un ejemplo ficticio fijo. La compilación valida Cloudflare Build Output y empaqueta el sitio público y el Worker sin desplegarlos.
 
-Para [alojar el sitio en tu propio servidor](../../worker/README.md), asigna a `reportHost` en `public/site.js` únicamente tu nombre de host y configura D1 y el espacio de nombres del límite de solicitudes en `cloudflare.config.ts`. Los valores predeterminados son `modelcost-token-year` para el Worker y `modelcost-year-2026` para D1. Aplica las migraciones desde `migrations/0001.sql` hasta `0003.sql` en orden y omite las ya aplicadas. Compila y después publica con `cf deploy --prebuilt`. Si cambias el nombre de host, también tendrás que volver a generar los informes y las tarjetas para compartir. Los archivos HTML y PNG existentes conservan el destino anterior.
+Para [alojar el sitio en tu propio servidor](../../worker/README.md), asigna a `reportHost` en `public/site.js` únicamente tu nombre de host y configura D1 y el espacio de nombres del límite de solicitudes en `cloudflare.config.ts`. Los valores predeterminados son `modelcost-token-year` para el Worker y `modelcost-year-2026` para D1. Aplica las migraciones desde `migrations/0001.sql` hasta `0005.sql` en orden y omite las ya aplicadas. Compila y después publica con `cf deploy --prebuilt`. Si cambias el nombre de host, también tendrás que volver a generar los informes y las tarjetas para compartir. Los archivos HTML y PNG existentes conservan el destino anterior.
 
 ## Créditos y licencias
 

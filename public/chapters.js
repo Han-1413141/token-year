@@ -142,7 +142,9 @@ window.yearChapters = ({ $, get, intro, full, fmt, pct, esc, safeModel, arrow, m
         <div><small>${L('结束后', 'At the end', '終了後')}</small><b>${L('结果如何？', 'Did it work?', '結果は？')}</b>${L('分别看检查结果、独立验收和有依据的费用。', 'Review checks, independent acceptance and documented costs separately.', 'チェック結果、第三者の検収、根拠のある費用を別々に確認します。')}</div></div>`
       }
       <h3>${L('为什么有 600 项？这些会上传吗？', 'Why 600 fields? Are they uploaded?', 'なぜ600項目？ 送信されるの？')}</h3>
-      <p>${L('ModelCost 的本地采集器有 600 项字段，其中 207 项只用提问当时能获得的信息。其余要靠后续记录，缺少证据就留空。年报只汇总其中 12 个首问特征，既不据此判断任务完成，也不把这些特征装进日记或榜单。', 'Of the 600 fields in the local ModelCost collector, 207 use only information available at the time of the request. The rest need later records and stay blank without evidence. This report summarizes 12 opening prompt features. It never uses them to judge completion or includes them in journals or leaderboard submissions.', 'ModelCost が端末で集計する600項目のうち、207項目は依頼時の情報だけを使います。残りはその後の記録が必要で、根拠がなければ空欄です。年次レポートでは最初の依頼の特徴を12項目だけ集計します。完了判定には使わず、日記やランキングの送信内容にも含めません。')}</p>
+      <p>${L('ModelCost 的本地采集器有 600 项字段，其中 207 项只用提问当时能获得的信息。 其余要靠后续记录，缺少证据就留空。', 'Of the 600 fields in the local ModelCost collector, 207 use only information available at the time of the request. The rest need later records and stay blank without evidence.', 'ModelCost が端末で集計する600項目のうち、207項目は依頼時の情報だけを使います。 残りはその後の記録が必要で、根拠がなければ空欄です。')}</p>
+      <p>${esc(window.YearValueText[window.YearLocale.code].summary)}</p>
+      <p>${esc(window.YearValueText[window.YearLocale.code].modelcostIntro)}</p>
       <p class="fine">${L('要逐项核算，可用采集器读取自己选的任务文件。想让其他人参考同类工作的费用，可另走 ModelCost 的工作贡献流程，先看预览再决定是否参与统计。', 'To check each field, run the collector on task files you choose. To share cost data for similar jobs, use the separate ModelCost contribution flow. Preview the data before opting in.', '項目ごとの確認には、選んだタスクファイルを収集ツールで読み込みます。同じ作業の費用を他の人に役立てたい場合は、ModelCost の作業データ提供画面で内容を確認してから統計への参加を決められます。')}</p>
       <div class="actions">${action('summary', L('返回脱敏摘要', 'Back to redacted summaries', '匿名化した概要に戻る'))}<a class="portal" href="${collectorGuide}" target="_blank" rel="noopener noreferrer">${L('试用本地采集器 ↗', 'Try the local collector ↗', 'ローカル収集ツールを試す ↗')}</a>${action('contributeInfo', L('怎样比较成本？', 'How do I compare costs?', '費用を比べるには？'))}</div>`,
       'summaryGuide featureGuide',
@@ -534,7 +536,7 @@ window.yearChapters = ({ $, get, intro, full, fmt, pct, esc, safeModel, arrow, m
             '<h2>この使用量、いくらになる？</h2><p>内訳または価格が不足しています。自分で単価を入力して年間費用を試算できます。</p>',
           )) +
       `<div class="actions tight">${action('costInfo', L('明细与全年试算', 'Details and yearly estimate', '明細と年間試算'))}${billing.length ? action('calculator', L('按模型试算', 'Estimate by model', 'モデル別に試算')) : ''}${costLink() || open('#trends', L('ModelCost 成本趋势', 'ModelCost trends', 'ModelCost の費用推移'))}</div>
-      <button class="note" data-act="costInfo">${esc(c.priceDay)}　${L(`1 美元 = ${esc(String(c.fx))} 元　·　查看价格来源 ↗`, window.YearLocale.msg`USD 1 = CNY ${esc(String(c.fx))} · View pricing sources ↗`, `1米ドル = ${esc(String(c.fx))} 人民元　·　価格の出典を見る ↗`)}</button>`
+      <button class="note" data-act="costInfo">${esc(c.fxDay || c.priceDay)}　${L(`1 美元 = ${esc(String(c.fx))} 元　·　查看价格来源 ↗`, window.YearLocale.msg`USD 1 = CNY ${esc(String(c.fx))} · View pricing sources ↗`, `1米ドル = ${esc(String(c.fx))} 人民元　·　価格の出典を見る ↗`)}</button>`
     );
   }
   function calculator() {
@@ -575,6 +577,7 @@ window.yearChapters = ({ $, get, intro, full, fmt, pct, esc, safeModel, arrow, m
     refresh();
   }
   function costInfo() {
+    const pricingText = costText || window.YearValueText[window.YearLocale.code].costInfo;
     const { total, equivalent: c } = get();
     const labels = {
       agentrates: 'AgentRates',
@@ -591,12 +594,13 @@ window.yearChapters = ({ $, get, intro, full, fmt, pct, esc, safeModel, arrow, m
     ${
       c.covered
         ? `<h3>${L('已计价', 'Priced', '価格判明分')} ${pct(c.covered, total)}　·　${cny(c.cny)}</h3>
-    <p class="fine">${costText ? esc(costText.note) : L('下方为各型号已计价的用量。单价依次为未缓存输入、缓存读取、输出，单位为每百万 Token。单独的缓存写入按可查到的短时价。', 'Priced usage by model appears below. Rates per million tokens are shown in this order — uncached input, cache reads and output. Separate cache writes use the available short-term rate.', '以下はモデル別に価格が判明した使用量です。単価は通常入力、キャッシュ読み取り、出力の順で、100万トークンあたりの金額です。キャッシュ書き込みが別料金の場合、確認できる短期の単価を使います。')}</p>
+    <p class="fine">${pricingText ? esc(pricingText.note) : L('下方为各型号已计价的用量。单价依次为未缓存输入、缓存读取、输出，单位为每百万 Token。单独的缓存写入按可查到的短时价。', 'Priced usage by model appears below. Rates per million tokens are shown in this order — uncached input, cache reads and output. Separate cache writes use the available short-term rate.', '以下はモデル別に価格が判明した使用量です。単価は通常入力、キャッシュ読み取り、出力の順で、100万トークンあたりの金額です。キャッシュ書き込みが別料金の場合、確認できる短期の単価を使います。')}</p>
     <div class="costlines">${c.items.map(({ model, total: n, cny: amount, rate, source }) => `<div><span>${safeModel(model)}<small>${fmt(n)}　·　${rate ? esc(rate.currency + ' ' + [rate.input, rate.cached, rate.output].join(' / ')) : labels[source]}</small></span><strong>${cny(amount)}</strong></div>`).join('')}</div>`
         : ''
     }
-    <h3>${L('怎么换算', 'How we estimate costs', '換算方法')}</h3><p class="fine">${costText ? esc(costText.basis + ' ' + costText.scope) : L('本地按型号和分项套用公开文本价。OpenAI、Google 取标准短上下文，DeepSeek 取空闲价。未做长上下文、分时、服务档位、历史调价及订阅折扣还原。缓存读取与推理各算一次。没有匹配价格时，仅采用工具明确回报或目录估算的美元金额。没有价格的记录只进入全年试算，费用不随榜单上传。', 'Your device applies published text rates by model and usage type. We use standard short-context rates for OpenAI and Google and off-peak rates for DeepSeek. We don’t adjust for long contexts, time of day, service tiers, past price changes or subscription discounts. Cache reads and reasoning count once. If no price matches, we use only USD amounts reported by the tool or estimated from a catalog. Unpriced records contribute only to the full-year projection. Costs stay out of leaderboard submissions.', '端末内でモデルと使用項目ごとに公開テキスト料金を適用します。OpenAI と Google は標準の短いコンテキスト料金、DeepSeek は閑散時料金を使います。長いコンテキスト、時間帯、サービス階層、過去の価格改定、サブスクリプション割引は反映しません。キャッシュ読み取りと推論は各1回だけ数えます。価格が一致しない場合はツールの報告額またはカタログからの推定額（米ドル）のみを使います。価格不明の記録は年間試算だけに含め、ランキング送信時に費用は送りません。')}</p>
-    <p class="fine">${esc(c.priceDay)}　${L(`1 美元 = ${esc(String(c.fx))} 元。`, window.YearLocale.msg`USD 1 = CNY ${esc(String(c.fx))}. `, `1米ドル = ${esc(String(c.fx))} 人民元。`)}${(costText ? [['https://rates.modelcost-ai.com/', 'AgentRates · ' + esc(costText.catalog)]] : [
+    <h3>${L('怎么换算', 'How we estimate costs', '換算方法')}</h3><p class="fine">${pricingText ? esc(pricingText.basis + ' ' + pricingText.scope) : L('本地按型号和分项套用公开文本价。OpenAI、Google 取标准短上下文，DeepSeek 取空闲价。未做长上下文、分时、服务档位、历史调价及订阅折扣还原。缓存读取与推理各算一次。没有匹配价格时，仅采用工具明确回报或目录估算的美元金额。没有价格的记录只进入全年试算，费用不随榜单上传。', 'Your device applies published text rates by model and usage type. We use standard short-context rates for OpenAI and Google and off-peak rates for DeepSeek. We don’t adjust for long contexts, time of day, service tiers, past price changes or subscription discounts. Cache reads and reasoning count once. If no price matches, we use only USD amounts reported by the tool or estimated from a catalog. Unpriced records contribute only to the full-year projection. Costs stay out of leaderboard submissions.', '端末内でモデルと使用項目ごとに公開テキスト料金を適用します。OpenAI と Google は標準の短いコンテキスト料金、DeepSeek は閑散時料金を使います。長いコンテキスト、時間帯、サービス階層、過去の価格改定、サブスクリプション割引は反映しません。キャッシュ読み取りと推論は各1回だけ数えます。価格が一致しない場合はツールの報告額またはカタログからの推定額（米ドル）のみを使います。価格不明の記録は年間試算だけに含め、ランキング送信時に費用は送りません。')}</p>
+    ${pricingText && c.version ? `<p class="fine">${esc(pricingText.version)} · AgentRates <bdi>${esc(c.version)}</bdi></p>` : ''}
+    <p class="fine">${esc(c.fxDay || c.priceDay)}　${L(`1 美元 = ${esc(String(c.fx))} 元。`, window.YearLocale.msg`USD 1 = CNY ${esc(String(c.fx))}. `, `1米ドル = ${esc(String(c.fx))} 人民元。`)}${(pricingText ? [['https://rates.modelcost-ai.com/', 'AgentRates · ' + esc(pricingText.catalog)]] : [
       [
         'https://www1.xinhuanet.com/fortune/20261231/84274289c8bb42bdbfc99fe53ad90667/c.html',
         L('人民币中间价', 'CNY reference rate', '人民元の基準レート'),

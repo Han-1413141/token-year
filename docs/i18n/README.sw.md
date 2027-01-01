@@ -63,6 +63,10 @@ Nitaamua mwenyewe kama nitajiunga na orodha ya vinara.
 
 ## Unda ripoti yako
 
+**Nakili ujumbe wa mwaliko** · [Fungua kwenye kompyuta](https://year.modelcost-ai.com/?lang=sw#generate)
+
+Unaweza kutazama mfano kwanza. Jitumie kiungo hiki, kisha ukifungue kwenye kompyuta iliyohifadhi historia yako.
+
 Kwenye kompyuta yenye historia ya vipindi vyako, pakua au nakili hazina ya [Token Year](https://github.com/Han-1413141/token-year). Fungua saraka ya mradi katika terminali. Tumia Node.js 24 na npm. Uchanganuzi wa hiari wa maombi ya kwanza hutumia Python 3.11+ pamoja na maktaba yake ya kawaida. Kusakinisha vitegemezi kunahitaji intaneti. Uundaji wa ripoti husoma kumbukumbu pale zilipo kwenye kifaa, hufanya kazi bila intaneti na hauhitaji kuingia katika akaunti.
 
 ```sh
@@ -74,8 +78,8 @@ Fungua `my-year/token-year-2026.html` katika Chrome au Edge. Tumia vitufe vya mi
 
 | Faili katika `my-year/` | Yaliyomo |
 | --- | --- |
-| `token-year-2026.html` | Ripoti ya matumizi · Ripoti shirikishi yenye kila kitu inachohitaji |
-| `cost-year-2026.html` | Makadirio ya gharama za mwaka · AgentRates |
+| `token-year-2026.html` | Ripoti ya matumizi · Ripoti shirikishi yenye kila kitu inachohitaji · Si lazima (`--outcomes`) · Jumla ya gharama · Gharama kwa kazi iliyokubaliwa |
+| `cost-year-2026.html` | Makadirio ya gharama za mwaka · AgentRates · Si lazima (`--outcomes`) · Jumla ya gharama · Gharama kwa kazi iliyokubaliwa |
 | `token-year-2026.json` | Takwimu kamili na maelezo binafsi |
 | `token-year-2026.entry.json` | Jumla za mwaka, modeli na shughuli zinazostahili kuingizwa kwenye orodha ya viwango ya hiari pekee |
 
@@ -202,11 +206,54 @@ Ripoti zote mbili hutumia orodha ya bei ya [AgentRates](https://rates.modelcost-
 
 Kiasi kikuu kinahusu tu matumizi yenye bei zinazojulikana. Kikokotoo cha mwaka mzima huanza na bei ya wastani ya matumizi hayo, ambayo unaweza kubadilisha. Uwiano wa modeli au wa matumizi ya akiba unaweza kuwa tofauti kwa matumizi ambayo bei zake hazijulikani.
 
+## Thamani na mazoea
+
+### Bei zilizotangazwa kwa matumizi sawa · Kwenye kifaa hiki pekee
+
+Linganisha bei zilizotangazwa kwa tokeni milioni moja kwa yuan za China kulingana na uwiano wa ingizo, usomaji na uandishi wa kashe, na tokeo katika matumizi yako yenye bei. Uandishi wa kashe hutumia bei chaguomsingi ya muda mfupi ya kila mtoa huduma. Bei haiashirii ubora wa jibu.
+
+**Mazoea yangu ya matumizi** · Siku za matumizi · Idadi ya modeli ulizotumia · Sehemu ya matumizi ya modeli kuu · Sehemu ya matumizi ya siku yenye shughuli nyingi zaidi
+
+**Jaribu hivi wakati ujao** · Weka nyenzo ndefu unazotumia mara kwa mara mwanzoni mwa swali na mahitaji yanayobadilika mwishoni. Linganisha asilimia ya ingizo linalopatikana kwenye kashe wakati ujao. Zipe modeli mbili kazi kadhaa zinazofanana. Tumia vigezo sawa vya kukubali kazi na uandike idadi ya majaribio ya kurudia na jumla ya gharama.
+
+### Gharama kwa kazi iliyokubaliwa · Si lazima
+
+[Leta rekodi za kukubaliwa kwa kazi za ModelCost](../modelcost-outcomes.md) · `--outcomes`
+
+Linganisha ndani ya kundi moja tu. Jumla ya gharama inajumuisha majaribio yaliyoshindikana na yaliyorudiwa. Gawa jumla kwa idadi ya kazi zilizokubaliwa. Tafsiri matokeo kwa tahadhari ikiwa kuna kazi chini ya 10.
+
+```sh
+node cli.mjs --out my-year/with-outcomes --outcomes ../ModelCost/.local/outcomes.json
+```
+
+### Jinsi unavyotoa maelekezo
+
+Muhtasari wa kwenye kifaa unajumuisha hadi sehemu 168, zikiwemo sehemu 12 za msingi. Wasifu wa maombi ya kwanza unaonyesha hadi vipengele 10 kulingana na data iliyopo. Imezingatia swali lako la kwanza katika kila mazungumzo makuu ya Codex. Rekodi inaweza kuingia katika kategoria kadhaa. Asilimia huhesabiwa kwa rekodi zenye ushahidi pekee.
+
+Unatoa nyenzo au mifano · Unagawa kazi kwa hatua au kupanga mpangilio wake · Unabainisha vigezo vya kukubali kazi · Unaweka mipaka ya marekebisho · Unaomba uthibitisho kwanza au kuzuia baadhi ya vitendo · Unabainisha namna ya kuwasilisha kazi · Unaomba vyanzo vikaguliwe · Unalinganisha njia au kupima faida na hasara · Unaomba marekebisho kwa awamu kadhaa · Unaruhusu maamuzi huru
+
+[Vipengele vinavyofupishwa kwenye kifaa](../../src/request-stats.py) · Hamisha vipimo kutoka kifaa hiki · `modelcost-local-2026.json`
+
+### [Ulinganisho wa mwaka 2026](../../worker/peers.md) · Ulinganisho bila jina
+
+Kushiriki katika ulinganisho wa mwaka wa ModelCost ni hiari. Ni takwimu za muhtasari utakazochagua hapa chini pekee zitakazopakiwa. Ulinganisho huu ni tofauti na orodha ya umma ya mwaka. Mazungumzo, faili, taarifa za akaunti, gharama halisi na tarehe hazitatumwa.
+
+- Lazima · Siku za matumizi · Idadi ya modeli ulizotumia · Sehemu ya matumizi ya modeli kuu · Sehemu ya matumizi ya siku yenye shughuli nyingi zaidi
+- Si lazima · Asilimia ya ingizo lililopatikana kwenye kashe · Wastani wa bei yako kwa kipimo + Sehemu ya tokeni za tokeo + Sehemu ya matumizi yenye bei (≥ 90%) · Unabainisha vigezo vya kukubali kazi (%) + Sampuli ya maswali ya kwanza (≥ 10)
+
+**Jilinganishe na wengine → Hakiki data ya ulinganisho → Thibitisha upakiaji na ulinganishe**
+
+Kila kipimo kinahitaji angalau rekodi nyingine 10. Bei za wastani hulinganishwa tu kwa rekodi ambazo angalau 90% ya matumizi yana bei na sehemu ya tokeni za tokeo iko katika fungu lilelile. Kila asilimia inaonyesha sehemu ya rekodi za washiriki wengine zenye thamani ndogo kuliko yako kwa kipimo hicho. Asilimia huzungushwa hadi kizidisho cha karibu cha pointi 10 za asilimia. Sampuli ya waliojitolea haiwakilishi watumiaji wote. Kiwango cha juu au cha chini hakionyeshi ubora.
+
+Ukishiriki, utaona nafasi yako katika kundi lako. Unaweza kusasisha au kuondoa data yako kwenye kivinjari hiki. Ukifuta data ya tovuti, utapoteza kitambulisho cha kudhibiti rekodi yako.
+
+Hifadhi faili ya ulinganisho · `modelcost-compare-2026.json` · [Dhibiti rekodi za ulinganisho](https://year.modelcost-ai.com/?lang=sw#peers)
+
 ## ModelCost na VBTI
 
 Kwenye ukurasa wa mwanzo, chunguza mfano wa kazi ya kubuni ambayo maelezo nyeti yamefichwa ili uone tofauti kati ya kushiriki kazi kwa ajili ya kulinganisha gharama na kuweka shajara binafsi. Kufungua mifano, kubadili kategoria na kuhifadhi shajara hakutumi taarifa zozote.
 
-[ModelCost Stats](https://github.com/Han-1413141/ModelCost/blob/main/modelcost-stats/i18n/README.sw.md) 0.5.0 hutumia `task-features/1.3`. Kati ya sehemu zake 600, sehemu 207 zinaweza kutumia ushahidi unaopatikana wakati wa ombi. Zana inayojitegemea pia hushughulikia data ya utekelezaji, gharama na kukubalika kwa kazi. Kwa kila mazungumzo makuu ya Codex, Token Year huchuja ombi la kwanza linalotambulika la mwaka 2026 na kupeleka hadi vizio 8,192 vya msimbo wa UTF-16 kwa Python kupitia bomba la mawasiliano ndani ya kifaa. Huhifadhi tu idadi ya maombi yaliyokidhi kila sifa na yaliyostahili kutathminiwa kwa kila moja ya sifa 12 za kweli au si kweli, idadi ya mazungumzo, idadi ya maombi yaliyofupishwa na maelezo ya toleo. Ombi linaweza kukidhi sifa kadhaa. Sifa hizo hazithibitishi mafanikio. Ripoti bado hufanya kazi ikiwa Python haipo au uchanganuzi unashindikana. `--no-text` huruka hatua hii.
+[ModelCost Stats](https://github.com/Han-1413141/ModelCost/blob/main/modelcost-stats/i18n/README.sw.md) 0.5.0 hutumia `task-features/1.3`. Kati ya sehemu zake 600, sehemu 207 zinaweza kutumia ushahidi unaopatikana wakati wa ombi. Zana inayojitegemea pia hushughulikia data ya utekelezaji, gharama na kukubalika kwa kazi. Kwa kila mazungumzo makuu ya Codex, Token Year huchuja ombi la kwanza linalotambulika la mwaka 2026 na kupeleka hadi vizio 8,192 vya msimbo wa UTF-16 kwa Python kupitia bomba la mawasiliano ndani ya kifaa. Huhifadhi idadi ya maombi yaliyokidhi kila sifa na yaliyostahili kutathminiwa kwa kila moja ya sifa 12 za kweli au si kweli, idadi ya mazungumzo, idadi ya maombi yaliyofupishwa na maelezo ya toleo. Ombi linaweza kukidhi sifa kadhaa. Sifa hizo hazithibitishi mafanikio. Ripoti bado hufanya kazi ikiwa Python haipo au uchanganuzi unashindikana. `--no-text` huruka hatua hii.
 
 Sehemu ya msimbo iliyo katika `src/modelcost_stats/` ina [leseni ya MIT](../../public/opencost.LICENSE.txt) na huendeshwa kwenye kifaa. Toleo la tovuti halijumuishi Python wala takwimu binafsi. Kwa ulinganisho halisi, chagua kazi zenye upeo na vigezo vya kukubalika vinavyofanana, kisha kagua ushahidi, gharama na chaguo za kushiriki katika ModelCost.
 
@@ -222,9 +269,17 @@ Faili la HTML lina hati za programu na picha zilizopachikwa na huzuia maombi ya 
 
 **Orodha ya viwango.** Ifungue kwenye jalada la ripoti. Ripoti hupeleka kwenye dirisha jipya takwimu za jumla zinazopendekezwa pekee ili uzikague. Ikiwa kivinjari kinazuia madirisha ibukizi, chagua `token-year-2026.entry.json` kwenye tovuti. Kivinjari husoma faili hilo kwenye kifaa. Data uliyochagua hutumwa kwa API baada tu ya wewe kuthibitisha.
 
-Kwa chaguo-msingi, data iliyochaguliwa inajumuisha idadi kamili ya tokeni za mwaka, modeli yako moja inayoongoza na idadi ya tokeni zake, siku zenye shughuli na dakika zozote zilizorekodiwa za zamu kuu za Codex. Dakika zinajumuisha muda wa kusubiri na huhesabiwa kando kwa zamu zinazoendelea kwa wakati mmoja. Majina ya modeli yanayojulikana hadharani au familia zinazotambulika pekee ndizo huonyeshwa. Ondoa uteuzi wa modeli na shughuli ili ushiriki jumla pekee. Chaguo zako huhifadhiwa unaposasisha taarifa. Tarehe, mazungumzo, virai, bei, uchanganuzi wa kazi, sifa za ModelCost na akaunti havionekani kwenye orodha.
+Kwa chaguo-msingi, data iliyochaguliwa inajumuisha idadi kamili ya tokeni za mwaka, modeli yako moja inayoongoza na idadi ya tokeni zake, siku zenye shughuli na dakika zozote zilizorekodiwa za zamu kuu za Codex. Dakika zinajumuisha muda wa kusubiri na huhesabiwa kando kwa zamu zinazoendelea kwa wakati mmoja. Majina ya modeli yanayojulikana hadharani au familia zinazotambulika pekee ndizo huonyeshwa. Ondoa uteuzi wa modeli na shughuli ili ushiriki jumla pekee. Chaguo zako huhifadhiwa unaposasisha taarifa. Tarehe, mazungumzo, virai, bei, uchanganuzi wa kazi, sifa za ModelCost havionekani kwenye orodha.
 
-Orodha hupanga washiriki wa hiari kulingana na idadi ya tokeni za mwaka. Jina la utani na jumla kamili ya mwaka huonekana kwa kila mtu. Mwenyeji wa tovuti hushughulikia mawasiliano ya mtandao na programu haihifadhi anwani za IP. Haiwezekani kuthibitisha kuwa kila mtu amejisajili mara moja tu au kuwa kiasi kinachotozwa ni sahihi. Tumia kivinjari kilekile kusasisha au kuondoa taarifa zako. Ukifuta data ya tovuti unaweza kupoteza kitambulisho kinachokuwezesha kudhibiti taarifa zako. Angalia [mwongozo wa orodha ya viwango](../../worker/README.md).
+Orodha hupanga washiriki wa hiari kulingana na idadi ya tokeni za mwaka. Kwa chaguo-msingi, jina la utani na jumla kamili ya mwaka huonekana kwa kila mtu. Mwenyeji wa tovuti hushughulikia mawasiliano ya mtandao na programu haihifadhi anwani za IP. Haiwezekani kuthibitisha kuwa kila mtu amejisajili mara moja tu au kuwa kiasi kinachotozwa ni sahihi. Tumia kivinjari kilekile kusasisha au kuondoa taarifa zako. Ukifuta data ya tovuti unaweza kupoteza kitambulisho kinachokuwezesha kudhibiti taarifa zako. Angalia [mwongozo wa orodha ya viwango](../../worker/README.md).
+
+### [Onyesha jina la GitHub kwenye orodha](../../worker/identity.md) · Si lazima
+
+Kwa kawaida jina lako hufichwa. Ukithibitisha, kila mtu ataona jina lako la mtumiaji wa GitHub na data yako kwenye orodha. Unaweza kuacha kuonyesha jina lako wakati wowote.
+
+Onyesha jina la GitHub kwenye orodha → Ingia kwenye ModelCost → Kagua tena baada ya kuingia → Thibitisha kuchapisha jina lako la mtumiaji wa GitHub
+
+**Ficha jina la GitHub** · Ukificha jina lako la mtumiaji, rekodi yako itabaki kwenye orodha. Baada ya kusasisha rekodi, thibitisha tena ili jina lionekane.
 
 ## Uundaji wa programu
 
@@ -236,7 +291,7 @@ npm run build
 
 Fungua `http://127.0.0.1:4326/`. Katika mazingira ya uundaji kwenye kifaa, SQLite huendesha SQL ya Worker kwenye kumbukumbu ya muda na data hurudi katika hali ya awali kila unapowasha programu upya. `npm run demo` hutengeneza mfano uleule wa kubuni kila mara. Mchakato wa kujenga programu huhakiki Cloudflare Build Output na kufungasha tovuti ya umma na Worker bila kuvichapisha.
 
-Ili [kuendesha tovuti kwenye seva yako](../../worker/README.md), weka jina la seva yako pekee katika `reportHost` ndani ya `public/site.js` na usanidi D1 na nafasi ya majina ya kudhibiti kasi ya maombi katika `cloudflare.config.ts`. Majina ya chaguo-msingi ni `modelcost-token-year` kwa Worker na `modelcost-year-2026` kwa D1. Tekeleza mabadiliko ya hifadhidata kuanzia `migrations/0001.sql` hadi `0003.sql` kwa mpangilio, ukiruka yale yaliyotekelezwa tayari. Jenga programu, kisha ichapishe kwa `cf deploy --prebuilt`. Ukibadili jina la seva, lazima pia utengeneze upya ripoti na kadi za kushiriki. Faili zilizopo za HTML na PNG bado zitaelekeza kwenye anwani ya zamani.
+Ili [kuendesha tovuti kwenye seva yako](../../worker/README.md), weka jina la seva yako pekee katika `reportHost` ndani ya `public/site.js` na usanidi D1 na nafasi ya majina ya kudhibiti kasi ya maombi katika `cloudflare.config.ts`. Majina ya chaguo-msingi ni `modelcost-token-year` kwa Worker na `modelcost-year-2026` kwa D1. Tekeleza mabadiliko ya hifadhidata kuanzia `migrations/0001.sql` hadi `0005.sql` kwa mpangilio, ukiruka yale yaliyotekelezwa tayari. Jenga programu, kisha ichapishe kwa `cf deploy --prebuilt`. Ukibadili jina la seva, lazima pia utengeneze upya ripoti na kadi za kushiriki. Faili zilizopo za HTML na PNG bado zitaelekeza kwenye anwani ya zamani.
 
 ## Shukrani na leseni
 

@@ -8,6 +8,7 @@ export function equivalentFrom(cost) {
     priceDay: cost.publishedAt.slice(0, 10),
     version: cost.version,
     fx: cost.fx,
+    fxDay: cost.fxDay,
     covered: cost.covered,
     cny: cost.cny,
     items: cost.models
@@ -31,6 +32,8 @@ export function pairedReports(args) {
   if (report.plans.length) cost.plans = report.plans;
   if (report.scan) cost.scan = report.scan;
   cost.timeZone = report.timeZone;
+  report.economy = cost.economy;
+  if (args.outcomes) report.outcomes = cost.outcomes = args.outcomes;
   const timeline = new Map(report.models.map((m) => [m.name, m]));
   for (const row of cost.models) {
     const { first, last, firstTime, lastTime, days, activeDates } = timeline.get(row.name);

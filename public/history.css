@@ -327,3 +327,22 @@ body.watchingHistory > :is(#journey, header, main.wrap, footer, #tripTrain, #toa
   .routeHeading { top: max(15%,108px); }
   .reelActor { left: 80%; }
 }
+
+/* Keep the title clear of the star map in a short window or at high zoom. */
+@media (max-height: 570px), (max-width: 540px) {
+  #modelRecap .routeHeading { top: var(--reel-nav); padding-inline: 3vw; box-sizing: border-box; }
+  #modelRecap .routeHeading h2 { font-size: clamp(17px, min(6.4vw, 5.6vh), 31px); text-wrap: balance; }
+  .routeHeading > div, .routeHeading > span { font-size: 13px; }
+  .wideShot .starStop.upper > span { top: calc(100% + 1.7vh); bottom: auto; }
+  .wideShot .starStop.upper > span::before { top: auto; bottom: calc(100% + .4vh); }
+  .wideShot .starStop > span { font-size: 12px; width: min(var(--star-width), 21vw); }
+  .wideShot .starStop small { display: none; }
+  .wideShot .starStop.unlabelled:is(:hover,:focus-visible) > span { top: 100%; }
+}
+@media (max-height: 480px) {
+  #modelRecap { --reel-nav: 76px; }
+  #modelRecap .reelNav { gap: 3px; font-size: 12px; }
+  #modelRecap .reelTools button { width: 30px; height: 30px; }
+  .routeHeading > span { font-size: 12px; }
+  #modelRecap .routeHeading h2 { margin-block: 2px; }
+}

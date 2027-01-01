@@ -2,7 +2,7 @@
   'use strict';
   const $ = (selector) => document.querySelector(selector);
   const all = (selector) => [...document.querySelectorAll(selector)];
-  const { cost, strings, assets, attribution } = JSON.parse($('#cost-payload').textContent);
+  const { cost, strings, assets, attribution, boardOrigin } = JSON.parse($('#cost-payload').textContent);
   const element = (tag, text, className) => {
     const node = document.createElement(tag);
     if (text != null) node.textContent = text;
@@ -71,8 +71,10 @@
     startAtPlans,
   });
   $('#historyLink').onclick = () => watchHistory();
+  $('#valueLink').textContent = 'ModelCost   /   ' + window.YearValueText[lang].lab + '   ↗';
+  $('#valueLink').onclick = () => window.YearValue.open(cost, { origin: boardOrigin });
   $('#source').textContent = cost.version;
-  $('#fx').textContent = '1 USD = ' + cost.fx + ' CNY';
+  $('#fx').textContent = '1 USD = ' + cost.fx + ' CNY' + (cost.fxDay ? ' · ' + cost.fxDay : '');
   $('#write').hidden = !cost.breakdown.some((row) => row.name === 'cacheWrite' && row.cny > 0);
   if (cost.scan) {
     const { errors, mixedSnapshots, mismatchDays } = cost.scan;

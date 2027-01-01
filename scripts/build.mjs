@@ -12,6 +12,7 @@ import { copyFileSync, mkdirSync, readdirSync, readFileSync, writeFileSync } fro
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import config from '../cloudflare.config.ts';
+import { boardOrigin } from '../public/site.js';
 
 const root = join(import.meta.dirname, '..');
 const worker = InputWorkerSchema.parse(config.worker);
@@ -28,7 +29,14 @@ const dependency = "import { YearEntry } from '../public/entry.js';";
 if (!server.startsWith(dependency) || !validator.includes('export const YearEntry = '))
   throw new Error('Unexpected leaderboard entry module structure');
 const entry = validator.replace('export const YearEntry = ', 'const YearEntry = ');
-const singleModule = entry + '\n' + server.slice(dependency.length);
+let singleModule = entry + '\n' + server.slice(dependency.length);
+for (const [name, file] of [['handlePeers', 'peers'], ['handleIdentity', 'identity']]) {
+  const statement = `import { ${name} } from './${file}.js';`;
+  const source = readFileSync(join(root, 'worker', file + '.js'), 'utf8');
+  if (!singleModule.includes(statement) || !source.includes('export async function ' + name))
+    throw Error('Missing API handler ' + file);
+  singleModule = singleModule.replace(statement, () => source.replace('export async function', 'async function'));
+}
 const output = join(bundle, 'index.js');
 writeFileSync(output, singleModule);
 const bundled = await import(pathToFileURL(output));
@@ -40,6 +48,11 @@ for (const name of [
   'reel.js',
   'history.js',
   'app.js',
+  'value.css',
+  'value.js',
+  'value-text.js',
+  'peers.js',
+  'github-link.js',
   'translations.js',
   'locale.js',
   'labels.js',
@@ -59,7 +72,10 @@ for (const name of [
   'icons.LICENSE.txt',
   '_headers',
 ]) {
-  copyFileSync(join(root, 'public', name), join(assets, name));
+  if (name === 'index.html') {
+    const html = readFileSync(join(root, 'public', name), 'utf8');
+    writeFileSync(join(assets, name), html.replace('<script src="peers.js"', `<script data-report-origin="${boardOrigin}" src="peers.js"`));
+  } else copyFileSync(join(root, 'public', name), join(assets, name));
 }
 for (const f of readdirSync(join(root, 'public', 'art'), { withFileTypes: true })) {
   if (f.isFile() && /^[a-z0-9_-]+\.webp$/.test(f.name))

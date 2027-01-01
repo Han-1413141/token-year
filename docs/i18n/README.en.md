@@ -63,6 +63,8 @@ I’ll decide whether to join the leaderboard.
 
 ## Generate your report
 
+Open [the report generator](https://year.modelcost-ai.com/?lang=en#generate) and select **Copy invitation** to copy a message and this link. On a phone, send the link to the computer that holds your history.
+
 On the computer that holds your session history, download or clone [Token Year](https://github.com/Han-1413141/token-year). Open the project directory in a terminal. Use Node.js 24 and npm. Optional first-request analysis uses Python 3.11+ with the standard library. Installing dependencies needs internet access. Generation reads local logs in place, works offline and requires no sign-in.
 
 ```sh
@@ -74,8 +76,8 @@ Open `my-year/token-year-2026.html` in Chrome or Edge. Use the arrow keys or the
 
 | File in `my-year/` | Contents |
 | --- | --- |
-| `token-year-2026.html` | Self-contained interactive usage report |
-| `cost-year-2026.html` | Annual cost estimate · AgentRates |
+| `token-year-2026.html` | Self-contained interactive usage report · Optional (`--outcomes`) · Total spend · Cost per accepted task |
+| `cost-year-2026.html` | Annual cost estimate · AgentRates · Optional (`--outcomes`) · Total spend · Cost per accepted task |
 | `token-year-2026.json` | Full statistics and private notes |
 | `token-year-2026.entry.json` | Only the annual, model and activity totals eligible for the optional leaderboard |
 
@@ -202,11 +204,54 @@ Both reports use the offline [AgentRates](https://rates.modelcost-ai.com/) (`age
 
 The main figure covers priced usage only. The full-year calculator starts with its average rate, which you can edit. Unpriced usage may have a different model or cache mix.
 
+## Value & habits
+
+### List prices for the same usage · On this device only
+
+Compare list prices in CNY per million tokens using your mix of priced input, cache reads, cache writes and output. Cache writes use each provider’s default short-term rate. Prices don’t measure answer quality.
+
+**My usage habits** · Active days · Models used · Usage share of your top model · Usage share of your busiest day
+
+**Try this next time** · Put long, reusable material at the start of your prompt and changing instructions at the end. See how your cache hit rate changes next time. Give two models a few similar tasks. Use the same acceptance criteria and track retries and total cost.
+
+### Cost per accepted task · Optional
+
+[Import ModelCost acceptance records](../modelcost-outcomes.md) · `--outcomes`
+
+Use the guide to export complete cost and acceptance records from ModelCost before running this command. Within each group, divide total spending, including failures, abandoned tasks and retries, by the number of accepted tasks. With no accepted tasks, only spending is shown. Interpret results for models with fewer than 10 tasks cautiously.
+
+```sh
+node cli.mjs --out my-year/with-outcomes --outcomes ../ModelCost/.local/outcomes.json
+```
+
+### How you describe tasks
+
+Local summaries cover up to 168 fields, including the 12 core fields. The first-prompt profile shows up to 10 dimensions, depending on the available evidence. A prompt can count toward several dimensions. Each percentage uses only requests that could be assessed for that dimension.
+
+Provide materials or examples · Break work into steps or set an order · Define acceptance criteria · Limit the scope of changes · Require confirmation or restrict actions · Specify the delivery format · Ask for source checks · Compare options or weigh trade-offs · Request multiple revisions · Allow independent decisions
+
+[Locally aggregated fields](../../src/request-stats.py) · Export local metrics · `modelcost-local-2026.json`
+
+### [2026 annual comparison](../../worker/peers.md) · Anonymous comparison
+
+Participation in the ModelCost annual comparison is voluntary and separate from the public annual leaderboard. Choose the figures locally, preview them and confirm the upload on the website. We never send chats, files, account details, exact costs or dates.
+
+- Required · Active days · Models used · Usage share of your top model · Usage share of your busiest day
+- Optional · Input cache hit rate · Your average unit price + Output share + Pricing coverage (≥ 90%) · Share of opening prompts with acceptance criteria + Opening prompts sampled (≥ 10)
+
+**Compare with others → Preview comparison data → Confirm upload and compare**
+
+Each metric needs at least 10 other entries. Average prices are compared only among entries with at least 90% pricing coverage and the same output share range. Each percentage shows the share of other entries with a lower value than yours, rounded to the nearest 10 percentage points. Volunteers don’t represent all users. Higher or lower doesn’t mean better or worse.
+
+Join to see where you stand in your group. You can update or withdraw your entry in this browser. Clearing site data deletes the credentials you need to manage it.
+
+Save comparison file · `modelcost-compare-2026.json` · [Manage my comparison entry](https://year.modelcost-ai.com/?lang=en#peers)
+
 ## ModelCost and VBTI
 
 Explore a fictional redacted task on the homepage to see how sharing a task for cost comparison differs from a private journal. Opening the examples, switching categories and saving a journal submit nothing.
 
-[ModelCost Stats](https://github.com/Han-1413141/ModelCost/blob/main/modelcost-stats/i18n/README.en.md) 0.5.0 uses `task-features/1.3`. Of its 600 fields, 207 can use evidence available at request time. The standalone tool also handles execution, cost and acceptance data. Token Year sends up to 8,192 UTF-16 code units of the first recognizable request of 2026 per Codex main conversation to Python through a local pipe after filtering. It retains only hit and eligible counts for 12 Boolean features, conversation and truncation counts and version details. Features can overlap and cannot establish success. The report still works if Python is missing or parsing fails. `--no-text` skips this step.
+[ModelCost Stats](https://github.com/Han-1413141/ModelCost/blob/main/modelcost-stats/i18n/README.en.md) 0.5.0 uses `task-features/1.3`. Of its 600 fields, 207 can use evidence available at request time. The standalone tool also handles execution, cost and acceptance data. Token Year sends up to 8,192 UTF-16 code units of the first recognizable request of 2026 per Codex main conversation to Python through a local pipe after filtering. It retains hit and eligible counts for 12 Boolean features, conversation and truncation counts and version details. Features can overlap and cannot establish success. The report still works if Python is missing or parsing fails. `--no-text` skips this step.
 
 The [MIT-licensed](../../public/opencost.LICENSE.txt) subset in `src/modelcost_stats/` runs locally. The site build excludes Python and personal stats. For real comparisons, choose tasks with similar scope and acceptance criteria and review the evidence, costs and sharing options in ModelCost.
 
@@ -222,9 +267,17 @@ The HTML embeds scripts and images and blocks network data requests. Sharing is 
 
 **Leaderboard.** Open it from the report cover. The report passes only candidate aggregates to the new window for review. If popups are blocked, choose `token-year-2026.entry.json` on the site. The browser reads it locally. Only confirmation submits your selection to the API.
 
-The default selection includes exact annual tokens, your top single model and its tokens, active days and any recorded Codex main-turn minutes. Minutes include waits and count parallel turns separately. Only public model names or recognizable families appear. Deselect model and activity to share only the total. Updates remember your choices. Dates, chats, phrases, prices, task analysis, ModelCost features and accounts stay off the board.
+The default selection includes exact annual tokens, your top single model and its tokens, active days and any recorded Codex main-turn minutes. Minutes include waits and count parallel turns separately. Only public model names or recognizable families appear. Deselect model and activity to share only the total. Updates remember your choices. Dates, chats, phrases, prices, task analysis and ModelCost features stay off the board.
 
-The board ranks voluntary entries by annual tokens. The board shows your alias and exact annual total. The host handles network traffic and the application stores no IP addresses. One entry per person and billing accuracy cannot be verified. Use the same browser to update or withdraw. Clearing site data can lose your management credential. See the [leaderboard guide](../../worker/README.md).
+The board ranks voluntary entries by annual tokens. By default, the board shows your alias and exact annual total. The host handles network traffic and the application stores no IP addresses. One entry per person and billing accuracy cannot be verified. Use the same browser to update or withdraw. Clearing site data can lose your management credential. See the [leaderboard guide](../../worker/README.md).
+
+### [Show GitHub on the leaderboard](../../worker/identity.md) · Optional
+
+You’re anonymous by default. Once you confirm, anyone can see your GitHub username and leaderboard data. You can hide your username at any time.
+
+Show GitHub on the leaderboard → Sign in to ModelCost → Check again after signing in → Confirm public display of my GitHub username
+
+**Hide GitHub on the leaderboard** · Hiding your username keeps the entry on the board. Updating the entry clears your username until you confirm again.
 
 ## Development
 
@@ -236,7 +289,7 @@ npm run build
 
 Open `http://127.0.0.1:4326/`. Local development runs the Worker's SQL in memory with SQLite and resets on restart. `npm run demo` generates a fixed fictional example. The build validates Cloudflare Build Output and bundles the public site and Worker without deploying.
 
-For [self-hosting](../../worker/README.md), set `reportHost` in `public/site.js` to your hostname alone and configure D1 and the rate-limit namespace in `cloudflare.config.ts`. Defaults are `modelcost-token-year` for the Worker and `modelcost-year-2026` for D1. Apply `migrations/0001.sql` through `0003.sql` in order, skipping applied migrations. Build, then publish with `cf deploy --prebuilt`. A new hostname also requires regenerating reports and sharing cards. Existing HTML and PNG files retain the old destination.
+For [self-hosting](../../worker/README.md), set `reportHost` in `public/site.js` to your hostname alone and configure D1 and the rate-limit namespace in `cloudflare.config.ts`. Defaults are `modelcost-token-year` for the Worker and `modelcost-year-2026` for D1. Apply `migrations/0001.sql` through `0005.sql` in order, skipping applied migrations. Build, then publish with `cf deploy --prebuilt`. A new hostname also requires regenerating reports and sharing cards. Existing HTML and PNG files retain the old destination.
 
 ## Credits and licenses
 

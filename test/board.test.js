@@ -4,7 +4,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { test } from 'node:test';
 import worker from '../worker/index.js';
 
-const migration = ['0001', '0002', '0003']
+const migration = ['0001', '0002', '0003', '0004', '0005']
   .map((name) => readFileSync(new URL('../migrations/' + name + '.sql', import.meta.url), 'utf8'))
   .join('\n');
 const origin = 'https://board.example';
@@ -57,6 +57,7 @@ function setup(t) {
     const response = await worker.fetch(request, env);
     assert.match(response.headers.get('Cache-Control'), /no-store/);
     assert.equal(response.headers.get('Access-Control-Allow-Origin'), null);
+    if (response.status === 429) assert.equal(response.headers.get('Retry-After'), '60');
     const data = await response.json();
     assert.equal(response.status, options.status ?? 200, JSON.stringify(data));
     return data;
@@ -256,7 +257,7 @@ test('校验格式、字段、整数范围以及分块请求的实际字节数',
   assert.deepEqual(await call(), empty);
 });
 
-test('可选限速不读身份信息，绑定异常不暴露内部错误', async (t) => {
+test('只识别 key 的旧限流器仍能拒绝请求，限流不传身份信息，绑定异常不暴露内部错误', async (t) => {
   const { env, call } = setup(t);
   const buckets = [];
   env.LIMITER = {
@@ -265,15 +266,94 @@ test('可选限速不读身份信息，绑定异常不暴露内部错误', async
       return { success: false };
     },
   };
+  await call('GET', undefined, { status: 429 });
   await call('GET', crypto.randomUUID(), { status: 429 });
   await call('POST', crypto.randomUUID(), { status: 429 });
-  assert.deepEqual(buckets, ['board-2026:GET', 'board-2026:POST']);
+  await call('DELETE', crypto.randomUUID(), { status: 429 });
+  assert.deepEqual(buckets, ['board-2026:public', 'board-2026:personal', 'board-2026:POST', 'board-2026:DELETE']);
+  env.LIMITER.limit = async () => {
+    throw new Error('sensitive exception');
+  };
+  assert.ok(!JSON.stringify(await call('GET', undefined, { status: 503 })).includes('sensitive'));
   delete env.LIMITER;
   env.DB.batch = async () => {
     throw new Error('sensitive exception');
   };
   const data = await call('GET', undefined, { status: 503 });
   assert.ok(!JSON.stringify(data).includes('sensitive'));
+});
+
+test('同一节点限流模拟，四类请求分别计费，公榜和提交耗尽后仍可撤回', async (t) => {
+  const { env, call, post } = setup(t);
+  const key = crypto.randomUUID();
+  const used = new Map();
+  env.LIMITER = {
+    async limit(options) {
+      const { key, delta } = options;
+      assert.deepEqual(options, { key, delta });
+      const current = used.get(key) ?? 0;
+      if (current >= 1800) return { success: false };
+      used.set(key, current + delta);
+      return { success: true };
+    },
+  };
+  // Model Cloudflare's pre-increment check without simulating background propagation.
+  for (let i = 0; i < 1800; i++) await call();
+  await call('GET', undefined, { status: 429 });
+  for (let i = 0; i < 600; i++) await call('GET', crypto.randomUUID());
+  await call('GET', key, { status: 429 });
+  for (let i = 1; i <= 180; i++) await post(key, i);
+  await call('POST', key, { body: JSON.stringify({ year: 2026, total: 181 }), status: 429 });
+  assert.deepEqual(await call('DELETE', key), empty);
+  for (let i = 1; i < 360; i++) await call('DELETE', key);
+  await call('DELETE', key, { status: 429 });
+  assert.equal(used.size, 4);
+  delete env.LIMITER;
+  assert.deepEqual(await call(), empty);
+});
+
+test('撤回后的公榜读取独立执行，不复用尚未返回的旧快照', async (t) => {
+  const { env, call, post } = setup(t);
+  const key = crypto.randomUUID();
+  await post(key, 42);
+  const batch = env.DB.batch;
+  const captured = Promise.withResolvers();
+  const release = Promise.withResolvers();
+  env.DB.batch = async (queries) => {
+    env.DB.batch = batch;
+    assert.equal(queries.length, 1);
+    const snapshot = await batch(queries);
+    captured.resolve();
+    await release.promise;
+    return snapshot;
+  };
+  const pending = call();
+  await captured.promise;
+  assert.deepEqual(await call('DELETE', key), empty);
+  assert.deepEqual(await call(), empty);
+  release.resolve();
+  await pending;
+  assert.deepEqual(await call(), empty);
+});
+
+test('大榜上下两侧、分界值、并列跨过前 50 和全员同分都按实际人数精确排名', async (t) => {
+  const { sqlite, call, post } = setup(t);
+  const key = crypto.randomUUID();
+  const totals = Array.from({ length: 310 }, (_, i) => 1 + (i % 31));
+  const insert = sqlite.prepare('INSERT INTO board_2026 (digest, total) VALUES (?, ?)');
+  totals.forEach((total, i) => insert.run(i.toString(16).padStart(64, '0'), total));
+  for (const total of [1, 2, 15, 16, 17, 27, 31, Number.MAX_SAFE_INTEGER]) {
+    const result = await post(key, total);
+    assert.equal(result.me.rank, 1 + totals.filter((n) => n > total).length);
+    assert.equal(result.me.percentile, (100 * totals.filter((n) => n < total).length) / totals.length);
+    assert.deepEqual(await call('GET', key), result);
+    assert.equal(result.leaders.length, 50);
+  }
+  sqlite.exec('UPDATE board_2026 SET total = 100');
+  const ties = await call('GET', key);
+  assert.equal(ties.me.rank, 1);
+  assert.equal(ties.me.percentile, 0);
+  assert.equal(ties.count, 311);
 });
 
 test('直接上榜、修改分享范围与撤回只改变本人的公开汇总', async (t) => {

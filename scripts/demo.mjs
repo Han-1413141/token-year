@@ -1,5 +1,6 @@
 import { writeFileSync } from 'node:fs';
-import { summarize, dayKey } from '../src/report.mjs';
+import { pairedReports } from '../src/pair.mjs';
+import { dayKey } from '../src/report.mjs';
 import { memories } from '../src/memories.mjs';
 // Completely synthetic, deterministic records. No session scan is run to build the public site.
 process.env.TZ = 'UTC';
@@ -30,6 +31,11 @@ for (let i = 4; i < 365; i++) {
       subscriptionPlan: client === 'codex' && i > 210 ? 'pro' : subscriptionPlan,
     });
     const row = rows.at(-1);
+    if (client !== 'codex') {
+      const output = Math.floor(row.total * .16);
+      const cacheRead = Math.floor(row.total * .35);
+      row.tokens = { input: row.total - cacheRead - output, output, cacheRead };
+    }
     if (client === 'codex') {
       const output = Math.floor(row.total / 10);
       row.parts = {
@@ -45,7 +51,7 @@ for (let i = 4; i < 365; i++) {
 const early = rows.filter((r) => r.client === 'codex' && new Date(r.hour).getHours() === 1);
 const lastMessage = early.at(-1);
 const nightJob = early[0];
-const sample = summarize({
+const { report: sample } = pairedReports({
   asOf: dayKey(new Date(2026, 11, 31)),
   rows,
   frequencies: [{ 再: 2189 }],
@@ -63,6 +69,14 @@ const sample = summarize({
       minute: 88,
       client: nightJob.client,
       kind: 'schedule',
+    },
+    requestStats: {
+      version: 'task-features/1.3', fields: 600, requestFields: 207, analyzed: 254, shortened: 0,
+      counts: { has_verification_request: [86, 254], has_constraints: [110, 254] },
+      dimensions: Object.fromEntries(Object.entries({
+        materials: 102, steps: 110, acceptance: 79, scope: 117, safeguards: 45,
+        format: 156, sources: 36, comparison: 68, iteration: 93, autonomy: 82,
+      }).map(([key, hits]) => [key, { hits, measured: 254 }])),
     },
     inputs: 1952,
     questions: 577,

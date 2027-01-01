@@ -63,6 +63,10 @@ Tôi sẽ tự quyết định có tham gia bảng xếp hạng hay không.
 
 ## Tạo báo cáo của bạn
 
+**Sao chép lời mời** · [Mở trên máy tính](https://year.modelcost-ai.com/?lang=vi#generate)
+
+Bạn có thể xem mẫu trước. Hãy gửi liên kết này cho chính mình rồi mở trên máy tính đã lưu lịch sử.
+
 Trên máy tính lưu lịch sử phiên, hãy tải xuống hoặc dùng Git để sao chép [Token Year](https://github.com/Han-1413141/token-year). Mở thư mục dự án trong cửa sổ dòng lệnh. Dùng Node.js 24 và npm. Tính năng phân tích yêu cầu đầu tiên là tùy chọn, sử dụng Python 3.11+ và thư viện chuẩn. Bạn cần kết nối Internet để cài các gói phụ thuộc. Quá trình tạo báo cáo đọc trực tiếp nhật ký trên máy, hoạt động ngoại tuyến và không yêu cầu đăng nhập.
 
 ```sh
@@ -74,8 +78,8 @@ Mở `my-year/token-year-2026.html` trong Chrome hoặc Edge. Dùng các phím m
 
 | Tệp trong `my-year/` | Nội dung |
 | --- | --- |
-| `token-year-2026.html` | Báo cáo sử dụng · Báo cáo tương tác độc lập, có sẵn mọi tài nguyên cần thiết |
-| `cost-year-2026.html` | Chi phí ước tính cả năm · AgentRates |
+| `token-year-2026.html` | Báo cáo sử dụng · Báo cáo tương tác độc lập, có sẵn mọi tài nguyên cần thiết · Tùy chọn (`--outcomes`) · Tổng chi phí · Chi phí mỗi tác vụ được nghiệm thu |
+| `cost-year-2026.html` | Chi phí ước tính cả năm · AgentRates · Tùy chọn (`--outcomes`) · Tổng chi phí · Chi phí mỗi tác vụ được nghiệm thu |
 | `token-year-2026.json` | Số liệu thống kê đầy đủ và ghi chú riêng tư |
 | `token-year-2026.entry.json` | Chỉ gồm số liệu tổng hợp theo năm, mô hình và hoạt động đủ điều kiện tham gia bảng xếp hạng tự nguyện |
 
@@ -202,11 +206,54 @@ Cả hai báo cáo dùng bảng giá ngoại tuyến của [AgentRates](https://
 
 Con số chính chỉ bao gồm phần sử dụng có dữ liệu giá. Công cụ ước tính cho cả năm lấy đơn giá trung bình của phần đó làm giá trị ban đầu và cho phép bạn chỉnh sửa. Phần chưa có giá có thể khác về tỷ trọng các mô hình hoặc mức sử dụng bộ nhớ đệm.
 
+## Hiệu quả chi phí và thói quen
+
+### Xếp hạng giá niêm yết cho cùng mức sử dụng · Chỉ trên thiết bị này
+
+So sánh giá niêm yết bằng CNY trên mỗi triệu token theo tỷ lệ đầu vào, lượt đọc và ghi bộ nhớ đệm, đầu ra đã tính được chi phí của bạn. Phí ghi bộ nhớ đệm dùng mức giá ngắn hạn mặc định của từng nhà cung cấp. Giá không phản ánh chất lượng câu trả lời.
+
+**Thói quen sử dụng của tôi** · Số ngày hoạt động · Số mô hình đã dùng · Tỷ trọng sử dụng mô hình chính · Tỷ trọng sử dụng vào ngày bận nhất
+
+**Gợi ý cho lần sau** · Đặt tài liệu dài dùng nhiều lần ở đầu câu hỏi và yêu cầu thay đổi ở cuối. So sánh tỷ lệ trúng bộ nhớ đệm ở lần sau. Giao một số tác vụ cùng loại cho hai mô hình. Dùng cùng tiêu chí nghiệm thu, ghi lại số lần thử lại và tổng chi phí.
+
+### Chi phí mỗi tác vụ được nghiệm thu · Tùy chọn
+
+[Nhập hồ sơ nghiệm thu của ModelCost](../modelcost-outcomes.md) · `--outcomes`
+
+Chỉ so sánh trong cùng nhóm. Lấy tổng chi phí, kể cả chi phí cho các lần thất bại và thử lại, chia cho số tác vụ được nghiệm thu. Thận trọng khi diễn giải nếu có dưới 10 tác vụ.
+
+```sh
+node cli.mjs --out my-year/with-outcomes --outcomes ../ModelCost/.local/outcomes.json
+```
+
+### Cách bạn giao việc
+
+Bản tổng hợp trên máy có tối đa 168 trường, gồm 12 trường cơ bản. Hồ sơ yêu cầu đầu tiên hiển thị tối đa 10 khía cạnh tùy theo dữ liệu có sẵn. Dựa trên câu hỏi đầu tiên do chính bạn viết trong mỗi phiên chính của Codex. Các mục có thể trùng nhau. Tỷ lệ chỉ tính trên những bản ghi có căn cứ.
+
+Cung cấp tài liệu hoặc ví dụ · Chia bước hoặc chỉ định thứ tự · Nêu rõ tiêu chí nghiệm thu · Giới hạn phạm vi chỉnh sửa · Yêu cầu xác nhận trước hoặc giới hạn thao tác · Chỉ định hình thức bàn giao · Yêu cầu kiểm tra nguồn · So sánh phương án hoặc cân nhắc đánh đổi · Yêu cầu chỉnh sửa nhiều vòng · Cho phép tự quyết định
+
+[Các trường tổng hợp trên thiết bị](../../src/request-stats.py) · Xuất chỉ số trên thiết bị · `modelcost-local-2026.json`
+
+### [So sánh năm 2026](../../worker/peers.md) · So sánh ẩn danh
+
+Việc tham gia so sánh hằng năm của ModelCost là tự nguyện và tách biệt với bảng xếp hạng năm công khai. Chỉ tải lên các số liệu tổng hợp bạn chọn bên dưới. Không gửi nội dung trò chuyện, tệp, tài khoản, chi phí chính xác hay ngày tháng.
+
+- Bắt buộc · Số ngày hoạt động · Số mô hình đã dùng · Tỷ trọng sử dụng mô hình chính · Tỷ trọng sử dụng vào ngày bận nhất
+- Tùy chọn · Tỷ lệ đầu vào trúng bộ nhớ đệm · Đơn giá trung bình của bạn + Tỷ trọng đầu ra + Tỷ lệ sử dụng đã tính được chi phí (≥ 90%) · Nêu rõ tiêu chí nghiệm thu (%) + Mẫu câu hỏi đầu tiên (≥ 10)
+
+**So sánh với người khác → Xem trước dữ liệu so sánh → Xác nhận tải lên và so sánh**
+
+Mỗi chỉ số cần ít nhất 10 bản ghi khác. Chỉ so sánh đơn giá trung bình giữa các bản ghi đã tính được chi phí cho ít nhất 90% lượng sử dụng và có tỷ trọng đầu ra trong cùng khoảng. Các tỷ lệ dưới đây cho biết bao nhiêu phần trăm bản ghi của người tham gia khác có giá trị thấp hơn bạn ở từng chỉ số, làm tròn đến bội số gần nhất của 10 điểm phần trăm. Mẫu tự nguyện không đại diện cho mọi người dùng. Cao hay thấp không nói lên tốt hay xấu.
+
+Sau khi tham gia, bạn có thể xem vị trí của mình trong nhóm. Bạn có thể cập nhật hoặc rút dữ liệu trên trình duyệt này. Xóa dữ liệu trang web sẽ làm mất thông tin xác thực để quản lý bản ghi.
+
+Lưu tệp so sánh · `modelcost-compare-2026.json` · [Quản lý bản ghi so sánh](https://year.modelcost-ai.com/?lang=vi#peers)
+
 ## ModelCost và VBTI
 
 Khám phá tác vụ hư cấu đã che thông tin nhạy cảm trên trang chủ để thấy sự khác biệt giữa chia sẻ tác vụ nhằm so sánh chi phí và lưu nhật ký riêng tư. Khi bạn mở ví dụ, chuyển danh mục hoặc lưu nhật ký, hệ thống không gửi dữ liệu đi.
 
-[ModelCost Stats](https://github.com/Han-1413141/ModelCost/blob/main/modelcost-stats/i18n/README.vi.md) 0.5.0 dùng `task-features/1.3`. Trong 600 trường, 207 trường có thể dùng bằng chứng sẵn có tại thời điểm gửi yêu cầu. Công cụ độc lập còn xử lý dữ liệu thực thi, chi phí và nghiệm thu. Với mỗi cuộc trò chuyện chính của Codex, sau khi lọc, Token Year chuyển tối đa 8,192 đơn vị mã UTF-16 của yêu cầu đầu tiên nhận diện được trong năm 2026 tới Python qua đường ống cục bộ. Hệ thống chỉ giữ số trường hợp khớp và đủ điều kiện của 12 đặc trưng Boolean, số cuộc trò chuyện, số lần cắt ngắn và thông tin phiên bản. Các đặc trưng có thể trùng nhau và không chứng minh được tác vụ đã thành công. Báo cáo vẫn hoạt động nếu thiếu Python hoặc phân tích thất bại. `--no-text` bỏ qua bước này.
+[ModelCost Stats](https://github.com/Han-1413141/ModelCost/blob/main/modelcost-stats/i18n/README.vi.md) 0.5.0 dùng `task-features/1.3`. Trong 600 trường, 207 trường có thể dùng bằng chứng sẵn có tại thời điểm gửi yêu cầu. Công cụ độc lập còn xử lý dữ liệu thực thi, chi phí và nghiệm thu. Với mỗi cuộc trò chuyện chính của Codex, sau khi lọc, Token Year chuyển tối đa 8,192 đơn vị mã UTF-16 của yêu cầu đầu tiên nhận diện được trong năm 2026 tới Python qua đường ống cục bộ. Hệ thống giữ số trường hợp khớp và đủ điều kiện của 12 đặc trưng Boolean, số cuộc trò chuyện, số lần cắt ngắn và thông tin phiên bản. Các đặc trưng có thể trùng nhau và không chứng minh được tác vụ đã thành công. Báo cáo vẫn hoạt động nếu thiếu Python hoặc phân tích thất bại. `--no-text` bỏ qua bước này.
 
 Phần mã theo [giấy phép MIT](../../public/opencost.LICENSE.txt) trong `src/modelcost_stats/` chạy trên máy. Bản dựng trang web không chứa Python và số liệu cá nhân. Để so sánh thực tế, hãy chọn các tác vụ có phạm vi và tiêu chí nghiệm thu tương tự nhau rồi kiểm tra bằng chứng, chi phí và tùy chọn chia sẻ trong ModelCost.
 
@@ -222,9 +269,17 @@ Tệp HTML nhúng sẵn tập lệnh và hình ảnh, đồng thời chặn các
 
 **Bảng xếp hạng.** Mở bảng từ trang bìa báo cáo. Báo cáo chỉ chuyển các số liệu tổng hợp dự kiến chia sẻ sang cửa sổ mới để bạn xem xét. Nếu trình duyệt chặn cửa sổ bật lên, hãy chọn `token-year-2026.entry.json` trên trang web. Trình duyệt đọc tệp ngay trên máy. Chỉ khi bạn xác nhận, dữ liệu đã chọn mới được gửi đến API.
 
-Theo mặc định, dữ liệu được chọn gồm tổng số token chính xác cả năm, mô hình riêng lẻ đứng đầu và số token tương ứng, số ngày có hoạt động và số phút đã ghi nhận cho các lượt chính của Codex nếu có. Số phút bao gồm thời gian chờ và tính riêng các lượt chạy song song. Chỉ tên mô hình công khai hoặc họ mô hình nhận diện được mới xuất hiện. Bỏ chọn mô hình và hoạt động để chỉ chia sẻ tổng số. Các lần cập nhật sẽ ghi nhớ lựa chọn của bạn. Ngày tháng, cuộc trò chuyện, cụm từ, giá, phân tích tác vụ, đặc trưng ModelCost và tài khoản không xuất hiện trên bảng.
+Theo mặc định, dữ liệu được chọn gồm tổng số token chính xác cả năm, mô hình riêng lẻ đứng đầu và số token tương ứng, số ngày có hoạt động và số phút đã ghi nhận cho các lượt chính của Codex nếu có. Số phút bao gồm thời gian chờ và tính riêng các lượt chạy song song. Chỉ tên mô hình công khai hoặc họ mô hình nhận diện được mới xuất hiện. Bỏ chọn mô hình và hoạt động để chỉ chia sẻ tổng số. Các lần cập nhật sẽ ghi nhớ lựa chọn của bạn. Ngày tháng, cuộc trò chuyện, cụm từ, giá, phân tích tác vụ, đặc trưng ModelCost không xuất hiện trên bảng.
 
-Bảng xếp hạng sắp xếp các mục tự nguyện tham gia theo số token cả năm. Bảng xếp hạng hiển thị biệt danh và tổng số token chính xác trong năm. Nhà cung cấp dịch vụ lưu trữ xử lý lưu lượng mạng và ứng dụng không lưu địa chỉ IP. Không thể xác minh mỗi người chỉ tham gia một lần hay số liệu có khớp với hóa đơn hay không. Dùng cùng trình duyệt để cập nhật hoặc rút khỏi bảng. Xóa dữ liệu trang web có thể làm mất thông tin xác thực dùng để quản lý mục của bạn. Xem [hướng dẫn về bảng xếp hạng](../../worker/README.md).
+Bảng xếp hạng sắp xếp các mục tự nguyện tham gia theo số token cả năm. Theo mặc định, bảng xếp hạng hiển thị biệt danh và tổng số token chính xác trong năm. Nhà cung cấp dịch vụ lưu trữ xử lý lưu lượng mạng và ứng dụng không lưu địa chỉ IP. Không thể xác minh mỗi người chỉ tham gia một lần hay số liệu có khớp với hóa đơn hay không. Dùng cùng trình duyệt để cập nhật hoặc rút khỏi bảng. Xóa dữ liệu trang web có thể làm mất thông tin xác thực dùng để quản lý mục của bạn. Xem [hướng dẫn về bảng xếp hạng](../../worker/README.md).
+
+### [Hiện GitHub trên bảng xếp hạng](../../worker/identity.md) · Tùy chọn
+
+Mặc định bạn sẽ ẩn danh. Sau khi bạn xác nhận, mọi người đều có thể thấy tên người dùng GitHub và dữ liệu của bạn trên bảng xếp hạng. Bạn có thể ẩn bất cứ lúc nào.
+
+Hiện GitHub trên bảng xếp hạng → Đăng nhập ModelCost → Kiểm tra lại sau khi đăng nhập → Xác nhận công khai tên người dùng GitHub
+
+**Ẩn GitHub** · Khi bạn ẩn tên người dùng, mục của bạn vẫn còn trên bảng. Sau khi cập nhật, hãy xác nhận lại để hiển thị tên.
 
 ## Phát triển
 
@@ -236,7 +291,7 @@ npm run build
 
 Mở `http://127.0.0.1:4326/`. Khi phát triển cục bộ, các lệnh SQL của Worker chạy bằng SQLite trong bộ nhớ và dữ liệu được đặt lại khi khởi động lại. `npm run demo` tạo một ví dụ hư cấu cố định. Quá trình dựng kiểm tra tính hợp lệ của Cloudflare Build Output và đóng gói trang web công khai cùng Worker mà không triển khai.
 
-Để [tự lưu trữ](../../worker/README.md), đặt `reportHost` trong `public/site.js` thành tên máy chủ của bạn, không kèm thành phần nào khác, rồi cấu hình D1 và không gian tên giới hạn tần suất trong `cloudflare.config.ts`. Tên mặc định là `modelcost-token-year` cho Worker và `modelcost-year-2026` cho D1. Áp dụng lần lượt từ `migrations/0001.sql` đến `0003.sql`, bỏ qua các bản di chuyển đã áp dụng. Dựng xong, hãy phát hành bằng `cf deploy --prebuilt`. Khi đổi tên máy chủ, bạn cũng cần tạo lại báo cáo và thẻ chia sẻ. Các tệp HTML và PNG hiện có vẫn trỏ đến địa chỉ cũ.
+Để [tự lưu trữ](../../worker/README.md), đặt `reportHost` trong `public/site.js` thành tên máy chủ của bạn, không kèm thành phần nào khác, rồi cấu hình D1 và không gian tên giới hạn tần suất trong `cloudflare.config.ts`. Tên mặc định là `modelcost-token-year` cho Worker và `modelcost-year-2026` cho D1. Áp dụng lần lượt từ `migrations/0001.sql` đến `0005.sql`, bỏ qua các bản di chuyển đã áp dụng. Dựng xong, hãy phát hành bằng `cf deploy --prebuilt`. Khi đổi tên máy chủ, bạn cũng cần tạo lại báo cáo và thẻ chia sẻ. Các tệp HTML và PNG hiện có vẫn trỏ đến địa chỉ cũ.
 
 ## Ghi công và giấy phép
 

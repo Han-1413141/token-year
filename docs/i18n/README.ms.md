@@ -63,6 +63,10 @@ Saya sendiri akan memutuskan sama ada mahu menyertai papan kedudukan.
 
 ## Jana laporan anda
 
+**Salin teks jemputan** · [Buka pada komputer](https://year.modelcost-ai.com/?lang=ms#generate)
+
+Anda boleh lihat contoh dahulu. Hantar pautan ini kepada diri sendiri, kemudian buka pada komputer yang menyimpan sejarah anda.
+
 Pada komputer yang menyimpan sejarah sesi anda, muat turun atau klon [Token Year](https://github.com/Han-1413141/token-year). Buka direktori projek dalam terminal. Gunakan Node.js 24 dan npm. Analisis pilihan untuk permintaan pertama menggunakan Python 3.11+ dengan pustaka standard. Pemasangan kebergantungan memerlukan akses internet. Penjanaan laporan membaca log setempat di lokasi asalnya, berjalan secara luar talian dan tidak memerlukan log masuk.
 
 ```sh
@@ -74,8 +78,8 @@ Buka `my-year/token-year-2026.html` dalam Chrome atau Edge. Gunakan kekunci anak
 
 | Fail dalam `my-year/` | Kandungan |
 | --- | --- |
-| `token-year-2026.html` | Laporan penggunaan · Laporan interaktif kendiri |
-| `cost-year-2026.html` | Anggaran kos tahunan · AgentRates |
+| `token-year-2026.html` | Laporan penggunaan · Laporan interaktif kendiri · Pilihan (`--outcomes`) · Jumlah perbelanjaan · Kos bagi setiap tugasan yang diterima |
+| `cost-year-2026.html` | Anggaran kos tahunan · AgentRates · Pilihan (`--outcomes`) · Jumlah perbelanjaan · Kos bagi setiap tugasan yang diterima |
 | `token-year-2026.json` | Statistik penuh dan catatan peribadi |
 | `token-year-2026.entry.json` | Hanya jumlah tahunan, jumlah mengikut model dan jumlah aktiviti yang layak untuk penyertaan sukarela dalam papan kedudukan |
 
@@ -202,11 +206,54 @@ Kedua-dua laporan menggunakan katalog luar talian [AgentRates](https://rates.mod
 
 Angka utama hanya merangkumi penggunaan yang mempunyai maklumat harga. Kalkulator setahun penuh menggunakan kadar purata penggunaan tersebut sebagai nilai awal yang boleh anda ubah. Bagi penggunaan tanpa maklumat harga, perkadaran model atau penggunaan cache mungkin berbeza.
 
+## Harga, prestasi dan tabiat
+
+### Kedudukan harga senarai bagi penggunaan setara · Pada peranti ini sahaja
+
+Bandingkan harga senarai dalam CNY bagi sejuta token mengikut nisbah input, bacaan dan penulisan cache serta output yang telah dikira kosnya. Penulisan cache menggunakan kadar lalai jangka pendek setiap penyedia. Harga tidak mencerminkan mutu jawapan.
+
+**Tabiat penggunaan saya** · Hari aktif · Bilangan model yang digunakan · Bahagian penggunaan model utama · Bahagian penggunaan pada hari paling sibuk
+
+**Cuba lain kali** · Letakkan bahan panjang yang berulang di awal soalan dan permintaan yang berubah di akhir. Bandingkan kadar hit cache pada percubaan seterusnya. Beri dua model beberapa tugasan sejenis. Gunakan kriteria penerimaan yang sama dan catat bilangan percubaan semula serta jumlah kos.
+
+### Kos bagi setiap tugasan yang diterima · Pilihan
+
+[Import rekod penerimaan tugasan ModelCost](../modelcost-outcomes.md) · `--outcomes`
+
+Bandingkan dalam kumpulan yang sama sahaja. Bahagikan jumlah perbelanjaan, termasuk kos kegagalan dan percubaan semula, dengan bilangan tugasan yang diterima. Tafsirkan dengan berhati-hati jika ada kurang daripada 10 tugasan.
+
+```sh
+node cli.mjs --out my-year/with-outcomes --outcomes ../ModelCost/.local/outcomes.json
+```
+
+### Cara anda menerangkan tugasan
+
+Ringkasan setempat merangkumi sehingga 168 medan, termasuk 12 medan asas. Profil permintaan pertama memaparkan sehingga 10 aspek mengikut data yang tersedia. Berdasarkan soalan pertama yang anda tulis sendiri dalam setiap sesi utama Codex. Kategori boleh bertindih. Peratusan hanya dikira daripada rekod yang mempunyai bukti sokongan.
+
+Memberikan bahan atau contoh · Membahagikan tugasan kepada langkah atau menetapkan urutan · Menetapkan kriteria penerimaan yang jelas · Mengehadkan skop perubahan · Meminta pengesahan dahulu atau mengehadkan tindakan · Menetapkan bentuk hasil akhir · Meminta semakan sumber · Membandingkan pilihan atau menimbang baik buruknya · Meminta beberapa pusingan pindaan · Membenarkan keputusan dibuat secara bebas
+
+[Medan ringkasan setempat](../../src/request-stats.py) · Eksport metrik setempat · `modelcost-local-2026.json`
+
+### [Perbandingan tahunan 2026](../../worker/peers.md) · Perbandingan tanpa nama
+
+Penyertaan dalam perbandingan tahunan ModelCost adalah sukarela dan berasingan daripada carta tahunan awam. Hanya angka ringkasan yang anda pilih di bawah akan dimuat naik. Perbualan, fail, akaun, kos tepat dan tarikh tidak dihantar.
+
+- Wajib · Hari aktif · Bilangan model yang digunakan · Bahagian penggunaan model utama · Bahagian penggunaan pada hari paling sibuk
+- Pilihan · Kadar hit cache input · Purata harga seunit anda + Bahagian output + Bahagian penggunaan yang telah dikira kosnya (≥ 90%) · Menetapkan kriteria penerimaan yang jelas (%) + Sampel soalan pertama (≥ 10)
+
+**Bandingkan dengan pengguna lain → Pratonton data perbandingan → Sahkan muat naik dan bandingkan**
+
+Setiap penunjuk memerlukan sekurang-kurangnya 10 rekod lain. Purata harga hanya dibandingkan bagi rekod dengan kos yang telah dikira untuk sekurang-kurangnya 90% penggunaan dan bahagian output dalam julat yang sama. Peratusan di bawah menunjukkan bahagian rekod peserta lain dengan nilai lebih rendah daripada anda bagi setiap penunjuk, dibundarkan kepada gandaan 10 mata peratusan terdekat. Sampel sukarela ini tidak mewakili semua pengguna. Nilai tinggi atau rendah tidak menentukan baik buruknya hasil.
+
+Selepas menyertai, anda boleh melihat kedudukan dalam kumpulan anda. Anda boleh mengemas kini atau menarik balik data dalam pelayar ini. Jika anda memadamkan data laman, anda akan kehilangan kelayakan akses untuk mengurus rekod anda.
+
+Simpan fail perbandingan · `modelcost-compare-2026.json` · [Urus rekod perbandingan](https://year.modelcost-ai.com/?lang=ms#peers)
+
 ## ModelCost dan VBTI
 
 Terokai contoh tugas rekaan yang telah disunting untuk menyembunyikan maklumat sensitif di halaman utama. Anda boleh melihat perbezaan antara berkongsi tugas untuk membandingkan kos dengan menyimpan jurnal peribadi. Tiada data dihantar apabila anda membuka contoh, menukar kategori atau menyimpan jurnal.
 
-[ModelCost Stats](https://github.com/Han-1413141/ModelCost/blob/main/modelcost-stats/i18n/README.ms.md) 0.5.0 menggunakan `task-features/1.3`. Daripada 600 medan, 207 boleh menggunakan bukti yang tersedia semasa permintaan dibuat. Alat kendiri ini turut mengendalikan data pelaksanaan, kos dan penerimaan. Bagi setiap perbualan utama Codex, Token Year menapis permintaan pertama yang dapat dikenal pasti pada tahun 2026, kemudian menghantar sehingga 8,192 unit kod UTF-16 daripada permintaan itu kepada Python melalui saluran paip setempat. Token Year hanya menyimpan bilangan padanan dan bilangan kes yang layak bagi 12 ciri Boolean, bilangan perbualan, bilangan pemotongan teks serta butiran versi. Ciri tersebut boleh bertindih dan tidak dapat membuktikan kejayaan tugas. Laporan tetap berfungsi jika Python tiada atau penghuraian gagal. Pilihan `--no-text` melangkau langkah ini.
+[ModelCost Stats](https://github.com/Han-1413141/ModelCost/blob/main/modelcost-stats/i18n/README.ms.md) 0.5.0 menggunakan `task-features/1.3`. Daripada 600 medan, 207 boleh menggunakan bukti yang tersedia semasa permintaan dibuat. Alat kendiri ini turut mengendalikan data pelaksanaan, kos dan penerimaan. Bagi setiap perbualan utama Codex, Token Year menapis permintaan pertama yang dapat dikenal pasti pada tahun 2026, kemudian menghantar sehingga 8,192 unit kod UTF-16 daripada permintaan itu kepada Python melalui saluran paip setempat. Token Year menyimpan bilangan padanan dan bilangan kes yang layak bagi 12 ciri Boolean, bilangan perbualan, bilangan pemotongan teks serta butiran versi. Ciri tersebut boleh bertindih dan tidak dapat membuktikan kejayaan tugas. Laporan tetap berfungsi jika Python tiada atau penghuraian gagal. Pilihan `--no-text` melangkau langkah ini.
 
 Sebahagian kod di bawah [lesen MIT](../../public/opencost.LICENSE.txt) dalam `src/modelcost_stats/` dijalankan secara setempat. Binaan laman web tidak menyertakan Python atau statistik peribadi. Untuk perbandingan sebenar, pilih tugas yang mempunyai skop dan kriteria penerimaan yang serupa, kemudian semak bukti, kos dan pilihan perkongsian dalam ModelCost.
 
@@ -222,9 +269,17 @@ Skrip dan imej dibenamkan dalam HTML yang menyekat permintaan data melalui rangk
 
 **Papan kedudukan.** Buka papan kedudukan dari muka depan laporan. Laporan hanya menghantar data agregat yang dicadangkan untuk dikongsi ke tetingkap baharu untuk semakan. Jika tetingkap timbul disekat, pilih `token-year-2026.entry.json` di laman web. Pelayar membaca fail itu secara setempat. Pilihan anda hanya dihantar kepada API selepas anda mengesahkannya.
 
-Pilihan lalai merangkumi jumlah token tahunan yang tepat, satu model teratas anda berserta bilangan tokennya, bilangan hari aktif dan tempoh giliran utama Codex dalam minit jika direkodkan. Tempoh ini termasuk masa menunggu dan setiap giliran yang berjalan serentak dikira secara berasingan. Hanya nama model yang diketahui umum atau keluarga model yang dapat dikenal pasti dipaparkan. Nyahpilih model dan aktiviti untuk berkongsi jumlah keseluruhan sahaja. Pilihan anda dikekalkan semasa kemas kini. Tarikh, perbualan, frasa, harga, analisis tugas, ciri ModelCost dan akaun tidak dipaparkan pada papan kedudukan.
+Pilihan lalai merangkumi jumlah token tahunan yang tepat, satu model teratas anda berserta bilangan tokennya, bilangan hari aktif dan tempoh giliran utama Codex dalam minit jika direkodkan. Tempoh ini termasuk masa menunggu dan setiap giliran yang berjalan serentak dikira secara berasingan. Hanya nama model yang diketahui umum atau keluarga model yang dapat dikenal pasti dipaparkan. Nyahpilih model dan aktiviti untuk berkongsi jumlah keseluruhan sahaja. Pilihan anda dikekalkan semasa kemas kini. Tarikh, perbualan, frasa, harga, analisis tugas, ciri ModelCost tidak dipaparkan pada papan kedudukan.
 
-Papan kedudukan menyusun penyertaan sukarela mengikut jumlah token tahunan. Nama samaran dan jumlah tahunan yang tepat dipaparkan kepada umum. Penyedia pengehosan mengendalikan trafik rangkaian dan aplikasi tidak menyimpan alamat IP. Tiada cara untuk mengesahkan bahawa setiap orang hanya mempunyai satu penyertaan atau bahawa angka tersebut sepadan dengan bil sebenar. Gunakan pelayar yang sama untuk mengemas kini atau menarik balik penyertaan. Jika anda mengosongkan data laman web, anda mungkin kehilangan bukti kelayakan untuk mengurus penyertaan. Lihat [panduan papan kedudukan](../../worker/README.md).
+Papan kedudukan menyusun penyertaan sukarela mengikut jumlah token tahunan. Secara lalai, nama samaran dan jumlah tahunan yang tepat dipaparkan kepada umum. Penyedia pengehosan mengendalikan trafik rangkaian dan aplikasi tidak menyimpan alamat IP. Tiada cara untuk mengesahkan bahawa setiap orang hanya mempunyai satu penyertaan atau bahawa angka tersebut sepadan dengan bil sebenar. Gunakan pelayar yang sama untuk mengemas kini atau menarik balik penyertaan. Jika anda mengosongkan data laman web, anda mungkin kehilangan bukti kelayakan untuk mengurus penyertaan. Lihat [panduan papan kedudukan](../../worker/README.md).
+
+### [Paparkan GitHub pada carta kedudukan](../../worker/identity.md) · Pilihan
+
+Identiti anda dirahsiakan secara lalai. Selepas anda mengesahkan, semua orang boleh melihat nama pengguna GitHub dan data anda pada carta kedudukan. Anda boleh menyembunyikannya pada bila-bila masa.
+
+Paparkan GitHub pada carta kedudukan → Log masuk ke ModelCost → Semak semula selepas log masuk → Sahkan paparan awam nama pengguna GitHub
+
+**Sembunyikan GitHub** · Entri kekal apabila nama pengguna disembunyikan. Selepas mengemas kini entri, sahkan semula untuk memaparkan nama.
 
 ## Pembangunan
 
@@ -236,7 +291,7 @@ npm run build
 
 Buka `http://127.0.0.1:4326/`. Dalam persekitaran pembangunan setempat, SQL Worker dijalankan dalam memori menggunakan SQLite. Data ditetapkan semula apabila persekitaran dimulakan semula. Perintah `npm run demo` menjana contoh rekaan yang sama setiap kali. Proses binaan mengesahkan Cloudflare Build Output dan membungkus laman web awam serta Worker tanpa menerbitkannya.
 
-Untuk [pengehosan sendiri](../../worker/README.md), tetapkan `reportHost` dalam `public/site.js` kepada nama hos anda sahaja dan konfigurasikan D1 serta ruang nama had kadar permintaan dalam `cloudflare.config.ts`. Nama lalai ialah `modelcost-token-year` untuk Worker dan `modelcost-year-2026` untuk D1. Jalankan migrasi daripada `migrations/0001.sql` hingga `0003.sql` mengikut urutan dan langkau migrasi yang sudah dijalankan. Bina projek, kemudian terbitkannya dengan `cf deploy --prebuilt`. Jika nama hos berubah, anda juga perlu menjana semula laporan dan kad perkongsian. Fail HTML dan PNG sedia ada masih menghala ke destinasi lama.
+Untuk [pengehosan sendiri](../../worker/README.md), tetapkan `reportHost` dalam `public/site.js` kepada nama hos anda sahaja dan konfigurasikan D1 serta ruang nama had kadar permintaan dalam `cloudflare.config.ts`. Nama lalai ialah `modelcost-token-year` untuk Worker dan `modelcost-year-2026` untuk D1. Jalankan migrasi daripada `migrations/0001.sql` hingga `0005.sql` mengikut urutan dan langkau migrasi yang sudah dijalankan. Bina projek, kemudian terbitkannya dengan `cf deploy --prebuilt`. Jika nama hos berubah, anda juga perlu menjana semula laporan dan kad perkongsian. Fail HTML dan PNG sedia ada masih menghala ke destinasi lama.
 
 ## Penghargaan dan lesen
 

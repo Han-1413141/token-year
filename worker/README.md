@@ -4,6 +4,10 @@
 
 The Worker serves `/api/board`. The website and API share an origin. Entries are voluntary and self-reported. The board cannot verify bills or enforce one entry per person.
 
+The [comparison service](peers.md) uses its own credential and table. No individual rows are published. Only a contributor can read their relative position, after ten other comparable submissions exist for that metric. Clearing browser storage loses the ability to update or withdraw that entry.
+
+The default display name is anonymous. For [optional GitHub attribution](identity.md) on the official domains, bind the same D1 database as `YEAR_DB` on the ModelCost Worker. Serve `/api/year-identity` there using `modelCostIdentity(request, env, getSession)`, where `getSession` reads the existing ModelCost session server-side. This adapter is separate from the year Worker. A self-hosted installation uses anonymous names. Login alone does not publish a username. Changing a board entry removes its attribution.
+
 ## Run locally
 
 From the repository root with Node.js 24 and npm installed, run the following commands.
@@ -19,8 +23,8 @@ Open `http://127.0.0.1:4326/`. Tests run the migrations and SQL in memory using 
 ## Deploy to Cloudflare
 
 1. Use a Cloudflare account with access to the target domain and D1. Authenticate the `cf` CLI for that account. In [public/site.js](../public/site.js), set `reportHost` to a hostname you control, without a scheme, path or query. The project default is `year.modelcost-ai.com`. This one value sets the custom domain, the report's HTTPS destination and the invitation QR code.
-2. Review [cloudflare.config.ts](../cloudflare.config.ts). The default Worker is `modelcost-token-year`. Create or select the D1 database `modelcost-year-2026` or set your own name, keeping the `DB` binding. Choose a rate-limit namespace for this service. The optional `LIMITER` groups requests by method at each Cloudflare location, with a default of 180 requests per 60 seconds per method. Requests share the allowance. The key contains no IP address.
-3. On a new database, execute [0001.sql](../migrations/0001.sql), [0002.sql](../migrations/0002.sql) and [0003.sql](../migrations/0003.sql) in that order. You can use the D1 console for the selected database. For an existing board, apply only missing migrations. The later migrations preserve entries and leave new fields empty. Changing the database name alone does not copy existing data.
+2. Review [cloudflare.config.ts](../cloudflare.config.ts). The default Worker is `modelcost-token-year`. Create or select the D1 database `modelcost-year-2026` or set your own name, keeping the `DB` binding. Choose a rate-limit namespace for this service. Deploy the `LIMITER` configuration and Worker together so the budget matches the request weights below.
+3. On a new database, execute [0001.sql](../migrations/0001.sql), [0002.sql](../migrations/0002.sql), [0003.sql](../migrations/0003.sql), [0004.sql](../migrations/0004.sql) and [0005.sql](../migrations/0005.sql) in that order. You can use the D1 console for the selected database. For an existing board, apply only missing migrations. The later migrations preserve entries and leave new fields empty. Changing the database name alone does not copy existing data.
 4. Review hosting logs and retention settings separately. Then test and build from the project root. The build validates Cloudflare Build Output and bundles the Worker and public assets. Only the last command publishes the build.
 
 ```sh
@@ -30,6 +34,21 @@ cf deploy --prebuilt
 ```
 
 Check `https://<your-host>/api/board?year=2026` for a JSON response with `count`, `leaders` and `me`. After a hostname change, rebuild and deploy the site, regenerate offline reports and export new cards. Existing HTML files and PNGs still point to the previous hostname. Browser credentials belong to the original site.
+
+## Request limits and freshness
+
+The optional [Cloudflare rate limiter](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/) gives each operation its own 1,800 units per 60 seconds at each location. Visitors at the same location share that operation's allowance. The Worker sends only a fixed operation key and its weight (`delta`) to the limiter. A busy public board cannot use the withdrawal allowance.
+
+| Operation | Units per request | Approximate requests per minute per location |
+| --- | ---: | ---: |
+| Public GET | 1 | 1,800 |
+| GET with a credential | 3 | 600 |
+| POST | 10 | 180 |
+| DELETE | 5 | 360 |
+
+Counts update asynchronously. These thresholds can be exceeded and do not guarantee database throughput. A rejected request returns HTTP 429 with `Retry-After: 60`. Local preview runs without a limiter. For weighted limits in local Wrangler, use version 4.157.0 or newer. Older adapters that ignore `delta` still check the operation key but count one unit per request.
+
+Each response uses a fresh [D1 batch](https://developers.cloudflare.com/d1/worker-api/d1-database/#batch). A write and its resulting board share a transaction. The Worker never caches a previous response or shares a pending read across requests. Personal ranking uses up to 31 entries ordered by digest to choose which side to count first. All ranks and percentages are exact. A skewed sample or a large group of tied scores can still require work proportional to the board size.
 
 ## What leaves the report
 

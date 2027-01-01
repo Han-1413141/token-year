@@ -66,6 +66,7 @@ test('browser detection, RTL and local template values work without storage or n
 
 test('report panels link to the selected language without passing any report data', () => {
   const context = { window: {}, URL };
+  runInNewContext(read('value-text.js'), context);
   runInNewContext(read('chapters.js'), context);
   const root = 'https://github.com/Han-1413141/ModelCost/blob/main/';
   for (const { value: code } of boot('').options) {
@@ -73,6 +74,7 @@ test('report panels link to the selected language without passing any report dat
     let body;
     const { actions } = context.window.yearChapters({
       get: () => ({}),
+      esc: (s) => s,
       modal: (_, html) => { body = html; },
     });
     const collector = root + 'modelcost-stats/i18n/README.' + code + '.md';
@@ -82,5 +84,10 @@ test('report panels link to the selected language without passing any report dat
     assert.deepEqual(links(), [collector, contribution]);
     actions.features();
     assert.deepEqual(links(), [collector]);
+    assert.match(body, /168/);
+    const labels = context.window.YearValueText[code];
+    assert.ok(labels.inviteText && labels.inviteCopy && labels.sendPC && labels.sendTip, code);
+    assert.equal(Object.keys(labels.outcomeLabels).length, 49, code);
+    assert.ok(labels.costInfo.version && labels.costInfo.basis, code);
   }
 });

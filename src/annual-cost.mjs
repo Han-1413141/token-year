@@ -1,5 +1,5 @@
 import { createAuditor, database } from 'agentrates';
-import { fx } from './pricing.mjs';
+import { fx, fxDay } from './pricing.mjs';
 import { dayKey } from './report.mjs';
 
 // Only a manufacturer's own model IDs can supply a list-price benchmark.
@@ -77,6 +77,90 @@ function graphUsage(tokens) {
   return { input, cacheRead, cacheWrite, output: output + reasoning };
 }
 
+const emptyUsage = () => ({ input: 0, cacheRead: 0, cacheWrite: 0, output: 0 });
+function addUsage(sum, usage) {
+  sum.input += usage.input;
+  sum.cacheRead += usage.cacheRead;
+  sum.cacheWrite += usage.cacheWrite;
+  sum.output += usage.output;
+}
+
+function hitRate({ input, cacheRead, cacheWrite }) {
+  const allInput = input + cacheRead + cacheWrite;
+  return allInput ? cacheRead / allInput : null;
+}
+
+function economy({ priced, models, total, covered, cny }) {
+  if (!covered) return null;
+  // A model may appear under several casings. Count its catalogue ID only once.
+  for (const row of models.values()) {
+    if (typeof row.name !== 'string') continue;
+    const item = priced.get(routes.get(row.name.toLowerCase())?.model);
+    if (!item) continue;
+    item.total += row.total;
+    item.covered += row.covered;
+    item.cny += row.cny ?? 0;
+  }
+  const usage = emptyUsage();
+  for (const item of priced.values()) addUsage(usage, item.usage);
+  const ranking = [];
+  let cheapest = null;
+  for (const [name, item] of priced) {
+    // Reprice the full partition before scaling. Rounding to a million tokens
+    // first could erase a small bucket that the candidate cannot actually price.
+    const route = routes.get(name.toLowerCase());
+    const { quote } = auditor.calculateRecord({
+      ...route,
+      usage,
+      timestamp: database.publishedAt,
+      serviceTier: 'standard',
+    });
+    if (!quote.priced || quote.incomplete || quote.simulated || !quote.sourceUrl || !quote.checkedAt) continue;
+    if (usage.cacheRead && quote.cacheReadSource !== 'published') continue;
+    // A published default short write tariff is usable even when the original
+    // TTL was not logged. Never borrow another rate or a reference estimate.
+    const card = database.providers[route.provider].models[name];
+    const reference = card.cacheWriteReference || card.cny?.cacheWriteReference;
+    if (usage.cacheWrite && (quote.rates.cacheWrite == null || reference)) continue;
+    const amount = convert(quote.currency, quote.total);
+    if (cheapest === null || amount < cheapest) cheapest = amount;
+    ranking.push({
+      name,
+      total: item.total,
+      covered: item.covered,
+      cny: item.cny,
+      cnyPerMillion: (amount * 1e6) / covered,
+      ownCnyPerMillion: (item.cny * 1e6) / item.covered,
+      cacheHitRate: hitRate(item.usage),
+      cacheWriteTTL: usage.cacheWrite ? quote.cacheWriteTTL ?? null : null,
+    });
+  }
+  ranking.sort((a, b) => a.cnyPerMillion - b.cnyPerMillion || a.name.localeCompare(b.name, 'en'));
+  for (const [i, row] of ranking.entries()) {
+    const prev = ranking[i - 1];
+    row.rank = prev && prev.cnyPerMillion === row.cnyPerMillion ? prev.rank : i + 1;
+  }
+  const n = ranking.length;
+  const mid = Math.floor(n / 2);
+  const median = n ? (ranking[mid].cnyPerMillion + ranking[n - mid - 1].cnyPerMillion) / 2 : null;
+  // Comparing a sum of individual charges with one aggregate quote can
+  // produce a tiny positive difference even on a single unchanged tariff.
+  let savingsCny = null;
+  if (cheapest !== null) {
+    savingsCny = priced.size > 1 && cny - cheapest > cny * 1e-12 ? cny - cheapest : 0;
+  }
+  return {
+    covered,
+    total,
+    usage,
+    cacheHitRate: hitRate(usage),
+    cnyPerMillion: (cny * 1e6) / covered,
+    medianCnyPerMillion: median,
+    savingsCny,
+    ranking,
+  };
+}
+
 export function annualCost({ daily = [], rows = [], year = 2026, asOf = dayKey(new Date()) }) {
   if (!validDay(asOf)) throw Error('无效的生成日期');
   const models = new Map(),
@@ -84,6 +168,7 @@ export function annualCost({ daily = [], rows = [], year = 2026, asOf = dayKey(n
     months = new Map(),
     days = new Map();
   const currencies = new Map();
+  const priced = new Map();
   const charges = { input: 0, cacheRead: 0, cacheWrite: 0, output: 0, other: 0 };
   let total = 0,
     covered = 0,
@@ -107,6 +192,10 @@ export function annualCost({ daily = [], rows = [], year = 2026, asOf = dayKey(n
       // The SDK can fall back to charging ordinary input for an unknown read
       // rate. A published-rate report must not count that row as fully priced.
       if (record.usage.cacheRead && quote.cacheReadSource === 'input') continue;
+      if (!priced.has(record.model)) {
+        priced.set(record.model, { usage: emptyUsage(), total: 0, covered: 0, cny: 0 });
+      }
+      addUsage(priced.get(record.model).usage, record.usage);
       currencies.set(quote.currency, (currencies.get(quote.currency) ?? 0) + quote.total);
       covered += n;
       if (quote.cacheEstimate) cacheEstimated += record.usage.cacheWrite;
@@ -153,18 +242,21 @@ export function annualCost({ daily = [], rows = [], year = 2026, asOf = dayKey(n
   }
   flush();
   const subtotals = [...currencies].map(([name, amount]) => ({ name, amount, cny: convert(name, amount) }));
+  const cny = covered ? subtotals.reduce((sum, item) => sum + item.cny, 0) : null;
   return {
     year,
     asOf,
     version: database.version,
     publishedAt: database.publishedAt,
     fx,
+    fxDay,
     total,
     covered,
     missingDetails,
     unpriced: total - covered - missingDetails,
     cacheEstimated,
-    cny: covered ? subtotals.reduce((sum, item) => sum + item.cny, 0) : null,
+    cny,
+    economy: economy({ priced, models, total, covered, cny }),
     subtotals,
     models: [...models.values()].sort(byCost),
     clients: [...clients.values()].sort(byCost),

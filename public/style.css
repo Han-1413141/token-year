@@ -3633,3 +3633,14 @@ html:is([lang='ta'], [lang='ml']) #generateReport p {
     font-size: 14px;
   }
 }
+
+@media (max-width: 600px) {
+  html[data-typography='wide'] .p2 .eyebrow { max-width: 100%; }
+  html .p2 .switch {
+    position: static;
+    max-width: 100%;
+    width: fit-content;
+    margin-block-end: 12px;
+  }
+  .p2 .switch button { padding-inline: 10px; min-width: 0; overflow-wrap: anywhere; }
+}

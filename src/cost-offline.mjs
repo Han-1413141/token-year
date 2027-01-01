@@ -1,3 +1,4 @@
+import { boardOrigin } from '../public/site.js';
 import { readFileSync } from 'node:fs';
 import { annualArt } from './annual-art.mjs';
 
@@ -11,6 +12,7 @@ export function costOffline(cost, { scenes } = {}) {
   const { dawn, ...landscapes } = assets;
   const payload = JSON.stringify({
     cost,
+    boardOrigin,
     assets: landscapes,
     attribution: attribution + '\n' + load('../public/icons.LICENSE.txt'),
     strings: JSON.parse(load('./cost/strings.json')),
@@ -18,14 +20,15 @@ export function costOffline(cost, { scenes } = {}) {
   return load('./cost/index.html')
     .replace(
       '<!--style-->',
-      () => '<style>' + load('./cost/style.css') + '\n' + load('../public/history.css') + '</style>',
+      () => '<style>' + load('./cost/style.css') + '\n' + load('../public/history.css') + '\n' + load('../public/value.css') + '</style>',
     )
     .replace('<!--art-->', () => dawn)
     .replace(
       '<!--app-->',
       () =>
-        ['../public/icons.js', '../public/reel.js', '../public/history.js', './cost/app.js']
-          .map((name) => '<script>' + load(name) + '</script>').join('\n'),
+        ['../public/icons.js', '../public/reel.js', '../public/history.js', '../public/value-text.js', '../public/peers.js', '../public/value.js', './cost/app.js']
+          .map((name) => (name === '../public/peers.js' ? `<script data-report-origin="${boardOrigin}">` : '<script>') +
+            load(name) + '</script>').join('\n'),
     )
     .replace('<!--payload-->', () => payload);
 }

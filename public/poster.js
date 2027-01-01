@@ -54,11 +54,20 @@
     return design + art + '  ZipZipPipe    /    ' + license;
   }
 
-  function render(c, { scene, portrait, portraitId, classic, qr, fmt, stats, showModel, modelIcon, night, heat }) {
+  function render(c, { scene, portrait, portraitId, classic, qr, host, fmt, stats, showModel, modelIcon, night, heat }) {
     c.save();
-    function text(value, x, y, font, color = white, width = 1050) {
+    // Artwork uses absolute left edges. Keep the text direction for shaping and
+    // punctuation, but don't let "start" move Arabic and Hebrew off the canvas.
+    c.textAlign = 'left';
+    function text(value, x, y, font, color = white, width = 1050, direction = 'inherit') {
+      c.direction = direction;
       c.fillStyle = color;
       c.font = font;
+      const ratio = width / c.measureText(value).width;
+      if (ratio < 1) {
+        // Let the font shrink first, keeping very long translations legible.
+        c.font = font.replace(/\d+px/, size => Math.floor(parseInt(size) * Math.max(0.68, ratio)) + 'px');
+      }
       c.fillText(value, x, y, width);
       return Math.min(width, c.measureText(value).width);
     }
@@ -79,6 +88,67 @@
       c.quadraticCurveTo(x, y, x - r * 0.8, y);
       c.quadraticCurveTo(x, y, x, y - r);
       c.fill();
+    }
+    function route(x, y, length) {
+      const line = c.createLinearGradient(x, 0, x + length, 0);
+      line.addColorStop(0, '#ffda9480');
+      line.addColorStop(1, '#ffda941c');
+      rule(x, x + length, y, line);
+      for (const t of [0, 0.24, 0.56, 0.8]) {
+        c.beginPath();
+        c.arc(x + length * t, y, t === 0 ? 6 : 3, 0, Math.PI * 2);
+        c.fillStyle = gold;
+        c.fill();
+      }
+      star(x + length, y, 17, gold);
+    }
+    function ticket() {
+      const paper = c.createLinearGradient(30, 0, 800, 0);
+      paper.addColorStop(0, '#ffe9bb');
+      paper.addColorStop(1, '#fff');
+      c.fillStyle = paper;
+      c.beginPath();
+      if (c.roundRect) c.roundRect(30, 1270, 1140, 312, 26);
+      else c.rect(30, 1270, 1140, 312);
+      c.fill();
+      c.save();
+      c.fillStyle = ink;
+      for (const y of [1270, 1582]) {
+        c.beginPath();
+        c.arc(796, y, 16, 0, Math.PI * 2);
+        c.fill();
+      }
+      c.strokeStyle = '#aa835d82';
+      c.setLineDash([7, 8]);
+      c.lineWidth = 2;
+      c.beginPath();
+      c.moveTo(796, 1295);
+      c.lineTo(796, 1557);
+      c.stroke();
+      c.restore();
+
+      const invite = L('也来看看你的年度报告吧', 'See your year with AI', 'あなたの一年も振り返ろう');
+      const instruction = L(
+        '微信长按识别二维码，在电脑上生成',
+        'Scan in WeChat. Create your report on desktop.',
+        'WeChatで長押しして読み取り、PCで作成',
+      );
+      const onPC = window.YearValueText?.[document.documentElement.lang]?.onPC || 'PC';
+      const bronze = '#80522b';
+      star(89, 1331, 18, bronze);
+      text(invite, 119, 1348, 'bold 47px ' + serif, ink, 636);
+      c.strokeStyle = bronze;
+      c.lineWidth = 3;
+      c.strokeRect(78, 1385, 37, 24);
+      c.beginPath();
+      c.moveTo(96, 1409);
+      c.lineTo(96, 1416);
+      c.stroke();
+      rule(84, 109, 1417, bronze);
+      text(onPC, 132, 1412, 'bold 31px ' + sans, bronze, 624);
+      text(host, 73, 1480, 'bold 58px Arial,sans-serif', ink, 682, 'ltr');
+      text(instruction, 76, 1546, '31px ' + sans, '#35465a', 681);
+      paintQR(c, qr);
     }
     function fade(x1, y1, x2, y2, stops) {
       const fill = c.createLinearGradient(x1, y1, x2, y2);
@@ -139,6 +209,15 @@
       c.beginPath();
       c.ellipse(cx, cy, 355, 498, 0.32, 0, Math.PI * 2);
       c.stroke();
+      c.save();
+      c.setLineDash([2, 13]);
+      c.lineCap = 'round';
+      c.lineWidth = 3;
+      c.strokeStyle = '#ffe8beab';
+      c.beginPath();
+      c.ellipse(cx, cy, 378, 519, 0.32, 0, Math.PI * 2);
+      c.stroke();
+      c.restore();
       star(627, 176, 24, gold);
       star(563, 212, 10, white);
       star(1140, 917, 22, gold);
@@ -149,16 +228,15 @@
       c.drawImage(portrait, cx - w / 2, cy - h / 2, w, h);
       c.restore();
       const heading = L('和 AI 走过的', 'Days & nights', 'AIと歩んだ');
-      text(heading, 68, 345, `bold ${L(81, 67, 81)}px ` + serif, white, 475);
+      text(heading, 68, 316, `bold ${L(81, 67, 81)}px ` + serif, white, 475);
       text(L('那些日夜', 'with AI', 'この一年'), 68, 460, 'bold 104px ' + serif, white, 465);
-      rule(75, 335, 553);
-      star(352, 553, 15, gold);
-      text(total, 61, 718, 'italic 133px Georgia, ' + serif, gold, 465);
+      route(80, 553, 310);
+      text(total, 61, 718, 'italic 133px Georgia, ' + serif, gold, 465, 'ltr');
       text('Tokens', 76, 792, 'italic 55px Georgia', gold, 418);
-      text(days, 75, 899, 'bold 44px ' + sans, white, 465);
+      text(days, 75, 887, 'bold 44px ' + sans, white, 465);
       if (night) text(nights, 75, 960, '39px ' + sans, white, 465);
       if (model) {
-        text(modelLabel, 76, night ? 1034 : 990, '30px ' + sans, mist);
+        text(modelLabel, 76, night ? 1034 : 990, '30px ' + sans, mist, 461);
         const y = night ? 1085 : 1043;
         if (modelIcon) c.drawImage(modelIcon, 75, y - 32, 38, 38);
         text(model, modelIcon ? 124 : 74, y, 'bold 38px ' + sans, white, modelIcon ? 416 : 466);
@@ -177,8 +255,9 @@
       ]);
       const offset = (heat ? 0 : 47) + (model ? 0 : 32);
       const heading = L('和 AI 走过的那些日夜', 'Days & nights with AI', 'AIと歩んだこの一年');
+      route(81, 658 + offset, 358);
       text(heading, 70, 762 + offset, 'bold 76px ' + serif);
-      const tw = text(total, 60, 943 + offset, 'italic 152px Georgia, ' + serif, gold, 787);
+      const tw = text(total, 60, 943 + offset, 'italic 152px Georgia, ' + serif, gold, 787, 'ltr');
       text('Tokens', 91 + tw, 941 + offset, 'italic 56px Georgia', gold, 232);
       text(days + (night ? L('，', ' · ', '　') + nights : ''), 77, 1045 + offset, '44px ' + sans);
       if (model) {
@@ -200,17 +279,7 @@
       }
       c.globalAlpha = 1;
     }
-    rule(73, 769, 1301, '#d2e4ff4c');
-    text('✦   2026   /   ' + L('年度邀请', 'Your invitation', 'ご招待'), 73, 1377, '30px ' + sans, gold);
-    const invite = L('也来看看你的年度报告吧', 'See your year with AI', 'あなたの一年も振り返ろう');
-    const instruction = L(
-      '微信长按识别二维码，在电脑上生成',
-      'Scan in WeChat. Create your report on desktop.',
-      'WeChatで長押しして読み取り、PCで作成',
-    );
-    text(invite, 71, 1463, 'bold 54px ' + serif, white, 701);
-    text(instruction, 75, 1534, '32px ' + sans, mist, 702);
-    paintQR(c, qr);
+    ticket();
     c.restore();
   }
 
@@ -335,6 +404,7 @@
         stats,
         fmt,
         qr,
+        host: new URL(boardOrigin).hostname,
         portraitId,
         showModel: $('#withModel')?.checked,
         night: $('#withNights').checked,

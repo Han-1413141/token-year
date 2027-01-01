@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+import { statSync } from 'node:fs';
+import { parseOutcomes } from './src/outcomes.mjs';
 import { homedir } from 'node:os';
 import { readFileSync, writeFileSync, mkdirSync, existsSync, openSync, closeSync, unlinkSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -43,6 +45,7 @@ async function main() {
       extra: { type: 'string' },
       'extra-only': { type: 'boolean' },
       'no-text': { type: 'boolean' },
+      outcomes: { type: 'string' },
       memories: { type: 'string' },
       help: { type: 'boolean', short: 'h' },
     },
@@ -50,7 +53,7 @@ async function main() {
   if (v.help) {
     console.log('一次本地扫描，生成用量和费用两份 HTML 年报。');
     console.log(
-      'Token Year · 2026\nnode cli.mjs [--out 输出目录] [--home 用户目录] [--no-text] [--extra 补充记录.json] [--extra-only] [--memories 本地回忆.json]\n默认离线扫描并按可识别的发言生成任务手记。--extra-only 仅使用补充文件，--no-text 跳过字频、常用短句与基于输入的分析。--memories 可补充已核对的本地手记。',
+      'Token Year · 2026\nnode cli.mjs [--out 输出目录] [--home 用户目录] [--no-text] [--extra 补充记录.json] [--extra-only] [--memories 本地回忆.json] [--outcomes 验收汇总.json]\n默认离线扫描并按可识别的发言生成任务手记。--extra-only 仅使用补充文件，--no-text 跳过字频、常用短句与基于输入的分析。--memories 可补充已核对的本地手记。',
     );
     return;
   }
@@ -66,6 +69,12 @@ async function main() {
     input = v.extra ? customRows(readFileSync(v.extra, 'utf8').replace(/^\uFEFF/, '')) : [];
   if (v['extra-only'] && !v.extra) throw Error('--extra-only 需要 --extra 文件');
   const args = { rows: input, frequencies: [], asOf, errors: 0 };
+  if (v.outcomes) {
+    const inputFile = statSync(v.outcomes);
+    if (!inputFile.isFile() || inputFile.size > 1024 * 1024)
+      throw Error('请指定不超过 1 MiB 的验收汇总 JSON。');
+    args.outcomes = parseOutcomes(readFileSync(v.outcomes, 'utf8').replace(/^\uFEFF/, ''));
+  }
   if (v.memories) args.notes = parseNotes(readFileSync(v.memories, 'utf8'));
   if (!v['extra-only']) {
     const home = v.home ? resolve(v.home) : homedir();

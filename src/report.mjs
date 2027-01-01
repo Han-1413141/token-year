@@ -221,9 +221,35 @@ export function summarize({
     if (!validDay(h.slice(0, 10)) || !/^ [01]\d$|^ 2[0-3]$/.test(h.slice(10))) throw Error('无效的小时');
     if (count(n)) hours.set(h, count((hours.get(h) || 0) + n));
   }
-  for (const [date, client, model, n, meta] of daily)
+  // Compare the two independent scans before adding exact events to either side.
+  // Yesterday and the end of the last night can fall outside the report year.
+  const dailyTotals = new Map(),
+    hourlyTotals = new Map();
+  const relevant = (date) =>
+    date <= asOf && (date.startsWith(YEAR + '-') || date === yesterday || date === (YEAR + 1) + '-01-01');
+  for (const [date, client, model, n, meta] of daily) {
     add(date, client, model, n, subscriptionPlan(meta), undefined, undefined, meta?.planParts);
+    if (relevant(date)) {
+      count(n);
+      dailyTotals.set(date, count((dailyTotals.get(date) || 0) + n));
+    }
+  }
   for (const [h, n] of hourly) addHour(h, n);
+  for (const [key, n] of hours) {
+    const date = key.slice(0, 10);
+    if (relevant(date)) hourlyTotals.set(date, count((hourlyTotals.get(date) || 0) + n));
+  }
+  const mismatch = new Set(
+    [...dailyTotals.keys(), ...hourlyTotals.keys()].filter(
+      (date) => (dailyTotals.get(date) || 0) !== (hourlyTotals.get(date) || 0),
+    ),
+  );
+  // Keep the legacy hourly array, but never infer a day total from unmatched hours.
+  const yesterdayHours = Array.from({ length: 24 }, (_, h) => hours.get(keyTime(yesterday, h)) || 0);
+  let yesterdayTotal = dailyTotals.get(yesterday) ?? (hourlyTotals.has(yesterday) ? null : 0);
+  for (const date of mismatch) {
+    for (let h = 0; h < 24; h++) hours.delete(keyTime(date, h));
+  }
   for (const r of rows) {
     const d = new Date(r.hour),
       date = dayKey(d);
@@ -232,6 +258,10 @@ export function summarize({
     add(date, client, r.model, r.total, tier, r.first, r.last);
     const hourKey = keyTime(date, d.getHours());
     addHour(hourKey, r.total);
+    if (date === yesterday) {
+      yesterdayHours[d.getHours()] = count(yesterdayHours[d.getHours()] + r.total);
+      if (yesterdayTotal !== null) yesterdayTotal = count(yesterdayTotal + r.total);
+    }
     // Several tools contribute only an hourly total. Keep the coverage of each finer statistic.
     if (!r.total || !dates[date]) continue;
     const bucket = hourSources.get(hourKey) || { models: new Map(), covered: 0, exact: 0, last: 0 };
@@ -251,21 +281,16 @@ export function summarize({
   }
   const active = Object.keys(dates).sort();
   const grandTotal = count(active.reduce((a, k) => a + dates[k], 0));
-  const nights = new Set(),
-    byDate = {};
-  for (const [key, n] of hours) {
+  const nights = new Set();
+  for (const key of hours.keys()) {
     const date = key.slice(0, 10),
       h = +key.slice(11);
     if (date > asOf) continue;
-    if (date.startsWith(YEAR + '-')) byDate[date] = (byDate[date] || 0) + n;
     if (h >= 22 || h < 5) {
       const night = h < 5 ? previous(date) : date;
       if (night.startsWith(YEAR + '-')) nights.add(night);
     }
   }
-  const mismatch = new Set(
-    [...active, ...Object.keys(byDate)].filter((d) => (dates[d] || 0) !== (byDate[d] || 0)),
-  );
   if (mismatch.size) warnings.push(mismatch.size + ' 天的分时记录与日汇总不一致，年度总量按日汇总。');
   if (errors) warnings.push(errors + ' 项本地记录或文件未能完整解析。');
   if (mixedSnapshots)
@@ -343,7 +368,8 @@ export function summarize({
     peak: key || null,
     nights: nights.size,
     yesterday,
-    hours: Array.from({ length: 24 }, (_, h) => hours.get(keyTime(yesterday, h)) || 0),
+    yesterdayTotal,
+    hours: yesterdayHours,
     timeZone,
     models: publicStats(models).map((m) => ({ ...m, brand: family(m.name), ...history(models.get(m.name)) })),
     brands: publicStats(brands),
@@ -359,16 +385,20 @@ export function summarize({
   return report;
 }
 
+// Validate the date as written, before offset conversion or Date's rollover of e.g. February 30.
+const zonedTimestamp = /^(\d{4}-\d\d-\d\d)[Tt ](?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z|[+-](?:(?:0\d|1[0-3]):[0-5]\d|14:00))$/;
+
 export function customRows(text) {
   const input = JSON.parse(text);
   if (!Array.isArray(input)) throw Error('补充数据应为数组');
   return input.map((record) => {
     const { timestamp, client, model, total, tokens } = record;
-    const d = new Date(timestamp);
+    const day = typeof timestamp === 'string' && zonedTimestamp.exec(timestamp)?.[1];
+    const d = day && new Date(timestamp);
     if (
-      typeof timestamp !== 'string' ||
-      !/(?:Z|[+-]\d\d:\d\d)$/.test(timestamp) ||
+      !day ||
       !Number.isFinite(+d) ||
+      new Date(day + 'T00:00:00Z').toISOString().slice(0, 10) !== day ||
       typeof client !== 'string' ||
       !/^[\p{L}\p{N} ._-]{1,36}$/u.test(client ?? '') ||
       typeof model !== 'string' ||

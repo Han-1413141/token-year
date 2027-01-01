@@ -52,6 +52,10 @@ test('CLI emits two absolute local links from one input and keeps costs out of t
   assert.doesNotMatch(html, /DO_NOT_COPY|<script>boom|<script src=|<link rel="stylesheet"/);
   const { cost, strings } = payload(html, 'cost-payload');
   const { report, costLabels } = payload(readFileSync(usage, 'utf8'), 'payload');
+  assert.equal(cost.fxDay, '2026-12-31');
+  assert.equal(report.equivalent.fxDay, cost.fxDay);
+  assert.equal(report.equivalent.priceDay, cost.publishedAt.slice(0, 10));
+  assert.equal(report.equivalent.version, cost.version);
   assert.equal(report.total, 365800);
   assert.equal(cost.total, report.total);
   assert.equal(cost.covered, 182900);

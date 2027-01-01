@@ -4,6 +4,7 @@ import { createZstdDecompress } from 'node:zlib';
 import { createHash } from 'node:crypto';
 import { pipeline } from 'node:stream/promises';
 import { codexParts } from './activity.mjs';
+import { subscriptionPlan } from './plans.mjs';
 import { includesUsage } from './report.mjs';
 import { inputKind, marker } from './delivery.mjs';
 
@@ -37,6 +38,7 @@ function* walk(folder, seen, fail) {
 const filter =
   /"type"\s*:\s*"(?:session_meta|turn_context|token_usage_record|token_count|user_message|turn_started|task_started|task_complete|turn_complete|turn_aborted|function_call|custom_tool_call|web_search_call|file_search_call|computer_call)"|"role"\s*:\s*"user"/;
 const digest = (key) => createHash('sha256').update(key).digest('base64url').slice(0, 22);
+const messageHash = (text) => digest(text.trim().replace(/\r\n?/g, '\n'));
 const block = 512 * 1024;
 
 // First inspect only the record header. Large tool outputs and images never need decoding.
@@ -90,31 +92,96 @@ export function countText(counts, text, activity, time, session, turnId, client 
   else count();
 }
 
-// Merge individual mirrors. A non-personal marker on either copy takes
-// precedence over a generic user role, without discarding unrelated inputs.
-function reconcile(events, items) {
-  const mirrors = new Map();
-  for (const item of items) {
-    const key = item.text.trim();
-    if (!mirrors.has(key)) mirrors.set(key, []);
-    mirrors.get(key).push(item);
+function userInput(type, p) {
+  if (type === 'event_msg' && p.type === 'user_message' && typeof p.message === 'string')
+    return { text: p.message, kind: inputKind(p) };
+  if (type !== 'response_item' || p.role !== 'user' || !Array.isArray(p.content)) return;
+  const parts = p.content.filter(
+    (c) => c?.type === 'input_text' && typeof c.text === 'string' && !/^\s*</.test(c.text),
+  );
+  return {
+    text: parts.map((c) => c.text).join('\n'),
+    kind: inputKind(p) || parts.map((c) => inputKind(c)).find(Boolean),
+  };
+}
+
+// Merge identical copies before pairing event_msg and response_item one-to-one.
+// A specific non-personal source always wins over an unmarked user role.
+const sources = [undefined, 'ignore', 'relay', 'schedule'];
+const strongerSource = (a, b) => sources.indexOf(b) > sources.indexOf(a) ? b : a;
+function mergeSource(target, copy) {
+  target.kind = strongerSource(target.kind, copy.kind);
+  target.turn ||= copy.turn;
+}
+
+function reconcile(group) {
+  group.sort((a, b) => a.at - b.at || a.file - b.file || a.line - b.line);
+  const events = [], items = [];
+  for (const msg of group) {
+    const list = msg.event ? events : items;
+    const last = list.at(-1);
+    if (last?.at === msg.at && (!last.turn || !msg.turn || last.turn === msg.turn)) mergeSource(last, msg);
+    else list.push(msg);
   }
-  for (const event of events) {
-    const same = mirrors.get(event.text.trim());
-    const copy = same?.find(
-      (item) =>
-        !item.paired &&
-        (event.turn && item.turn
-          ? event.turn === item.turn
-          : Math.abs(+new Date(item.time) - new Date(event.time)) <= 5000),
-    );
-    if (copy) {
-      copy.paired = true;
-      event.kind ||= copy.kind;
-      event.turn ||= copy.turn;
+  // Prefer the same timestamp to a nearby repeat of a short question.
+  for (const exact of [true, false]) {
+    for (const event of events) {
+      if (event.paired) continue;
+      const copy = items.find(
+        (item) =>
+          !item.paired &&
+          (!exact || item.at === event.at) &&
+          (event.session || item.file === event.file || item.at === event.at) &&
+          (event.turn && item.turn ? event.turn === item.turn : Math.abs(item.at - event.at) <= 5000),
+      );
+      if (!copy) continue;
+      copy.paired = event.paired = true;
+      mergeSource(event, copy);
     }
   }
   return [...events, ...items.filter((item) => !item.paired)];
+}
+
+// A refresh is never evidence about a past response. Prefer a direct label,
+// then a matching usage snapshot, then a recent preceding quota announcement.
+function addPlan(record, label, rank) {
+  if (!label || rank < record.rank) return;
+  record.plan = rank === record.rank && record.plan !== label ? '' : label;
+  record.rank = rank;
+}
+
+// Reopening a thread can repeat its last cumulative count with a different
+// model or subscription. Only copies at the original time describe that usage.
+function* firstSnapshots(snapshots) {
+  const seen = new Map();
+  for (const row of snapshots.sort((a, b) => a.at - b.at)) {
+    if (row.id) {
+      if (seen.has(row.id) && seen.get(row.id) !== row.at) continue;
+      seen.set(row.id, row.at);
+    }
+    if (!row.outside) yield row;
+  }
+}
+
+function matchPlans(records, snapshots) {
+  if (!records.size) return;
+  const sorted = [...records].sort((a, b) => a.at - b.at);
+  let start = 0;
+  for (const snapshot of snapshots) {
+    if (!snapshot.plan) continue;
+    while (sorted[start]?.at < snapshot.at - 5000) start++;
+    let match;
+    for (let i = start; sorted[i]?.at <= snapshot.at + 5000; i++) {
+      const row = sorted[i];
+      if (row.n !== snapshot.n || (row.turn && snapshot.turn && row.turn !== snapshot.turn)) continue;
+      if (match) {
+        match = null;
+        break;
+      }
+      match = row;
+    }
+    if (match) addPlan(match, snapshot.plan, snapshot.rank === 1 ? 1 : 2);
+  }
 }
 
 export async function scanCodex(root, year, progress = () => {}, withText = true, yesterday, activity) {
@@ -127,26 +194,40 @@ export async function scanCodex(root, year, progress = () => {}, withText = true
   const files = ['sessions', 'archived_sessions'].flatMap((n) => [
     ...walk(join(root, n), dirs, () => errors++),
   ]);
-  const ids = new Set(),
+  const ids = new Map(),
     chars = {},
-    messages = new Set(),
+    messages = new Map(),
     rows = new Map();
-  const sessions = new Set(),
-    snapshots = [];
-  async function scan(path) {
+  const threads = new Map();
+  const turnKinds = new Map();
+  const turnKey = (session, file, turn) => JSON.stringify([session || file, turn]);
+  // Bound the temporary prompt cache. Re-read only files with uncached inputs,
+  // without writing text to disk or re-running activity and usage collection.
+  let remaining = 16 * 1024 * 1024;
+  async function scan(file) {
+    const path = files[file];
     let model = '',
       subagent = false,
       sessionKind,
-      plan = '',
+      turnKind,
+      awaitingContext = false,
+      quota,
+      lineNumber = 0,
       previous = 0,
       depth = 0,
       turnId = '',
       session = '';
     const records = [],
       legacy = [],
-      texts = [],
-      oldTexts = [];
+      texts = [];
+    function takeQuota(record) {
+      if (!quota) return;
+      const gap = record.at - quota.at;
+      if (gap >= 0 && gap <= 5000 && quota.turn === record.turn) addPlan(record, quota.plan, 1);
+      quota = undefined;
+    }
     await readLog(path, (line) => {
+      lineNumber++;
       let entry;
       try {
         entry = JSON.parse(line.toString());
@@ -159,97 +240,150 @@ export async function scanCodex(root, year, progress = () => {}, withText = true
       if (type === 'session_meta') {
         // A cluster of child threads can share session_id with its parent. The thread id stays unique.
         session = p.id || p.session_id || '';
+        turnId = '';
+        turnKind = undefined;
+        awaitingContext = false;
         subagent = !!(p.parent_thread_id || p.source?.subagent || p.agent_role);
         sessionKind = inputKind(p);
         const level = p.source?.subagent?.thread_spawn?.depth;
         depth = Number.isSafeInteger(level) && level >= 0 && level < 100 ? level : subagent ? 1 : 0;
         return;
       }
-      if (type === 'event_msg' && (p.type === 'task_started' || p.type === 'turn_started'))
-        turnId = p.turn_id || '';
-      if (type === 'turn_context' && p.turn_id) turnId = p.turn_id;
-      if (type === 'event_msg' && ['task_complete', 'turn_complete', 'turn_aborted'].includes(p.type))
+      const start = type === 'event_msg' && (p.type === 'task_started' || p.type === 'turn_started');
+      if (start || type === 'turn_context') {
+        // An anonymous start can gain its turn ID from the following context.
+        if (start || (turnId ? p.turn_id && p.turn_id !== turnId : !awaitingContext)) turnKind = undefined;
+        turnId = p.turn_id || (start ? '' : turnId);
+        awaitingContext = start;
+        if (withText && !subagent) {
+          turnKind = strongerSource(turnKind, inputKind(p));
+          if (turnId && turnKind) {
+            const key = turnKey(session, file, turnId);
+            turnKinds.set(key, strongerSource(turnKinds.get(key), turnKind));
+          }
+        }
+      }
+      if (type === 'event_msg' && ['task_complete', 'turn_complete', 'turn_aborted'].includes(p.type)) {
         turnId = '';
+        turnKind = undefined;
+        awaitingContext = false;
+      }
       activity?.event(type, p, timestamp, session, subagent, depth);
       if (withText && type === 'response_item') activity?.command?.(p, timestamp);
       if (type === 'turn_context') {
         model = p.model || '';
         return;
       }
+      const turn = p.turn_id || turnId;
       if (type === 'token_usage_record' && p.usage) {
-        records.push([timestamp, p.model || model, p.usage.total_tokens, p.response_id, plan, p.usage]);
+        const at = +new Date(timestamp);
+        const record = {
+          at,
+          model: p.model || model,
+          n: p.usage.total_tokens,
+          id: p.response_id,
+          turn,
+          usage: p.usage,
+          rank: 0,
+          plan: '',
+        };
+        addPlan(record, subscriptionPlan(p, p.usage), 3);
+        takeQuota(record);
+        records.push(record);
       } else if (type === 'event_msg' && p.type === 'token_count') {
-        plan = p.rate_limits?.plan_type || plan;
-        if (records.length && plan) records.at(-1)[4] = plan;
         const info = p.info,
           total = info?.total_token_usage?.total_tokens;
-        if (total != null && total === previous) return;
-        const amount = info?.last_token_usage?.total_tokens ?? (total > previous ? total - previous : 0);
+        const at = +new Date(timestamp);
+        const plan = subscriptionPlan(p, info?.last_token_usage);
+        if (!info || (total != null && total === previous)) {
+          quota = plan ? { at, plan, turn } : undefined;
+          return;
+        }
+        const n = info?.last_token_usage?.total_tokens ?? (total > previous ? total - previous : 0);
         if (total != null) previous = total;
-        const key = session && total != null ? ['snapshot', session, total, amount].join('/') : null;
-        if (amount) legacy.push([timestamp, model, amount, key, plan, info?.last_token_usage]);
-      } else if (
-        withText &&
-        !subagent &&
-        type === 'response_item' &&
-        p.role === 'user' &&
-        Array.isArray(p.content)
-      ) {
-        const parts = p.content.filter(
-          (c) => c?.type === 'input_text' && typeof c.text === 'string' && !/^\s*</.test(c.text),
-        );
-        const text = parts.map((c) => c.text).join('\n');
-        if (text)
-          texts.push({
-            time: timestamp,
-            text,
-            turn: p.turn_id || turnId,
-            kind: inputKind(p) || parts.map((c) => inputKind(c)).find(Boolean) || sessionKind,
-          });
-      } else if (
-        withText &&
-        !subagent &&
-        type === 'event_msg' &&
-        p.type === 'user_message' &&
-        typeof p.message === 'string' &&
-        p.message
-      ) {
-        oldTexts.push({
+        const id = session && total != null ? ['snapshot', session, total, n].join('/') : null;
+        if (n) {
+          const snapshot = { at, model, n, id, turn, plan, rank: plan ? 3 : 0, usage: info.last_token_usage };
+          takeQuota(snapshot);
+          legacy.push(snapshot);
+        }
+      } else if (withText && !subagent) {
+        const input = userInput(type, p);
+        if (!input?.text || new Date(timestamp).getFullYear() !== year) return;
+        const hash = messageHash(input.text);
+        const text = input.text.length <= remaining ? input.text : undefined;
+        if (text) remaining -= text.length;
+        texts.push({
+          file,
+          line: lineNumber,
+          hash,
+          text,
+          at: +new Date(timestamp),
           time: timestamp,
-          text: p.message,
-          turn: p.turn_id || turnId,
-          kind: inputKind(p) || sessionKind,
+          session,
+          turn,
+          event: type === 'event_msg',
+          kind: strongerSource(input.kind || sessionKind, turn === turnId ? turnKind : undefined),
         });
       }
     });
-    // Resumed rollouts can also mirror another file's final token_count.
-    if (records.length) {
-      if (session) sessions.add(session);
-      if (legacy.some(([time]) => time < records[0][0] && includesUsage(new Date(time), year, yesterday)))
-        mixedSnapshots = true;
-      aggregate(records);
-    } else if (legacy.length) snapshots.push({ session, legacy });
-    for (const { time, text: t, turn: id, kind } of reconcile(oldTexts, texts)) {
-      if (!t || new Date(time).getFullYear() !== year) continue;
-      const key = digest(time + t);
-      if (!messages.has(key)) countText(chars, t, activity, time, session, id, 'codex', kind);
-      messages.add(key);
+    for (const msg of texts) {
+      const key = msg.session + '/' + msg.hash;
+      if (!messages.has(key)) messages.set(key, []);
+      messages.get(key).push(msg);
+    }
+    if (!records.length && !legacy.length) return;
+    const key = session || path;
+    if (!threads.has(key)) threads.set(key, { records: new Set(), snapshots: [], modern: false });
+    const thread = threads.get(key);
+    if (records.length) thread.modern = true;
+    for (const record of records) {
+      const saved = remember(record);
+      if (saved) thread.records.add(saved);
+    }
+    for (const snapshot of legacy) {
+      if (!includesUsage(new Date(snapshot.at), year, yesterday)) {
+        // A restored thread can replay last December's cumulative value in January.
+        // Keep only its identity and time, never its usage or subscription.
+        if (snapshot.id && snapshot.at < new Date(year, 0, 1).getTime())
+          thread.snapshots.push({ id: snapshot.id, at: snapshot.at, outside: true });
+        continue;
+      }
+      if (!records.length || snapshot.at < records[0].at) thread.mixed = true;
+      if (!records.length) thread.snapshots.push(snapshot);
+      else if (snapshot.id || snapshot.plan) {
+        const { at, id, turn, n, plan, rank } = snapshot;
+        thread.snapshots.push({ at, id, turn, n, plan, rank });
+      }
     }
   }
-  function aggregate(records) {
-    for (const [time, m, n, id, tier, usage] of records) {
-      if (!Number.isSafeInteger(n) || n <= 0) continue;
-      const date = new Date(time);
-      if (!includesUsage(date, year, yesterday)) continue;
-      const key = digest(id || [time, m, n].join('/'));
-      if (ids.has(key)) continue;
-      ids.add(key);
-      const hour = new Date(date).setMinutes(0, 0, 0);
+
+  function remember(record) {
+    const { at, model, n, id, usage } = record;
+    if (!Number.isSafeInteger(n) || n <= 0 || !includesUsage(new Date(at), year, yesterday)) return;
+    const key = digest(id || [at, model, n].join('/'));
+    const parts = codexParts(usage, n);
+    const prior = ids.get(key);
+    if (prior) {
+      if (prior.n === n) {
+        addPlan(prior, record.plan, record.rank);
+        if (!prior.parts || (prior.parts.reasoning === null && parts?.reasoning != null)) prior.parts = parts;
+        prior.model ||= model;
+      }
+      return prior;
+    }
+    const saved = { at, model, n, parts, turn: record.turn, rank: record.rank, plan: record.plan };
+    ids.set(key, saved);
+    return saved;
+  }
+
+  function aggregate() {
+    for (const { at, model: m, n, plan: tier, parts } of ids.values()) {
+      const hour = new Date(at).setMinutes(0, 0, 0);
       const label = m || 'unknown';
       // Keep partial events from invalidating otherwise billable requests in this hour.
-      const parts = codexParts(usage, n);
       const k = JSON.stringify([hour, label, tier, !!parts]);
-      const row = rows.get(k) || { hour, model: label, plan: tier, total: 0, first: +date, last: +date };
+      const row = rows.get(k) || { hour, model: label, plan: tier, total: 0, first: at, last: at };
       row.total += n;
       if (parts) {
         const out = (row.parts ??= { input: 0, output: 0, cached: 0, reasoning: 0, reasoningKnown: 0 });
@@ -261,16 +395,15 @@ export async function scanCodex(root, year, progress = () => {}, withText = true
           out.reasoningKnown += parts.output;
         }
       }
-      row.first = Math.min(row.first, +date);
-      row.last = Math.max(row.last, +date);
+      row.first = Math.min(row.first, at);
+      row.last = Math.max(row.last, at);
       rows.set(k, row);
     }
   }
   async function run() {
     while (next < files.length) {
-      const path = files[next++];
       try {
-        await scan(path);
+        await scan(next++);
       } catch (err) {
         errors++;
         if (errors < 4) progress('读取异常 ' + (err.code || err.name));
@@ -280,9 +413,52 @@ export async function scanCodex(root, year, progress = () => {}, withText = true
     }
   }
   await Promise.all(Array.from({ length: 3 }, run));
-  for (const { session, legacy } of snapshots) {
-    if (!sessions.has(session)) aggregate(legacy);
-    else if (legacy.some(([time]) => includesUsage(new Date(time), year, yesterday))) mixedSnapshots = true;
+  for (const thread of threads.values()) {
+    const snapshots = firstSnapshots(thread.snapshots);
+    if (thread.modern) {
+      if (thread.mixed) mixedSnapshots = true;
+      if (thread.snapshots.length) matchPlans(thread.records, snapshots);
+    } else {
+      for (const snapshot of snapshots) remember(snapshot);
+    }
+  }
+  threads.clear();
+  aggregate();
+  const events = ids.size;
+  ids.clear();
+
+  function count(msg, text) {
+    // A turn's metadata may arrive after its input or in a separate archive.
+    const kind = msg.turn && turnKinds.size ? turnKinds.get(turnKey(msg.session, msg.file, msg.turn)) : undefined;
+    countText(chars, text, activity, msg.time, msg.session, msg.turn, 'codex', strongerSource(msg.kind, kind));
+  }
+  const uncached = new Map();
+  for (const group of messages.values()) {
+    for (const msg of reconcile(group)) {
+      if (msg.text) count(msg, msg.text);
+      else {
+        if (!uncached.has(msg.file)) uncached.set(msg.file, new Map());
+        uncached.get(msg.file).set(msg.line, msg);
+      }
+    }
+  }
+  messages.clear();
+  for (const [file, pending] of uncached) {
+    let index = 0;
+    try {
+      await readLog(files[file], (line) => {
+        const msg = pending.get(++index);
+        if (!msg) return;
+        const entry = JSON.parse(line.toString());
+        const text = userInput(entry.type, entry.payload)?.text;
+        if (!text || messageHash(text) !== msg.hash) return;
+        count(msg, text);
+        pending.delete(index);
+      });
+      if (pending.size) errors++;
+    } catch {
+      errors++;
+    }
   }
   return {
     rows: [...rows.values()],
@@ -291,6 +467,6 @@ export async function scanCodex(root, year, progress = () => {}, withText = true
     invalid,
     mixedSnapshots,
     files: files.length,
-    events: ids.size,
+    events,
   };
 }

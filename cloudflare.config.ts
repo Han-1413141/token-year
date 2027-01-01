@@ -11,7 +11,8 @@ export default defineConfig({
     assets: { runWorkerFirst: ['/api/*'] },
     env: {
       DB: bindings.d1({ name: 'modelcost-year-2026' }),
-      LIMITER: bindings.rateLimit({ namespace: '612319', simple: { limit: 180, period: 60 } }),
+      // Per operation and location. Keep in sync with the request weights in worker/index.js.
+      LIMITER: bindings.rateLimit({ namespace: '612319', simple: { limit: 1800, period: 60 } }),
     },
     // The board should not retain request metadata in application logs.
     observability: { enabled: false },

@@ -63,6 +63,10 @@ Ik beslis zelf of ik aan de ranglijst deelneem.
 
 ## Je rapport maken
 
+**Uitnodiging kopiëren** · [Openen op de computer](https://year.modelcost-ai.com/?lang=nl#generate)
+
+Je kunt eerst een voorbeeld bekijken. Stuur deze link naar jezelf en open hem op de computer waarop je geschiedenis is opgeslagen.
+
 Download of kloon [Token Year](https://github.com/Han-1413141/token-year) op de computer waarop je sessiegeschiedenis staat. Open de projectmap in een terminal. Gebruik Node.js 24 en npm. Voor de optionele analyse van eerste verzoeken heb je Python 3.11+ met de standaardbibliotheek nodig. Voor het installeren van afhankelijkheden is internettoegang nodig. Het rapport wordt offline aangemaakt door de lokale logboeken op hun oorspronkelijke locatie te lezen. Je hoeft je niet aan te melden.
 
 ```sh
@@ -74,8 +78,8 @@ Open `my-year/token-year-2026.html` in Chrome of Edge. Ga met de pijltjestoetsen
 
 | Bestand in `my-year/` | Inhoud |
 | --- | --- |
-| `token-year-2026.html` | Gebruiksrapport · Zelfstandig werkend interactief rapport |
-| `cost-year-2026.html` | Geschatte jaarkosten · AgentRates |
+| `token-year-2026.html` | Gebruiksrapport · Zelfstandig werkend interactief rapport · Optioneel (`--outcomes`) · Totale uitgaven · Kosten per goedgekeurde taak |
+| `cost-year-2026.html` | Geschatte jaarkosten · AgentRates · Optioneel (`--outcomes`) · Totale uitgaven · Kosten per goedgekeurde taak |
 | `token-year-2026.json` | Volledige statistieken en privénotities |
 | `token-year-2026.entry.json` | Alleen de jaar-, model- en activiteitstotalen die je desgewenst op de ranglijst kunt delen |
 
@@ -202,11 +206,54 @@ Beide rapporten schatten de kosten tegen het standaardbasistarief van de API met
 
 Het hoofdbedrag omvat alleen gebruik waarvoor een prijs bekend is. De calculator voor het hele jaar neemt het gemiddelde tarief van dat gebruik als uitgangspunt. Je kunt dit tarief aanpassen. Bij gebruik zonder bekende prijs kan de verdeling over modellen of het aandeel cachegebruik anders zijn.
 
+## Prijs-kwaliteit en gebruik
+
+### Ranglijst van catalogusprijzen bij gelijk gebruik · Alleen op dit apparaat
+
+We vergelijken catalogusprijzen in CNY per miljoen tokens op basis van de verhouding tussen invoer, lezen uit de cache, schrijven naar de cache en uitvoer waarvoor een prijs bekend is. Voor schrijven geldt het standaardtarief van elke aanbieder voor korte opslag. De prijs zegt niets over de kwaliteit van de antwoorden.
+
+**Mijn gebruiksgewoonten** · Actieve dagen · Aantal gebruikte modellen · Gebruiksaandeel van het meest gebruikte model · Gebruiksaandeel van de drukste dag
+
+**Probeer dit de volgende keer** · Zet lange stukken tekst die je vaker gebruikt vooraan in je vraag en wisselende eisen achteraan. Vergelijk daarna het percentage cachetreffers. Geef twee modellen dezelfde reeks soortgelijke taken. Gebruik dezelfde goedkeuringscriteria en noteer het aantal nieuwe pogingen en de totale kosten.
+
+### Kosten per goedgekeurde taak · Optioneel
+
+[Goedkeuringsgegevens van ModelCost importeren](../modelcost-outcomes.md) · `--outcomes`
+
+Vergelijk alleen binnen dezelfde groep. De totale kosten, inclusief mislukte en herhaalde pogingen, worden gedeeld door het aantal goedgekeurde taken. Wees voorzichtig met conclusies bij minder dan 10 taken.
+
+```sh
+node cli.mjs --out my-year/with-outcomes --outcomes ../ModelCost/.local/outcomes.json
+```
+
+### Zo beschrijf je taken
+
+De lokale samenvatting bevat maximaal 168 velden, inclusief de 12 basisvelden. Het profiel van de eerste verzoeken toont maximaal 10 aspecten, afhankelijk van de beschikbare gegevens. We gebruiken je eerste eigen vraag uit elke hoofdsessie van Codex. Categorieën kunnen overlappen. Voor elk percentage tellen alleen gegevens mee die voldoende informatie bieden.
+
+Materiaal of voorbeelden geven · Stappen of volgorde aangeven · Goedkeuringscriteria vastleggen · Omvang van wijzigingen beperken · Vooraf bevestiging vragen of handelingen beperken · Opleverformaat opgeven · Om broncontrole vragen · Opties vergelijken of afwegen · Meerdere correctierondes vragen · Zelfstandige beslissingen toestaan
+
+[Lokaal samengevatte kenmerken](../../src/request-stats.py) · Lokale statistieken exporteren · `modelcost-local-2026.json`
+
+### [Jaarvergelijking 2026](../../worker/peers.md) · Anonieme vergelijking
+
+Deelname aan de jaarvergelijking van ModelCost is vrijwillig en staat los van de openbare jaarranglijst. Alleen de hieronder geselecteerde samenvattende cijfers worden geüpload. Chats, bestanden, accountgegevens, exacte kosten en datums worden niet verzonden.
+
+- Verplicht · Actieve dagen · Aantal gebruikte modellen · Gebruiksaandeel van het meest gebruikte model · Gebruiksaandeel van de drukste dag
+- Optioneel · Percentage cachetreffers bij invoer · Je gemiddelde prijs + Aandeel uitvoer + Aandeel gebruik met bekende prijs (≥ 90%) · Goedkeuringscriteria vastleggen (%) + Onderzochte eerste vragen (≥ 10)
+
+**Vergelijken met anderen → Vergelijkingsgegevens bekijken → Upload bevestigen en vergelijken**
+
+Per maatstaf zijn minstens 10 andere inzendingen nodig. Voor de gemiddelde prijs tellen alleen inzendingen mee waarbij voor minstens 90% van het gebruik een prijs bekend is en het aandeel uitvoer in dezelfde klasse valt. Elk percentage geeft aan welk deel van de andere inzendingen voor die maatstaf lager uitkomt dan jij, afgerond op 10 procentpunten. De vrijwillige steekproef is niet representatief voor alle gebruikers. Hoger of lager betekent niet beter of slechter.
+
+Na deelname zie je je positie in de groep. In deze browser kun je je inzending bijwerken of intrekken. Als je de sitegegevens wist, verlies je de toegang tot het beheer van je inzending.
+
+Vergelijkingsbestand opslaan · `modelcost-compare-2026.json` · [Inzending beheren](https://year.modelcost-ai.com/?lang=nl#peers)
+
 ## ModelCost en VBTI
 
 Bekijk op de startpagina een fictieve taak waarin gevoelige gegevens zijn afgeschermd. Zo zie je het verschil tussen een taak delen om kosten te vergelijken en een privéwerkdagboek bijhouden. Als je voorbeelden opent, van categorie wisselt of een dagboek opslaat, worden er geen gegevens verstuurd.
 
-[ModelCost Stats](https://github.com/Han-1413141/ModelCost/blob/main/modelcost-stats/i18n/README.nl.md) 0.5.0 gebruikt `task-features/1.3`. Van de 600 velden kunnen er 207 gebruikmaken van gegevens die al beschikbaar zijn bij het indienen van het verzoek. Het zelfstandige programma verwerkt ook gegevens over uitvoering, kosten en acceptatie. Token Year stuurt na filtering per Codex-hoofdgesprek maximaal 8.192 UTF-16-code-eenheden van het eerste herkenbare verzoek van 2026 via een lokale pipe naar Python. Voor elk van de 12 booleaanse kenmerken bewaart het alleen hoeveel verzoeken aan het kenmerk voldeden en hoeveel voor beoordeling in aanmerking kwamen. Daarnaast bewaart het het aantal gesprekken en afkappingen en de versiegegevens. Kenmerken kunnen overlappen en tonen niet aan dat een taak is geslaagd. Het rapport blijft werken als Python ontbreekt of het ontleden van de gegevens mislukt. Met `--no-text` sla je deze stap over.
+[ModelCost Stats](https://github.com/Han-1413141/ModelCost/blob/main/modelcost-stats/i18n/README.nl.md) 0.5.0 gebruikt `task-features/1.3`. Van de 600 velden kunnen er 207 gebruikmaken van gegevens die al beschikbaar zijn bij het indienen van het verzoek. Het zelfstandige programma verwerkt ook gegevens over uitvoering, kosten en acceptatie. Token Year stuurt na filtering per Codex-hoofdgesprek maximaal 8.192 UTF-16-code-eenheden van het eerste herkenbare verzoek van 2026 via een lokale pipe naar Python. Voor elk van de 12 booleaanse kenmerken bewaart het hoeveel verzoeken aan het kenmerk voldeden en hoeveel voor beoordeling in aanmerking kwamen. Daarnaast bewaart het het aantal gesprekken en afkappingen en de versiegegevens. Kenmerken kunnen overlappen en tonen niet aan dat een taak is geslaagd. Het rapport blijft werken als Python ontbreekt of het ontleden van de gegevens mislukt. Met `--no-text` sla je deze stap over.
 
 De [onder de MIT-licentie uitgebrachte](../../public/opencost.LICENSE.txt) onderdelen in `src/modelcost_stats/` werken lokaal. De websitebuild bevat geen Python of persoonlijke statistieken. Kies voor een echte vergelijking taken met een vergelijkbare omvang en vergelijkbare acceptatiecriteria. Bekijk in ModelCost het bewijsmateriaal, de kosten en de opties voor het delen van gegevens.
 
@@ -222,9 +269,17 @@ Het HTML-bestand bevat alle scripts en afbeeldingen en blokkeert gegevensverzoek
 
 **Ranglijst.** Open de ranglijst vanaf de omslag van het rapport. Het rapport geeft alleen de samengevoegde gegevens die je kunt delen ter controle door aan het nieuwe venster. Als pop-ups worden geblokkeerd, selecteer je op de website `token-year-2026.entry.json`. De browser leest het bestand lokaal. Pas na je bevestiging wordt je selectie naar de API gestuurd.
 
-Standaard deel je het exacte aantal tokens voor het hele jaar, je meest gebruikte afzonderlijke model en het bijbehorende aantal tokens, het aantal actieve dagen en de eventueel geregistreerde minuten van beurten in Codex-hoofdgesprekken. Wachttijd telt mee en gelijktijdige beurten tellen afzonderlijk. Alleen openbare modelnamen of herkenbare families worden weergegeven. Schakel model en activiteit uit om alleen het totaal te delen. Bij updates blijven je keuzes bewaard. Datums, chats, woordgroepen, prijzen, taakanalyses, ModelCost-kenmerken en accounts verschijnen niet op de ranglijst.
+Standaard deel je het exacte aantal tokens voor het hele jaar, je meest gebruikte afzonderlijke model en het bijbehorende aantal tokens, het aantal actieve dagen en de eventueel geregistreerde minuten van beurten in Codex-hoofdgesprekken. Wachttijd telt mee en gelijktijdige beurten tellen afzonderlijk. Alleen openbare modelnamen of herkenbare families worden weergegeven. Schakel model en activiteit uit om alleen het totaal te delen. Bij updates blijven je keuzes bewaard. Datums, chats, woordgroepen, prijzen, taakanalyses, ModelCost-kenmerken verschijnen niet op de ranglijst.
 
-De ranglijst rangschikt vrijwillige inzendingen op het jaarlijkse aantal tokens. De ranglijst toont je alias en het exacte jaartotaal. De hostingprovider handelt het netwerkverkeer af. De toepassing slaat geen IP-adressen op. Het is niet mogelijk om te controleren of iedereen maar één keer meedoet en of de cijfers kloppen met de facturen. Gebruik dezelfde browser om je inzending te wijzigen of in te trekken. Als je de sitegegevens wist, kun je de toegang tot het beheer van je inzending verliezen. Zie de [handleiding voor de ranglijst](../../worker/README.md).
+De ranglijst rangschikt vrijwillige inzendingen op het jaarlijkse aantal tokens. Standaard toont de ranglijst je alias en het exacte jaartotaal. De hostingprovider handelt het netwerkverkeer af. De toepassing slaat geen IP-adressen op. Het is niet mogelijk om te controleren of iedereen maar één keer meedoet en of de cijfers kloppen met de facturen. Gebruik dezelfde browser om je inzending te wijzigen of in te trekken. Als je de sitegegevens wist, kun je de toegang tot het beheer van je inzending verliezen. Zie de [handleiding voor de ranglijst](../../worker/README.md).
+
+### [GitHub-naam op de ranglijst tonen](../../worker/identity.md) · Optioneel
+
+Standaard ben je anoniem. Na je bevestiging kan iedereen je GitHub-gebruikersnaam en je gegevens op de ranglijst zien. Je kunt de weergave op elk moment uitschakelen.
+
+GitHub-naam op de ranglijst tonen → Inloggen bij ModelCost → Na het inloggen opnieuw controleren → Publicatie van GitHub-gebruikersnaam bevestigen
+
+**GitHub-naam verbergen** · Je vermelding blijft staan als je je gebruikersnaam verbergt. Bevestig na een wijziging je naam opnieuw om hem te tonen.
 
 ## Ontwikkeling
 
@@ -236,7 +291,7 @@ npm run build
 
 Open `http://127.0.0.1:4326/`. Bij lokale ontwikkeling voert SQLite de SQL van de Worker uit in het geheugen. Bij het opnieuw starten wordt de database teruggezet naar de begintoestand. Met `npm run demo` maak je een vast fictief voorbeeld. De build valideert Cloudflare Build Output en bundelt de openbare website en de Worker zonder ze te publiceren.
 
-Wil je [zelf hosten](../../worker/README.md), vul dan bij `reportHost` in `public/site.js` alleen je hostnaam in en configureer D1 en de naamruimte voor verzoeklimieten in `cloudflare.config.ts`. De standaardnamen zijn `modelcost-token-year` voor de Worker en `modelcost-year-2026` voor D1. Pas de migraties van `migrations/0001.sql` tot en met `0003.sql` in volgorde toe en sla de al uitgevoerde migraties over. Maak eerst de build en publiceer die vervolgens met `cf deploy --prebuilt`. Bij een nieuwe hostnaam moet je ook de rapporten en deelkaarten opnieuw genereren. Bestaande HTML- en PNG-bestanden blijven naar de oude bestemming verwijzen.
+Wil je [zelf hosten](../../worker/README.md), vul dan bij `reportHost` in `public/site.js` alleen je hostnaam in en configureer D1 en de naamruimte voor verzoeklimieten in `cloudflare.config.ts`. De standaardnamen zijn `modelcost-token-year` voor de Worker en `modelcost-year-2026` voor D1. Pas de migraties van `migrations/0001.sql` tot en met `0005.sql` in volgorde toe en sla de al uitgevoerde migraties over. Maak eerst de build en publiceer die vervolgens met `cf deploy --prebuilt`. Bij een nieuwe hostnaam moet je ook de rapporten en deelkaarten opnieuw genereren. Bestaande HTML- en PNG-bestanden blijven naar de oude bestemming verwijzen.
 
 ## Bronvermeldingen en licenties
 

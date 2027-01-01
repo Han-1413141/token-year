@@ -13,6 +13,28 @@ import { boardOrigin } from './site.js';
   const offline = !!boot || location.protocol === 'file:';
   const showcase = !!boot && !boot.report;
   const local = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
+  const valueText = window.YearValueText[window.YearLocale.code];
+  const valueLink = () => `<button class="portal mvPortal" data-act="value">✦  ${esc(valueText.lab)} ↗</button>`;
+  const toDesktop = () => `<div class="mvHandoff"><button data-act="sendPC">${esc(valueText.sendPC)} ↗</button><span>${esc(valueText.sendTip)}</span></div>`;
+  const inviteURL = boardOrigin + '/?lang=' + window.YearLocale.code + '#generate';
+  async function invite(send = false) {
+    const text = valueText.inviteText;
+    if (send && navigator.share) {
+      try {
+        await navigator.share({ title: 'ModelCost 2026', text, url: inviteURL });
+        return;
+      } catch (error) {
+        if (error.name === 'AbortError') return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(text + '\n' + inviteURL);
+      toast(valueText.copied);
+    } catch {
+      modal(valueText.inviteCopy, `<textarea id="invitation" readonly>${esc(text + '\n' + inviteURL)}</textarea>`);
+      $('#invitation').select();
+    }
+  }
   const asset = (name) => boot?.assets?.[name] || 'art/' + name + '.webp';
   window.ModelReel.installFriends(asset);
   const motion = railScene(asset, $('#soundless'));
@@ -448,7 +470,8 @@ import { boardOrigin } from './site.js';
     <p class="lead">${lead}</p>
     <div class="actions"><button class="primary" data-act="${data ? 'enter' : 'generate'}">${data ? L('开启我的回顾', 'Start my recap', '振り返りを始める') : L('生成我的年报', 'Create my report', 'レポートを作成')}${arrow}</button>
     ${data ? (data.demo ? `<button class="textbtn" data-act="generate">${L('换成我的数据', 'Use my data', '自分のデータで作成')}</button>` : `<button class="textbtn" data-go="2">${L('直接看用量', 'See usage', '使用量を見る')}</button>`) : `<button class="textbtn" data-act="sample">${L('先看示例', 'View sample', 'サンプルを見る')}</button>`}</div>
-    <div class="outbound">${chapters.costLink()}${data ? historyButton() : ''}${data ? `<button class="portal" data-act="share">${L('微信分享', 'Share on WeChat', 'WeChat で共有')} ↗</button>` : ''}${chapters.summaryLink()}${!data ? chapters.open('vbti/', L('去测 VBTI', 'Take the VBTI test', 'VBTI 診断')) + chapters.open('', L('ModelCost 首页', 'ModelCost home', 'ModelCost ホーム')) : ''}${!data?.demo ? `<button class="footlink entryLaunch" data-act="join">${L('直接上榜', 'Join leaderboard', 'ランキングに参加')} ↗</button>` : ''}</div>
+    ${!offline && !data ? toDesktop() : ''}
+    <div class="outbound">${valueLink()}${chapters.costLink()}${data ? historyButton() : ''}${data ? `<button class="portal" data-act="share">${L('微信分享', 'Share on WeChat', 'WeChat で共有')} ↗</button>` : ''}${chapters.summaryLink()}${!data ? chapters.open('vbti/', L('去测 VBTI', 'Take the VBTI test', 'VBTI 診断')) + chapters.open('', L('ModelCost 首页', 'ModelCost home', 'ModelCost ホーム')) : ''}${!data?.demo ? `<button class="footlink entryLaunch" data-act="join">${L('直接上榜', 'Join leaderboard', 'ランキングに参加')} ↗</button>` : ''}</div>
     ${data?.warnings.length ? `<button class="warning" data-act="help">${L('部分记录需要核对 · 查看说明', 'Some records need review · See details', '一部の記録に要確認の項目があります · 詳細')}</button>` : ''}`;
   }
   function journey() {
@@ -470,9 +493,14 @@ import { boardOrigin } from './site.js';
     <button class="note" data-act="help">${L('夜间按 22:00 至次日 05:00 统计，含自动任务。', 'Nights run from 10 pm to 5 am and include automated tasks.', '夜間は22時から翌朝5時まで。自動実行も含みます。')}↗</button>`;
   }
   function heat() {
-    const year = mode === 'year',
-      n = year ? data.total : sum(data.hours);
-    const h = data.hours.indexOf(Math.max(...data.hours));
+    const year = mode === 'year';
+    const hourly = sum(data.hours);
+    // Reports predating yesterdayTotal only have a separate day total inside the report year.
+    const yesterdayTotal = data.yesterdayTotal === undefined
+      ? data.dates[data.yesterday] ?? hourly
+      : data.yesterdayTotal;
+    const n = year ? data.total : yesterdayTotal;
+    const showChart = year || (n === hourly && data.hours.length === 24);
     let period = L('2026 年，你一共使用了', 'In 2026, you used', '2026年の総使用量');
     if (!year) {
       const date = md(data.yesterday);
@@ -491,7 +519,15 @@ import { boardOrigin } from './site.js';
             window.YearLocale.msg`Your busiest day was <strong>${md(data.peak)}</strong> with ${fmt(data.dates[data.peak])} tokens.`,
             `使用量が最も多かったのは <strong>${md(data.peak)}</strong>の ${fmt(data.dates[data.peak])} トークン。`);
       takeaway = `${highlight} <button class="inline" data-act="calendar">${L('全年规律', 'Yearly patterns', '年間の傾向')} ↗</button>`;
+    } else if (!showChart) {
+      const reason = !hourly
+        ? L('缺少小时记录', 'No hourly records', '時間別の記録なし')
+        : L('分时记录与日汇总不一致。',
+            window.YearLocale.msg('Hourly and daily totals differed on ') + md(data.yesterday),
+            '時間別集計と日別集計が一致しません。');
+      takeaway = `${reason} <button class="inline" data-act="help">${L('统计说明与隐私', 'Method & privacy', '集計方法とプライバシー')} ↗</button>`;
     } else {
+      const h = data.hours.indexOf(Math.max(...data.hours));
       const share = pct(data.hours[h], n);
       takeaway = n
         ? L(`高峰出现在 <strong>${two(h)}:00 到 ${two(h + 1)}:00</strong>，占昨天的 ${share}。`,
@@ -502,15 +538,16 @@ import { boardOrigin } from './site.js';
     return `${intro(2, L('用量日历', 'Usage calendar', '使用カレンダー'))}<div class="switch">
     <button data-mode="year" aria-pressed="${year}">${L('全年总量', 'Full year', '年間合計')}</button>
     <button data-mode="day" aria-pressed="${!year}">${L('昨日 24 小时', 'Yesterday by hour', '昨日の24時間')}</button></div>
-    <p>${period}</p>
-    <div class="stat total"><b>${quantity(n, unitFor(n), true)}</b> <span>${L('Tokens', n === 1 ? window.YearLocale.msg('token') : window.YearLocale.msg('tokens'), 'トークン')}</span></div>
-    <div id="chart" class="${year ? 'year' : 'hours'}"></div>
-    <div class="key"><output id="detail"></output><span>${L('少', 'Less', '少')} ${Array.from({ length: 6 }, (_, i) => `<i class="level${i}"></i>`).join('')} ${L('多', 'More', '多')}</span></div>
+    ${n === null ? `<p>${esc(data.yesterday)}</p>` : `<p>${period}</p>
+    <div class="stat total"><b>${quantity(n, unitFor(n), true)}</b> <span>${L('Tokens', n === 1 ? window.YearLocale.msg('token') : window.YearLocale.msg('tokens'), 'トークン')}</span></div>`}
+    ${showChart ? `<div id="chart" class="${year ? 'year' : 'hours'}"></div>
+    <div class="key"><output id="detail"></output><span>${L('少', 'Less', '少')} ${Array.from({ length: 6 }, (_, i) => `<i class="level${i}"></i>`).join('')} ${L('多', 'More', '多')}</span></div>` : ''}
     <p class="take">${takeaway}</p>`;
   }
   function setupHeat() {
     const chart = $('#chart'),
       year = mode === 'year';
+    if (!chart) return;
     const labels = year
       ? Array.from({ length: 365 }, (_, i) => new Date(Date.UTC(2026, 0, i + 1)).toISOString().slice(0, 10))
       : data.hours.map((_, i) => two(i) + ':00');
@@ -641,7 +678,7 @@ import { boardOrigin } from './site.js';
     <div class="actions"><button class="primary" data-act="share">${L('微信分享', 'Share on WeChat', 'WeChat で共有')} ${arrow}</button>
       <button class="textbtn" data-act="board">${L('查看年度榜单', 'View leaderboard', '年間ランキングを見る')}</button>
       ${offline && !data.demo ? `<button class="textbtn" data-act="join">${L('直接上榜', 'Join leaderboard', 'ランキングに参加')}</button>` : ''}</div>
-      <div class="outbound">${chapters.open('', L('ModelCost 首页', 'ModelCost home', 'ModelCost ホーム'))}${chapters.open('vbti/', L('VBTI 画像', 'VBTI profile', 'VBTI プロフィール'))}${chapters.summaryLink()}</div>`;
+      <div class="outbound">${valueLink()}${chapters.open('', L('ModelCost 首页', 'ModelCost home', 'ModelCost ホーム'))}${chapters.open('vbti/', L('VBTI 画像', 'VBTI profile', 'VBTI プロフィール'))}${chapters.summaryLink()}</div>`;
   }
   function help() {
     modal(
@@ -699,6 +736,7 @@ import { boardOrigin } from './site.js';
       <div class="makeIntro">
         <div class="makePair"><span>${esc(modelHistory.usageTitle)}</span><i>＋</i><span>${esc(modelHistory.costTitle)}</span></div>
         <h1 id="generateTitle" tabindex="-1">${esc(name)}</h1>
+        ${!offline ? toDesktop() : ''}
         <p>${L('把提示词复制给你常用的 AI 助手，或下载源码，在项目目录里用 Node.js 24 运行下面的命令。', 'Copy the prompt into your AI assistant, or download the code and run the commands below in the project folder with Node.js 24.', 'AI アシスタントに指示を送るか、ソースコードをダウンロードしてプロジェクトフォルダーで Node.js 24 を使い、下のコマンドを実行してください。')}</p>
         <p class="makePrivacy"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 4 9 8 11 4-2 8-6 8-11V5Z"/><path d="m8 12 3 3 5-6"/></svg>${esc(privacyNote)}</p>
       </div>
@@ -717,6 +755,8 @@ npm start</textarea>
           <button class="minor" data-act="copyCommands">${copyIcon}${esc(commandLabel)}</button>
         </div>
         <div class="makeLinks">
+          <button class="textbtn" data-act="invite">${esc(valueText.inviteCopy)}</button>
+          ${valueLink()}
           <button class="textbtn" data-act="sample">${L('先看示例', 'View sample', 'サンプルを見る')}</button>
           <a href="https://github.com/Han-1413141/token-year" target="_blank" rel="noopener noreferrer">${L('在 GitHub 查看源码', 'View source on GitHub', 'GitHub でソースコードを見る')} ↗</a>
           <details><summary>${L('私人手记', 'Private notes', '非公開メモ')}</summary><p>${L('你的发言和 AI 的工作分开记录。有足够的上下文时，电脑会自动整理任务手记和时间线。完整报告留在本机，分享卡和榜单不含手记。', 'The report separates your messages from the AI’s work. When there’s enough context, your computer builds task notes and a timeline. The full report stays on your device. Share cards and the leaderboard exclude your notes.', '本人の発言と AI の作業を分けて記録します。情報が十分にあれば、端末内でタスクのメモとタイムラインを自動作成します。完全版レポートは端末内に残り、シェアカードやランキングにメモは含まれません。')}</p></details>
@@ -844,6 +884,10 @@ npm start</textarea>
       .filter(Boolean)
       .join('　');
   }
+  function publicAlias(entry) {
+    if (!entry.github) return esc(entry.alias);
+    return `<a dir="ltr" target="_blank" rel="noopener noreferrer" href="https://github.com/${encodeURIComponent(entry.github)}">@${esc(entry.github)}</a>`;
+  }
   function standings({ count, leaders, me }) {
     const top = leaders[0],
       boardUnit = unitFor(top?.total || 0);
@@ -854,12 +898,12 @@ npm start</textarea>
       ${
         me
           ? `<div class="myRank"><strong>${L('第 ', '#', '')}${full(me.rank)}${L(' 名', '', '位')}</strong> / ${full(count)}${L(' 条', '', '件')}　${me.percentile == null ? L('目前只有你上榜', 'You’re the first to join', '今のところ参加者はあなただけです') : L('超过 ', 'Ahead of ', 'ほかの記録の ') + me.percentile.toFixed(1) + L('% 的其他记录', '% of other entries', '% を上回っています')}
-      <div>${esc(me.alias)}　${quantity(me.total, boardUnit)}${entryUnit}</div><div>${details(me)}</div></div>`
+      <div>${publicAlias(me)}　${quantity(me.total, boardUnit)}${entryUnit}</div><div>${details(me)}</div></div>`
           : top
-            ? `<p>${L('排在第一位的是 ', 'The leader is ', '1位は ')}<strong>${esc(top.alias)}</strong>${L('，共 ', ' with ', '、')}${fmt(top.total)}${entryUnit}${L('。', '.', 'です。')}</p>`
+            ? `<p>${L('排在第一位的是 ', 'The leader is ', '1位は ')}<strong>${publicAlias(top)}</strong>${L('，共 ', ' with ', '、')}${fmt(top.total)}${entryUnit}${L('。', '.', 'です。')}</p>`
             : `<p>${L('今年的第一张车票，等你来签收。', 'Be the first to claim this year’s ticket.', '今年最初の切符を受け取りませんか。')}</p>`
       }
-      <div class="leaders">${leaders.map((r) => `<div class="leader ${me?.alias === r.alias ? 'mine' : ''}"><em>${two(r.rank)}</em><span>${esc(r.alias)}${details(r) ? `<small>${details(r)}</small>` : ''}</span><b>${quantity(r.total, boardUnit)}</b></div>`).join('')}</div>
+      <div class="leaders">${leaders.map((r) => `<div class="leader ${me?.alias === r.alias ? 'mine' : ''}"><em>${two(r.rank)}</em><span>${publicAlias(r)}${details(r) ? `<small>${details(r)}</small>` : ''}</span><b>${quantity(r.total, boardUnit)}</b></div>`).join('')}</div>
       <p class="fine">${count}${L(' 条记录 · 按全年 Token 排名前 50，同分并列。数据由用户自报。', (count === 1 ? window.YearLocale.msg(' entry') : window.YearLocale.msg(' entries')) + window.YearLocale.msg(' · Top 50 by annual tokens. Ties share a rank. All totals are self-reported.'), '件 · 自己申告による年間トークン数の上位50位までを表示します。同数は同順位です。')}${leaders.some((x) => x.codexMinutes) || me?.codexMinutes ? L(' Codex 时长按已完成的主回合累加，并行任务会重叠。', ' Codex runtime adds up completed main-thread turns. Parallel work may overlap.', ' Codex の実行時間は完了したメインスレッドのターンを合算し、並行作業の時間は重複します。') : ''}</p>
       <div class="actions"><button class="primary" data-act="join">${me ? L('更新我的记录', 'Update my entry', '登録を更新') : L('直接上榜', 'Join leaderboard', 'ランキングに参加')} ${arrow}</button>
       ${me ? `<button class="textbtn" data-act="remove">${L('撤回记录', 'Remove entry', '登録を取り消す')}</button>` : `<button class="textbtn" data-act="dismiss">${L('关闭', 'Close', '閉じる')}</button>`}</div>`,
@@ -939,6 +983,20 @@ npm start</textarea>
       }
       rememberSharing(result.me);
       standings(result);
+      const options = document.createElement('div');
+      options.className = 'mvBoard';
+      panel.append(options);
+      const identity = document.createElement('div');
+      options.append(identity);
+      window.YearGithub.init(identity, {
+        me: result.me, boardKey: key, messages: valueText, lang: window.YearLocale.code,
+        refresh: () => board(), close: () => box.close(),
+      });
+      const openComparison = document.createElement('button');
+      openComparison.className = 'textbtn';
+      openComparison.dataset.act = 'peers';
+      openComparison.textContent = 'ModelCost · ' + valueText.peers + ' ↗';
+      options.append(openComparison);
       if (method === 'DELETE') toast(L('已撤回你的上榜记录', 'Your entry was removed.', 'ランキングから登録を削除しました。'));
     } catch (e) {
       toast(
@@ -1142,9 +1200,33 @@ npm start</textarea>
         demo: !!data.demo,
       },
     });
+    const shareActions = $('#panel .shareSetup .actions');
+    if (shareActions) {
+      const copy = document.createElement('button');
+      copy.className = 'primary';
+      copy.dataset.act = 'invite';
+      copy.textContent = valueText.inviteCopy;
+      const imageCopy = shareActions.querySelector('.primary');
+      if (imageCopy) imageCopy.className = 'textbtn';
+      shareActions.prepend(copy);
+      const invitation = $('#panel .inviteInfo b');
+      if (invitation && !unpublished) {
+        const link = document.createElement('a');
+        link.href = inviteURL;
+        link.rel = 'noopener noreferrer';
+        link.target = '_blank';
+        link.dir = 'ltr';
+        link.textContent = new URL(boardOrigin).host + ' ↗';
+        invitation.replaceChildren(valueText.onPC + '   ', link);
+      }
+    }
   }
   const actions = {
     ...chapters.actions,
+    value: () => window.YearValue.open(data || window.SAMPLE, { origin: boardOrigin }),
+    peers: () => { box.close(); window.YearValue.open(null, { origin: boardOrigin, tab: 'peers' }); },
+    invite: () => invite(),
+    sendPC: () => invite(true),
     history: watchHistory,
     chooseFile,
     gallery,
@@ -1284,4 +1366,11 @@ npm start</textarea>
   window.addEventListener('hashchange', syncGeneration);
   syncGeneration();
   acceptReport();
+  if (!offline) window.YearPeers.receive(entry =>
+    window.YearValue.open(null, { origin: boardOrigin, tab: 'peers', entry }));
+  if (location.hash === '#value' || location.hash === '#habits') {
+    window.YearValue.open(data || window.SAMPLE, { origin: boardOrigin, tab: location.hash.slice(1) });
+  } else if (location.hash === '#peers') {
+    window.YearValue.open(data, { origin: boardOrigin, tab: 'peers' });
+  }
 })();

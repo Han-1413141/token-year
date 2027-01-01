@@ -1,0 +1,164 @@
+/* Shared by the web preview and both standalone reports. */
+body:has(#mcValue[open]) { overflow: hidden }
+#mcValue {
+  --ink: #f5f8ff;
+  --soft: #bbd0e6;
+  --rule: #c0deff26;
+  --warm: #ffdc97;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color-scheme: dark;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 86% 0%, #315b774f, transparent 54%),
+    radial-gradient(ellipse at 17% 92%, #49376033, transparent 55%),
+    linear-gradient(115deg, #091425, #10253f 70%, #112847) fixed;
+  text-align: start;
+  font: 15px/1.65 system-ui, "Microsoft YaHei", sans-serif;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  letter-spacing: normal;
+}
+#mcValue * { box-sizing: border-box }
+#mcValue .mvBox { width: min(1090px, 90%); margin: auto; padding: clamp(20px, 4vh, 54px) 0 76px }
+#mcValue .mvHead, #mcValue .mvRow, #mcValue .mvTabs {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px
+}
+#mcValue .mvHead { border-bottom: 1px solid var(--rule); padding-bottom: 18px }
+.mvBrand { font: 600 16px system-ui, sans-serif; letter-spacing: .07em; white-space: pre; direction: ltr }
+#mcValue .mvBrand::before { content: '✦'; color: var(--warm); margin-right: .7em }
+#mcValue .mvFlag {
+  display: inline-block; padding: 3px 11px; border: 1px solid #91edd63d; border-radius: 18px;
+  background: #96efcf0d; color: #a9ecdd; font-size: 13px
+}
+#mcValue .mvTabs { margin: 24px 0 28px; gap: 10px }
+#mcValue button, #mcValue .mvLink, .mvOpen, .mvHandoff button {
+  cursor: pointer; border: 0; border-radius: 50px; min-height: 42px; max-width: 100%;
+  color: inherit; background: transparent; font: 600 14px/1.4 system-ui, sans-serif;
+  padding: 10px 18px; letter-spacing: normal; text-decoration: none; transition: background-color .18s ease
+}
+#mcValue .mvBack { color: var(--soft); margin-inline-start: auto; padding-inline: 4px }
+#mcValue .mvTab { border: 1px solid var(--rule); color: var(--soft); background: #d7ecff07 }
+#mcValue .mvTab[aria-pressed="true"] { color: var(--warm); background: #f9d4900e; border-color: #f9d49080 }
+#mcValue .mvLink { color: #acdfff; padding-inline: 0; border-radius: 0 }
+#mcValue .mvBtn, .mvHandoff button { background: var(--warm, #ffdc97); color: #132238 }
+#mcValue .mvBtn:hover, .mvHandoff button:hover { background: #ffebc6 }
+#mcValue .mvTab:hover { background-color: #ffffff14 }
+#mcValue .mvLink:hover, #mcValue .mvBack:hover { color: white; text-decoration: underline }
+#mcValue :focus-visible, .mvOpen:focus-visible { outline: 2px solid var(--warm, #ffdc97); outline-offset: 4px }
+#mcValue :disabled { cursor: default; opacity: .68 }
+#mcValue h2, #mcValue h3, #mcValue h4 { margin: 0 0 16px; color: inherit; text-wrap: balance; letter-spacing: normal }
+#mcValue h2 { font: 550 clamp(28px, 3.1vw, 44px)/1.35 Georgia, 'Songti SC', SimSun, serif }
+#mcValue h3 { font: 600 23px/1.5 system-ui, sans-serif; margin-top: 34px }
+#mcValue h4 { font: 500 15px/1.5 system-ui, sans-serif; margin-top: 24px; color: var(--warm) }
+#mcValue .mvText, #mcValue .mvMessage { margin: 14px 0; color: var(--soft); font: inherit }
+#mcValue .mvMessage { color: var(--warm) }
+#mcValue .mvRow { margin: 12px 0 }
+#mcValue .mvGrid, #mcValue .mvScores, #mcValue .mvChoice {
+  display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(214px, 100%), 1fr)); margin: 20px 0
+}
+#mcValue .mvStat, #mcValue .mvChoice label {
+  padding: 18px 22px; border-radius: 16px; border: 1px solid var(--rule);
+  background: linear-gradient(126deg, #d5eaff0e, #c4d5ff05); color: var(--soft)
+}
+#mcValue .mvStat:first-child { background: linear-gradient(113deg, #ffcf881e, #ffe0a707); border-color: #ffcf8844 }
+#mcValue .mvStat bdi { display: block; font-size: clamp(25px, 2.4vw, 36px); font-weight: 600; color: var(--ink) }
+#mcValue .mvStat:first-child bdi { color: var(--warm) }
+#mcValue small { font-size: 13px; color: var(--soft) }
+#mcValue .mvTable { overflow: auto; margin: 20px 0; border-block: 1px solid var(--rule); scrollbar-width: thin }
+#mcValue table { width: 100%; border-collapse: collapse; min-width: 540px; background: none; font-size: 15px }
+#mcValue :is(th, td) {
+  padding: 14px 11px; text-align: end; vertical-align: middle; position: static; color: var(--ink);
+  font: inherit; border: 0; border-bottom: 1px solid var(--rule); background: transparent; overflow-wrap: normal
+}
+#mcValue th { color: var(--soft); font-size: 13px; background: #b5deff08 }
+#mcValue tr:last-child td { border: none }
+#mcValue tr:hover td { background-color: #badfff09 }
+#mcValue tr > :is(:first-child,:nth-child(2)) { text-align: start }
+#mcValue tbody tr:first-child td:first-child { color: var(--warm) }
+#mcValue .mvModel { display: inline-flex; gap: 9px; min-width: 132px; align-items: center; overflow-wrap: anywhere }
+#mcValue .mvModel span { display: inline-flex; align-items: center }
+#mcValue .mvModel svg { width: 23px; height: 23px }
+#mcValue .mvBar { display: grid; gap: 6px 12px; min-width: 100px }
+#mcValue .mvBar > i { border-radius: 8px; background: #a9d2f426; display: block; height: 5px; grid-column: 1 / -1 }
+#mcValue .mvBar > i > i { display: block; border-radius: inherit; height: 100%; background: linear-gradient(95deg, #80bceb, #8de4d8) }
+#mcValue tr:first-child .mvBar > i > i { background: linear-gradient(90deg, #ee9c68, var(--warm)) }
+#mcValue .mvScores { grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 16px 46px }
+#mcValue .mvScores .mvBar { grid-template-columns: 1fr auto auto; align-items: baseline }
+#mcValue .mvAdvice { margin: 10px 0; border-inline-start: 2px solid #ffdc9788; padding: 9px 18px; color: #daebfd; background: #d6e4ff06 }
+#mcValue .mvChoice { grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)) }
+#mcValue .mvChoice label { display: flex; gap: 15px; cursor: pointer }
+#mcValue .mvChoice label:has(:checked) { border-color: #9be6d366 }
+#mcValue .mvChoice input { margin: 5px 0; width: 18px; height: 18px; accent-color: #9be6d3 }
+#mcValue .mvChoice label div { flex: 1 }
+#mcValue .mvChoice .mvRow { justify-content: space-between; margin: 0 0 6px }
+#mcValue .mvChoice bdi { color: var(--ink) }
+.mvOpen { display: block; margin: 22px auto; border: 1px solid currentColor; color: inherit }
+.mvOpen:hover, .mvPortal:hover { text-decoration: underline }
+.inviteInfo a { color: #ffdf9b; text-underline-offset: 4px; word-break: break-all }
+.mvBoard { margin-top: 20px; padding-top: 18px; border-top: 1px solid #b2d4f52b }
+.mvBoard .actions, .shareSetup .actions { flex-wrap: wrap }
+.mvHandoff { display: none }
+#invitation { width: 100%; height: 9em; color: inherit; padding: 14px; background: #081832; border: 1px solid #aec9ed55; border-radius: 10px }
+@media (max-width: 760px) {
+  .mvHandoff { display: grid; justify-items: start; margin: 14px 0; gap: 8px; font-size: 13px; color: #c9d9ea }
+  #mcValue .mvBox { width: 91% }
+  #mcValue .mvHead, #mcValue .mvTabs { gap: 8px }
+  #mcValue .mvBrand { font-size: 14px }
+  #mcValue .mvTab { padding: 8px 12px }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #mcValue .mvBar i i { animation: mvReveal .48s ease-out both; transform-origin: left }
+  [dir="rtl"] #mcValue .mvBar i i { transform-origin: right }
+  @keyframes mvReveal { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+}
+/* Keep the invitation usable when someone opens the shared URL on a phone. */
+@media (max-width: 760px) {
+  #journey > header { padding: 16px 14px 0; min-width: 0; gap: 8px; flex-wrap: wrap }
+  #journey > header nav { gap: 5px; max-width: 100%; flex-wrap: wrap; margin-inline-start: auto }
+  #journey > header nav button, #journey #language { min-width: 34px; height: 35px }
+  #journey #language { max-width: 113px; padding-inline-start: 12px; font-size: 12px }
+  #journey #ranking { font-size: 0; gap: 0; padding: 0; width: 35px }
+  #journey #ranking svg { width: 17px; height: 17px; stroke: currentColor; fill: none }
+  #journey #cast { padding: 0 9px; font-size: 12px; overflow-wrap: anywhere }
+  #journey #brand { gap: 4px; font-size: 16px }
+  #journey #brand svg { width: 30px; height: 30px }
+  #journey #badge:empty { display: none }
+  #journey .sheet.p0 { width: 100%; margin: 0; padding: 12px 0 }
+  #journey .p0 .topline { gap: 11px; letter-spacing: .06em; font-size: 13px }
+  #journey .p0 h1 { font-size: clamp(32px, 10.7vw, 54px); line-height: 1.22; letter-spacing: .02em; margin: 16px 0 }
+  #journey .p0 .lead { margin: 10px 0; line-height: 1.65; font-size: 15px; text-shadow: 0 1px 4px #001329 }
+  #journey .p0 .actions { margin-top: 22px; gap: 10px 18px }
+  #journey .p0 .actions button { font-size: 14px; max-width: 100%; overflow-wrap: anywhere }
+  #journey .p0 .actions .primary { min-height: 46px; padding: 10px 16px; background: #12294099; color: white; border: 1px solid #dfeeff50 }
+  #journey .p0 .outbound { gap: 6px 15px; margin-top: 16px }
+  #journey .p0 .outbound > * { font-size: 13px; overflow-wrap: anywhere }
+  #journey .p0:has(.mvHandoff) { display: flex; flex-direction: column }
+  #journey .p0 .mvHandoff { order: 1; margin: 12px 0 0 }
+  #journey .p0 .mvHandoff ~ .outbound { order: 3 }
+  #journey .p0:has(.mvHandoff) .actions { order: 2; margin-top: 14px }
+  .mvHandoff button { min-height: 49px; padding-inline: 22px; font-size: 16px }
+  .mvHandoff span { color: #eaf4ff; text-shadow: 0 1px 3px #00152e }
+  #journey footer { min-width: 0; max-width: 100%; gap: 8px; overflow-x: auto }
+  body[data-page="0"] #journey #shade { background: linear-gradient(115deg, #08162d96, #000a2112), linear-gradient(0deg,#06152ce3,transparent 90%) }
+  #mcValue .mvCompare table { min-width: 0; font-size: 12px; width: 100%; table-layout: fixed }
+  #mcValue .mvCompare :is(td, th) { padding: 10px 4px; overflow-wrap: anywhere }
+  #mcValue .mvCompare .mvBar { min-width: 0 }
+}
+@media (max-width: 520px) {
+  #journey #brand span { display: none }
+  #journey #brand { margin-inline-end: auto }
+  #journey #language { max-width: 101px }
+  #journey #cast { max-width: min(25vw, 100px); line-height: 1.15 }
+  #journey #badge:not(:empty) { display: none }
+}

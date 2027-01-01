@@ -63,6 +63,10 @@ Ni zan yanke shawarar ko zan shiga jerin masu kan gaba.
 
 ## Ƙirƙiri rahotonka
 
+**Kwafi saƙon gayyata** · [Buɗe a kwamfuta](https://year.modelcost-ai.com/?lang=ha#generate)
+
+Za ku iya duba misali da farko. Ku aika wa kanku wannan hanyar haɗin, sannan ku buɗe ta a kwamfutar da aka adana tarihin.
+
 A kwamfutar da ke da tarihin zaman aikinka, ka sauke [Token Year](https://github.com/Han-1413141/token-year) ko ka yi kwafinsa ta Git. Ka buɗe kundin aikin a tagar umarni. Ka yi amfani da Node.js 24 da npm. Zaɓin nazarin buƙatar farko yana amfani da Python 3.11+ da ɗakin karatunsa na yau da kullum. Ana buƙatar intanet don girka abubuwan da shirin ya dogara da su. Yayin ƙirƙirar rahoto ana karanta rajistocin kwamfuta a inda suke, ba tare da intanet ko shiga asusu ba.
 
 ```sh
@@ -74,8 +78,8 @@ Ka buɗe `my-year/token-year-2026.html` a Chrome ko Edge. Ka yi amfani da maɓal
 
 | Fayil a `my-year/` | Abin da ke ciki |
 | --- | --- |
-| `token-year-2026.html` | Rahoton amfani · Rahoto mai amsa wa mai karatu wanda ke ɗauke da duk abin da yake buƙata |
-| `cost-year-2026.html` | Ƙiyasin kuɗin shekara · AgentRates |
+| `token-year-2026.html` | Rahoton amfani · Rahoto mai amsa wa mai karatu wanda ke ɗauke da duk abin da yake buƙata · Na zaɓi (`--outcomes`) · Jimillar kuɗin da aka kashe · Kuɗin kowane aiki da aka karɓa |
+| `cost-year-2026.html` | Ƙiyasin kuɗin shekara · AgentRates · Na zaɓi (`--outcomes`) · Jimillar kuɗin da aka kashe · Kuɗin kowane aiki da aka karɓa |
 | `token-year-2026.json` | Cikakkun ƙididdiga da rubutun sirri |
 | `token-year-2026.entry.json` | Jimillar shekara, ta samfuran AI da ta ayyuka da suka cancanci shiga jerin masu kan gaba na zaɓi kaɗai |
 
@@ -202,11 +206,54 @@ Rahotannin biyu suna amfani da jerin farashin [AgentRates](https://rates.modelco
 
 Babban adadin yana nuna amfanin da aka samu farashinsa kaɗai. Na'urar lissafin shekara gaba ɗaya tana farawa da matsakaicin wannan farashi, wanda za ka iya gyarawa. Amfanin da ba a san farashinsa ba na iya bambanta a rabon samfuran AI ko amfanin ma'ajiyar wucin gadi.
 
+## Ƙima da ɗabi'un amfani
+
+### Jerin farashin da aka sanar bisa amfani iri ɗaya · A wannan na'ura kaɗai
+
+Kwatanta farashin da aka sanar a yuan na Sin ga kowane token miliyan ɗaya, bisa rabon shigarwa, karantawa da rubutawa a ma'ajiyar wucin gadi da fitarwa a amfaninka da aka san farashinsa. Ana amfani da daidaitaccen farashin ɗan gajeren lokaci na kowane mai samarwa don rubutawa a ma'ajiyar. Farashi ba ya nuna ingancin amsa.
+
+**Ɗabi'un amfani na** · Kwanakin amfani · Adadin samfuran da ka yi amfani da su · Kason amfani da babban samfurinka · Kason amfani a ranar da aka fi aiki
+
+**Ka gwada haka a gaba** · Saka dogayen bayanan da kake maimaitawa a farkon tambaya, sannan ka sa buƙatun da ke sauyawa a ƙarshe. A gaba, kwatanta kason da aka samu a ma'ajiyar wucin gadi. Ba wa samfura biyu wasu ayyuka iri ɗaya. Yi amfani da sharuɗɗan karɓa iri ɗaya, ka rubuta sau nawa aka sake gwadawa da jimillar kuɗin da aka kashe.
+
+### Kuɗin kowane aiki da aka karɓa · Na zaɓi
+
+[Shigo da bayanan karɓar aiki na ModelCost](../modelcost-outcomes.md) · `--outcomes`
+
+Kwatanta a cikin rukuni ɗaya kawai. Jimillar kuɗi ta haɗa da na ƙoƙarin da bai yi nasara ba da na sake gwadawa. Raba jimillar kuɗi da adadin ayyukan da aka karɓa. A yi taka-tsantsan da fassarar sakamako idan ayyukan ba su kai 10 ba.
+
+```sh
+node cli.mjs --out my-year/with-outcomes --outcomes ../ModelCost/.local/outcomes.json
+```
+
+### Yadda kake bayyana aiki
+
+Taƙaitaccen bayani a kan na’ura ya ƙunshi har zuwa filaye 168, ciki har da filaye 12 na asali. Ana nuna har zuwa fannoni 10 na buƙatun farko gwargwadon bayanan da ake da su. An dogara da tambayarka ta farko a kowace babbar tattaunawar Codex. Tambaya ɗaya na iya shiga rukuni fiye da ɗaya. Ana lissafa kaso daga bayanan da ke da hujja kawai.
+
+Kana bayar da bayanai ko misalai · Kana raba aiki zuwa matakai ko tsara jerinsu · Kana bayyana sharuɗɗan karɓar aiki · Kana iyakance abin da za a gyara · Kana neman tabbaci da farko ko iyakance abin da za a yi · Kana ƙayyade yadda za a miƙa aiki · Kana neman a tantance tushe · Kana kwatanta hanyoyi ko auna ribobi da illoli · Kana neman gyara sau da dama · Kana ba da damar yanke shawara da kai
+
+[Bayanan da aka taƙaita a na'urar](../../src/request-stats.py) · Fitar da ma'aunan na'urar · `modelcost-local-2026.json`
+
+### [Kwatancen shekara ta 2026](../../worker/peers.md) · Kwatantawa ba tare da suna ba
+
+Shiga kwatancen shekara na ModelCost na son rai ne. Lambobin taƙaitaccen bayani da ka zaɓa a ƙasa kawai za a tura. Kwatancen ya bambanta da jerin matsayin shekara na jama'a. Ba za a tura tattaunawa, fayiloli, bayanan asusu, ainihin kuɗi ko ranaku ba.
+
+- Dole · Kwanakin amfani · Adadin samfuran da ka yi amfani da su · Kason amfani da babban samfurinka · Kason amfani a ranar da aka fi aiki
+- Na zaɓi · Kason shigarwa da aka samu a ma'ajiyar wucin gadi · Matsakaicin farashinka a kowace raka'a + Kason fitarwa + Kason amfani da aka san farashinsa (≥ 90%) · Kana bayyana sharuɗɗan karɓar aiki (%) + Samfurin tambayoyin farko (≥ 10)
+
+**Kwatanta da sauran mutane → Duba bayanan kwatance tukuna → Tabbatar da turawa ka kwatanta**
+
+Kowane ma'auni yana buƙatar aƙalla wasu bayanai 10. Ana kwatanta matsakaicin farashi ne kawai idan an san farashin aƙalla 90% na amfani kuma kason fitarwa yana mataki ɗaya. Kowane kaso yana nuna rabon bayanan sauran mahalarta da ƙimarsu ta yi ƙasa da taka a wannan ma'auni. Ana zagaye kason zuwa mafi kusa cikin tazarar maki 10 na kashi ɗari. Mahalarta na son rai ba sa wakiltar duk masu amfani. Ƙima mai yawa ko kaɗan ba ta nuna inganci.
+
+Bayan ka shiga, za ka ga matsayinka a rukuninka. Za ka iya sabunta ko janye bayananka a wannan burauzar. Idan ka goge bayanan shafin, za ka rasa shaidar da ake buƙata don sarrafa bayananka.
+
+Ajiye fayil ɗin kwatance · `modelcost-compare-2026.json` · [Sarrafa bayanan kwatance](https://year.modelcost-ai.com/?lang=ha#peers)
+
 ## ModelCost da VBTI
 
 Ka binciki aikin misali da aka ƙirƙira aka kuma ɓoye bayanan sirrinsa a shafin farko don ganin bambancin raba aiki don kwatanta kuɗi da kundin ayyuka na sirri. Buɗe misalai, sauya rukuni da adana kundin ayyuka ba sa aika komai.
 
-[ModelCost Stats](https://github.com/Han-1413141/ModelCost/blob/main/modelcost-stats/i18n/README.ha.md) 0.5.0 yana amfani da `task-features/1.3`. Daga cikin filayensa 600, guda 207 na iya amfani da shaidar da ake da ita lokacin gabatar da buƙata. Shirin mai zaman kansa yana kuma sarrafa bayanan aiwatarwa, kuɗi da karɓar aiki. Bayan tacewa, Token Year yana aika har raka'o'in lambar UTF-16 guda 8,192 na buƙatar farko da aka iya ganewa a 2026 daga kowace babbar tattaunawar Codex zuwa Python ta hanyar sadarwar cikin kwamfuta. Yana riƙe adadin waɗanda suka dace da waɗanda suka cancanci dubawa kaɗai ga siffofin Boolean guda 12, tare da adadin tattaunawa, yawan lokutan da aka gajarta rubutu da cikakkun bayanan siga. Siffofi na iya haɗuwa kuma ba za su tabbatar da nasara ba. Rahoton yana aiki ko da babu Python ko an gaza fassara tsarin bayanai. `--no-text` yana tsallake wannan mataki.
+[ModelCost Stats](https://github.com/Han-1413141/ModelCost/blob/main/modelcost-stats/i18n/README.ha.md) 0.5.0 yana amfani da `task-features/1.3`. Daga cikin filayensa 600, guda 207 na iya amfani da shaidar da ake da ita lokacin gabatar da buƙata. Shirin mai zaman kansa yana kuma sarrafa bayanan aiwatarwa, kuɗi da karɓar aiki. Bayan tacewa, Token Year yana aika har raka'o'in lambar UTF-16 guda 8,192 na buƙatar farko da aka iya ganewa a 2026 daga kowace babbar tattaunawar Codex zuwa Python ta hanyar sadarwar cikin kwamfuta. Yana riƙe adadin waɗanda suka dace da waɗanda suka cancanci dubawa ga siffofin Boolean guda 12, tare da adadin tattaunawa, yawan lokutan da aka gajarta rubutu da cikakkun bayanan siga. Siffofi na iya haɗuwa kuma ba za su tabbatar da nasara ba. Rahoton yana aiki ko da babu Python ko an gaza fassara tsarin bayanai. `--no-text` yana tsallake wannan mataki.
 
 Sashen da ke ƙarƙashin [lasisin MIT](../../public/opencost.LICENSE.txt) a `src/modelcost_stats/` yana aiki a kwamfutarka. Sigar shafin da aka gina ba ta ƙunshi Python ko ƙididdigar mutum ba. Don yin kwatanci na ainihi, ka zaɓi ayyuka masu kama da juna a faɗin aiki da ƙa'idojin karɓarsa, sannan ka duba shaidu, kuɗi da zaɓuɓɓukan rabawa a ModelCost.
 
@@ -222,9 +269,17 @@ Rubutattun umarnin shirin da hotuna suna cikin fayil ɗin HTML, kuma yana hana b
 
 **Jerin masu kan gaba.** Ka buɗe shi daga bangon rahoton. Rahoton yana tura taƙaitattun bayanan da za ka iya zaɓa kaɗai zuwa sabuwar taga don ka duba. Idan burauza ta hana buɗe sabuwar taga, ka zaɓi `token-year-2026.entry.json` a shafin. Burauza za ta karanta fayil ɗin a na'urarka. Sai ka tabbatar kafin a aika abin da ka zaɓa zuwa API.
 
-Da farko an zaɓi ainihin adadin token na shekara, samfurin AI guda ɗaya da ka fi amfani da shi da adadin token ɗinsa, yawan kwanakin da ka yi aiki da mintunan manyan zagayen tattaunawa na Codex da aka rubuta, idan akwai. Mintunan sun haɗa da lokacin jira, kuma ana ƙirga kowane zagaye dabam ko da an yi su lokaci guda. Sunayen samfuran da aka bayyana ga jama'a ko dangin samfuran da za a iya ganewa kaɗai ake nunawa. Ka cire zaɓin samfur da aikin da ka yi don raba jimilla kaɗai. Za a riƙe zaɓuɓɓukanka idan ka sabunta bayanai. Ba a nuna kwanan wata, tattaunawa, jimloli, farashi, nazarin ayyuka, siffofin ModelCost ko asusu a jerin ba.
+Da farko an zaɓi ainihin adadin token na shekara, samfurin AI guda ɗaya da ka fi amfani da shi da adadin token ɗinsa, yawan kwanakin da ka yi aiki da mintunan manyan zagayen tattaunawa na Codex da aka rubuta, idan akwai. Mintunan sun haɗa da lokacin jira, kuma ana ƙirga kowane zagaye dabam ko da an yi su lokaci guda. Sunayen samfuran da aka bayyana ga jama'a ko dangin samfuran da za a iya ganewa kaɗai ake nunawa. Ka cire zaɓin samfur da aikin da ka yi don raba jimilla kaɗai. Za a riƙe zaɓuɓɓukanka idan ka sabunta bayanai. Ba a nuna kwanan wata, tattaunawa, jimloli, farashi, nazarin ayyuka, siffofin ModelCost a jerin ba.
 
-Ana jera waɗanda suka shiga da son ransu bisa yawan token na shekara. Ana nuna sunan laƙabi da ainihin jimillar shekara ga kowa. Mai masaukin shafin yana kula da zirga-zirgar bayanai a hanyar sadarwa, kuma manhajar ba ta adana adiresoshin IP. Ba za a iya tabbatar da cewa kowa ya shiga sau ɗaya tak ko cewa lissafin kuɗi daidai yake ba. Ka yi amfani da burauza ɗaya don sabuntawa ko janye bayananka. Idan ka goge bayanan shafin, za ka iya rasa shaidar da ke ba ka ikon sarrafa bayananka. Duba [jagorar jerin masu kan gaba](../../worker/README.md).
+Ana jera waɗanda suka shiga da son ransu bisa yawan token na shekara. A tsarin farko ana nuna sunan laƙabi da ainihin jimillar shekara ga kowa. Mai masaukin shafin yana kula da zirga-zirgar bayanai a hanyar sadarwa, kuma manhajar ba ta adana adiresoshin IP. Ba za a iya tabbatar da cewa kowa ya shiga sau ɗaya tak ko cewa lissafin kuɗi daidai yake ba. Ka yi amfani da burauza ɗaya don sabuntawa ko janye bayananka. Idan ka goge bayanan shafin, za ka iya rasa shaidar da ke ba ka ikon sarrafa bayananka. Duba [jagorar jerin masu kan gaba](../../worker/README.md).
+
+### [Nuna sunan GitHub a jerin matsayi](../../worker/identity.md) · Na zaɓi
+
+Ba a nuna sunanka sai ka tabbatar. Bayan tabbatarwa, kowa zai iya ganin sunan mai amfani naka na GitHub da bayananka a jerin matsayi. Za ka iya daina nuna su a kowane lokaci.
+
+Nuna sunan GitHub a jerin matsayi → Shiga ModelCost → Sake dubawa bayan shiga → Tabbatar da bayyana sunan mai amfani na GitHub ga jama'a
+
+**Ɓoye sunan GitHub** · Idan ka ɓoye sunan mai amfani, bayananka za su ci gaba da kasancewa a jerin. Bayan sabuntawa, sake tabbatarwa don a nuna sunan.
 
 ## Haɓaka manhajar
 
@@ -236,7 +291,7 @@ npm run build
 
 Ka buɗe `http://127.0.0.1:4326/`. Yayin haɓaka manhajar a kwamfutarka, ana gudanar da SQL na Worker da SQLite a ƙwaƙwalwar wucin gadi. Ana komawa yadda aka fara duk lokacin da aka sake kunna shirin. `npm run demo` yana samar da ƙagaggen misali iri ɗaya a kowane lokaci. Yayin gina manhajar, ana tantance Cloudflare Build Output sannan a haɗa shafin jama'a da Worker a cikin ƙunshi ba tare da tura su zuwa sabar ba.
 
-Don [ɗaukar nauyin shafin da kanka](../../worker/README.md), ka sa sunan mai masaukin shafinka kaɗai a matsayin `reportHost` a `public/site.js`, sannan ka saita D1 da yankin sunaye na ƙayyade yawan buƙatu a `cloudflare.config.ts`. Sunayen da aka sa tun farko su ne `modelcost-token-year` na Worker da `modelcost-year-2026` na D1. Ka aiwatar da canje-canje daga `migrations/0001.sql` zuwa `0003.sql` a jere, ka tsallake waɗanda aka riga aka yi. Ka gina manhajar sannan ka wallafa ta da `cf deploy --prebuilt`. Idan ka sauya sunan mai masaukin shafin, sai ka sake ƙirƙirar rahotanni da katunan rabawa. Fayilolin HTML da PNG da ake da su za su ci gaba da kai masu amfani tsohon adireshin.
+Don [ɗaukar nauyin shafin da kanka](../../worker/README.md), ka sa sunan mai masaukin shafinka kaɗai a matsayin `reportHost` a `public/site.js`, sannan ka saita D1 da yankin sunaye na ƙayyade yawan buƙatu a `cloudflare.config.ts`. Sunayen da aka sa tun farko su ne `modelcost-token-year` na Worker da `modelcost-year-2026` na D1. Ka aiwatar da canje-canje daga `migrations/0001.sql` zuwa `0005.sql` a jere, ka tsallake waɗanda aka riga aka yi. Ka gina manhajar sannan ka wallafa ta da `cf deploy --prebuilt`. Idan ka sauya sunan mai masaukin shafin, sai ka sake ƙirƙirar rahotanni da katunan rabawa. Fayilolin HTML da PNG da ake da su za su ci gaba da kai masu amfani tsohon adireshin.
 
 ## Godiya da lasisi
 

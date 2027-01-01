@@ -1,6 +1,7 @@
 // Quoted prices per million text tokens, fixed snapshot, not a historical invoice.
 // Sources and limits are listed in README.md and in the report's cost dialog.
 export const fx = 6.6988;
+export const fxDay = '2026-12-31';
 export const priceDay = '2026-12-31';
 const table = new Map();
 function rates(names, currency, input, cached, output, write = null) {

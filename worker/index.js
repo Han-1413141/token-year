@@ -1,5 +1,9 @@
 import { YearEntry } from '../public/entry.js';
+import { handlePeers } from './peers.js';
+import { handleIdentity } from './identity.js';
 const MAX_BYTES = YearEntry.maxBytes;
+// Separate allowances per location. The 1800-unit binding keeps submissions at ~180/min.
+const WEIGHT = { public: 1, personal: 3, POST: 10, DELETE: 5 };
 const TOKEN = /^Bearer ([0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})$/i;
 const NAMES = [
   '云杉',
@@ -41,6 +45,7 @@ async function digestToken(token) {
 function entry(
   {
     digest,
+    login,
     total,
     model,
     model_total: modelTotal,
@@ -52,6 +57,8 @@ function entry(
 ) {
   const name = NAMES[parseInt(digest[0], 16)];
   const result = { alias: `${name}·${digest.slice(1, 9).toUpperCase()}`, total, rank };
+  if (typeof login === 'string' && login.length <= 39 && /^[a-z0-9]+(?:-[a-z0-9]+)*$/i.test(login))
+    result.github = login;
   if (YearEntry.family(model)) {
     if (YearEntry.known(modelName, model)) result.modelName = modelName;
     result.model = model;
@@ -99,6 +106,8 @@ async function board(db, method, digest, submission) {
   // 写入、榜单和本人位置放在同一批次，避免取到不同时间的排名。
   const statements = [];
   if (method === 'POST') {
+    // Replacing a public submission always requires fresh consent to name its owner.
+    statements.push(db.prepare('DELETE FROM board_identity_2026 WHERE digest = ?').bind(digest));
     statements.push(
       db
         .prepare(
@@ -124,20 +133,32 @@ async function board(db, method, digest, submission) {
   }
 
   statements.push(
-    db.prepare('SELECT COUNT(*) AS count FROM board_2026'),
-    db.prepare(
-      'SELECT digest, total, model, model_total, model_name, active_days, codex_minutes FROM board_2026 ORDER BY total DESC, digest ASC LIMIT 50',
-    ),
+    db.prepare(`
+      SELECT digest, total, model, model_total, model_name, active_days, codex_minutes, i.login,
+        (SELECT COUNT(*) FROM board_2026) AS count
+      FROM board_2026 LEFT JOIN board_identity_2026 AS i USING(digest)
+      ORDER BY total DESC, digest ASC LIMIT 50
+    `),
   );
   if (digest && method !== 'DELETE') {
+    // 用摘要顺序中至多 31 条的第 16 小值选择计数方向。样本只影响开销，不参与排名。
+    // 统计较近一侧和同分人数，另一侧由总数推得。恰好命中分界时跳过同分段。
     statements.push(
       db
         .prepare(
           `
-      SELECT digest, total, model, model_total, model_name, active_days, codex_minutes,
-        (SELECT COUNT(*) FROM board_2026 WHERE total > mine.total) AS higher,
-        (SELECT COUNT(*) FROM board_2026 WHERE total < mine.total) AS lower
-      FROM board_2026 AS mine WHERE digest = ?
+      WITH boundary AS (
+        SELECT COALESCE((
+          SELECT total FROM (SELECT total FROM board_2026 ORDER BY digest LIMIT 31)
+          ORDER BY total LIMIT 1 OFFSET 15
+        ), 0) AS pivot
+      )
+      SELECT digest, total, model, model_total, model_name, active_days, codex_minutes, i.login,
+        CASE WHEN mine.total >= pivot THEN (SELECT COUNT(*) FROM board_2026 WHERE total > mine.total) END AS higher,
+        CASE WHEN mine.total <= pivot THEN (SELECT COUNT(*) FROM board_2026 WHERE total < mine.total) END AS lower,
+        CASE WHEN mine.total <> pivot THEN (SELECT COUNT(*) FROM board_2026 WHERE total = mine.total) END AS tied
+      FROM board_2026 AS mine LEFT JOIN board_identity_2026 AS i USING(digest)
+      CROSS JOIN boundary WHERE mine.digest = ?
     `,
         )
         .bind(digest),
@@ -145,27 +166,29 @@ async function board(db, method, digest, submission) {
   }
 
   const results = await db.batch(statements);
-  const [stats, top, personal] = results.slice(method === 'GET' ? 0 : 1);
-  const { count } = stats.results[0];
+  const [top, personal] = results.slice(method === 'POST' ? 2 : method === 'DELETE' ? 1 : 0);
+  const count = top.results[0]?.count ?? 0;
   let rank = 0;
   const leaders = top.results.map((row, index, rows) => {
     if (row.total !== rows[index - 1]?.total) rank = index + 1;
     return entry(row, rank);
   });
   const mine = personal?.results[0];
-  const me = mine
-    ? {
-        ...entry(mine, mine.higher + 1),
-        percentile: count > 1 ? (100 * mine.lower) / (count - 1) : null,
-      }
-    : null;
+  let me = null;
+  if (mine) {
+    const higher = mine.higher ?? count - mine.lower - mine.tied;
+    const lower = mine.lower ?? count - mine.higher - mine.tied;
+    me = { ...entry(mine, higher + 1), percentile: count > 1 ? (100 * lower) / (count - 1) : null };
+  }
   return reply({ count, leaders, me });
 }
 
 async function handle(request, env) {
   const url = new URL(request.url);
   const { headers, method } = request;
-  if (url.pathname !== '/api/board') return reply({ error: '接口不存在。' }, 404);
+  if (url.pathname === '/api/peers') return handlePeers(request, env);
+  const identity = url.pathname === '/api/identity';
+  if (!identity && url.pathname !== '/api/board') return reply({ error: '接口不存在。' }, 404);
   if (!['GET', 'POST', 'DELETE'].includes(method)) {
     return reply({ error: '不支持此操作。' }, 405, { Allow: 'GET, POST, DELETE' });
   }
@@ -173,7 +196,7 @@ async function handle(request, env) {
   if ((method !== 'GET' || origin !== null) && origin !== url.origin) {
     return reply({ error: '请从排行榜所在页面访问。' }, 403);
   }
-  if (url.search !== '?year=2026' && !(method === 'POST' && !url.search)) {
+  if (url.search !== '?year=2026' && !(method === 'POST' && !identity && !url.search)) {
     return reply({ error: '仅支持 2026 年榜单。' }, 400);
   }
   if (method === 'DELETE' && request.body) {
@@ -185,9 +208,11 @@ async function handle(request, env) {
     return reply({ error: '匿名凭据缺失或无效。' }, 401, { 'WWW-Authenticate': 'Bearer' });
   }
   if (env.LIMITER) {
-    const { success } = await env.LIMITER.limit({ key: `board-2026:${method}` });
-    if (!success) return reply({ error: '访问频繁，请稍后重试。' }, 429);
+    const operation = method === 'GET' ? (token ? 'personal' : 'public') : method;
+    const { success } = await env.LIMITER.limit({ key: `${identity ? 'identity' : 'board'}-2026:${operation}`, delta: WEIGHT[operation] });
+    if (!success) return reply({ error: '访问频繁，请稍后重试。' }, 429, { 'Retry-After': '60' });
   }
+  if (identity) return handleIdentity(request, env, token ? await digestToken(token) : null);
   const submission = method === 'POST' ? await readTotal(request) : null;
   if (submission instanceof Response) return submission;
   const digest = token ? await digestToken(token) : null;

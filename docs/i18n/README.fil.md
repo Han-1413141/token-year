@@ -63,6 +63,10 @@ Ako ang magpapasya kung sasali ako sa ranggo.
 
 ## Gumawa ng sarili mong ulat
 
+**Kopyahin ang imbitasyon** · [Buksan sa computer](https://year.modelcost-ai.com/?lang=fil#generate)
+
+Puwede mo munang tingnan ang halimbawa. Ipadala sa sarili mo ang link na ito, saka buksan sa computer kung saan naka-save ang mga tala mo.
+
 Sa computer kung saan nakatago ang kasaysayan ng mga session mo, i-download o i-clone ang [Token Year](https://github.com/Han-1413141/token-year). Buksan sa terminal ang direktoryo ng proyekto. Gamitin ang Node.js 24 at npm. Gumagamit ng Python 3.11+ at ng karaniwang library nito ang opsiyonal na pagsusuri sa mga unang kahilingan. Kailangan ng internet para mai-install ang mga dependency. Sa paggawa ng ulat, binabasa ang mga lokal na log sa mismong kinalalagyan ng mga ito. Gumagana ito offline at hindi kailangang mag-sign in.
 
 ```sh
@@ -74,8 +78,8 @@ Buksan ang `my-year/token-year-2026.html` sa Chrome o Edge. Gamitin ang mga arro
 
 | File sa `my-year/` | Nilalaman |
 | --- | --- |
-| `token-year-2026.html` | Ulat ng paggamit · Interaktibong ulat na may lahat ng kailangan para gumana nang mag-isa |
-| `cost-year-2026.html` | Tinatayang taunang gastos · AgentRates |
+| `token-year-2026.html` | Ulat ng paggamit · Interaktibong ulat na may lahat ng kailangan para gumana nang mag-isa · Opsyonal (`--outcomes`) · Kabuuang gastos · Gastos bawat tinanggap na gawain |
+| `cost-year-2026.html` | Tinatayang taunang gastos · AgentRates · Opsyonal (`--outcomes`) · Kabuuang gastos · Gastos bawat tinanggap na gawain |
 | `token-year-2026.json` | Kumpletong estadistika at mga pribadong tala |
 | `token-year-2026.entry.json` | Mga kabuuan lang para sa taon, modelo at aktibidad na puwedeng isama sa opsiyonal na ranggo |
 
@@ -202,11 +206,54 @@ Ginagamit ng dalawang ulat ang offline na katalogo ng [AgentRates](https://rates
 
 Saklaw lang ng pangunahing halaga ang paggamit na may nakatalang presyo. Nagsisimula ang kalkulador para sa buong taon sa average na singil para rito, na maaari mong baguhin. Maaaring iba ang proporsiyon ng mga modelo o paggamit ng cache sa bahaging walang presyo.
 
+## Halaga, pagganap at mga gawi
+
+### Ranggo ng nakalistang presyo sa parehong paggamit · Sa device na ito lang
+
+Ihambing ang nakalistang presyo sa CNY bawat milyong token batay sa proporsyon ng input, pagbasa at pagsulat sa cache, at output na nakuwentahan na ng halaga. Para sa pagsulat sa cache, gamit ang default na panandaliang singil ng bawat provider. Hindi sukatan ng kalidad ng sagot ang presyo.
+
+**Mga gawi ko sa paggamit** · Mga araw na aktibo · Bilang ng modelong nagamit · Bahagi ng paggamit ng pangunahing modelo · Bahagi ng paggamit sa pinakaabalang araw
+
+**Subukan sa susunod** · Ilagay sa unahan ng tanong ang mahahabang materyal na paulit-ulit gamitin at sa dulo ang mga kahilingang nagbabago. Ihambing ang cache hit rate sa susunod. Ibigay sa dalawang modelo ang ilang magkakatulad na gawain. Gamitin ang parehong pamantayan sa pagtanggap at itala ang bilang ng muling pagsubok at kabuuang gastos.
+
+### Gastos bawat tinanggap na gawain · Opsyonal
+
+[Mag-import ng tala ng pagtanggap ng gawain sa ModelCost](../modelcost-outcomes.md) · `--outcomes`
+
+Maghambing lang sa loob ng iisang grupo. Hatiin ang kabuuang gastos, kasama ang mga bigo at inulit na pagsubok, sa bilang ng tinanggap na gawain. Mag-ingat sa pagbasa ng resulta kung wala pang 10 gawain.
+
+```sh
+node cli.mjs --out my-year/with-outcomes --outcomes ../ModelCost/.local/outcomes.json
+```
+
+### Paano ka nagbibigay ng gawain
+
+May hanggang 168 field sa lokal na buod, kasama ang 12 pangunahing field. Ipinapakita ang hanggang 10 aspeto ng mga unang kahilingan depende sa datos na mayroon. Batay sa unang tanong na ikaw mismo ang sumulat sa bawat pangunahing session ng Codex. Maaaring pumasok sa ilang kategorya ang isang tala. Mga talang may sapat na batayan lang ang kasama sa pagkukuwenta ng porsiyento.
+
+Nagbibigay ng materyal o halimbawa · Hinahati sa mga hakbang o itinatakda ang pagkakasunod-sunod · Nililinaw ang pamantayan sa pagtanggap · Nililimitahan ang saklaw ng pagbabago · Humihingi muna ng kumpirmasyon o nililimitahan ang pagkilos · Itinatakda ang anyo ng ipapasang resulta · Ipinapasuri ang mga sanggunian · Naghahambing ng mga opsyon o tumitimbang ng mga kalamangan at kahinaan · Humihiling ng ilang ulit na pagrebisa · Pinapayagang magpasya nang mag-isa
+
+[Mga field na binuod sa device](../../src/request-stats.py) · I-export ang mga sukatan sa device · `modelcost-local-2026.json`
+
+### [Taunang paghahambing 2026](../../worker/peers.md) · Paghahambing nang walang pangalan
+
+Boluntaryo ang pagsali sa taunang paghahambing ng ModelCost at hiwalay ito sa pampublikong taunang ranggo. Mga pinili mong numerong buod sa ibaba lang ang ia-upload. Walang ipapadalang chat, file, account, eksaktong gastos o petsa.
+
+- Kinakailangan · Mga araw na aktibo · Bilang ng modelong nagamit · Bahagi ng paggamit ng pangunahing modelo · Bahagi ng paggamit sa pinakaabalang araw
+- Opsyonal · Cache hit rate ng input · Karaniwang presyo mo bawat yunit + Bahagi ng output + Bahagi ng paggamit na nakuwentahan ng halaga (≥ 90%) · Nililinaw ang pamantayan sa pagtanggap (%) + Mga sampol ng unang tanong (≥ 10)
+
+**Ihambing sa iba → Silipin ang datos para sa paghahambing → Kumpirmahin ang pag-upload at ihambing**
+
+Kailangan ng hindi bababa sa 10 iba pang tala sa bawat sukatan. Para sa karaniwang presyo, inihahambing lang ang mga talang nakuwentahan ang halaga ng hindi bababa sa 90% ng paggamit at nasa parehong saklaw ang bahagi ng output. Ipinapakita sa ibaba ang porsiyento ng mga tala ng ibang kalahok na mas mababa sa iyo sa bawat sukatan, na ni-round sa pinakamalapit na multiple ng 10 percentage points. Hindi kinakatawan ng boluntaryong sampol ang lahat ng gumagamit. Hindi sukatan ng husay ang taas o baba ng halaga.
+
+Kapag sumali ka, makikita mo ang puwesto mo sa iyong grupo. Maaari mong i-update o bawiin ang datos sa browser na ito. Kapag binura mo ang data ng site, mawawala ang kredensiyal para pamahalaan ang tala mo.
+
+I-save ang file ng paghahambing · `modelcost-compare-2026.json` · [Pamahalaan ang tala ng paghahambing](https://year.modelcost-ai.com/?lang=fil#peers)
+
 ## ModelCost at VBTI
 
 Tingnan sa homepage ang isang kathang-isip na gawain na may ilang detalyeng itinago. Makikita mo kung paano naiiba ang pagbabahagi ng gawain para sa paghahambing ng gastos sa pagtatago ng pribadong talaarawan. Walang isinusumite kapag nagbukas ka ng mga halimbawa, lumipat ng kategorya o nag-save ng talaarawan.
 
-Ginagamit ng [ModelCost Stats](https://github.com/Han-1413141/ModelCost/blob/main/modelcost-stats/i18n/README.fil.md) 0.5.0 ang `task-features/1.3`. Sa 600 field nito, 207 ang maaaring gumamit ng ebidensiyang mayroon na noong humiling ang user. Pinoproseso rin ng hiwalay na tool ang datos tungkol sa pagsasagawa, gastos at pagtanggap sa resulta. Sa bawat pangunahing pag-uusap sa Codex, sinasala ng Token Year ang unang makikilalang kahilingan noong 2026 at ipinapasa sa Python ang hanggang 8,192 UTF-16 code unit nito sa pamamagitan ng lokal na pipe. Ang itinatago lang nito ay ang bilang ng mga tumugma at ng mga maaaring suriin para sa bawat isa sa 12 katangiang Boolean, bilang ng mga pag-uusap at pagputol ng teksto, at mga detalye ng bersiyon. Maaaring magsabay ang mga katangian at hindi sapat ang mga ito para patunayang matagumpay ang gawain. Magagawa pa rin ang ulat kahit walang Python o pumalya ang pag-parse. Nilalaktawan ng `--no-text` ang hakbang na ito.
+Ginagamit ng [ModelCost Stats](https://github.com/Han-1413141/ModelCost/blob/main/modelcost-stats/i18n/README.fil.md) 0.5.0 ang `task-features/1.3`. Sa 600 field nito, 207 ang maaaring gumamit ng ebidensiyang mayroon na noong humiling ang user. Pinoproseso rin ng hiwalay na tool ang datos tungkol sa pagsasagawa, gastos at pagtanggap sa resulta. Sa bawat pangunahing pag-uusap sa Codex, sinasala ng Token Year ang unang makikilalang kahilingan noong 2026 at ipinapasa sa Python ang hanggang 8,192 UTF-16 code unit nito sa pamamagitan ng lokal na pipe. Ang itinatago nito ay ang bilang ng mga tumugma at ng mga maaaring suriin para sa bawat isa sa 12 katangiang Boolean, bilang ng mga pag-uusap at pagputol ng teksto, at mga detalye ng bersiyon. Maaaring magsabay ang mga katangian at hindi sapat ang mga ito para patunayang matagumpay ang gawain. Magagawa pa rin ang ulat kahit walang Python o pumalya ang pag-parse. Nilalaktawan ng `--no-text` ang hakbang na ito.
 
 Lokal na tumatakbo ang bahagi ng tool sa `src/modelcost_stats/` na saklaw ng [lisensiyang MIT](../../public/opencost.LICENSE.txt). Hindi kasama sa build ng site ang Python at mga personal na estadistika. Para sa aktuwal na paghahambing, pumili ng mga gawaing magkatulad ang saklaw at pamantayan sa pagtanggap. Suriin sa ModelCost ang ebidensiya, gastos at mga opsiyon sa pagbabahagi.
 
@@ -222,9 +269,17 @@ Naka-embed sa HTML ang mga script at larawan. Hinaharangan nito ang mga kahiling
 
 **Leaderboard.** Buksan ito mula sa pabalat ng ulat. Ang mga pinagsama-samang datos lang na maaari mong ibahagi ang ipinapasa ng ulat sa bagong window para masuri mo. Kung naka-block ang mga popup, piliin ang `token-year-2026.entry.json` sa site. Binabasa ng browser ang file sa iyong device. Isusumite lang sa API ang mga pinili mo kapag kinumpirma mo ang mga ito.
 
-Kasama sa paunang pagpili ang eksaktong bilang ng token sa buong taon, ang nangungunang indibidwal na modelo at bilang ng token nito, bilang ng mga araw na aktibo ka at anumang naitalang minuto ng mga pangunahing palitan sa Codex. Kasama sa mga minuto ang paghihintay at hiwalay na binibilang ang magkakasabay na palitan. Tanging mga pampublikong pangalan ng modelo o matutukoy na pamilya ng modelo ang lalabas. Alisin ang pagkakapili sa modelo at aktibidad para kabuuan lang ang maibahagi. Naaalala ang mga pinili mo sa mga susunod na pag-update. Hindi lalabas sa leaderboard ang mga petsa, chat, parirala, presyo, pagsusuri ng gawain, katangian mula sa ModelCost at account.
+Kasama sa paunang pagpili ang eksaktong bilang ng token sa buong taon, ang nangungunang indibidwal na modelo at bilang ng token nito, bilang ng mga araw na aktibo ka at anumang naitalang minuto ng mga pangunahing palitan sa Codex. Kasama sa mga minuto ang paghihintay at hiwalay na binibilang ang magkakasabay na palitan. Tanging mga pampublikong pangalan ng modelo o matutukoy na pamilya ng modelo ang lalabas. Alisin ang pagkakapili sa modelo at aktibidad para kabuuan lang ang maibahagi. Naaalala ang mga pinili mo sa mga susunod na pag-update. Hindi lalabas sa leaderboard ang mga petsa, chat, parirala, presyo, pagsusuri ng gawain, katangian mula sa ModelCost.
 
-Niraranggo sa leaderboard ang mga kusang isinumiteng tala ayon sa bilang ng token sa buong taon. Makikita ng lahat ang alyas at eksaktong kabuuan para sa taon. Ang host ang nangangasiwa sa trapiko sa network at walang iniimbak na IP address ang application. Hindi matitiyak kung iisa lang ang tala ng bawat tao o kung tama ang pagsingil. Gamitin ang parehong browser para mag-update o magbawi ng tala. Kapag binura mo ang datos ng site, maaari mong mawala ang kredensiyal na kailangan para pamahalaan ang tala. Tingnan ang [gabay sa leaderboard](../../worker/README.md).
+Niraranggo sa leaderboard ang mga kusang isinumiteng tala ayon sa bilang ng token sa buong taon. Bilang default, makikita ng lahat ang alyas at eksaktong kabuuan para sa taon. Ang host ang nangangasiwa sa trapiko sa network at walang iniimbak na IP address ang application. Hindi matitiyak kung iisa lang ang tala ng bawat tao o kung tama ang pagsingil. Gamitin ang parehong browser para mag-update o magbawi ng tala. Kapag binura mo ang datos ng site, maaari mong mawala ang kredensiyal na kailangan para pamahalaan ang tala. Tingnan ang [gabay sa leaderboard](../../worker/README.md).
+
+### [Ipakita ang GitHub sa ranggo](../../worker/identity.md) · Opsyonal
+
+Nakatago ang pagkakakilanlan mo bilang default. Kapag kinumpirma mo, makikita ng lahat ang username mo sa GitHub at ang datos mo sa ranggo. Maaari mong itago ang mga ito anumang oras.
+
+Ipakita ang GitHub sa ranggo → Mag-sign in sa ModelCost → Suriin muli pagkapasok sa account → Kumpirmahing isasapubliko ang username sa GitHub
+
+**Itago ang GitHub** · Mananatili ang tala kapag itinago mo ang username. Pagkatapos mag-update, kumpirmahin itong muli para lumitaw ang pangalan.
 
 ## Pagbuo ng software
 
@@ -236,7 +291,7 @@ npm run build
 
 Buksan ang `http://127.0.0.1:4326/`. Sa lokal na pagbuo, pinapatakbo ng SQLite sa memorya ang SQL ng Worker at nabubura ang datos sa bawat pag-restart. Gumagawa ang `npm run demo` ng iisang kathang-isip na halimbawa sa bawat pagtakbo. Sinusuri ng build ang bisa ng Cloudflare Build Output at pinapakete ang pampublikong site at Worker nang walang pag-deploy.
 
-Para sa [sariling pagho-host](../../worker/README.md), ilagay lang ang iyong hostname sa `reportHost` sa `public/site.js` at i-configure ang D1 at ang namespace para sa rate limit sa `cloudflare.config.ts`. Ang mga default na pangalan ay `modelcost-token-year` para sa Worker at `modelcost-year-2026` para sa D1. Ilapat nang sunod-sunod ang `migrations/0001.sql` hanggang `0003.sql` at laktawan ang mga nailapat nang migration. Patakbuhin ang build, saka i-publish gamit ang `cf deploy --prebuilt`. Kung magpapalit ng hostname, kailangan ding gumawa ulit ng mga ulat at card na ibabahagi. Sa dating destinasyon pa rin nakaturo ang mga kasalukuyang HTML at PNG file.
+Para sa [sariling pagho-host](../../worker/README.md), ilagay lang ang iyong hostname sa `reportHost` sa `public/site.js` at i-configure ang D1 at ang namespace para sa rate limit sa `cloudflare.config.ts`. Ang mga default na pangalan ay `modelcost-token-year` para sa Worker at `modelcost-year-2026` para sa D1. Ilapat nang sunod-sunod ang `migrations/0001.sql` hanggang `0005.sql` at laktawan ang mga nailapat nang migration. Patakbuhin ang build, saka i-publish gamit ang `cf deploy --prebuilt`. Kung magpapalit ng hostname, kailangan ding gumawa ulit ng mga ulat at card na ibabahagi. Sa dating destinasyon pa rin nakaturo ang mga kasalukuyang HTML at PNG file.
 
 ## Mga pagkilala at lisensiya
 
