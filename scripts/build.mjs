@@ -8,8 +8,9 @@ import {
   writeRootConfig,
   writeWorkerConfig,
 } from '@cloudflare/build-output-utils';
-import { copyFileSync, mkdirSync, readdirSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import config from '../cloudflare.config.ts';
 
 const root = join(import.meta.dirname, '..');
@@ -17,11 +18,21 @@ const worker = InputWorkerSchema.parse(config.worker);
 const bundle = getWorkerBundleDir(root);
 const assets = getWorkerAssetsDir(root);
 await cleanBuildOutputDir(root);
-mkdirSync(join(bundle, 'worker'), { recursive: true });
-mkdirSync(join(bundle, 'public'), { recursive: true });
+mkdirSync(bundle, { recursive: true });
 mkdirSync(join(assets, 'art'), { recursive: true });
-copyFileSync(join(root, worker.entrypoint), join(bundle, 'worker', 'index.js'));
-copyFileSync(join(root, 'public', 'entry.js'), join(bundle, 'public', 'entry.js'));
+// Keep the entry validator identical to the browser version. A single ESM file also
+// avoids resolving a ../public import against the Workers upload's virtual root.
+const server = readFileSync(join(root, worker.entrypoint), 'utf8');
+const validator = readFileSync(join(root, 'public', 'entry.js'), 'utf8');
+const dependency = "import { YearEntry } from '../public/entry.js';";
+if (!server.startsWith(dependency) || !validator.includes('export const YearEntry = '))
+  throw new Error('Unexpected leaderboard entry module structure');
+const entry = validator.replace('export const YearEntry = ', 'const YearEntry = ');
+const singleModule = entry + '\n' + server.slice(dependency.length);
+const output = join(bundle, 'index.js');
+writeFileSync(output, singleModule);
+const bundled = await import(pathToFileURL(output));
+if (typeof bundled.default?.fetch !== 'function') throw new Error('Invalid Worker entrypoint');
 for (const name of [
   'index.html',
   'style.css',
@@ -57,8 +68,8 @@ await writeWorkerConfig({
   config: worker,
   manifest: {
     type: 'complete',
-    mainModule: 'worker/index.js',
-    modules: { 'worker/index.js': { type: 'esm' }, 'public/entry.js': { type: 'esm' } },
+    mainModule: 'index.js',
+    modules: { 'index.js': { type: 'esm' } },
   },
 });
 const build = await readBuildOutput(root);
