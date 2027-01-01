@@ -186,3 +186,74 @@ body:has(#mcValue[open]) { overflow: hidden }
   #journey #cast { max-width: min(25vw, 100px); line-height: 1.15 }
   #journey #badge:not(:empty) { display: none }
 }
+
+/* The consent controls come first, followed by a separate invitation to contribute. */
+.mvPurpose {
+  grid-column: 1 / -1;
+  min-width: 0;
+  color: #c5d9ec;
+  font: 400 15px/1.72 system-ui, sans-serif;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+#mcValue .mvPurpose {
+  margin-block-start: 32px;
+  padding-block: 23px 0;
+  border-top: 1px solid #ffdc9750;
+  display: grid;
+  grid-template-columns: 1.8fr 1fr;
+  column-gap: clamp(24px, 4vw, 66px);
+  background: radial-gradient(ellipse at top left, #f5c58b0c, transparent 58%);
+}
+#mcValue .mvPurpose h3 {
+  grid-column: 1 / -1;
+  color: #ffe1a6;
+  font: 600 clamp(22px, 2vw, 29px)/1.4 Georgia, 'Songti SC', SimSun, serif;
+  margin: 0 0 14px;
+}
+.mvPurpose :is(.mvStory,.mvDecision) p { margin: 0 0 9px; color: inherit; font: inherit }
+.mvPurpose .mvStory .mvInvitation { color: #f3f8ff; font-weight: 550 }
+#mcValue .mvDecision { align-self: start; padding-inline-start: 24px; border-inline-start: 2px solid #98dccd5c }
+details.mvPurpose { margin-block-start: 16px; padding-block-start: 10px; border-top: 1px solid #a3c2df33 }
+.mvPurpose summary { cursor: pointer; padding-block: 6px; font-weight: 600; color: #ffdfa2 }
+.mvPurpose[open] summary { margin-block-end: 9px }
+.mvPurpose .mvLink, #mcValue .mvPurpose .mvLink {
+  display: inline-block; padding: 3px 0; color: #a9e9dc; font: 600 14px/1.5 system-ui, sans-serif;
+  text-decoration: none; white-space: normal; min-height: 0; border: 0;
+}
+.mvPurpose .mvLink:hover { color: #fff; text-decoration: underline }
+.mvPurpose :focus-visible { outline: 2px solid #ffdf9a; outline-offset: 3px }
+.mvProjects {
+  grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px 26px; padding-block: 17px 4px; border-top: 1px solid #a3c2df33;
+}
+#mcValue .mvProjects { margin-block-start: 18px }
+.mvProjects > div { min-width: 0 }
+.mvProjects bdi { display: block; font: 650 17px/1.5 system-ui, sans-serif; color: #f0f6ff }
+.mvProjects span { display: block; font-size: 14px; margin-block: 3px }
+.mvProjects a + a { margin-inline-start: 16px }
+@media (max-width: 800px) {
+  #mcValue .mvPurpose, .mvProjects { grid-template-columns: minmax(0, 1fr) }
+  #mcValue .mvDecision { margin-block-start: 10px; padding-inline-start: 14px }
+}
+
+/* Keep the mission visible without covering the report or the consent controls. */
+.mvAbout {
+  max-width: 100%; margin-block: 18px 0; padding-inline-start: 14px;
+  border-inline-start: 2px solid #f7cf8670; color: #caddf1;
+  font: 400 14px/1.65 system-ui, sans-serif; letter-spacing: normal;
+  text-align: start; overflow-wrap: anywhere; text-wrap: pretty;
+}
+.mvAbout > a.mvLink {
+  display: inline-block; color: #ffdc97; font-weight: 650; letter-spacing: .015em;
+  text-decoration: none; white-space: nowrap; margin-inline-end: .8em; padding: 0;
+}
+.mvAbout > a:hover { text-decoration: underline }
+.mvAbout > a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px }
+.sheet .mvAbout {
+  max-width: min(100%, 540px); text-wrap: balance; text-shadow: 0 1px 4px #06162d;
+  color: #e0eaf7; order: 5; padding-block: 3px;
+  background: linear-gradient(90deg, transparent, #07152a66 76%, transparent);
+}
+.mvOpen + .mvAbout { margin: 0 auto 22px; max-width: 78ch }
+#generateReport .mvAbout { margin: 0 0 18px }

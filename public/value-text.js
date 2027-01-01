@@ -61,16 +61,16 @@ window.YearValueText = {
     "traits": "使用画像",
     "feedback": "查看 ModelCost 个人反馈",
     "vbti": "体验 VBTI",
-    "privacy": "自愿参加 ModelCost 年度对比。只上传下面选定的汇总数字，独立于公开年榜。不会发送聊天、文件、账号、精确费用或日期。",
+    "privacy": "你选中的数字会发给 ModelCost。聊天、文件、账号、具体日期和确切费用都不会上传。",
     "direction": "以下比例表示该指标低于你的其他参与记录，按 10 个百分点取整。自愿样本不代表所有用户，高低不代表好坏。",
     "threshold": "每项至少需要 10 条其他记录。均价仅比较计价覆盖率至少 90% 且输出占比同档的记录。",
-    "peersLocked": "参与后可看自己的同组位置。可以在此浏览器更新或撤回，清除站点数据会失去管理凭据。",
+    "peersLocked": "提交后，你可以在这里看结果、更新数据或撤回。管理这条记录需要本浏览器里保存的凭据，清除网站数据会一并删除凭据。",
     "size": "其他样本数",
     "below": "低于你的比例",
     "waiting": "样本积累中",
     "preview": "预览对比数据",
     "choose": "选择年度对比文件",
-    "pick": "从本机 Token 年报打开，或选择专用对比文件。",
+    "pick": "在电脑上打开 Token 年报，选「和其他人比」，也可以在这里选年报导出的对比文件。",
     "save": "保存对比文件",
     "review": "确认上传并对比",
     "update": "更新对比",
@@ -91,12 +91,12 @@ window.YearValueText = {
     "lower": "低于中位数",
     "higher": "高于中位数",
     "equal": "与中位数相同",
-    "modelcostIntro": "在本机看用量和标价。自愿提供脱敏汇总后可查看同组位置。要比较任务效果，请到 ModelCost 提交有验收记录的任务。",
+    "modelcostIntro": "还缺少可比的任务记录。导入同类任务的费用和验收结果后，就能算出平均每通过一项要花多少钱。",
     "export": "导出本地指标",
     "manage": "管理对比记录",
     "onPC": "在电脑上打开",
     "inviteCopy": "复制邀请文案",
-    "inviteText": "2026 年，你和 AI 一起花了多少 Token？哪款模型更划算？在有 AI 工具使用记录的电脑上打开，复制提示词就能生成用量和费用两份年报。",
+    "inviteText": "2026 年 AI 使用年报里有常用的模型、用量最高的那天，还有按公开价格估算的费用。用保存了记录的电脑打开，复制提示词就能生成自己的年报。",
     "sendPC": "发送到电脑",
     "sendTip": "可以先看示例，把这个链接发给自己，再在保存了记录的电脑上打开。",
     "copied": "已复制",
@@ -227,14 +227,14 @@ window.YearValueText = {
     },
     "communityLabels": {
       "community": "社区实测榜",
-      "gate": "每个方案限同一月份、同类任务和相同验收条件，至少 20 项任务、5 个来源，单一来源占比不超过 35%。只看已核验的社区汇总。",
-      "empty": "还没有两种方案同时达到条件。你可以先看示例，或贡献有验收记录的任务。",
+      "gate": "只比较同一个月里、任务类型和验收条件都相同的记录。每种方案至少要有 20 项已核验任务，来自至少 5 个独立来源，单个来源最多占 35%。",
+      "empty": "目前还凑不齐两种符合条件的方案。你可以先看示例，了解榜单怎么算。",
       "sources": "来源数",
       "basis": "成本包含失败和重试。每次只比较一个变量，默认按每项验收成本排序。",
       "forecast": "按周和月回顾用量与费用",
       "usageFile": "从本地用量与费用报告生成周报、月报和用量预测。不会上传文件。",
       "selector": "业务条件",
-      "communityTip": "这里只展示公开汇总。查看个人相对位置，请选择「和其他人比」。"
+      "communityTip": "想看自己在同组里的位置，点「和其他人比」。"
     },
     "taskLabels": {
       "profile": "任务类别与复杂度",
@@ -267,14 +267,31 @@ window.YearValueText = {
       "redo": "要求重做的会话",
       "verify": "要求核验的会话",
       "duration": "主回合时间",
-      "definition": "每个 Codex 主会话以年内最早的本人提问归类。事前复杂度结合任务类别、分析深度、分步、验证、篇幅和代码估计，中英文规则覆盖较好。",
-      "note": "按会话归组的用量和标价仅含能关联的主会话记录。后续可能换题，多模型会话可出现在多行。追问和重做表示需求信号。",
+      "definition": "按你今年在每个 Codex 主会话里的第一条提问分类。复杂度根据当时提出的要求估算，包括分析、步骤、核验、篇幅和代码量。识别规则以中文和英文为主。",
+      "note": "只统计能对应到主会话的用量和标价。同一段对话可能换过话题，也可能用过几个模型，因而会出现在多行。追问或要求重做并不一定说明模型答错了。",
       "upload": "至少有 20 条已判定首问时，可选择分享类别数、高复杂度占比和样本数。不会发送各类名称、具体任务或聊天。",
       "estimate": "人民币标价估算",
       "top": "主要类别",
       "spread": "类别分布",
       "scope": "参与比较的首问需要同时识别类别和复杂度。"
-    }
+    },
+    "mission": {
+      "title": "为什么做 ModelCost",
+      "story": "我们的使命是统计模型在真实任务中的性价比，让人们看到最具性价比的智能，实现智能的性价比普惠。",
+      "mission": "ModelCost 把大家愿意分享的同类任务放在一起，比较各个模型的验收通过率。算上失败和重试的费用，才能看清平均做成一件事要花多少钱。",
+      "invite": "我们希望你选模型时，能少花些试错的钱。你今天试出来的经验，明天也许正好有人用得上。",
+      "separate": "上年榜时，你可以选哪些信息公开。参加年度对比只需提交选好的统计数字。这两步都不会提交任务摘要。",
+      "contribute": "看看如何分享脱敏摘要",
+      "review": "如果你愿意参与统计，请选一段完整的记录。先在本机核对脱敏摘要，再决定是否提交。摘要不含对话原文和源代码。",
+      "links": "开源项目",
+      "year": "在电脑上生成用量和费用年报",
+      "model": "查看本地采集和脱敏方法",
+      "rates": "用开源计费引擎复算费用",
+      "source": "查看源码",
+      "calculator": "打开计费工具"
+    },
+    "githubAccount": "GitHub 账号",
+    "peersIntro": "想看看自己的使用习惯和别人有什么不同，可以从年报里挑几项数字来比。参加对比不会让你出现在公开年榜上。"
   },
   "zh-TW": {
     "lab": "性價比與使用習慣",
@@ -551,7 +568,23 @@ window.YearValueText = {
       "top": "主要類別",
       "spread": "類別分布",
       "scope": "首次提問的類別和複雜度都能判定，才會納入比較。"
-    }
+    },
+    "mission": {
+      "title": "為什麼做 ModelCost",
+      "story": "我們的使命是統計各個模型在真實任務中的成本和成效，讓大家看得出哪款 AI 最划算，也讓每個人都用得起好用的 AI。",
+      "mission": "ModelCost 把大家願意分享的同類任務放在一起，比較各個模型的驗收通過率。把失敗和重試的費用也算進去，才知道平均做成一件事要花多少錢。",
+      "invite": "我們希望你挑模型時，能少花點錢摸索。你今天試出來的心得，明天也許就有人用得上。",
+      "separate": "參加年度排行榜時，你可以選擇公開哪些資訊。參加年度比較只需提交選好的統計數字。這兩項都不會送出任務摘要。",
+      "contribute": "看看如何分享去除敏感資訊的摘要",
+      "review": "如果你願意參與統計，請選取一段完整的紀錄。先在自己的電腦上核對去除敏感資訊的摘要，再決定是否送出。摘要不含對話原文或原始碼。",
+      "links": "開源專案",
+      "year": "在電腦上產生用量與費用年報",
+      "model": "查看本機資料收集方式和敏感資訊處理方法",
+      "rates": "用開源計費引擎重新計算費用",
+      "source": "查看原始碼",
+      "calculator": "開啟計費工具"
+    },
+    "githubAccount": "GitHub 帳號"
   },
   "en": {
     "lab": "Value & habits",
@@ -828,7 +861,23 @@ window.YearValueText = {
       "top": "Top categories",
       "spread": "Category distribution",
       "scope": "An initial request is included in the comparison only if both its category and complexity are identified."
-    }
+    },
+    "mission": {
+      "title": "Why we built ModelCost",
+      "story": "Our mission is to measure what AI models cost and how well they work on real tasks, so everyone can see which models offer the best value and afford to use them.",
+      "mission": "ModelCost groups similar tasks people choose to share and compares how often each model passes acceptance checks. Counting failed attempts and retries gives us the average cost of getting a task done.",
+      "invite": "We hope you’ll spend less on trial and error when choosing a model. What you learn today might be just what someone else needs tomorrow.",
+      "separate": "You choose what to make public on the annual leaderboard. The annual comparison only needs the figures you select. Neither sends a task summary.",
+      "contribute": "See how to share a redacted summary",
+      "review": "To contribute to the statistics, select a period with complete records. Review the redacted summary on your device before deciding whether to send it. It contains no chat transcripts or source code.",
+      "links": "Open-source projects",
+      "year": "Generate your annual usage and cost report on your computer",
+      "model": "See how local data collection and redaction work",
+      "rates": "Recalculate costs with the open-source billing engine",
+      "source": "View source code",
+      "calculator": "Open cost calculator"
+    },
+    "githubAccount": "GitHub account"
   },
   "es": {
     "lab": "Coste y hábitos",
@@ -1105,7 +1154,23 @@ window.YearValueText = {
       "top": "Categorías principales",
       "spread": "Distribución por categoría",
       "scope": "Solo se comparan las solicitudes iniciales cuya categoría y complejidad se hayan identificado."
-    }
+    },
+    "mission": {
+      "title": "Por qué creamos ModelCost",
+      "story": "Nuestra misión es medir el coste y los resultados de los modelos en tareas reales para que cualquiera pueda saber qué IA ofrece la mejor relación calidad-precio y acceder a ella.",
+      "mission": "ModelCost agrupa las tareas similares que la gente decide compartir y compara la tasa de aceptación de cada modelo. Al contar también los fallos y los reintentos, podemos ver cuánto cuesta de media completar una tarea con éxito.",
+      "invite": "Queremos que gastes menos en pruebas al elegir un modelo. Lo que descubras hoy quizá sea justo lo que otra persona necesite mañana.",
+      "separate": "Tú eliges qué información hacer pública en la clasificación anual. Para participar en la comparativa anual, basta con enviar las cifras que selecciones. En ninguno de los dos casos se envían resúmenes de tareas.",
+      "contribute": "Cómo compartir un resumen sin datos sensibles",
+      "review": "Si quieres contribuir a las estadísticas, elige un periodo con registros completos. Revisa el resumen sin datos sensibles en tu dispositivo y decide si quieres enviarlo. No incluye el texto original de las conversaciones ni código fuente.",
+      "links": "Proyectos de código abierto",
+      "year": "Genera el informe anual de uso y costes en tu ordenador",
+      "model": "Consulta cómo se recopilan los datos en tu dispositivo y se eliminan los datos sensibles",
+      "rates": "Recalcula los costes con el motor de facturación de código abierto",
+      "source": "Ver código fuente",
+      "calculator": "Abrir calculadora de costes"
+    },
+    "githubAccount": "Cuenta de GitHub"
   },
   "hi": {
     "lab": "लागत, प्रदर्शन और आदतें",
@@ -1382,7 +1447,23 @@ window.YearValueText = {
       "top": "प्रमुख श्रेणियाँ",
       "spread": "श्रेणी के अनुसार वितरण",
       "scope": "तुलना में सिर्फ़ वे शुरुआती अनुरोध शामिल होते हैं जिनकी श्रेणी और जटिलता दोनों तय हो चुकी हैं।"
-    }
+    },
+    "mission": {
+      "title": "हमने ModelCost क्यों बनाया",
+      "story": "हमारा मकसद असली कामों में एआई मॉडल के खर्च और नतीजों को मापना है, ताकि हर कोई जान सके कि अपने पैसे में सबसे अच्छे नतीजे किससे मिलते हैं और ऐसे एआई का इस्तेमाल कर सके।",
+      "mission": "ModelCost लोगों की मर्ज़ी से साझा किए गए एक जैसे कामों को साथ रखकर देखता है कि कौन-सा मॉडल कितनी बार स्वीकृति की कसौटी पर खरा उतरता है। नाकाम कोशिशों और दोबारा किए गए प्रयासों का खर्च जोड़ने पर ही पता चलता है कि एक काम पूरा करने में औसतन कितना पैसा लगता है।",
+      "invite": "हम चाहते हैं कि मॉडल चुनते समय अलग-अलग विकल्प आज़माने पर आपका कम पैसा खर्च हो। आज आपने जो सीखा, हो सकता है कल किसी और को उसी की ज़रूरत पड़े।",
+      "separate": "सालाना रैंकिंग में आप तय करते हैं कि कौन-सी जानकारी सार्वजनिक होगी। सालाना तुलना के लिए सिर्फ़ चुने हुए आँकड़े भेजने होते हैं। दोनों में से किसी में भी काम का सारांश नहीं भेजा जाता।",
+      "contribute": "जानें कि संवेदनशील जानकारी हटाकर सारांश कैसे साझा करें",
+      "review": "अगर आप आँकड़ों में योगदान देना चाहें, तो ऐसी अवधि चुनें जिसका पूरा रिकॉर्ड मौजूद हो। संवेदनशील जानकारी हटाने के बाद तैयार सारांश पहले अपने डिवाइस पर जाँचें। फिर तय करें कि उसे भेजना है या नहीं। इसमें मूल बातचीत या सोर्स कोड शामिल नहीं होता।",
+      "links": "ओपन सोर्स प्रोजेक्ट",
+      "year": "अपने कंप्यूटर पर उपयोग और खर्च की सालाना रिपोर्ट बनाएँ",
+      "model": "देखें कि डिवाइस पर डेटा कैसे इकट्ठा होता है और संवेदनशील जानकारी कैसे हटाई जाती है",
+      "rates": "ओपन सोर्स बिलिंग इंजन से खर्च की दोबारा गणना करें",
+      "source": "सोर्स कोड देखें",
+      "calculator": "खर्च का कैलकुलेटर खोलें"
+    },
+    "githubAccount": "GitHub खाता"
   },
   "ar": {
     "lab": "القيمة مقابل التكلفة وعادات الاستخدام",
@@ -1659,7 +1740,23 @@ window.YearValueText = {
       "top": "الفئات الرئيسية",
       "spread": "التوزيع حسب الفئة",
       "scope": "لا يدخل الطلب الأول في المقارنة إلا إذا حُدّدت فئته ودرجة تعقيده معًا."
-    }
+    },
+    "mission": {
+      "title": "لماذا طوّرنا ModelCost؟",
+      "story": "مهمتنا قياس تكلفة نماذج الذكاء الاصطناعي ونتائجها في مهام حقيقية، ليعرف الجميع أيّها يقدّم أفضل قيمة مقابل المال ويتمكنوا من استخدامه بتكلفة في متناولهم.",
+      "mission": "يجمع ModelCost المهام المتشابهة التي يختار الناس مشاركتها ويقارن نسب اجتياز النماذج لاختبارات القبول. وعندما نحتسب تكلفة المحاولات الفاشلة وإعادات المحاولة أيضًا، نعرف متوسط تكلفة إنجاز مهمة واحدة بنجاح.",
+      "invite": "نأمل أن تنفق أقل على التجربة والخطأ عند اختيار نموذج. فما تتعلّمه اليوم قد يكون بالضبط ما يحتاجه شخص آخر غدًا.",
+      "separate": "عند الانضمام إلى لوحة الترتيب السنوية، تختار ما تنشره من معلومات. وللمشاركة في المقارنة السنوية، يكفي إرسال الأرقام التي تختارها. لا تُرسَل ملخّصات المهام في أيٍّ من الحالتين.",
+      "contribute": "كيف تشارك ملخّصًا بعد حجب البيانات الحساسة؟",
+      "review": "إذا رغبت في المساهمة في الإحصاءات، فاختر فترة تتوفّر لها سجلات كاملة. راجع الملخّص بعد حجب البيانات الحساسة على جهازك، ثم قرّر إن كنت تريد إرساله. لا يتضمّن الملخّص نصوص المحادثات الأصلية أو الشيفرة المصدرية.",
+      "links": "مشاريع مفتوحة المصدر",
+      "year": "أنشئ تقرير الاستخدام والتكاليف السنوي على حاسوبك",
+      "model": "اطّلع على طريقة جمع البيانات محليًا وحجب المعلومات الحساسة",
+      "rates": "أعد حساب التكاليف بمحرّك الفوترة مفتوح المصدر",
+      "source": "عرض الشيفرة المصدرية",
+      "calculator": "فتح حاسبة التكاليف"
+    },
+    "githubAccount": "حساب GitHub"
   },
   "fr": {
     "lab": "Coûts et habitudes",
@@ -1936,7 +2033,23 @@ window.YearValueText = {
       "top": "Principales catégories",
       "spread": "Répartition par catégorie",
       "scope": "Seules les demandes initiales dont la catégorie et la complexité ont toutes deux été déterminées entrent dans la comparaison."
-    }
+    },
+    "mission": {
+      "title": "Pourquoi nous avons créé ModelCost",
+      "story": "Notre mission est de mesurer le coût et les résultats des modèles sur des tâches réelles pour que chacun puisse repérer les IA offrant le meilleur rapport qualité-prix et avoir les moyens de les utiliser.",
+      "mission": "ModelCost regroupe les tâches similaires que chacun choisit de partager et compare les taux de réussite des modèles aux tests d’acceptation. En comptant aussi les échecs et les nouvelles tentatives, on voit combien coûte en moyenne une tâche menée à bien.",
+      "invite": "Nous espérons vous éviter des essais coûteux quand vous choisissez un modèle. Ce que vous découvrez aujourd’hui sera peut-être utile à quelqu’un dès demain.",
+      "separate": "Vous choisissez les informations à rendre publiques au classement annuel. Pour la comparaison annuelle, il suffit d’envoyer les chiffres que vous sélectionnez. Dans les deux cas, aucun résumé de tâche n’est envoyé.",
+      "contribute": "Comment partager un résumé sans données sensibles",
+      "review": "Pour contribuer aux statistiques, choisissez une période pour laquelle vos données sont complètes. Vérifiez le résumé sans données sensibles sur votre appareil avant de décider de l’envoyer. Il ne contient ni le texte original des conversations ni le code source.",
+      "links": "Projets open source",
+      "year": "Générez votre rapport annuel d’utilisation et de coûts sur votre ordinateur",
+      "model": "Découvrez comment les données sont collectées localement et les informations sensibles masquées",
+      "rates": "Recalculez les coûts avec le moteur de facturation open source",
+      "source": "Voir le code source",
+      "calculator": "Ouvrir le calculateur de coûts"
+    },
+    "githubAccount": "Compte GitHub"
   },
   "bn": {
     "lab": "খরচ, কার্যকারিতা ও অভ্যাস",
@@ -2213,7 +2326,23 @@ window.YearValueText = {
       "top": "প্রধান ধরন",
       "spread": "ধরন অনুযায়ী বণ্টন",
       "scope": "শুধু যেসব প্রথম অনুরোধের ধরন ও জটিলতা দুটোই নির্ধারিত হয়েছে, সেগুলো তুলনায় অন্তর্ভুক্ত হয়।"
-    }
+    },
+    "mission": {
+      "title": "কেন আমরা ModelCost তৈরি করেছি",
+      "story": "আমাদের লক্ষ্য বাস্তব কাজে এআই মডেলগুলোর খরচ ও ফলাফল মাপা, যাতে সবাই বুঝতে পারেন কোন মডেলে খরচের তুলনায় সবচেয়ে ভালো ফল পাওয়া যায় এবং সাশ্রয়ে তা ব্যবহার করতে পারেন।",
+      "mission": "মানুষ নিজের ইচ্ছায় যেসব কাজ শেয়ার করেন, সেগুলোর মধ্যে একই ধরনের কাজগুলো একসঙ্গে নিয়ে ModelCost তুলনা করে কোন মডেল কতবার গ্রহণযোগ্যতার পরীক্ষায় পাস করে। ব্যর্থ চেষ্টা আর নতুন করে করা চেষ্টার খরচও ধরলে বোঝা যায়, একটা কাজ সফলভাবে শেষ করতে গড়ে কত খরচ হয়।",
+      "invite": "আমরা চাই, মডেল বাছতে গিয়ে নানা বিকল্প পরখ করতে আপনার খরচ কম হোক। আজ আপনি যা শিখলেন, কাল হয়তো ঠিক সেটাই অন্য কারও কাজে লাগবে।",
+      "separate": "বার্ষিক র‍্যাঙ্কিংয়ে কোন তথ্য প্রকাশ করবেন, তা আপনি বেছে নেন। বার্ষিক তুলনায় অংশ নিতে শুধু আপনার বাছাই করা পরিসংখ্যান পাঠালেই চলে। কোনো ক্ষেত্রেই কাজের সারাংশ পাঠানো হয় না।",
+      "contribute": "সংবেদনশীল তথ্য বাদ দিয়ে কীভাবে সারাংশ শেয়ার করবেন",
+      "review": "পরিসংখ্যানে অবদান রাখতে চাইলে এমন একটি সময় বেছে নিন যার পুরো রেকর্ড আছে। সংবেদনশীল তথ্য বাদ দেওয়া সারাংশটি আগে নিজের ডিভাইসে যাচাই করুন। তারপর ঠিক করুন পাঠাবেন কি না। এতে কথোপকথনের মূল লেখা বা সোর্স কোড থাকে না।",
+      "links": "ওপেন সোর্স প্রকল্প",
+      "year": "নিজের কম্পিউটারে ব্যবহার ও খরচের বার্ষিক প্রতিবেদন তৈরি করুন",
+      "model": "ডিভাইসে কীভাবে তথ্য সংগ্রহ ও সংবেদনশীল তথ্য বাদ দেওয়া হয় তা দেখুন",
+      "rates": "ওপেন সোর্স বিলিং ইঞ্জিন দিয়ে খরচ আবার হিসাব করুন",
+      "source": "সোর্স কোড দেখুন",
+      "calculator": "খরচের ক্যালকুলেটর খুলুন"
+    },
+    "githubAccount": "GitHub অ্যাকাউন্ট"
   },
   "pt": {
     "lab": "Custo-benefício e hábitos",
@@ -2490,7 +2619,23 @@ window.YearValueText = {
       "top": "Principais categorias",
       "spread": "Distribuição por categoria",
       "scope": "Só entram na comparação as solicitações iniciais cuja categoria e complexidade foram identificadas."
-    }
+    },
+    "mission": {
+      "title": "Por que criamos o ModelCost",
+      "story": "Nossa missão é medir o custo e os resultados dos modelos em tarefas reais para que todos possam identificar a IA com o melhor custo-benefício e ter acesso a ela.",
+      "mission": "O ModelCost reúne tarefas semelhantes que as pessoas decidem compartilhar e compara as taxas de aprovação de cada modelo. Quando incluímos os custos das falhas e das novas tentativas, dá para ver quanto custa, em média, concluir uma tarefa com sucesso.",
+      "invite": "Queremos que você gaste menos com tentativa e erro na hora de escolher um modelo. O que você descobriu hoje pode ser justamente o que alguém vai precisar amanhã.",
+      "separate": "No ranking anual, você escolhe quais informações tornar públicas. Para participar da comparação anual, basta enviar os números que selecionar. Nenhuma dessas ações envia resumos de tarefas.",
+      "contribute": "Veja como compartilhar um resumo sem dados sensíveis",
+      "review": "Se quiser contribuir para as estatísticas, escolha um período com registros completos. Confira o resumo sem dados sensíveis no seu dispositivo e decida se quer enviá-lo. Ele não inclui o texto original das conversas nem o código-fonte.",
+      "links": "Projetos de código aberto",
+      "year": "Gere o relatório anual de uso e custos no seu computador",
+      "model": "Veja como os dados são coletados no dispositivo e as informações sensíveis são removidas",
+      "rates": "Recalcule os custos com o mecanismo de cobrança de código aberto",
+      "source": "Ver código-fonte",
+      "calculator": "Abrir calculadora de custos"
+    },
+    "githubAccount": "Conta do GitHub"
   },
   "ru": {
     "lab": "Цена, качество и привычки",
@@ -2767,7 +2912,23 @@ window.YearValueText = {
       "top": "Основные категории",
       "spread": "Распределение по категориям",
       "scope": "В сравнении участвуют только первые запросы, для которых определены и категория, и сложность."
-    }
+    },
+    "mission": {
+      "title": "Зачем мы создали ModelCost",
+      "story": "Наша цель — измерять затраты и результаты моделей на реальных задачах, чтобы каждый мог найти ИИ с лучшим соотношением цены и качества и позволить себе им пользоваться.",
+      "mission": "ModelCost объединяет данные о похожих задачах, которыми люди делятся по желанию, и сравнивает долю принятых работ у разных моделей. Мы учитываем и неудачные, и повторные попытки, чтобы понять, сколько в среднем стоит одна успешно выполненная задача.",
+      "invite": "Мы хотим, чтобы при выборе модели вы меньше тратили на пробы и ошибки. То, что вы выяснили сегодня, уже завтра может кому-то пригодиться.",
+      "separate": "В годовом рейтинге вы сами выбираете, что сделать общедоступным. Для сравнения за год достаточно отправить выбранные показатели. Ни в одном из этих случаев сводка по задачам не отправляется.",
+      "contribute": "Как поделиться обезличенной сводкой",
+      "review": "Если хотите поучаствовать в сборе статистики, выберите период с полными записями. Проверьте обезличенную сводку на своём устройстве и решите, отправлять ли её. В ней нет текста переписки и исходного кода.",
+      "links": "Проекты с открытым кодом",
+      "year": "Составьте на компьютере годовой отчёт об использовании и расходах",
+      "model": "Как данные собираются на устройстве и обезличиваются",
+      "rates": "Пересчитайте расходы с помощью открытого модуля тарификации",
+      "source": "Исходный код",
+      "calculator": "Открыть калькулятор"
+    },
+    "githubAccount": "Аккаунт GitHub"
   },
   "id": {
     "lab": "Harga, kinerja, dan kebiasaan",
@@ -3044,7 +3205,23 @@ window.YearValueText = {
       "top": "Kategori utama",
       "spread": "Distribusi kategori",
       "scope": "Perbandingan hanya mencakup permintaan pertama yang kategori dan kompleksitasnya sama-sama teridentifikasi."
-    }
+    },
+    "mission": {
+      "title": "Mengapa kami membuat ModelCost",
+      "story": "Misi kami adalah mengukur biaya dan hasil kerja model AI pada tugas nyata agar semua orang dapat menemukan AI yang memberi hasil terbaik untuk uang yang mereka keluarkan dan mampu menggunakannya.",
+      "mission": "ModelCost mengelompokkan data tugas sejenis yang dibagikan secara sukarela, lalu membandingkan tingkat penerimaan hasil tiap model. Biaya percobaan yang gagal dan yang diulang ikut dihitung agar terlihat berapa biaya rata-rata per tugas yang berhasil.",
+      "invite": "Kami ingin membantu Anda menghemat biaya coba-coba saat memilih model. Apa yang Anda pelajari hari ini mungkin berguna bagi orang lain besok.",
+      "separate": "Saat masuk ke papan peringkat tahunan, Anda memilih informasi yang ditampilkan kepada publik. Untuk mengikuti perbandingan tahunan, cukup kirim angka statistik yang Anda pilih. Keduanya tidak mengirim ringkasan tugas.",
+      "contribute": "Cara berbagi ringkasan yang datanya disamarkan",
+      "review": "Jika Anda ingin menyumbang data statistik, pilih periode dengan catatan lengkap. Periksa ringkasan yang sudah disamarkan di perangkat Anda, lalu putuskan apakah akan mengirimnya. Teks asli percakapan dan kode sumber tidak disertakan.",
+      "links": "Proyek sumber terbuka",
+      "year": "Buat laporan tahunan penggunaan dan biaya di komputer Anda",
+      "model": "Lihat cara data dikumpulkan di perangkat dan disamarkan",
+      "rates": "Hitung ulang biaya dengan mesin penagihan sumber terbuka",
+      "source": "Lihat kode sumber",
+      "calculator": "Buka kalkulator biaya"
+    },
+    "githubAccount": "Akun GitHub"
   },
   "ur": {
     "lab": "قیمت کے لحاظ سے افادیت اور استعمال کی عادتیں",
@@ -3321,7 +3498,23 @@ window.YearValueText = {
       "top": "اہم اقسام",
       "spread": "اقسام کی تقسیم",
       "scope": "موازنے میں صرف وہ پہلے سوالات شامل ہوتے ہیں جن کی قسم اور پیچیدگی دونوں معلوم ہوں۔"
-    }
+    },
+    "mission": {
+      "title": "ہم نے ModelCost کیوں بنایا؟",
+      "story": "ہمارا مقصد حقیقی کاموں میں اے آئی ماڈلز کے اخراجات اور نتائج کا موازنہ کرنا ہے تاکہ ہر شخص جان سکے کہ کس ماڈل سے اپنے بجٹ میں بہترین نتیجہ ملتا ہے اور اسے استعمال بھی کر سکے۔",
+      "mission": "ModelCost ایک جیسے کاموں کا وہ ڈیٹا یکجا کرتا ہے جو لوگ اپنی مرضی سے شیئر کرتے ہیں۔ اس سے ہر ماڈل کے کام کی منظوری کی شرح کا موازنہ ہوتا ہے۔ ناکام اور دوبارہ کی گئی کوششوں کا خرچ بھی گنیں تو معلوم ہوتا ہے کہ ایک کام کامیابی سے مکمل کرنے پر اوسطاً کتنا خرچ آتا ہے۔",
+      "invite": "ہم چاہتے ہیں کہ ماڈل چنتے وقت مختلف ماڈل آزمانے پر آپ کا خرچ کم ہو۔ آج آپ نے جو سیکھا، شاید کل کسی اور کے کام آ جائے۔",
+      "separate": "سالانہ درجہ بندی میں آپ خود چنتے ہیں کہ کون سی معلومات عام ہوں۔ سالانہ موازنے کے لیے صرف منتخب اعداد و شمار بھیجنا کافی ہے۔ دونوں صورتوں میں کاموں کا خلاصہ نہیں بھیجا جاتا۔",
+      "contribute": "حساس معلومات سے پاک خلاصہ کیسے شیئر کریں",
+      "review": "اگر آپ اعداد و شمار جمع کرنے میں حصہ لینا چاہیں تو ایسی مدت چنیں جس کا ریکارڈ مکمل ہو۔ اپنے آلے پر حساس معلومات سے پاک خلاصہ دیکھ کر فیصلہ کریں کہ اسے بھیجنا ہے یا نہیں۔ اس میں گفتگو کا اصل متن یا سورس کوڈ شامل نہیں ہوتا۔",
+      "links": "اوپن سورس منصوبے",
+      "year": "کمپیوٹر پر استعمال اور اخراجات کی سالانہ رپورٹ بنائیں",
+      "model": "دیکھیں کہ آلے پر ڈیٹا کیسے جمع کیا جاتا ہے اور حساس معلومات کیسے ہٹائی جاتی ہیں",
+      "rates": "اوپن سورس بلنگ انجن سے اخراجات کا دوبارہ حساب لگائیں",
+      "source": "سورس کوڈ دیکھیں",
+      "calculator": "لاگت کا کیلکولیٹر کھولیں"
+    },
+    "githubAccount": "GitHub اکاؤنٹ"
   },
   "de": {
     "lab": "Preis-Leistung und Nutzung",
@@ -3598,7 +3791,23 @@ window.YearValueText = {
       "top": "Häufigste Kategorien",
       "spread": "Verteilung nach Kategorie",
       "scope": "Für den Vergleich zählen nur Erstanfragen, bei denen sowohl die Kategorie als auch die Komplexität erkannt wurden."
-    }
+    },
+    "mission": {
+      "title": "Warum wir ModelCost entwickelt haben",
+      "story": "Wir wollen bei echten Aufgaben messen, was KI-Modelle kosten und was sie leisten. So kann jeder die KI mit dem besten Preis-Leistungs-Verhältnis finden und sie sich leisten.",
+      "mission": "ModelCost bündelt freiwillig geteilte Daten zu ähnlichen Aufgaben und vergleicht, wie oft die Ergebnisse der einzelnen Modelle abgenommen werden. Erst wenn wir Fehlversuche und Wiederholungen mitrechnen, sehen wir, was eine erfolgreich erledigte Aufgabe im Schnitt kostet.",
+      "invite": "Wir möchten, dass du bei der Modellwahl weniger Geld fürs Ausprobieren ausgibst. Was du heute herausfindest, kann morgen schon jemand anderem helfen.",
+      "separate": "Bei der Jahresrangliste entscheidest du, welche Angaben öffentlich sind. Für den Jahresvergleich übermittelst du nur die ausgewählten Kennzahlen. In beiden Fällen wird keine Aufgabenzusammenfassung gesendet.",
+      "contribute": "So teilst du eine bereinigte Zusammenfassung",
+      "review": "Wenn du zur Statistik beitragen möchtest, wähle einen Zeitraum mit vollständigen Aufzeichnungen. Prüfe die um sensible Daten bereinigte Zusammenfassung auf deinem Gerät. Dann entscheidest du, ob du sie sendest. Sie enthält weder den Wortlaut deiner Chats noch Quellcode.",
+      "links": "Open-Source-Projekte",
+      "year": "Erstelle deinen Jahresbericht zu Nutzung und Kosten auf dem Computer",
+      "model": "So werden Daten lokal erfasst und sensible Angaben entfernt",
+      "rates": "Kosten mit dem Open-Source-Abrechnungsmodul nachrechnen",
+      "source": "Quellcode ansehen",
+      "calculator": "Kostenrechner öffnen"
+    },
+    "githubAccount": "GitHub-Konto"
   },
   "ja": {
     "lab": "費用対効果と使い方",
@@ -3875,7 +4084,23 @@ window.YearValueText = {
       "top": "主な種類",
       "spread": "種類別の分布",
       "scope": "初回依頼のうち、タスクの種類と複雑さの両方を判定できたものだけを比較します。"
-    }
+    },
+    "mission": {
+      "title": "ModelCost を作った理由",
+      "story": "実際の仕事で各モデルにかかった費用と成果を集計し、どの AI が最も費用対効果に優れているかを誰もが知り、手頃な価格で使えるようにする。それが私たちの目標です。",
+      "mission": "ModelCost では、みなさんが任意で共有してくれた記録から、同じ種類のタスクでモデルごとの検収合格率を比べます。失敗や再試行の費用も含めて初めて、1件の仕事を成功させるのにかかる平均費用がわかります。",
+      "invite": "モデル選びの試行錯誤にかかる費用を、少しでも減らせたらと思っています。今日あなたが試してわかったことが、明日、誰かの役に立つかもしれません。",
+      "separate": "年間ランキングに載せるときは、公開する情報を自分で選べます。年間比較への参加に必要なのは、選んだ統計値の送信だけです。どちらもタスクの要約は送信しません。",
+      "contribute": "機密情報を除いた要約の共有方法を見る",
+      "review": "集計にご協力いただける場合は、記録がすべてそろっている期間を選んでください。機密情報を除いた要約を端末で確認してから、送信するかどうかを決められます。要約に会話の原文やソースコードは含まれません。",
+      "links": "オープンソースプロジェクト",
+      "year": "パソコンで使用量と費用の年間レポートを作成",
+      "model": "端末上でのデータ収集と機密情報の除去方法を見る",
+      "rates": "オープンソースの料金計算エンジンで費用を再計算",
+      "source": "ソースコードを見る",
+      "calculator": "料金計算ツールを開く"
+    },
+    "githubAccount": "GitHub アカウント"
   },
   "pa": {
     "lab": "ਕੀਮਤ ਮੁਤਾਬਕ ਫ਼ਾਇਦਾ ਅਤੇ ਵਰਤੋਂ ਦੀਆਂ ਆਦਤਾਂ",
@@ -4152,7 +4377,23 @@ window.YearValueText = {
       "top": "ਮੁੱਖ ਕਿਸਮਾਂ",
       "spread": "ਕਿਸਮਾਂ ਅਨੁਸਾਰ ਵੰਡ",
       "scope": "ਤੁਲਨਾ ਵਿੱਚ ਸਿਰਫ਼ ਉਹ ਪਹਿਲੇ ਸਵਾਲ ਸ਼ਾਮਲ ਹਨ ਜਿਨ੍ਹਾਂ ਦੀ ਕਿਸਮ ਅਤੇ ਗੁੰਝਲਤਾ ਦੋਵਾਂ ਦੀ ਪਛਾਣ ਹੋਈ ਹੈ।"
-    }
+    },
+    "mission": {
+      "title": "ਅਸੀਂ ModelCost ਕਿਉਂ ਬਣਾਇਆ?",
+      "story": "ਸਾਡਾ ਮਕਸਦ ਅਸਲ ਕੰਮਾਂ ਵਿੱਚ ਏਆਈ ਮਾਡਲਾਂ ਦੇ ਖ਼ਰਚੇ ਅਤੇ ਨਤੀਜੇ ਮਾਪਣਾ ਹੈ ਤਾਂ ਜੋ ਹਰ ਕੋਈ ਜਾਣ ਸਕੇ ਕਿ ਖ਼ਰਚੇ ਦੇ ਹਿਸਾਬ ਨਾਲ ਕਿਹੜਾ ਮਾਡਲ ਸਭ ਤੋਂ ਵਧੀਆ ਹੈ ਅਤੇ ਉਸ ਨੂੰ ਵਰਤ ਸਕੇ।",
+      "mission": "ModelCost ਇੱਕੋ ਕਿਸਮ ਦੇ ਕੰਮਾਂ ਬਾਰੇ ਲੋਕਾਂ ਵੱਲੋਂ ਆਪਣੀ ਮਰਜ਼ੀ ਨਾਲ ਸਾਂਝਾ ਕੀਤਾ ਡਾਟਾ ਇਕੱਠਾ ਕਰਦਾ ਹੈ। ਇਸ ਨਾਲ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ ਹਰੇਕ ਮਾਡਲ ਦੇ ਕਿੰਨੇ ਫ਼ੀਸਦੀ ਕੰਮ ਮਨਜ਼ੂਰ ਹੁੰਦੇ ਹਨ। ਅਸਫਲ ਤੇ ਦੁਬਾਰਾ ਕੀਤੀਆਂ ਕੋਸ਼ਿਸ਼ਾਂ ਦਾ ਖ਼ਰਚ ਵੀ ਜੋੜੀਏ ਤਾਂ ਹੀ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ ਇੱਕ ਕੰਮ ਸਫਲਤਾਪੂਰਵਕ ਪੂਰਾ ਕਰਨ ’ਤੇ ਔਸਤਨ ਕਿੰਨਾ ਖ਼ਰਚ ਆਉਂਦਾ ਹੈ।",
+      "invite": "ਅਸੀਂ ਚਾਹੁੰਦੇ ਹਾਂ ਕਿ ਮਾਡਲ ਚੁਣਨ ਵੇਲੇ ਵੱਖ-ਵੱਖ ਮਾਡਲ ਅਜ਼ਮਾਉਣ ’ਤੇ ਤੁਹਾਡਾ ਖ਼ਰਚ ਘੱਟ ਹੋਵੇ। ਅੱਜ ਤੁਸੀਂ ਜੋ ਸਿੱਖਿਆ ਹੈ, ਸ਼ਾਇਦ ਕੱਲ੍ਹ ਕਿਸੇ ਹੋਰ ਦੇ ਕੰਮ ਆ ਜਾਵੇ।",
+      "separate": "ਸਾਲਾਨਾ ਦਰਜਾਬੰਦੀ ਵਿੱਚ ਤੁਸੀਂ ਆਪ ਚੁਣਦੇ ਹੋ ਕਿ ਕਿਹੜੀ ਜਾਣਕਾਰੀ ਜਨਤਕ ਕਰਨੀ ਹੈ। ਸਾਲਾਨਾ ਤੁਲਨਾ ਲਈ ਸਿਰਫ਼ ਚੁਣੇ ਹੋਏ ਅੰਕੜੇ ਭੇਜਣੇ ਪੈਂਦੇ ਹਨ। ਦੋਵਾਂ ਵਿੱਚੋਂ ਕਿਸੇ ਲਈ ਵੀ ਕੰਮਾਂ ਦਾ ਸਾਰ ਨਹੀਂ ਭੇਜਿਆ ਜਾਂਦਾ।",
+      "contribute": "ਦੇਖੋ ਕਿ ਸੰਵੇਦਨਸ਼ੀਲ ਜਾਣਕਾਰੀ ਤੋਂ ਰਹਿਤ ਸਾਰ ਕਿਵੇਂ ਸਾਂਝਾ ਕਰਨਾ ਹੈ",
+      "review": "ਜੇ ਤੁਸੀਂ ਅੰਕੜੇ ਇਕੱਠੇ ਕਰਨ ਵਿੱਚ ਹਿੱਸਾ ਲੈਣਾ ਚਾਹੁੰਦੇ ਹੋ ਤਾਂ ਉਹ ਸਮਾਂ ਚੁਣੋ ਜਿਸ ਦਾ ਰਿਕਾਰਡ ਪੂਰਾ ਹੈ। ਪਹਿਲਾਂ ਆਪਣੇ ਡਿਵਾਈਸ ’ਤੇ ਸੰਵੇਦਨਸ਼ੀਲ ਜਾਣਕਾਰੀ ਤੋਂ ਰਹਿਤ ਸਾਰ ਦੇਖੋ, ਫਿਰ ਫ਼ੈਸਲਾ ਕਰੋ ਕਿ ਇਸ ਨੂੰ ਭੇਜਣਾ ਹੈ ਜਾਂ ਨਹੀਂ। ਇਸ ਵਿੱਚ ਗੱਲਬਾਤ ਦਾ ਮੂਲ ਪਾਠ ਜਾਂ ਸੋਰਸ ਕੋਡ ਨਹੀਂ ਹੁੰਦਾ।",
+      "links": "ਓਪਨ ਸੋਰਸ ਪ੍ਰੋਜੈਕਟ",
+      "year": "ਆਪਣੇ ਕੰਪਿਊਟਰ ’ਤੇ ਵਰਤੋਂ ਅਤੇ ਖ਼ਰਚ ਦੀ ਸਾਲਾਨਾ ਰਿਪੋਰਟ ਬਣਾਓ",
+      "model": "ਦੇਖੋ ਕਿ ਡਿਵਾਈਸ ’ਤੇ ਡਾਟਾ ਕਿਵੇਂ ਇਕੱਠਾ ਕੀਤਾ ਜਾਂਦਾ ਹੈ ਅਤੇ ਸੰਵੇਦਨਸ਼ੀਲ ਜਾਣਕਾਰੀ ਕਿਵੇਂ ਹਟਾਈ ਜਾਂਦੀ ਹੈ",
+      "rates": "ਓਪਨ ਸੋਰਸ ਬਿਲਿੰਗ ਇੰਜਣ ਨਾਲ ਖ਼ਰਚ ਦਾ ਹਿਸਾਬ ਦੁਬਾਰਾ ਲਾਓ",
+      "source": "ਸੋਰਸ ਕੋਡ ਦੇਖੋ",
+      "calculator": "ਖ਼ਰਚ ਦਾ ਕੈਲਕੁਲੇਟਰ ਖੋਲ੍ਹੋ"
+    },
+    "githubAccount": "GitHub ਖਾਤਾ"
   },
   "mr": {
     "lab": "खर्च, कामगिरी आणि सवयी",
@@ -4429,7 +4670,23 @@ window.YearValueText = {
       "top": "प्रमुख प्रकार",
       "spread": "प्रकारानुसार वितरण",
       "scope": "प्रकार आणि गुंतागुंत या दोन्हींची ओळख पटलेले पहिले प्रश्नच तुलनेत समाविष्ट होतात."
-    }
+    },
+    "mission": {
+      "title": "आम्ही ModelCost का तयार केले?",
+      "story": "प्रत्यक्ष कामात एआय मॉडेल्सचा खर्च आणि परिणाम मोजणे हे आमचे ध्येय आहे. त्यामुळे खर्चाच्या मानाने कोणते मॉडेल सर्वोत्तम आहे हे सर्वांना कळेल आणि ते वापरणेही परवडेल.",
+      "mission": "लोकांनी स्वेच्छेने शेअर केलेली एकाच प्रकारच्या कामांची माहिती ModelCost एकत्र आणते. त्यावरून प्रत्येक मॉडेलची किती टक्के कामे मंजूर होतात याची तुलना करता येते. अयशस्वी आणि पुन्हा केलेल्या प्रयत्नांचा खर्चही धरला तरच एक काम यशस्वीपणे पूर्ण करायला सरासरी किती खर्च येतो हे कळते.",
+      "invite": "मॉडेल निवडताना वेगवेगळे पर्याय आजमावण्यावर तुमचा खर्च कमी व्हावा, अशी आमची इच्छा आहे. आज तुम्ही अनुभवातून शिकलेली गोष्ट उद्या कुणाच्या तरी कामी येऊ शकते.",
+      "separate": "वार्षिक क्रमवारीत कोणती माहिती सार्वजनिक करायची हे तुम्ही ठरवता. वार्षिक तुलनेत सहभागी होण्यासाठी फक्त निवडलेले आकडे पाठवावे लागतात. दोन्ही बाबतीत कामांचा सारांश पाठवला जात नाही.",
+      "contribute": "संवेदनशील माहिती वगळलेला सारांश कसा शेअर करायचा ते पाहा",
+      "review": "आकडेवारीसाठी योगदान द्यायचे असल्यास ज्या कालावधीच्या नोंदी पूर्ण आहेत तो निवडा. आधी तुमच्या डिव्हाइसवर संवेदनशील माहिती वगळलेला सारांश तपासा. मग तो पाठवायचा की नाही ते ठरवा. त्यात संभाषणाचा मूळ मजकूर किंवा सोर्स कोड नसतो.",
+      "links": "मुक्तस्रोत प्रकल्प",
+      "year": "तुमच्या संगणकावर वापराचा आणि खर्चाचा वार्षिक अहवाल तयार करा",
+      "model": "डिव्हाइसवर डेटा कसा गोळा होतो आणि संवेदनशील माहिती कशी वगळली जाते ते पाहा",
+      "rates": "मुक्तस्रोत बिलिंग इंजिनने खर्च पुन्हा मोजा",
+      "source": "सोर्स कोड पाहा",
+      "calculator": "खर्चाचा कॅल्क्युलेटर उघडा"
+    },
+    "githubAccount": "GitHub खाते"
   },
   "te": {
     "lab": "ఖర్చుకు తగిన ఫలితం, వాడుక అలవాట్లు",
@@ -4706,7 +4963,23 @@ window.YearValueText = {
       "top": "ప్రధాన రకాలు",
       "spread": "రకాలవారీగా పంపిణీ",
       "scope": "పని రకం, సంక్లిష్టత రెండూ గుర్తించిన మొదటి ప్రశ్నలను మాత్రమే పోలికలో చేర్చుతాం."
-    }
+    },
+    "mission": {
+      "title": "మేము ModelCost ఎందుకు రూపొందించాం?",
+      "story": "నిజమైన పనుల్లో ఏఐ మోడళ్ల ఖర్చును, ఫలితాలను కొలవడం మా లక్ష్యం. దీంతో ఖర్చుకు తగిన మంచి ఫలితాలు ఏ మోడల్ ఇస్తుందో అందరూ తెలుసుకుని, అందుబాటు ధరలో వాడగలరు.",
+      "mission": "వినియోగదారులు స్వచ్ఛందంగా పంచుకున్న ఒకే తరహా పనుల వివరాలను ModelCost ఒకచోట చేర్చి, ఒక్కో మోడల్ చేసిన పనుల్లో ఎన్ని శాతం ఆమోదం పొందాయో పోల్చి చూపిస్తుంది. విఫలమైన ప్రయత్నాలకు, మళ్లీ చేసిన ప్రయత్నాలకు అయిన ఖర్చును కూడా కలిపితేనే ఒక పని విజయవంతంగా పూర్తి చేయడానికి సగటున ఎంత ఖర్చవుతుందో తెలుస్తుంది.",
+      "invite": "మోడల్‌ను ఎంచుకునే ముందు వేర్వేరు మోడళ్లను ప్రయత్నించడానికి మీకు తక్కువ ఖర్చవ్వాలన్నదే మా ఉద్దేశం. మీరు ఇవాళ ప్రయత్నించి తెలుసుకున్నది రేపు మరొకరికి ఉపయోగపడవచ్చు.",
+      "separate": "వార్షిక ర్యాంకుల జాబితాలో ఏ వివరాలు అందరికీ కనిపించాలో మీరే ఎంచుకోవచ్చు. వార్షిక పోలికలో పాల్గొనడానికి మీరు ఎంచుకున్న గణాంకాలు మాత్రమే పంపితే చాలు. ఈ రెండింటిలోనూ పనుల సారాంశాన్ని పంపం.",
+      "contribute": "సున్నితమైన సమాచారం తొలగించిన సారాంశాన్ని ఎలా పంచుకోవాలో చూడండి",
+      "review": "గణాంకాల సేకరణలో పాల్గొనాలనుకుంటే, పూర్తి రికార్డులు ఉన్న కాలాన్ని ఎంచుకోండి. ముందుగా మీ పరికరంలో సున్నితమైన సమాచారం తొలగించిన సారాంశాన్ని తనిఖీ చేయండి. తర్వాత దాన్ని పంపాలా వద్దా అని నిర్ణయించుకోండి. అందులో సంభాషణల అసలు పాఠ్యం లేదా సోర్స్ కోడ్ ఉండదు.",
+      "links": "ఓపెన్ సోర్స్ ప్రాజెక్టులు",
+      "year": "మీ కంప్యూటర్‌లో వాడుక, ఖర్చుల వార్షిక నివేదికను రూపొందించండి",
+      "model": "పరికరంలో డేటాను ఎలా సేకరిస్తామో, సున్నితమైన సమాచారాన్ని ఎలా తొలగిస్తామో చూడండి",
+      "rates": "ఓపెన్ సోర్స్ బిల్లింగ్ ఇంజిన్‌తో ఖర్చును మళ్లీ లెక్కించండి",
+      "source": "సోర్స్ కోడ్ చూడండి",
+      "calculator": "ఖర్చు కాలిక్యులేటర్ తెరవండి"
+    },
+    "githubAccount": "GitHub ఖాతా"
   },
   "tr": {
     "lab": "Fiyat/performans ve alışkanlıklar",
@@ -4983,7 +5256,23 @@ window.YearValueText = {
       "top": "Başlıca türler",
       "spread": "Tür dağılımı",
       "scope": "Karşılaştırmaya yalnızca hem türü hem de karmaşıklığı belirlenmiş ilk sorular dahil edilir."
-    }
+    },
+    "mission": {
+      "title": "ModelCost’u neden geliştirdik?",
+      "story": "Amacımız, modellerin gerçek işlerdeki maliyetini ve başarısını ölçerek herkesin fiyatına göre en iyi sonucu veren yapay zekâyı bulup bütçesine uygun şekilde kullanabilmesini sağlamak.",
+      "mission": "ModelCost, insanların paylaşmayı seçtiği benzer görevleri bir araya getirip her modelin kabul oranını karşılaştırır. Bir işi başarıyla tamamlamanın ortalama maliyetini görmek için başarısız denemelerin ve tekrarların masrafını da hesaba katıyoruz.",
+      "invite": "Model seçerken deneme yanılmaya daha az para harcamanızı istiyoruz. Bugün deneyerek öğrendikleriniz yarın bir başkasının tam da aradığı bilgi olabilir.",
+      "separate": "Yıllık sıralamaya katılırken hangi bilgileri herkese açacağınızı siz seçersiniz. Yıllık karşılaştırma için seçtiğiniz istatistikleri göndermeniz yeterli. İki işlemde de görev özeti gönderilmez.",
+      "contribute": "Hassas bilgileri çıkarılmış özeti nasıl paylaşırım?",
+      "review": "Katkıda bulunmak isterseniz kayıtları eksiksiz olan bir dönem seçin. Hassas bilgileri çıkarılmış özeti önce cihazınızda inceleyin, sonra gönderip göndermeyeceğinize karar verin. Özet, sohbetlerin asıl metnini veya kaynak kodunu içermez.",
+      "links": "Açık kaynak projeleri",
+      "year": "Bilgisayarınızda yıllık kullanım ve maliyet raporu oluşturun",
+      "model": "Verilerin cihazda nasıl toplandığını ve hassas bilgilerin nasıl çıkarıldığını görün",
+      "rates": "Açık kaynaklı ücretlendirme motoruyla maliyeti yeniden hesaplayın",
+      "source": "Kaynak kodunu görüntüle",
+      "calculator": "Ücret hesaplayıcıyı aç"
+    },
+    "githubAccount": "GitHub hesabı"
   },
   "ta": {
     "lab": "செலவுக்கேற்ற பலனும் பழக்கங்களும்",
@@ -5260,7 +5549,23 @@ window.YearValueText = {
       "top": "முக்கிய வகைகள்",
       "spread": "வகை வாரியான பகிர்வு",
       "scope": "பணி வகையும் சிக்கல் நிலையும் கண்டறியப்பட்ட முதல் கேள்விகள் மட்டுமே ஒப்பீட்டில் சேர்க்கப்படும்."
-    }
+    },
+    "mission": {
+      "title": "ModelCost ஏன் உருவானது?",
+      "story": "நிஜப் பணிகளில் ஏஐ மாதிரிகளின் செலவையும் பலனையும் அளவிடுவதே எங்கள் நோக்கம். செலவுக்கு ஏற்ற சிறந்த பலனைத் தரும் ஏஐயை அனைவரும் கண்டறிந்து, கட்டுப்படியாகும் விலையில் பயன்படுத்த வேண்டும்.",
+      "mission": "மக்கள் விரும்பிப் பகிரும் ஒரே வகையான பணிகளைத் தொகுத்து, ஒவ்வொரு மாடலிலும் எத்தனை சதவீதப் பணிகள் ஏற்கப்பட்டன என்பதை ModelCost ஒப்பிடுகிறது. தோல்வியடைந்த முயற்சிகளையும் மறுமுயற்சிகளையும் சேர்த்தால்தான் ஒரு பணியை முடிக்கச் சராசரியாக எவ்வளவு செலவாகிறது என்பது தெரியும்.",
+      "invite": "உங்களுக்கான மாடலைக் கண்டுபிடிக்கப் பல மாடல்களை முயன்று பார்க்கும் செலவு குறைய வேண்டும் என்பதே எங்கள் விருப்பம். இன்று நீங்கள் கற்றது நாளை இன்னொருவருக்குத் தேவைப்படலாம்.",
+      "separate": "ஆண்டுத் தரவரிசையில் சேரும்போது எந்தத் தகவல்களைப் பொதுவில் காட்ட வேண்டும் என்பதை நீங்களே தேர்ந்தெடுக்கலாம். ஆண்டு ஒப்பீட்டுக்கு நீங்கள் தேர்ந்தெடுத்த புள்ளிவிவரங்களை மட்டும் அனுப்பினால் போதும். இரண்டிலும் பணிச் சுருக்கம் அனுப்பப்படாது.",
+      "contribute": "ரகசியத் தகவல்கள் நீக்கப்பட்ட சுருக்கத்தைப் பகிரும் முறை",
+      "review": "புள்ளிவிவரங்களுக்குப் பங்களிக்க விரும்பினால், முழுப் பதிவுகளும் உள்ள காலப்பகுதியைத் தேர்ந்தெடுங்கள். ரகசியத் தகவல்கள் நீக்கப்பட்ட சுருக்கத்தை முதலில் உங்கள் சாதனத்தில் சரிபார்த்துவிட்டு அனுப்புவதா என முடிவு செய்யுங்கள். உரையாடலின் அசல் உரையும் மூலக் குறியீடும் அதில் இருக்காது.",
+      "links": "திறந்த மூலத் திட்டங்கள்",
+      "year": "உங்கள் கணினியில் ஆண்டுப் பயன்பாடு மற்றும் செலவு அறிக்கையை உருவாக்குங்கள்",
+      "model": "சாதனத்தில் தரவு சேகரிக்கும் முறையையும் ரகசியத் தகவல்களை நீக்கும் முறையையும் பாருங்கள்",
+      "rates": "திறந்த மூலக் கட்டணக் கணிப்பான் மூலம் செலவை மீண்டும் கணக்கிடுங்கள்",
+      "source": "மூலக் குறியீட்டைப் பார்க்க",
+      "calculator": "கட்டணக் கணிப்பானைத் திறக்க"
+    },
+    "githubAccount": "GitHub கணக்கு"
   },
   "vi": {
     "lab": "Hiệu quả chi phí và thói quen",
@@ -5537,7 +5842,23 @@ window.YearValueText = {
       "top": "Các loại chính",
       "spread": "Phân bố theo loại",
       "scope": "Chỉ những câu hỏi đầu tiên đã xác định được cả loại tác vụ lẫn độ phức tạp mới được đưa vào so sánh."
-    }
+    },
+    "mission": {
+      "title": "Vì sao chúng tôi làm ModelCost?",
+      "story": "Sứ mệnh của chúng tôi là đo chi phí và kết quả của từng mô hình trong công việc thực tế, để ai cũng biết AI nào đáng tiền nhất và có thể sử dụng với mức giá vừa túi tiền.",
+      "mission": "ModelCost nhóm các tác vụ cùng loại mà mọi người tự nguyện chia sẻ để so sánh tỷ lệ nghiệm thu thành công của từng mô hình. Tính cả chi phí cho những lần thất bại và thử lại mới biết trung bình phải chi bao nhiêu để hoàn thành một tác vụ.",
+      "invite": "Chúng tôi mong bạn bớt tốn tiền thử đi thử lại khi chọn mô hình. Điều bạn rút ra hôm nay có thể chính là thứ người khác cần ngày mai.",
+      "separate": "Khi tham gia bảng xếp hạng năm, bạn chọn thông tin muốn công khai. Để tham gia so sánh theo năm, bạn chỉ cần gửi những số liệu đã chọn. Cả hai thao tác đều không gửi bản tóm tắt tác vụ.",
+      "contribute": "Xem cách chia sẻ bản tóm tắt đã lọc thông tin nhạy cảm",
+      "review": "Nếu muốn đóng góp số liệu, hãy chọn một khoảng thời gian có đầy đủ bản ghi. Kiểm tra bản tóm tắt đã lọc thông tin nhạy cảm trên thiết bị rồi quyết định có gửi hay không. Bản tóm tắt không chứa nguyên văn cuộc trò chuyện hay mã nguồn.",
+      "links": "Dự án mã nguồn mở",
+      "year": "Tạo báo cáo năm về lượng sử dụng và chi phí trên máy tính",
+      "model": "Xem cách thu thập dữ liệu trên thiết bị và lọc thông tin nhạy cảm",
+      "rates": "Tính lại chi phí bằng bộ tính phí mã nguồn mở",
+      "source": "Xem mã nguồn",
+      "calculator": "Mở công cụ tính phí"
+    },
+    "githubAccount": "Tài khoản GitHub"
   },
   "ko": {
     "lab": "가성비와 사용 습관",
@@ -5814,7 +6135,23 @@ window.YearValueText = {
       "top": "주요 유형",
       "spread": "유형별 분포",
       "scope": "작업 유형과 복잡도가 모두 파악된 첫 질문만 비교에 포함됩니다."
-    }
+    },
+    "mission": {
+      "title": "ModelCost를 만든 이유",
+      "story": "실제 작업에서 모델별 비용과 성과를 측정해 누구나 비용 대비 성능이 가장 좋은 AI를 찾고 부담 없이 쓸 수 있도록 하는 것이 우리의 목표입니다.",
+      "mission": "ModelCost는 여러분이 직접 공유해 주신 작업을 유형별로 모아 모델별 검수 통과율을 비교해요. 실패와 재시도에 든 비용까지 더해야 한 건을 성공적으로 마치는 데 평균 얼마가 드는지 알 수 있어요.",
+      "invite": "모델을 고르며 시행착오에 쓰는 돈을 조금이라도 아끼셨으면 해요. 오늘 직접 해 보며 알게 된 게 내일 누군가에게 꼭 필요한 정보일 수 있으니까요.",
+      "separate": "연간 순위에 참여할 때는 공개할 정보를 직접 고를 수 있어요. 연간 비교에는 선택한 통계 수치만 제출하면 돼요. 두 경우 모두 작업 요약은 전송되지 않아요.",
+      "contribute": "민감한 정보를 제거한 요약을 공유하는 방법",
+      "review": "통계에 참여하고 싶다면 기록이 빠짐없이 남아 있는 기간을 선택하세요. 민감한 정보를 제거한 요약을 기기에서 먼저 확인한 뒤 제출할지 결정하세요. 요약에는 대화 원문이나 소스 코드가 들어 있지 않아요.",
+      "links": "오픈 소스 프로젝트",
+      "year": "내 컴퓨터에서 연간 사용량 및 비용 보고서 만들기",
+      "model": "기기 내 데이터 수집 및 민감 정보 제거 방식 보기",
+      "rates": "오픈 소스 요금 계산 엔진으로 비용 다시 계산하기",
+      "source": "소스 코드 보기",
+      "calculator": "요금 계산기 열기"
+    },
+    "githubAccount": "GitHub 계정"
   },
   "it": {
     "lab": "Convenienza e abitudini",
@@ -6091,7 +6428,23 @@ window.YearValueText = {
       "top": "Categorie principali",
       "spread": "Distribuzione per categoria",
       "scope": "Il confronto include solo le prime domande per cui sono state determinate sia la categoria sia la complessità."
-    }
+    },
+    "mission": {
+      "title": "Perché abbiamo creato ModelCost",
+      "story": "La nostra missione è misurare costi e risultati dei modelli su attività reali, così che tutti possano individuare l’IA con il miglior rapporto qualità-prezzo e permettersi di usarla.",
+      "mission": "ModelCost raggruppa le attività simili che le persone scelgono di condividere e confronta le percentuali di approvazione dei vari modelli. Per capire quanto costa in media portare a termine un’attività, contiamo anche le spese per i tentativi falliti e per quelli ripetuti.",
+      "invite": "Vorremmo farti spendere meno in tentativi quando scegli un modello. Quello che hai imparato oggi potrebbe essere proprio ciò che servirà a qualcun altro domani.",
+      "separate": "Se partecipi alla classifica annuale, scegli tu quali informazioni rendere pubbliche. Per il confronto annuale basta inviare le statistiche che hai selezionato. In nessuno dei due casi viene inviato il riepilogo delle attività.",
+      "contribute": "Come condividere un riepilogo senza dati sensibili",
+      "review": "Se vuoi contribuire alle statistiche, scegli un periodo per cui hai tutti i dati. Controlla sul tuo dispositivo il riepilogo senza dati sensibili, poi decidi se inviarlo. Non contiene il testo originale delle conversazioni né il codice sorgente.",
+      "links": "Progetti open source",
+      "year": "Genera sul computer il report annuale su utilizzo e costi",
+      "model": "Scopri come vengono raccolti i dati in locale e rimossi quelli sensibili",
+      "rates": "Ricalcola i costi con il motore di fatturazione open source",
+      "source": "Vedi il codice sorgente",
+      "calculator": "Apri il calcolatore"
+    },
+    "githubAccount": "Account GitHub"
   },
   "fa": {
     "lab": "ارزش خرید و عادت‌های استفاده",
@@ -6368,7 +6721,23 @@ window.YearValueText = {
       "top": "دسته‌های اصلی",
       "spread": "توزیع دسته‌ها",
       "scope": "فقط پرسش‌های اولی در مقایسه گنجانده می‌شوند که هم دسته و هم پیچیدگی آن‌ها مشخص شده باشد."
-    }
+    },
+    "mission": {
+      "title": "چرا ModelCost را ساختیم؟",
+      "story": "هدف ما سنجش هزینه و عملکرد مدل‌ها در کارهای واقعی است تا همه بتوانند هوش مصنوعی‌ای را که در برابر هزینه بهترین نتیجه را می‌دهد پیدا کنند و توان استفاده از آن را داشته باشند.",
+      "mission": "ModelCost کارهای مشابهی را که افراد به میل خود به اشتراک می‌گذارند کنار هم می‌گذارد و درصد کارهای تأییدشدهٔ هر مدل را مقایسه می‌کند. برای اینکه ببینیم به نتیجه رساندن یک کار به‌طور میانگین چقدر هزینه دارد، هزینهٔ تلاش‌های ناموفق و مجدد را هم حساب می‌کنیم.",
+      "invite": "دوست داریم موقع انتخاب مدل کمتر برای آزمون و خطا هزینه کنید. آنچه امروز با تجربه یاد گرفته‌اید شاید فردا دقیقاً به کار کسی دیگر بیاید.",
+      "separate": "هنگام شرکت در رتبه‌بندی سالانه، خودتان انتخاب می‌کنید چه اطلاعاتی عمومی شود. برای مقایسهٔ سالانه کافی است ارقام آماری دلخواهتان را بفرستید. در هیچ‌یک از این دو حالت خلاصهٔ کارها ارسال نمی‌شود.",
+      "contribute": "روش اشتراک‌گذاری خلاصهٔ بدون اطلاعات حساس",
+      "review": "اگر مایلید در تهیهٔ آمار مشارکت کنید، بازه‌ای را انتخاب کنید که سوابقش کامل باشد. ابتدا خلاصهٔ بدون اطلاعات حساس را روی دستگاه خود بررسی کنید و بعد تصمیم بگیرید آن را بفرستید یا نه. این خلاصه شامل متن اصلی گفت‌وگوها یا کد منبع نیست.",
+      "links": "پروژه‌های متن‌باز",
+      "year": "گزارش سالانهٔ مصرف و هزینه‌ها را روی رایانهٔ خود تهیه کنید",
+      "model": "روش جمع‌آوری داده‌ها روی دستگاه و حذف اطلاعات حساس را ببینید",
+      "rates": "هزینه‌ها را با موتور تعرفه‌گذاری متن‌باز دوباره محاسبه کنید",
+      "source": "مشاهدهٔ کد منبع",
+      "calculator": "باز کردن ابزار محاسبهٔ هزینه"
+    },
+    "githubAccount": "حساب GitHub"
   },
   "sw": {
     "lab": "Thamani na mazoea",
@@ -6645,7 +7014,23 @@ window.YearValueText = {
       "top": "Aina kuu",
       "spread": "Mgawanyo kwa aina",
       "scope": "Tunalinganisha maswali ya kwanza tu ambayo tumetambua aina ya kazi na kiwango cha utata wake."
-    }
+    },
+    "mission": {
+      "title": "Kwa nini tuliunda ModelCost?",
+      "story": "Dhamira yetu ni kupima gharama na matokeo ya miundo ya AI katika kazi halisi ili kila mtu ajue ni AI ipi inayotoa matokeo bora kwa gharama yake na aweze kuimudu.",
+      "mission": "ModelCost hukusanya kazi za aina moja ambazo watu huchagua kushiriki na kulinganisha asilimia ya kazi zinazokubaliwa kwa kila modeli. Tunajumuisha pia gharama za majaribio yaliyoshindikana na yaliyorudiwa ili kuona gharama ya wastani ya kukamilisha kazi moja.",
+      "invite": "Tungependa utumie pesa kidogo kujaribu modeli mbalimbali kabla ya kuchagua. Ulichogundua leo huenda kikawa kile ambacho mtu mwingine atahitaji kesho.",
+      "separate": "Unapojiunga na orodha ya viwango ya mwaka, unachagua taarifa zitakazoonekana hadharani. Kwa ulinganisho wa mwaka, unahitaji tu kutuma takwimu ulizochagua. Hakuna hatua kati ya hizo inayotuma muhtasari wa kazi.",
+      "contribute": "Jinsi ya kushiriki muhtasari ulioondolewa taarifa nyeti",
+      "review": "Ukitaka kuchangia takwimu, chagua kipindi chenye rekodi kamili. Kwanza hakiki muhtasari ulioondolewa taarifa nyeti kwenye kifaa chako, kisha uamue kama utautuma. Muhtasari hauna maandishi asilia ya mazungumzo wala msimbo chanzo.",
+      "links": "Miradi huria",
+      "year": "Tengeneza ripoti ya mwaka ya matumizi na gharama kwenye kompyuta yako",
+      "model": "Angalia jinsi data inavyokusanywa kwenye kifaa na taarifa nyeti kuondolewa",
+      "rates": "Kokotoa gharama upya kwa injini huria ya ukokotoaji wa ada",
+      "source": "Angalia msimbo chanzo",
+      "calculator": "Fungua kikokotoo cha ada"
+    },
+    "githubAccount": "Akaunti ya GitHub"
   },
   "gu": {
     "lab": "કિંમત સામે મળતું મૂલ્ય અને ટેવો",
@@ -6922,7 +7307,23 @@ window.YearValueText = {
       "top": "મુખ્ય પ્રકારો",
       "spread": "પ્રકાર પ્રમાણે વિતરણ",
       "scope": "સરખામણીમાં ફક્ત એવા પ્રથમ પ્રશ્નો સામેલ થાય છે જેમના કાર્યનો પ્રકાર અને જટિલતા બંને નક્કી થયાં હોય."
-    }
+    },
+    "mission": {
+      "title": "અમે ModelCost કેમ બનાવ્યું?",
+      "story": "અમારો હેતુ વાસ્તવિક કામમાં એઆઈ મોડેલનો ખર્ચ અને પરિણામ માપવાનો છે, જેથી દરેક જણ જાણી શકે કે ખર્ચની સામે કયું મોડેલ શ્રેષ્ઠ પરિણામ આપે છે અને તેને પોસાય તેવા ભાવે વાપરી શકે.",
+      "mission": "લોકોએ પોતાની મરજીથી શેર કરેલાં એકસરખા પ્રકારનાં કાર્યોને ModelCost એકસાથે ગોઠવે છે અને દરેક મૉડલનાં કેટલાં ટકા કાર્યો સ્વીકારાયાં તેની સરખામણી કરે છે. નિષ્ફળ પ્રયાસો અને ફરી કરેલા પ્રયાસોનો ખર્ચ પણ ગણીએ ત્યારે જ ખબર પડે કે એક કામ પૂરું કરવામાં સરેરાશ કેટલો ખર્ચ થાય છે.",
+      "invite": "અમે ઇચ્છીએ છીએ કે મૉડલ પસંદ કરતી વખતે અજમાયશ પાછળ તમારા થોડા પૈસા બચે. આજે તમે જાતે અજમાવીને જે શીખ્યા છો એ કદાચ કાલે બીજા કોઈને કામ લાગે.",
+      "separate": "વાર્ષિક રેન્કિંગમાં જોડાતી વખતે કઈ માહિતી જાહેર કરવી એ તમે નક્કી કરી શકો છો. વાર્ષિક સરખામણી માટે તમે પસંદ કરેલા આંકડા મોકલવા પૂરતા છે. બંનેમાંથી એકેય વખતે કામનો સારાંશ મોકલાતો નથી.",
+      "contribute": "સંવેદનશીલ માહિતી હટાવેલો સારાંશ કેવી રીતે શેર કરવો",
+      "review": "આંકડા એકત્ર કરવામાં ફાળો આપવા માગતા હો તો એવો સમયગાળો પસંદ કરો જેની બધી નોંધો ઉપલબ્ધ હોય. પહેલાં તમારા ઉપકરણ પર સંવેદનશીલ માહિતી હટાવેલો સારાંશ ચકાસો, પછી નક્કી કરો કે મોકલવો કે નહીં. એમાં વાતચીતનો મૂળ પાઠ કે સોર્સ કોડ હોતો નથી.",
+      "links": "ઓપન સોર્સ પ્રોજેક્ટ",
+      "year": "તમારા કમ્પ્યુટર પર વપરાશ અને ખર્ચનો વાર્ષિક અહેવાલ બનાવો",
+      "model": "ઉપકરણ પર ડેટા કેવી રીતે એકત્ર થાય છે અને સંવેદનશીલ માહિતી કેવી રીતે હટાવાય છે તે જુઓ",
+      "rates": "ઓપન સોર્સ બિલિંગ એન્જિનથી ખર્ચ ફરી ગણો",
+      "source": "સોર્સ કોડ જુઓ",
+      "calculator": "ખર્ચ ગણવાનું સાધન ખોલો"
+    },
+    "githubAccount": "GitHub ખાતું"
   },
   "th": {
     "lab": "ความคุ้มค่าและพฤติกรรม",
@@ -7199,7 +7600,23 @@ window.YearValueText = {
       "top": "ประเภทหลัก",
       "spread": "สัดส่วนแต่ละประเภท",
       "scope": "คำถามแรกที่นำมาเปรียบเทียบต้องระบุได้ทั้งประเภทงานและระดับความซับซ้อน"
-    }
+    },
+    "mission": {
+      "title": "ทำไมเราถึงทำ ModelCost",
+      "story": "ภารกิจของเราคือวัดต้นทุนและผลลัพธ์ของโมเดลจากงานจริง เพื่อให้ทุกคนรู้ว่า AI ตัวไหนคุ้มค่าที่สุด และใช้งานได้ในราคาที่จ่ายไหว",
+      "mission": "ModelCost รวบรวมข้อมูลงานประเภทเดียวกันที่แต่ละคนยินดีแบ่งปัน เพื่อเปรียบเทียบอัตราผ่านเกณฑ์ตรวจรับของแต่ละโมเดล เมื่อรวมค่าใช้จ่ายจากครั้งที่ล้มเหลวและการลองใหม่ เราถึงจะเห็นว่างานที่สำเร็จหนึ่งชิ้นมีค่าใช้จ่ายเฉลี่ยเท่าไร",
+      "invite": "เราอยากให้คุณเสียเงินกับการลองผิดลองถูกน้อยลงเวลาเลือกโมเดล สิ่งที่คุณได้เรียนรู้วันนี้อาจเป็นสิ่งที่ใครอีกคนต้องการในวันพรุ่งนี้",
+      "separate": "เมื่อลงอันดับประจำปี คุณเลือกได้ว่าจะเปิดเผยข้อมูลใด ส่วนการเปรียบเทียบประจำปีใช้แค่ตัวเลขสถิติที่คุณเลือก ทั้งสองกรณีจะไม่มีการส่งสรุปงาน",
+      "contribute": "ดูวิธีแชร์สรุปที่ปกปิดข้อมูลอ่อนไหวแล้ว",
+      "review": "หากอยากร่วมให้ข้อมูลสถิติ ให้เลือกช่วงเวลาที่มีบันทึกครบถ้วน ตรวจดูสรุปที่ปกปิดข้อมูลอ่อนไหวแล้วในเครื่องก่อน แล้วค่อยตัดสินใจว่าจะส่งหรือไม่ สรุปนี้ไม่มีข้อความสนทนาต้นฉบับหรือซอร์สโค้ด",
+      "links": "โครงการโอเพนซอร์ส",
+      "year": "สร้างรายงานการใช้งานและค่าใช้จ่ายประจำปีบนคอมพิวเตอร์",
+      "model": "ดูวิธีเก็บข้อมูลในเครื่องและปกปิดข้อมูลอ่อนไหว",
+      "rates": "คำนวณค่าใช้จ่ายอีกครั้งด้วยระบบคิดราคาแบบโอเพนซอร์ส",
+      "source": "ดูซอร์สโค้ด",
+      "calculator": "เปิดเครื่องมือคิดราคา"
+    },
+    "githubAccount": "บัญชี GitHub"
   },
   "pl": {
     "lab": "Opłacalność i nawyki",
@@ -7476,7 +7893,23 @@ window.YearValueText = {
       "top": "Główne kategorie",
       "spread": "Rozkład kategorii",
       "scope": "Porównanie obejmuje tylko pierwsze pytania, dla których określono zarówno kategorię, jak i poziom złożoności."
-    }
+    },
+    "mission": {
+      "title": "Dlaczego stworzyliśmy ModelCost",
+      "story": "Naszą misją jest mierzenie kosztów i wyników modeli w rzeczywistych zadaniach, aby każdy mógł znaleźć AI o najlepszym stosunku jakości do ceny i pozwolić sobie na korzystanie z niego.",
+      "mission": "ModelCost zestawia dane o podobnych zadaniach, którymi ludzie chcą się podzielić. Porównujemy, jaki odsetek zadań zaakceptowano w przypadku każdego modelu. Dopiero gdy doliczymy nieudane i ponowne próby, widać, ile średnio kosztuje pomyślne wykonanie jednego zadania.",
+      "invite": "Chcemy pomóc Ci zaoszczędzić na próbach i błędach przy wyborze modelu. To, czego dowiesz się dzisiaj, może się komuś przydać już jutro.",
+      "separate": "W rocznym rankingu decydujesz, które informacje udostępnisz publicznie. Do rocznego porównania wystarczy przesłać wybrane statystyki. W żadnym z tych przypadków nie przesyłamy podsumowania zadań.",
+      "contribute": "Zobacz, jak udostępnić podsumowanie z ukrytymi danymi wrażliwymi",
+      "review": "Jeśli chcesz pomóc w tworzeniu statystyk, wybierz okres, za który masz pełne dane. Najpierw sprawdź na swoim urządzeniu podsumowanie z ukrytymi danymi wrażliwymi. Potem zdecyduj, czy je wysłać. Nie zawiera ono oryginalnej treści rozmów ani kodu źródłowego.",
+      "links": "Projekty open source",
+      "year": "Utwórz na komputerze roczny raport użycia i kosztów",
+      "model": "Sprawdź, jak dane są zbierane lokalnie i jak maskujemy dane wrażliwe",
+      "rates": "Przelicz koszty za pomocą otwartego silnika rozliczeń",
+      "source": "Zobacz kod źródłowy",
+      "calculator": "Otwórz kalkulator kosztów"
+    },
+    "githubAccount": "Konto GitHub"
   },
   "uk": {
     "lab": "Ціна, якість і звички",
@@ -7753,7 +8186,23 @@ window.YearValueText = {
       "top": "Основні категорії",
       "spread": "Розподіл за категоріями",
       "scope": "До порівняння входять лише перші запитання, для яких вдалося визначити і категорію, і складність."
-    }
+    },
+    "mission": {
+      "title": "Навіщо ми створили ModelCost",
+      "story": "Наша мета — вимірювати витрати й результати моделей на реальних завданнях, щоб кожен міг знайти ШІ з найкращим співвідношенням ціни та якості й дозволити собі ним користуватися.",
+      "mission": "ModelCost об’єднує дані про схожі завдання, якими люди вирішили поділитися. Для кожної моделі порівнюємо частку завдань, що пройшли приймання. Лише врахувавши витрати на невдалі й повторні спроби, можна побачити, скільки в середньому коштує успішне виконання одного завдання.",
+      "invite": "Ми хочемо, щоб ви витрачали менше грошей на спроби й помилки під час вибору моделі. Те, що ви з’ясували сьогодні, уже завтра може стати комусь у пригоді.",
+      "separate": "У річному рейтингу ви самі вибираєте, які дані оприлюднити. Для річного порівняння достатньо надіслати вибрані статистичні показники. В обох випадках зведення про завдання не надсилається.",
+      "contribute": "Як поділитися зведенням із прихованими конфіденційними даними",
+      "review": "Якщо хочете долучитися до збору статистики, виберіть період із повними записами. Спершу перевірте на своєму пристрої зведення з прихованими конфіденційними даними й лише тоді вирішіть, чи надсилати його. Воно не містить оригінального тексту розмов або вихідного коду.",
+      "links": "Проєкти з відкритим кодом",
+      "year": "Створіть на комп’ютері річний звіт про використання й витрати",
+      "model": "Як ми збираємо дані локально й приховуємо конфіденційні відомості",
+      "rates": "Перерахуйте витрати за допомогою системи тарифікації з відкритим кодом",
+      "source": "Переглянути вихідний код",
+      "calculator": "Відкрити калькулятор витрат"
+    },
+    "githubAccount": "Обліковий запис GitHub"
   },
   "ms": {
     "lab": "Harga, prestasi dan tabiat",
@@ -8030,7 +8479,23 @@ window.YearValueText = {
       "top": "Kategori utama",
       "spread": "Taburan kategori",
       "scope": "Hanya soalan pertama yang telah dikenal pasti kategori dan tahap kerumitannya boleh dibandingkan."
-    }
+    },
+    "mission": {
+      "title": "Mengapa kami membina ModelCost",
+      "story": "Misi kami ialah mengukur kos dan prestasi model AI dalam tugasan sebenar supaya semua orang dapat mengenal pasti AI yang paling berbaloi dan mampu menggunakannya.",
+      "mission": "ModelCost menghimpunkan data tugasan sejenis yang orang ramai sudi kongsikan supaya kita boleh membandingkan kadar penerimaan hasil kerja setiap model. Apabila kos percubaan yang gagal dan percubaan semula turut diambil kira, barulah kita tahu purata kos untuk menyiapkan satu tugasan dengan jayanya.",
+      "invite": "Kami mahu membantu anda menjimatkan wang semasa mencuba pelbagai model sebelum membuat pilihan. Apa yang anda pelajari hari ini mungkin berguna untuk orang lain esok.",
+      "separate": "Anda boleh memilih maklumat yang dipaparkan kepada umum dalam carta tahunan. Untuk menyertai perbandingan tahunan, anda hanya perlu menghantar angka statistik pilihan anda. Ringkasan tugasan tidak dihantar dalam kedua-dua proses ini.",
+      "contribute": "Lihat cara berkongsi ringkasan selepas data sensitif disamarkan",
+      "review": "Jika anda ingin menyumbang data statistik, pilih tempoh yang mempunyai rekod lengkap. Semak ringkasan pada peranti anda selepas data sensitif disamarkan, kemudian tentukan sama ada mahu menghantarnya. Ringkasan tidak mengandungi teks asal perbualan atau kod sumber.",
+      "links": "Projek sumber terbuka",
+      "year": "Jana laporan tahunan penggunaan dan kos pada komputer anda",
+      "model": "Lihat cara data dikumpulkan pada peranti dan cara data sensitif disamarkan",
+      "rates": "Kira semula kos dengan enjin pengebilan sumber terbuka",
+      "source": "Lihat kod sumber",
+      "calculator": "Buka kalkulator kos"
+    },
+    "githubAccount": "Akaun GitHub"
   },
   "fil": {
     "lab": "Halaga, pagganap at mga gawi",
@@ -8307,7 +8772,23 @@ window.YearValueText = {
       "top": "Mga pangunahing kategorya",
       "spread": "Distribusyon ng mga kategorya",
       "scope": "Ang mga unang tanong lang na natukoy ang kategorya at antas ng pagiging kumplikado ang isasama sa paghahambing."
-    }
+    },
+    "mission": {
+      "title": "Bakit namin ginawa ang ModelCost",
+      "story": "Layunin naming sukatin ang gastos at resulta ng mga modelo sa totoong gawain para malaman ng lahat kung aling AI ang pinakasulit at magamit ito sa presyong kaya nila.",
+      "mission": "Pinagsasama ng ModelCost ang datos na kusang ibinahagi ng mga tao tungkol sa magkakatulad na gawain. Ikinukumpara namin ang porsiyento ng mga gawaing pumasa sa pagsusuri para sa bawat modelo. Kapag isinama ang gastos sa mga nabigong pagsubok at pag-ulit, makikita kung magkano sa karaniwan ang kailangan para matagumpay na matapos ang isang gawain.",
+      "invite": "Gusto naming makatipid ka sa pagsubok ng iba’t ibang modelo bago ka pumili. Baka ang natutuhan mo ngayon ang kailangan ng iba bukas.",
+      "separate": "Sa taunang leaderboard, ikaw ang pipili kung anong impormasyon ang makikita ng publiko. Para sa taunang paghahambing, ang mga pinili mong estadistika lang ang kailangang ipadala. Sa alinman sa dalawa, walang ipapadalang buod ng mga gawain.",
+      "contribute": "Paano magbahagi ng buod na walang sensitibong detalye",
+      "review": "Kung gusto mong mag-ambag sa mga estadistika, pumili ng panahong kumpleto ang mga tala. Suriin muna sa device mo ang buod matapos itago ang sensitibong impormasyon bago magpasya kung ipapadala ito. Hindi kasama sa buod ang orihinal na teksto ng mga pag-uusap o ang source code.",
+      "links": "Mga open-source na proyekto",
+      "year": "Gumawa sa computer ng taunang ulat ng paggamit at gastos",
+      "model": "Tingnan kung paano kinokolekta ang datos sa device at itinatago ang sensitibong impormasyon",
+      "rates": "Kalkulahin ulit ang gastos gamit ang open-source na billing engine",
+      "source": "Tingnan ang source code",
+      "calculator": "Buksan ang kalkulator ng gastos"
+    },
+    "githubAccount": "Account sa GitHub"
   },
   "nl": {
     "lab": "Prijs-kwaliteit en gebruik",
@@ -8584,7 +9065,23 @@ window.YearValueText = {
       "top": "Belangrijkste categorieën",
       "spread": "Verdeling over categorieën",
       "scope": "Alleen eerste vragen waarvan zowel de categorie als de complexiteit bekend is, tellen mee voor de vergelijking."
-    }
+    },
+    "mission": {
+      "title": "Waarom we ModelCost hebben gemaakt",
+      "story": "We meten wat AI-modellen kosten en opleveren bij echte taken. Ons doel is dat iedereen de AI met de beste prijs-kwaliteitverhouding kan vinden én betalen.",
+      "mission": "ModelCost brengt gegevens bij elkaar die mensen over vergelijkbare taken willen delen. Zo vergelijken we per model welk percentage van de taken wordt goedgekeurd. Pas als je ook mislukte en herhaalde pogingen meetelt, zie je wat één geslaagde taak gemiddeld kost.",
+      "invite": "We willen je helpen minder geld kwijt te zijn aan het uitproberen van modellen. Wat je vandaag ontdekt, kan morgen precies zijn wat iemand anders nodig heeft.",
+      "separate": "Je kiest zelf welke gegevens op de jaarranglijst openbaar worden. Voor de jaarvergelijking hoef je alleen de gekozen cijfers te versturen. In beide gevallen wordt er geen taakoverzicht meegestuurd.",
+      "contribute": "Zo deel je een overzicht waarin gevoelige gegevens zijn afgeschermd",
+      "review": "Wil je bijdragen aan de statistieken? Kies dan een periode waarvoor je alle gegevens hebt. Controleer eerst op je eigen apparaat het overzicht waarin gevoelige gegevens zijn afgeschermd. Daarna beslis je of je het wilt versturen. Het bevat geen oorspronkelijke chatberichten of broncode.",
+      "links": "Opensourceprojecten",
+      "year": "Maak op je computer een jaaroverzicht van je verbruik en kosten",
+      "model": "Zo verzamelen we lokaal gegevens en schermen we gevoelige informatie af",
+      "rates": "Bereken de kosten opnieuw met de opensourcesoftware voor facturering",
+      "source": "Broncode bekijken",
+      "calculator": "Kostencalculator openen"
+    },
+    "githubAccount": "GitHub-account"
   },
   "he": {
     "lab": "תמורה למחיר והרגלי שימוש",
@@ -8861,7 +9358,23 @@ window.YearValueText = {
       "top": "קטגוריות עיקריות",
       "spread": "התפלגות לפי קטגוריות",
       "scope": "רק שאלות ראשונות שזוהו עבורן גם הקטגוריה וגם רמת המורכבות נכללות בהשוואה."
-    }
+    },
+    "mission": {
+      "title": "למה יצרנו את ModelCost",
+      "story": "המטרה שלנו היא למדוד את העלות והתוצאות של מודלים במשימות אמיתיות, כדי שכל אחד יוכל לראות איזה מודל נותן את התמורה הטובה ביותר לכסף ולהשתמש בו במחיר נגיש.",
+      "mission": "ב־ModelCost אנחנו מרכזים נתונים שאנשים בחרו לשתף על משימות דומות ומשווים את שיעור המשימות שאושרו בכל מודל. רק כשמביאים בחשבון גם את העלות של ניסיונות שנכשלו וניסיונות חוזרים, אפשר לראות כמה עולה בממוצע להשלים משימה אחת בהצלחה.",
+      "invite": "אנחנו רוצים לחסוך לך חלק מההוצאות על ניסוי וטעייה בבחירת מודל. מה שגילית היום יכול להיות בדיוק מה שמישהו אחר יצטרך מחר.",
+      "separate": "בדירוג השנתי אפשר לבחור אילו פרטים יהיו גלויים לציבור. כדי להשתתף בהשוואה השנתית צריך לשלוח רק את הנתונים המספריים שבחרת. בשני המקרים לא נשלח תקציר של המשימות.",
+      "contribute": "כך משתפים תקציר לאחר הסתרת פרטים רגישים",
+      "review": "כדי לתרום לסטטיסטיקה, יש לבחור תקופה שיש עבורה רישום מלא. תחילה אפשר לבדוק במכשיר שלך את התקציר לאחר הסתרת הפרטים הרגישים, ואז להחליט אם לשלוח אותו. התקציר לא כולל את הטקסט המקורי של השיחות או קוד מקור.",
+      "links": "מיזמי קוד פתוח",
+      "year": "הפקת דוח שנתי על השימוש והעלויות במחשב שלך",
+      "model": "מידע על איסוף הנתונים במכשיר ועל הסתרת פרטים רגישים",
+      "rates": "חישוב מחדש של העלויות באמצעות מנוע חיוב בקוד פתוח",
+      "source": "הצגת קוד המקור",
+      "calculator": "פתיחת מחשבון העלויות"
+    },
+    "githubAccount": "חשבון GitHub"
   },
   "ha": {
     "lab": "Ƙima da ɗabi'un amfani",
@@ -9138,7 +9651,23 @@ window.YearValueText = {
       "top": "Manyan nau’o’i",
       "spread": "Rarraba ayyuka bisa nau’i",
       "scope": "Don a haɗa tambayar farko cikin kwatanci, dole ne a iya tantance nau’in aikin da matakin wahalarsa."
-    }
+    },
+    "mission": {
+      "title": "Me ya sa muka ƙirƙiri ModelCost?",
+      "story": "Manufarmu ita ce mu auna kuɗin amfani da samfurin AI da sakamakonsa a ayyuka na gaske, domin kowa ya san wanda ya fi ba da sakamako mai kyau bisa kuɗin da aka kashe kuma ya iya biyan kuɗin amfani da shi.",
+      "mission": "ModelCost yana haɗa bayanan ayyuka iri ɗaya da mutane suka zaɓi su raba, don a kwatanta yawan ayyukan da aka amince da su a matsayin kaso na duk ayyukan kowane samfurin AI. Sai an haɗa kuɗin gwaje-gwajen da suka gaza da na sake gwadawa ake ganin matsakaicin kuɗin kammala aiki ɗaya.",
+      "invite": "Muna so ka rage kuɗin gwada samfura kafin ka zaɓi ɗaya. Abin da ka koya yau yana iya zama daidai abin da wani yake buƙata gobe.",
+      "separate": "Idan za ka shiga jerin matsayi na shekara, kai za ka zaɓi abin da kowa zai gani. Don shiga kwatancin shekara, ƙididdigar da ka zaɓa kawai ake buƙata. Babu ɗayan matakan nan da zai aika taƙaitaccen bayanin ayyukanka.",
+      "contribute": "Duba yadda za ka raba taƙaitaccen bayani bayan cire bayanan sirri",
+      "review": "Idan kana son taimakawa wajen tattara ƙididdiga, zaɓi cikakkun bayanan wani lokaci daga farko zuwa ƙarshe. Ka fara duba taƙaitaccen bayanin da aka cire bayanan sirri daga ciki a na’urarka, sannan ka yanke shawarar ko za ka aika. Ba ya ƙunshe da ainihin rubutun tattaunawa ko lambar tushe.",
+      "links": "Ayyuka masu buɗaɗɗen lambar tushe",
+      "year": "Ƙirƙiri rahoton amfani da kuɗaɗen shekara a kwamfutarka",
+      "model": "Duba yadda ake tattara bayanai a na’urarka da cire bayanan sirri",
+      "rates": "Sake lissafa kuɗi da manhajar lissafi mai buɗaɗɗen lambar tushe",
+      "source": "Duba lambar tushe",
+      "calculator": "Buɗe kalkuletar kuɗi"
+    },
+    "githubAccount": "Asusun GitHub"
   },
   "kn": {
     "lab": "ವೆಚ್ಚಕ್ಕೆ ತಕ್ಕ ಫಲಿತಾಂಶ ಮತ್ತು ಅಭ್ಯಾಸಗಳು",
@@ -9415,7 +9944,23 @@ window.YearValueText = {
       "top": "ಪ್ರಮುಖ ವರ್ಗಗಳು",
       "spread": "ವರ್ಗವಾರು ಹಂಚಿಕೆ",
       "scope": "ಕಾರ್ಯದ ವರ್ಗ ಮತ್ತು ಸಂಕೀರ್ಣತೆ ಎರಡನ್ನೂ ಗುರುತಿಸಿದ ಮೊದಲ ಪ್ರಶ್ನೆಗಳನ್ನು ಮಾತ್ರ ಹೋಲಿಕೆಯಲ್ಲಿ ಸೇರಿಸಲಾಗುತ್ತದೆ."
-    }
+    },
+    "mission": {
+      "title": "ನಾವು ModelCost ರೂಪಿಸಿದ್ದು ಏಕೆ?",
+      "story": "ನೈಜ ಕೆಲಸಗಳಲ್ಲಿ ಎಐ ಮಾದರಿಗಳ ವೆಚ್ಚ ಮತ್ತು ಫಲಿತಾಂಶಗಳನ್ನು ಅಳೆಯುವುದು ನಮ್ಮ ಗುರಿ. ಇದರಿಂದ ಎಲ್ಲರೂ ತಮ್ಮ ಹಣಕ್ಕೆ ಅತ್ಯುತ್ತಮ ಫಲ ನೀಡುವ ಎಐಯನ್ನು ಗುರುತಿಸಿ, ಕೈಗೆಟಕುವ ದರದಲ್ಲಿ ಬಳಸಬಹುದು.",
+      "mission": "ಜನರು ಹಂಚಿಕೊಳ್ಳಲು ಒಪ್ಪಿದ ಒಂದೇ ಬಗೆಯ ಕೆಲಸಗಳನ್ನು ModelCost ಒಟ್ಟುಗೂಡಿಸುತ್ತದೆ. ಪ್ರತಿ ಮಾದರಿಯ ಎಷ್ಟು ಶೇಕಡಾ ಕೆಲಸಗಳು ಪರಿಶೀಲನೆಯಲ್ಲಿ ಪಾಸಾಗಿವೆ ಎಂದು ಹೋಲಿಸುತ್ತದೆ. ವಿಫಲ ಪ್ರಯತ್ನಗಳು ಮತ್ತು ಮರುಪ್ರಯತ್ನಗಳ ವೆಚ್ಚವನ್ನೂ ಸೇರಿಸಿದಾಗಲೇ ಒಂದು ಕೆಲಸ ಯಶಸ್ವಿಯಾಗಿ ಮುಗಿಸಲು ಸರಾಸರಿ ಎಷ್ಟು ಖರ್ಚಾಗುತ್ತದೆ ಎಂದು ಗೊತ್ತಾಗುತ್ತದೆ.",
+      "invite": "ಮಾದರಿ ಆರಿಸುವಾಗ ಬೇರೆ ಬೇರೆ ಮಾದರಿಗಳನ್ನು ಪ್ರಯತ್ನಿಸಿ ನೋಡುವ ಖರ್ಚು ನಿಮಗೆ ಕಡಿಮೆಯಾಗಲಿ ಎಂಬುದು ನಮ್ಮ ಆಶಯ. ನೀವು ಇಂದು ಕಂಡುಕೊಂಡದ್ದು ನಾಳೆ ಬೇರೊಬ್ಬರಿಗೆ ಬೇಕಾಗಿರಬಹುದು.",
+      "separate": "ವಾರ್ಷಿಕ ಶ್ರೇಯಾಂಕ ಪಟ್ಟಿಗೆ ಸೇರುವಾಗ ಯಾವ ಮಾಹಿತಿ ಸಾರ್ವಜನಿಕವಾಗಿರಬೇಕು ಎಂದು ನೀವೇ ಆಯ್ಕೆ ಮಾಡಬಹುದು. ವಾರ್ಷಿಕ ಹೋಲಿಕೆಗೆ ನೀವು ಆಯ್ಕೆ ಮಾಡಿದ ಅಂಕಿಅಂಶಗಳನ್ನು ಕಳುಹಿಸಿದರೆ ಸಾಕು. ಎರಡರಲ್ಲೂ ಕೆಲಸದ ಸಾರಾಂಶವನ್ನು ಕಳುಹಿಸಲಾಗುವುದಿಲ್ಲ.",
+      "contribute": "ಸೂಕ್ಷ್ಮ ವಿವರಗಳನ್ನು ತೆಗೆದ ಸಾರಾಂಶ ಹಂಚಿಕೊಳ್ಳುವುದು ಹೇಗೆಂದು ನೋಡಿ",
+      "review": "ಅಂಕಿಅಂಶ ಸಂಗ್ರಹದಲ್ಲಿ ಭಾಗವಹಿಸಲು ಇಚ್ಛಿಸಿದರೆ, ಒಂದು ಅವಧಿಯ ಸಂಪೂರ್ಣ ದಾಖಲೆಯನ್ನು ಆಯ್ಕೆ ಮಾಡಿ. ನಿಮ್ಮ ಸಾಧನದಲ್ಲೇ ಸೂಕ್ಷ್ಮ ವಿವರಗಳನ್ನು ತೆಗೆದ ಸಾರಾಂಶ ಪರಿಶೀಲಿಸಿ, ನಂತರ ಅದನ್ನು ಕಳುಹಿಸಬೇಕೇ ಎಂದು ನಿರ್ಧರಿಸಿ. ಅದರಲ್ಲಿ ಮೂಲ ಸಂಭಾಷಣೆಯ ಪಠ್ಯ ಅಥವಾ ಸೋರ್ಸ್ ಕೋಡ್ ಇರುವುದಿಲ್ಲ.",
+      "links": "ಮುಕ್ತ ತಂತ್ರಾಂಶ ಯೋಜನೆಗಳು",
+      "year": "ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ ವಾರ್ಷಿಕ ಬಳಕೆ ಮತ್ತು ವೆಚ್ಚದ ವರದಿ ರಚಿಸಿ",
+      "model": "ಸಾಧನದಲ್ಲೇ ಮಾಹಿತಿ ಸಂಗ್ರಹಿಸಿ ಸೂಕ್ಷ್ಮ ವಿವರಗಳನ್ನು ತೆಗೆಯುವ ವಿಧಾನ ನೋಡಿ",
+      "rates": "ಮುಕ್ತ ತಂತ್ರಾಂಶದ ಬಿಲ್ಲಿಂಗ್ ಎಂಜಿನ್‌ನಿಂದ ವೆಚ್ಚ ಮರುಲೆಕ್ಕ ಹಾಕಿ",
+      "source": "ಸೋರ್ಸ್ ಕೋಡ್ ನೋಡಿ",
+      "calculator": "ವೆಚ್ಚದ ಕ್ಯಾಲ್ಕುಲೇಟರ್ ತೆರೆಯಿರಿ"
+    },
+    "githubAccount": "GitHub ಖಾತೆ"
   },
   "ml": {
     "lab": "ചെലവിനൊത്ത ഫലവും ശീലങ്ങളും",
@@ -9692,7 +10237,23 @@ window.YearValueText = {
       "top": "പ്രധാന വിഭാഗങ്ങൾ",
       "spread": "വിഭാഗം തിരിച്ചുള്ള വിതരണം",
       "scope": "ജോലിയുടെ വിഭാഗവും സങ്കീർണതയും തിരിച്ചറിഞ്ഞ ആദ്യ ചോദ്യങ്ങൾ മാത്രമേ താരതമ്യത്തിൽ ഉൾപ്പെടുത്തൂ."
-    }
+    },
+    "mission": {
+      "title": "ഞങ്ങൾ എന്തിനാണ് ModelCost ഒരുക്കിയത്?",
+      "story": "യഥാർഥ ജോലികളിൽ എഐ മോഡലുകളുടെ ചെലവും ഫലവും അളക്കുകയാണ് ഞങ്ങളുടെ ലക്ഷ്യം. ചെലവിനൊത്ത ഏറ്റവും നല്ല ഫലം നൽകുന്ന എഐ ഏതെന്ന് എല്ലാവർക്കും മനസ്സിലാക്കാനും താങ്ങാവുന്ന വിലയ്ക്ക് അത് ഉപയോഗിക്കാനും കഴിയണം.",
+      "mission": "ആളുകൾ മനസ്സോടെ പങ്കിടുന്ന സമാന ജോലികളുടെ വിവരങ്ങൾ ModelCost ഒരുമിച്ചുചേർക്കുന്നു. ഓരോ മോഡലിലും എത്ര ശതമാനം ജോലികൾ പരിശോധനയിൽ അംഗീകാരം നേടി എന്ന് താരതമ്യം ചെയ്യുന്നു. പരാജയപ്പെട്ട ശ്രമങ്ങളുടെയും പുനഃശ്രമങ്ങളുടെയും ചെലവുകൂടി കൂട്ടിയാലേ ഒരു ജോലി വിജയകരമായി പൂർത്തിയാക്കാൻ ശരാശരി എത്ര ചെലവാകുമെന്ന് അറിയൂ.",
+      "invite": "മോഡൽ തിരഞ്ഞെടുക്കാൻ പലതും പരീക്ഷിക്കുമ്പോൾ നിങ്ങളുടെ ചെലവ് കുറയണമെന്നാണ് ഞങ്ങളുടെ ആഗ്രഹം. ഇന്ന് നിങ്ങൾ പരീക്ഷിച്ചറിഞ്ഞ കാര്യം നാളെ മറ്റൊരാൾക്ക് ഉപകരിച്ചേക്കാം.",
+      "separate": "വാർഷിക റാങ്ക് പട്ടികയിൽ ചേരുമ്പോൾ ഏതൊക്കെ വിവരങ്ങൾ പരസ്യമാക്കണമെന്ന് നിങ്ങൾക്ക് തിരഞ്ഞെടുക്കാം. വാർഷിക താരതമ്യത്തിന് നിങ്ങൾ തിരഞ്ഞെടുത്ത കണക്കുകൾ അയച്ചാൽ മതി. രണ്ടിലും ജോലിയുടെ സംഗ്രഹം അയയ്ക്കില്ല.",
+      "contribute": "രഹസ്യവിവരങ്ങൾ നീക്കിയ സംഗ്രഹം എങ്ങനെ പങ്കിടാമെന്ന് കാണുക",
+      "review": "കണക്കെടുപ്പിൽ പങ്കാളിയാകാൻ താൽപര്യമുണ്ടെങ്കിൽ ഒരു കാലയളവിലെ മുഴുവൻ രേഖകളും തിരഞ്ഞെടുക്കുക. രഹസ്യവിവരങ്ങൾ നീക്കിയ സംഗ്രഹം സ്വന്തം ഉപകരണത്തിൽ പരിശോധിച്ച ശേഷം അയയ്ക്കണോ എന്ന് തീരുമാനിക്കാം. അതിൽ ചാറ്റിലെ യഥാർഥ വാചകങ്ങളോ സോഴ്‌സ് കോഡോ ഉണ്ടാകില്ല.",
+      "links": "ഓപ്പൺ സോഴ്‌സ് പദ്ധതികൾ",
+      "year": "ഉപയോഗത്തിന്റെയും ചെലവിന്റെയും വാർഷിക റിപ്പോർട്ട് കമ്പ്യൂട്ടറിൽ തയ്യാറാക്കുക",
+      "model": "ഉപകരണത്തിൽ വിവരങ്ങൾ ശേഖരിക്കുന്നതും രഹസ്യവിവരങ്ങൾ നീക്കുന്നതും എങ്ങനെയെന്ന് കാണുക",
+      "rates": "ഓപ്പൺ സോഴ്‌സ് ബില്ലിങ് എൻജിൻ ഉപയോഗിച്ച് ചെലവ് വീണ്ടും കണക്കാക്കുക",
+      "source": "സോഴ്‌സ് കോഡ് കാണുക",
+      "calculator": "ചെലവ് കണക്കാക്കാനുള്ള ഉപകരണം തുറക്കുക"
+    },
+    "githubAccount": "GitHub അക്കൗണ്ട്"
   },
   "am": {
     "lab": "ዋጋና የአጠቃቀም ልምድ",
@@ -9969,7 +10530,23 @@ window.YearValueText = {
       "top": "ዋና ምድቦች",
       "spread": "የምድቦች ስርጭት",
       "scope": "በንጽጽሩ ውስጥ የሚካተቱት የሥራ ምድባቸውና ውስብስብነታቸው የታወቁ የመጀመሪያ ጥያቄዎች ብቻ ናቸው።"
-    }
+    },
+    "mission": {
+      "title": "ModelCostን ለምን ሠራን?",
+      "story": "ዓላማችን የAI ሞዴሎችን ወጪና ውጤት በተጨባጭ ሥራዎች ላይ መለካት ነው። በዚህም ሁሉም ሰው ለሚከፍለው ገንዘብ የተሻለ ውጤት የሚሰጠውን AI ለይቶ በተመጣጣኝ ዋጋ መጠቀም ይችላል።",
+      "mission": "ModelCost ሰዎች በፈቃዳቸው ያጋሩትን ተመሳሳይ ሥራዎች ሰብስቦ ለእያንዳንዱ ሞዴል ምን ያህሉ ሥራ ምርመራውን አልፎ ተቀባይነት እንዳገኘ በመቶኛ ያነጻጽራል። አንድን ሥራ በስኬት ማጠናቀቅ በአማካይ ስንት እንደሚያስወጣ የምናውቀው ያልተሳኩና የተደገሙ ሙከራዎችን ወጪ ስንጨምር ነው።",
+      "invite": "ሞዴል ሲመርጡ የተለያዩ ሞዴሎችን ለመሞከር የሚያወጡት ወጪ እንዲቀንስልዎ እንፈልጋለን። ዛሬ ሞክረው ያወቁት ነገር ነገ ለሌላ ሰው ያስፈልገው ይሆናል።",
+      "separate": "በዓመታዊው የደረጃ ዝርዝር ሲካተቱ የትኛው መረጃ ለሕዝብ እንደሚታይ ይመርጣሉ። ለዓመታዊው ንጽጽር የመረጧቸውን ቁጥሮች ብቻ መላክ በቂ ነው። በሁለቱም ጊዜ የሥራዎ ማጠቃለያ አይላክም።",
+      "contribute": "ምስጢራዊ መረጃ የተወገደለትን ማጠቃለያ እንዴት ማጋራት እንደሚችሉ ይመልከቱ",
+      "review": "በመረጃ አሰባሰቡ መሳተፍ ከፈለጉ የአንድ ወቅት ሙሉ መዝገብ ይምረጡ። ምስጢራዊ መረጃ የተወገደለትን ማጠቃለያ በመሣሪያዎ ላይ ካዩ በኋላ መላክ አለመላክዎን ይወስኑ። ማጠቃለያው የውይይቱን ዋና ጽሑፍ ወይም ምንጭ ኮድ አያካትትም።",
+      "links": "ክፍት ምንጭ ፕሮጀክቶች",
+      "year": "በኮምፒውተርዎ ላይ ዓመታዊ የአጠቃቀምና የወጪ ሪፖርት ያዘጋጁ",
+      "model": "መረጃ በመሣሪያዎ ላይ እንዴት እንደሚሰበሰብና ምስጢራዊ ዝርዝሮች እንደሚወገዱ ይመልከቱ",
+      "rates": "በክፍት ምንጭ የክፍያ ማስያ ወጪውን እንደገና ያስሉ",
+      "source": "ምንጭ ኮድ ይመልከቱ",
+      "calculator": "የክፍያ ማስያውን ይክፈቱ"
+    },
+    "githubAccount": "የGitHub መለያ"
   },
   "ro": {
     "lab": "Raport calitate-preț și obiceiuri",
@@ -10246,7 +10823,23 @@ window.YearValueText = {
       "top": "Categorii principale",
       "spread": "Distribuția pe categorii",
       "scope": "În comparație intră doar întrebările inițiale pentru care s-au putut identifica atât categoria, cât și complexitatea."
-    }
+    },
+    "mission": {
+      "title": "De ce am creat ModelCost",
+      "story": "Misiunea noastră este să măsurăm costurile și rezultatele modelelor în sarcini reale, ca oricine să poată afla ce AI oferă cel mai bun raport calitate-preț și să își permită să îl folosească.",
+      "mission": "ModelCost grupează datele pe care oamenii aleg să le împărtășească despre sarcini similare și compară procentul de rezultate acceptate pentru fiecare model. Abia când includem și costul încercărilor nereușite și al reluărilor vedem cât costă, în medie, să ducem o sarcină la bun sfârșit.",
+      "invite": "Sperăm să cheltuiești mai puțin încercând să găsești modelul potrivit. Ce ai aflat azi pe cont propriu s-ar putea să-i prindă bine cuiva chiar mâine.",
+      "separate": "Când intri în clasamentul anual, alegi ce informații faci publice. Pentru comparația anuală trimiți doar cifrele selectate. În niciunul dintre cazuri nu se trimite rezumatul sarcinilor.",
+      "contribute": "Vezi cum poți partaja un rezumat fără date sensibile",
+      "review": "Dacă vrei să contribui la statistici, selectează toate înregistrările dintr-o perioadă. Verifică pe dispozitivul tău rezumatul fără date sensibile, apoi hotărăște dacă îl trimiți. Nu conține textul original al conversațiilor sau codul sursă.",
+      "links": "Proiecte open-source",
+      "year": "Generează pe computer raportul anual de utilizare și costuri",
+      "model": "Vezi cum se colectează datele local și cum se elimină informațiile sensibile",
+      "rates": "Recalculează costurile cu motorul de tarifare open-source",
+      "source": "Vezi codul sursă",
+      "calculator": "Deschide calculatorul de costuri"
+    },
+    "githubAccount": "Cont GitHub"
   },
   "my": {
     "lab": "ဈေးနှုန်းနှင့် တန်ဖိုး၊ သုံးစွဲမှုအလေ့အထများ",
@@ -10523,7 +11116,23 @@ window.YearValueText = {
       "top": "အဓိကအမျိုးအစားများ",
       "spread": "အမျိုးအစားအလိုက် ဖြန့်ကျက်မှု",
       "scope": "အလုပ်အမျိုးအစားနှင့် ရှုပ်ထွေးမှု နှစ်ခုလုံးကို သတ်မှတ်နိုင်သည့် ပထမမေးခွန်းများကိုသာ နှိုင်းယှဉ်ရာတွင် ထည့်သွင်းသည်။"
-    }
+    },
+    "mission": {
+      "title": "ModelCost ကို ဘာကြောင့် ဖန်တီးခဲ့တာလဲ",
+      "story": "ကျွန်ုပ်တို့၏ ရည်ရွယ်ချက်မှာ လက်တွေ့အလုပ်များတွင် AI မော်ဒယ်တစ်ခုစီ၏ ကုန်ကျစရိတ်နှင့် ရလဒ်ကို တိုင်းတာရန် ဖြစ်ပါသည်။ သို့မှသာ လူတိုင်း မည်သည့် AI က အတန်ဆုံးဖြစ်ကြောင်း သိနိုင်ပြီး တတ်နိုင်သည့်ဈေးဖြင့် သုံးနိုင်မည် ဖြစ်ပါသည်။",
+      "mission": "ModelCost က လူတွေ ကိုယ်တိုင်မျှဝေချင်တဲ့ အမျိုးအစားတူအလုပ်တွေကို စုစည်းပြီး မော်ဒယ်တစ်ခုစီရဲ့ စစ်ဆေးလက်ခံမှု အောင်မြင်နှုန်းကို နှိုင်းယှဉ်ပေးပါတယ်။ မအောင်မြင်တဲ့အကြိမ်တွေနဲ့ ထပ်ကြိုးစားရတဲ့အကြိမ်တွေအတွက် ကုန်ကျငွေကိုပါ ထည့်တွက်မှ အလုပ်တစ်ခု အောင်မြင်ဖို့ ပျမ်းမျှ ဘယ်လောက်ကုန်လဲ သိနိုင်ပါတယ်။",
+      "invite": "မော်ဒယ်ရွေးတဲ့အခါ စမ်းကြည့်ရင်း ကုန်တဲ့ငွေကို နည်းနည်းဖြစ်ဖြစ် သက်သာစေချင်ပါတယ်။ ဒီနေ့ သင်စမ်းကြည့်လို့ သိလာတာက မနက်ဖြန် တစ်ယောက်ယောက်အတွက် အသုံးတည့်နိုင်ပါတယ်။",
+      "separate": "နှစ်ပတ်လည် အဆင့်ဇယားမှာ ပါဝင်တဲ့အခါ ဘယ်အချက်အလက်တွေကို အများမြင်စေချင်လဲ ရွေးနိုင်ပါတယ်။ နှစ်ပတ်လည် နှိုင်းယှဉ်မှုအတွက်တော့ သင်ရွေးထားတဲ့ ကိန်းဂဏန်းတွေကိုပဲ ပို့ရပါတယ်။ နှစ်ခုစလုံးမှာ အလုပ်အနှစ်ချုပ်ကို မပို့ပါဘူး။",
+      "contribute": "အထိခိုက်မခံတဲ့ အချက်အလက်တွေ ဖယ်ထားတဲ့ အနှစ်ချုပ် မျှဝေနည်းကို ကြည့်ပါ",
+      "review": "စာရင်းကောက်ယူမှုမှာ ပါဝင်ချင်ရင် ကာလတစ်ခုအတွင်းက မှတ်တမ်းအားလုံးကို ရွေးပါ။ အထိခိုက်မခံတဲ့ အချက်အလက်တွေ ဖယ်ထားတဲ့ အနှစ်ချုပ်ကို သင့်စက်မှာ အရင်စစ်ကြည့်ပြီးမှ ပို့မလား ဆုံးဖြတ်ပါ။ အနှစ်ချုပ်မှာ စကားဝိုင်းထဲက မူရင်းစာသားနဲ့ ရင်းမြစ်ကုဒ် မပါပါဘူး။",
+      "links": "အရင်းအမြစ်ဖွင့် ပရောဂျက်များ",
+      "year": "ကွန်ပျူတာမှာ သုံးစွဲမှုပမာဏနဲ့ ကုန်ကျစရိတ် နှစ်ပတ်လည်အစီရင်ခံစာ ထုတ်ပါ",
+      "model": "စက်ထဲမှာ ဒေတာစုဆောင်းပုံနဲ့ အထိခိုက်မခံတဲ့ အချက်အလက်တွေ ဖယ်ရှားပုံကို ကြည့်ပါ",
+      "rates": "အရင်းအမြစ်ဖွင့် ငွေတွက်စနစ်နဲ့ ကုန်ကျစရိတ် ပြန်တွက်ပါ",
+      "source": "ရင်းမြစ်ကုဒ် ကြည့်ရန်",
+      "calculator": "ကုန်ကျစရိတ် တွက်စက်ဖွင့်ရန်"
+    },
+    "githubAccount": "GitHub အကောင့်"
   },
   "ne": {
     "lab": "खर्च, कार्यक्षमता र बानी",
@@ -10800,6 +11409,22 @@ window.YearValueText = {
       "top": "प्रमुख वर्गहरू",
       "spread": "वर्गअनुसार वितरण",
       "scope": "कामको वर्ग र जटिलता दुवै पहिचान भएका प्रारम्भिक प्रश्नहरू मात्र तुलनामा समावेश गरिन्छ।"
-    }
+    },
+    "mission": {
+      "title": "हामीले ModelCost किन बनायौँ?",
+      "story": "वास्तविक काममा एआई मोडेलको खर्च र नतिजा मापन गर्नु हाम्रो उद्देश्य हो। यसबाट सबैले खर्चअनुसार सबैभन्दा राम्रो नतिजा दिने एआई चिन्न र आफूले धान्न सक्ने मूल्यमा चलाउन सकून्।",
+      "mission": "ModelCost ले मानिसहरूले स्वेच्छाले साझा गरेका उस्तै कामका विवरण एकै ठाउँमा राखेर हरेक मोडेलको कति प्रतिशत काम जाँचपछि स्वीकृत भयो भनेर तुलना गर्छ। असफल प्रयास र फेरि प्रयास गर्दाको खर्चसमेत जोड्दा मात्र एउटा काम सफलतापूर्वक सक्न औसतमा कति लाग्छ भन्ने थाहा हुन्छ।",
+      "invite": "मोडेल छान्दा तपाईंले अनेक विकल्प जाँच्न खर्च गर्ने पैसा केही भए पनि जोगियोस् भन्ने हाम्रो चाहना हो। तपाईंले आज आफैँले प्रयोग गरेर थाहा पाएको कुरा भोलि अरू कसैलाई काम लाग्न सक्छ।",
+      "separate": "वार्षिक वरीयता सूचीमा सामेल हुँदा कुन जानकारी सार्वजनिक गर्ने भनेर तपाईं आफैँ छान्न सक्नुहुन्छ। वार्षिक तुलनाका लागि छानेका तथ्याङ्क मात्र पठाए पुग्छ। दुवै अवस्थामा कामको सारांश पठाइँदैन।",
+      "contribute": "संवेदनशील विवरण हटाइएको सारांश साझा गर्ने तरिका हेर्नुहोस्",
+      "review": "तथ्याङ्क सङ्कलनमा सहभागी हुन चाहनुहुन्छ भने कुनै एक अवधिका सबै रेकर्ड छान्नुहोस्। संवेदनशील विवरण हटाइएको सारांश आफ्नै डिभाइसमा जाँचेर मात्र पठाउने कि नपठाउने निर्णय गर्नुहोस्। सारांशमा कुराकानीको मूल पाठ वा सोर्स कोड हुँदैन।",
+      "links": "खुला स्रोतका परियोजना",
+      "year": "कम्प्युटरमा प्रयोग र खर्चको वार्षिक प्रतिवेदन बनाउनुहोस्",
+      "model": "डिभाइसमा डाटा सङ्कलन गर्ने र संवेदनशील विवरण हटाउने तरिका हेर्नुहोस्",
+      "rates": "खुला स्रोतको बिलिङ इन्जिनबाट खर्च फेरि हिसाब गर्नुहोस्",
+      "source": "सोर्स कोड हेर्नुहोस्",
+      "calculator": "खर्च गणक खोल्नुहोस्"
+    },
+    "githubAccount": "GitHub खाता"
   }
 };

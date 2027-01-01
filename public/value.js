@@ -20,6 +20,58 @@
     a.rel = 'noopener noreferrer';
     return a;
   }
+  function caption() {
+    const lang = document.documentElement.lang;
+    const copy = window.YearValueText[lang].mission;
+    const note = el('div', null, 'mvAbout');
+    const brand = link('ModelCost', 'https://modelcost-ai.com/?lang=' + lang + '#contribute');
+    brand.setAttribute('aria-label', copy.title);
+    note.append(brand, el('span', copy.story));
+    return note;
+  }
+  // No widgets, referrers or report data. Each destination opens only on an explicit click.
+  function purpose(mode) {
+    const lang = document.documentElement.lang;
+    const copy = window.YearValueText[lang].mission;
+    const main = 'https://modelcost-ai.com/';
+    const guide = main + '?lang=' + lang + '#contribute';
+    const compact = mode === 'entry';
+    const section = el(compact ? 'details' : 'section', null, 'mvPurpose');
+    if (mode !== 'projects') {
+      section.append(el(compact ? 'summary' : 'h3', copy.title));
+      const story = el('div', null, 'mvStory');
+      story.append(el('p', copy.story));
+      if (!compact) story.append(el('p', copy.mission), el('p', copy.invite, 'mvInvitation'));
+      const decision = el('div', null, 'mvDecision');
+      decision.append(el('p', mode === 'community' ? copy.review : copy.separate), link(copy.contribute, guide));
+      section.append(story, decision);
+      if (compact) return section;
+    }
+    if (mode === 'projects') section.append(caption());
+    const links = el('nav', null, 'mvProjects');
+    links.setAttribute('aria-label', copy.links);
+    for (const [name, detail, href, label, target] of [
+      ['Token Year', copy.year, 'https://github.com/Han-1413141/token-year', copy.source, 'GitHub'],
+      ['ModelCost', copy.model, 'https://github.com/Han-1413141/ModelCost', copy.source, 'GitHub'],
+      ['AgentRates', copy.rates, main + 'rates/?lang=' + lang + '#prices', copy.calculator, ''],
+    ]) {
+      const item = el('div');
+      const title = el('bdi', name);
+      title.dir = 'ltr';
+      item.append(title, el('span', detail));
+      const visit = link(target || label, href);
+      visit.setAttribute('aria-label', name + ' · ' + label + (target ? ' · ' + target : ''));
+      item.append(visit);
+      if (name === 'AgentRates') {
+        const sdk = link('SDK (.tgz)', main + 'rates/agent-rates-sdk.tgz');
+        sdk.setAttribute('aria-label', 'AgentRates SDK (.tgz)');
+        item.append(sdk);
+      }
+      links.append(item);
+    }
+    section.append(links);
+    return section;
+  }
   function save(filename, data) {
     const a = el('a');
     a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
@@ -156,6 +208,8 @@
       if (id === 'tasks') profileView();
       if (id === 'execution') processView();
       if (id === 'peers') peers(view);
+      box.querySelector('.mvPurpose')?.remove();
+      if (id === 'community' || id === 'peers') box.append(purpose(id));
       dialog.scrollTop = 0;
     }
     function table(labels, records) {
@@ -495,7 +549,7 @@
         if (board.groups.length) businessView(board, true);
         else {
           content.append(el('p', c.empty, 'mvAdvice'), desc(c.communityTip),
-            row(action(v.sample, () => show('business')), link(t.submitGuide, source('contribute')),
+            row(action(v.sample, () => show('business')),
               link(t.public, source('ranking')), action(t.peers, () => show('peers'), 'mvLink')));
         }
       } catch {
@@ -633,7 +687,8 @@
       summary.onchange = setGroup;
       base.onchange = measure.onchange = render;
       setAxis(axes.firstElementChild.dataset.axis);
-      const links = row(link(t.guide,guide),link(v.fallback,source('ranking')),link(t.submitGuide,source('contribute')));
+      const links = row(link(t.guide,guide),link(v.fallback,source('ranking')));
+      if (!community) links.append(link(t.submitGuide,source('contribute')));
       if (!community) links.prepend(buttons.community ? action(c.community, () => show('community')) : link(c.community, communityURL));
       content.append(links);
     }
@@ -644,7 +699,7 @@
       highPct:h.highPct, kindCount:h.kindCount, profileCount:h.profileCount };
     const display = (key, n) => key === 'unitMilliCny' ? money(n / 1000) : key.endsWith('Pct') ? pct(n) : n.toLocaleString(lang);
     function peers(expectedView) {
-      content.append(el('h2', t.year), desc(t.modelcostIntro));
+      content.append(el('h2', t.year), desc(t.peersIntro || t.modelcostIntro));
       if (hosted) {
         const state = el('div');
         content.append(state);
@@ -757,5 +812,5 @@
     show(Object.hasOwn(buttons, tab) ? tab : Object.keys(buttons)[0]);
     exit.focus();
   }
-  window.YearValue = Object.freeze({ open, overview });
+  window.YearValue = Object.freeze({ open, overview, purpose, caption });
 })();

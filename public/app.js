@@ -281,6 +281,9 @@ import { boardOrigin } from './site.js';
   function modal(name, html, cls = '') {
     box.className = cls;
     panel.innerHTML = `<h2 id="modalTitle">${name}</h2>${html}`;
+    if ((cls === 'entryBox' && !unpublished) || panel.querySelector('#sampleKind, #whichDay, #downloadJournal')) {
+      panel.append(window.YearValue.caption());
+    }
     if (!box.open) box.showModal();
     else $('#close').focus({ preventScroll: true });
     box.scrollTop = 0;
@@ -391,6 +394,7 @@ import { boardOrigin } from './site.js';
     motion.show(art, page === 4 ? models[modelIndex].name : '');
     pages.innerHTML = `<section class="sheet p${page}" aria-label="${title[page]}">${html}</section>`;
     pages.scrollTop = 0;
+    if (page === 0 || page === 10) pages.firstElementChild.append(window.YearValue.caption());
     if (page === 2) setupHeat();
     if (page === 4) showPet(activeBrand.name);
     if (page === 10) {
@@ -483,7 +487,7 @@ import { boardOrigin } from './site.js';
       ? L(`最长的一段从 ${md(data.streakStart)} 到 ${md(data.streakEnd)}，共 <strong>${data.streak} 天</strong>。`,
           window.YearLocale.msg`Your longest streak was <strong>${data.streak} days</strong>, from ${md(data.streakStart)} to ${md(data.streakEnd)}.`,
           `最長で ${md(data.streakStart)}から${md(data.streakEnd)}まで <strong>${data.streak} 日間</strong>連続で使いました。`)
-      : L('这一年，你和 AI 的每次相遇都留在了用量日历里。', 'Your calendar marks each day you used AI.', 'AI を使った日はカレンダーで振り返れます。');
+      : L('日历上亮起的每一天，你都用过 AI。', 'Your calendar marks each day you used AI.', 'AI を使った日はカレンダーで振り返れます。');
     return `${intro(1, L('初次相遇', 'First encounter', '最初の出会い'))}<h2>${L(`还记得 ${md(first)} 吗？`, window.YearLocale.msg`Remember ${md(first)}?`, `${md(first)}、覚えていますか？`)}</h2>
     <p>${L('这是今年留下的第一笔用量记录。', 'That was your first usage record this year.', '今年初めて使用記録が残った日です。')}<br>${timeline}</p>
     <div class="stat"><b data-number="${days.length}">${days.length}</b> ${L('天', days.length === 1 ? window.YearLocale.msg('day') : window.YearLocale.msg('days'), '日')}</div>
@@ -758,7 +762,6 @@ npm start</textarea>
           <button class="textbtn" data-act="invite">${esc(valueText.inviteCopy)}</button>
           ${valueLink()}
           <button class="textbtn" data-act="sample">${L('先看示例', 'View sample', 'サンプルを見る')}</button>
-          <a href="https://github.com/Han-1413141/token-year" target="_blank" rel="noopener noreferrer">${L('在 GitHub 查看源码', 'View source on GitHub', 'GitHub でソースコードを見る')} ↗</a>
           <details><summary>${L('私人手记', 'Private notes', '非公開メモ')}</summary><p>${L('你的发言和 AI 的工作分开记录。有足够的上下文时，电脑会自动整理任务手记和时间线。完整报告留在本机，分享卡和榜单不含手记。', 'The report separates your messages from the AI’s work. When there’s enough context, your computer builds task notes and a timeline. The full report stays on your device. Share cards and the leaderboard exclude your notes.', '本人の発言と AI の作業を分けて記録します。情報が十分にあれば、端末内でタスクのメモとタイムラインを自動作成します。完全版レポートは端末内に残り、シェアカードやランキングにメモは含まれません。')}</p></details>
         </div>
       </div>
@@ -772,6 +775,7 @@ npm start</textarea>
       </div>
     </section>`;
     pages.scrollTop = 0;
+    $('#generateReport').append(window.YearValue.purpose('projects'));
     const guide = window.ModelReel.friend('conductor').sticker;
     $('#generateReport [data-act="copy"]').before(guide);
     $('#generateTitle').focus({ preventScroll: true });
@@ -901,7 +905,7 @@ npm start</textarea>
       <div>${publicAlias(me)}　${quantity(me.total, boardUnit)}${entryUnit}</div><div>${details(me)}</div></div>`
           : top
             ? `<p>${L('排在第一位的是 ', 'The leader is ', '1位は ')}<strong>${publicAlias(top)}</strong>${L('，共 ', ' with ', '、')}${fmt(top.total)}${entryUnit}${L('。', '.', 'です。')}</p>`
-            : `<p>${L('今年的第一张车票，等你来签收。', 'Be the first to claim this year’s ticket.', '今年最初の切符を受け取りませんか。')}</p>`
+            : `<p>${L('今年还没有人上榜。', 'Be the first to claim this year’s ticket.', '今年最初の切符を受け取りませんか。')}</p>`
       }
       <div class="leaders">${leaders.map((r) => `<div class="leader ${me?.alias === r.alias ? 'mine' : ''}"><em>${two(r.rank)}</em><span>${publicAlias(r)}${details(r) ? `<small>${details(r)}</small>` : ''}</span><b>${quantity(r.total, boardUnit)}</b></div>`).join('')}</div>
       <p class="fine">${count}${L(' 条记录 · 按全年 Token 排名前 50，同分并列。数据由用户自报。', (count === 1 ? window.YearLocale.msg(' entry') : window.YearLocale.msg(' entries')) + window.YearLocale.msg(' · Top 50 by annual tokens. Ties share a rank. All totals are self-reported.'), '件 · 自己申告による年間トークン数の上位50位までを表示します。同数は同順位です。')}${leaders.some((x) => x.codexMinutes) || me?.codexMinutes ? L(' Codex 时长按已完成的主回合累加，并行任务会重叠。', ' Codex runtime adds up completed main-thread turns. Parallel work may overlap.', ' Codex の実行時間は完了したメインスレッドのターンを合算し、並行作業の時間は重複します。') : ''}</p>
@@ -996,7 +1000,7 @@ npm start</textarea>
       openComparison.className = 'textbtn';
       openComparison.dataset.act = 'peers';
       openComparison.textContent = 'ModelCost · ' + valueText.peers + ' ↗';
-      options.append(openComparison);
+      options.append(openComparison, window.YearValue.purpose('entry'));
       if (method === 'DELETE') toast(L('已撤回你的上榜记录', 'Your entry was removed.', 'ランキングから登録を削除しました。'));
     } catch (e) {
       toast(

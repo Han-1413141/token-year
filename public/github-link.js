@@ -68,7 +68,7 @@
           button(m.hide + ' @' + me.github, (active) => save(board('DELETE'), active));
         }));
       } else {
-        button(me && !me.github && credential ? m.github : m.hide, check);
+        button(me && !me.github && credential ? m.github : m.githubAccount, check);
       }
     }
 
@@ -92,8 +92,8 @@
       if (!active()) return;
       if (!login || typeof login !== 'string' || typeof linked !== 'boolean') throw new Error();
       const canLink = credential && !me.github && !linked;
-      const detail = canLink ? m.identity : linked ? m.different : m.unlinked || m.different;
-      show('@' + login + ' · ' + detail, () => {
+      const detail = canLink ? m.identity : m.unlinked;
+      show(linked ? '@' + login : '@' + login + ' · ' + detail, () => {
         if (linked) button(m.hide + ' @' + login, (live) => save(account({ action: 'hide', login }), live));
         if (canLink) button(m.link, async (live) => {
           const result = await board('POST');

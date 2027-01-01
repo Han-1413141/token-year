@@ -29,11 +29,11 @@ window.yearChapters = ({ $, get, intro, full, fmt, pct, esc, safeModel, arrow, m
     const exampleOnly = !d || d.demo;
     modal(
       `<span class="guideKicker">${L('MODELCOST　 /　 脱敏工作摘要', 'MODELCOST　 /　 Redacted work summary', 'MODELCOST　 /　 作業概要の匿名化')}</span>${L('一天一张工作卡，原话留在电脑里', 'One card per day. Your words stay on your device.', '1日1枚の作業記録。会話は端末に残ります。')}`,
-      `<p class="guideIntro">${L('你让 AI 修了个网页报错。来回问了几轮？调了多少次工具？脱敏摘要只记下这些数字和你选的类别。可以留给自己复盘，也可以单独提交为私人日记，看看 ModelCost 给你的 VBTI 协作反馈。', 'You asked AI to fix a web page. How many turns did it take? How many tools did it call? A redacted summary keeps the counts and the categories you choose. Keep it for yourself or submit it separately as a private journal entry for VBTI feedback from ModelCost.', 'AI にウェブページのエラー修正を頼んだとき、何回やり取りし、何回ツールを使いましたか？ 匿名化した概要に残すのは、こうした数値と選んだ分類です。手元で振り返るほか、非公開の日記として別途送信すると、ModelCost から VBTI のフィードバックを受け取れます。')}</p>
+      `<p class="guideIntro">${L('这份摘要记录你当天发了几轮消息、调用了多少次工具，以及你选的任务类别。你可以只在电脑上看，也可以把它存成 ModelCost 私人日记，查看 VBTI 协作反馈。', 'You asked AI to fix a web page. How many turns did it take? How many tools did it call? A redacted summary keeps the counts and the categories you choose. Keep it for yourself or submit it separately as a private journal entry for VBTI feedback from ModelCost.', 'AI にウェブページのエラー修正を頼んだとき、何回やり取りし、何回ツールを使いましたか？ 匿名化した概要に残すのは、こうした数値と選んだ分類です。手元で振り返るほか、非公開の日記として別途送信すると、ModelCost から VBTI のフィードバックを受け取れます。')}</p>
       <div class="guideGrid">
         <section class="guideSample">
           <div class="guideBadge">${L('虚构示例　·　试着勾选', 'Fictional example · Try the checkbox', '架空の例 · チェックしてみよう')}</div>
-          <h3>${L('这一天，你让 AI 修了个网页报错', 'You asked AI to fix a web page error', 'AI にウェブページのエラー修正を頼んだ日')}</h3>
+          <h3>${L('这一天的工作记录', 'You asked AI to fix a web page error', 'AI にウェブページのエラー修正を頼んだ日')}</h3>
           <div class="miniReceipt">
             <span>${L('12 月 30 日　/　Codex', 'Dec 30　/　Codex', '12月30日　/　Codex')}</span>
             <div><b>5<small>${L('轮输入', 'inputs', '回の入力')}</small></b><b>18<small>${L('次工具调用', 'tool calls', '回のツール呼び出し')}</small></b><b>3<small>${L('个线程', 'threads', 'スレッド')}</small></b></div>
@@ -75,20 +75,23 @@ window.yearChapters = ({ $, get, intro, full, fmt, pct, esc, safeModel, arrow, m
   }
 
   function contributeInfo() {
+    const copy = window.YearValueText[window.YearLocale.code].mission;
     modal(
-      `<span class="guideKicker">${L('MODELCOST　 /　 工作贡献', 'MODELCOST　 /　 Share work data', 'MODELCOST　 /　 作業データの提供')}</span>${L('做成同一件事，哪个模型更划算？', 'Which model costs less for the same job?', '同じ作業なら、どのモデルがお得？')}`,
-      `<p>${L('一次调用便宜的模型，反复返工后还便宜吗？ModelCost 把相近任务的用量、费用、耗时和验收结果放在一起看。你可以用自己的记录复盘，也可以自愿贡献统计，让别人选模型时多一份参考。', 'A model may cost less per call. Does it still save money after retries? ModelCost compares usage, cost, time and acceptance results for similar tasks. Review your own records or opt in to share statistics that help others choose a model.', '1回の呼び出しが安いモデルでも、やり直しが続いたらどうでしょう。ModelCost では似た作業の使用量、費用、時間、検収結果を比べられます。手元で振り返ったり、希望すれば統計を提供して他の人のモデル選びに役立てたりできます。')}</p>
+      esc(copy.title),
+      `<p class="guideIntro">${esc(copy.story)}</p>
+      <p>${esc(copy.mission)}</p>
+      <p>${esc(copy.invite)}</p>
       <div class="featureDemo">
-       <div><small>${L('01　选范围', '01　Scope', '01　範囲を選ぶ')}</small><b>${L('先看一项工作', 'Pick one job', '作業を1つ選ぶ')}</b>${L('例如一次修复。把重试和子代理的投入算在一起，单独查看验收证据。', 'Take a bug fix. Include retries and subagent work, then check the evidence that it passed.', '例えば不具合の修正なら、再試行とサブエージェントの分も含め、検収の根拠は別に確認します。')}</div>
+       <div><small>${L('01　选范围', '01　Scope', '01　範囲を選ぶ')}</small><b>ModelCost</b>${esc(copy.review)}</div>
        <div><small>${L('02　本机核对', '02　Review locally', '02　端末で確認')}</small><b>${L('比较付出与结果', 'Compare cost and outcome', '費用と成果を比べる')}</b>${L('核对任务类别、交付量、模型、Token 和费用。价格估算和实际账单分开看。', 'Check the category, deliverables, model, tokens and cost. Keep estimates separate from actual bills.', '分類、成果物の量、モデル、トークン数、費用を確認します。見積額と実際の請求額は別々に見ます。')}</div>
        <div><small>${L('03　你来决定', '03　Your choice', '03　公開範囲を決める')}</small><b>${L('选好再提交', 'Review before sending', '送る前に選ぶ')}</b>${L('可只保存私人记录、参与统计，或允许公开分组摘要。以客户端最终预览为准。', 'Keep a private record, contribute to statistics or allow a public group summary. Check the final client preview.', '非公開で保存するか、統計に参加するか、グループ別の概要を公開するかを選びます。クライアントの最終プレビューで確認してください。')}</div>
       </div>
-      <h3>${L('贡献工作数据需要单独授权', 'Sharing work data requires separate consent', '作業データの提供には別途同意が必要です')}</h3>
-      <p>${L('确认工作贡献时，可能提交时间范围、随机标识、任务类别和验收、代理与轮次、模型和用量、资源及费用等结构化字段。请逐项检查。对话、源码、路径、原始账单和密钥不应放进提交包。', 'A submission may include dates and times, random IDs, task categories and acceptance results, agents and turns, models and usage, resources and costs. Check each field. Leave out conversations, source code, paths, raw bills and keys.', '送信内容には期間、ランダム ID、タスク分類と検収結果、エージェントとターン数、モデルと使用量、リソースと費用などが含まれる場合があります。各項目を確認し、会話、ソースコード、パス、請求書の原本、鍵は含めないでください。')}</p>
+      <h3>${L('分享任务数据前，你会看到什么', 'Sharing work data requires separate consent', '作業データの提供には別途同意が必要です')}</h3>
+      <p>${L('任务摘要需要单独确认。预览里会列出准备提交的内容，可能包括时间范围、随机编号、任务类别、验收结果、代理与轮次、模型、用量和费用。提交前请检查摘要里有没有对话原文、源码、路径、原始账单或密钥。', 'A submission may include dates and times, random IDs, task categories and acceptance results, agents and turns, models and usage, resources and costs. Check each field. Leave out conversations, source code, paths, raw bills and keys.', '送信内容には期間、ランダム ID、タスク分類と検収結果、エージェントとターン数、モデルと使用量、リソースと費用などが含まれる場合があります。各項目を確認し、会話、ソースコード、パス、請求書の原本、鍵は含めないでください。')}</p>
       <p class="fine">${L('也可以先用仓库自带的虚构任务离线试跑，不需要登录或提供自己的记录。下方外链不附带年报数据。', 'Try the sample task in the repository offline. No sign-in or personal records needed. The links below carry no report data.', 'リポジトリの架空のタスクをオフラインで試せます。ログインや自分の記録は不要です。下のリンクにレポートのデータは含まれません。')}</p>
       <div class="actions"><a class="portal" href="${collectorGuide}" target="_blank" rel="noopener noreferrer">${L('试跑一份合成任务 ↗', 'Try a sample task ↗', 'サンプルタスクを試す ↗')}</a>
       <a class="portal" href="${contributionGuide}" target="_blank" rel="noopener noreferrer">${L('查看参与步骤 ↗', 'How to contribute ↗', '参加手順を見る ↗')}</a>
-      ${open('', L('打开 ModelCost', 'Open ModelCost', 'ModelCost を開く'))}${action('summary', L('返回脱敏摘要', 'Back to redacted summaries', '匿名化した概要に戻る'))}</div>`,
+      ${open('#contribute', esc(copy.contribute))}${open('/rates/#prices', 'AgentRates')}${action('summary', L('返回脱敏摘要', 'Back to redacted summaries', '匿名化した概要に戻る'))}</div>`,
       'summaryGuide',
     );
   }
@@ -128,15 +131,15 @@ window.yearChapters = ({ $, get, intro, full, fmt, pct, esc, safeModel, arrow, m
               '今年、AI にどう切り出しましたか？',
             )
           : L(
-              '同样修一个报错，哪次更省力？',
-              'Which attempt fixed the same bug with less work?',
-              '同じエラーを少ない手間で直せたのは？',
+              '了解 600 项本地统计',
+              'Explore 600 local metrics',
+              '端末で集計する600項目',
             )),
       `${
         s
           ? `<p>${L(`从 ${full(s.analyzed)} 段 Codex 主对话中，各取今年第一条可识别的发言。下表给出命中次数和有依据的对话数，一句话可以命中多项。`, window.YearLocale.msg`We took the first identifiable message this year from each of ${enCount(s.analyzed, 'main Codex conversation')}. Each row shows matches out of conversations with enough evidence. A message can match several rows.`, `Codex のメイン会話 ${full(s.analyzed)} 件から、今年最初に識別できた発言を1件ずつ抽出しました。表には該当件数と判定できた会話数を示します。1つの発言が複数の項目に該当することがあります。`)}${s.shortened ? L(`${full(s.shortened)} 条长输入只读了部分内容。`, window.YearLocale.msg` We read only part of ${enCount(s.shortened, 'long prompt')}.`, `長い入力 ${full(s.shortened)} 件は一部のみ読み取りました。`) : ''}</p>
           <div class="featureCounts">${cards}</div>`
-          : `<p>${L('假设两个模型都说修好了。一个只试了一次，另一个重试了三次，最后谁通过了测试？把相近的工作放在一起看，才能判断花在哪儿、哪种模型更合算。', 'Two models say they fixed the bug. One tried once, the other retried three times. Which one passed the tests? Comparing similar tasks shows where the effort went and which model gave better value.', '2つのモデルが「直りました」と答えました。片方は一度で、もう片方は3回やり直しました。テストを通ったのはどちらでしょう？ 似た作業を比べると、何に手間がかかり、どちらがお得だったかが見えてきます。')}</p>
+          : `<p>${esc(window.YearValueText[window.YearLocale.code].mission.mission)}</p>
         <div class="featureDemo"><div><small>${L('开始时', 'At the start', '開始時')}</small><b>${L('要交付什么？', 'What was requested?', '何を納品する？')}</b>${L('修改已有功能、要求兼容、交付前跑测试。', 'Modify a feature, maintain compatibility and run tests before delivery.', '既存機能を修正し、互換性を保ち、納品前にテストします。')}</div>
         <div><small>${L('过程中', 'Along the way', '作業中')}</small><b>${L('花了多少？', 'What did it take?', 'どれだけ使った？')}</b>${L('工具调用、模型切换、重试、耗时和 Token。', 'Tool calls, model switches, retries, time and tokens.', 'ツール呼び出し、モデル切り替え、再試行、時間、トークン数。')}</div>
         <div><small>${L('结束后', 'At the end', '終了後')}</small><b>${L('结果如何？', 'Did it work?', '結果は？')}</b>${L('分别看检查结果、独立验收和有依据的费用。', 'Review checks, independent acceptance and documented costs separately.', 'チェック結果、第三者の検収、根拠のある費用を別々に確認します。')}</div></div>`
@@ -144,7 +147,6 @@ window.yearChapters = ({ $, get, intro, full, fmt, pct, esc, safeModel, arrow, m
       <h3>${L('为什么有 600 项？这些会上传吗？', 'Why 600 fields? Are they uploaded?', 'なぜ600項目？ 送信されるの？')}</h3>
       <p>${L('ModelCost 的本地采集器有 600 项字段，其中 207 项只用提问当时能获得的信息。 其余要靠后续记录，缺少证据就留空。', 'Of the 600 fields in the local ModelCost collector, 207 use only information available at the time of the request. The rest need later records and stay blank without evidence.', 'ModelCost が端末で集計する600項目のうち、207項目は依頼時の情報だけを使います。 残りはその後の記録が必要で、根拠がなければ空欄です。')}</p>
       <p>${esc(window.YearValueText[window.YearLocale.code].summary)}</p>
-      <p>${esc(window.YearValueText[window.YearLocale.code].modelcostIntro)}</p>
       <p class="fine">${L('要逐项核算，可用采集器读取自己选的任务文件。想让其他人参考同类工作的费用，可另走 ModelCost 的工作贡献流程，先看预览再决定是否参与统计。', 'To check each field, run the collector on task files you choose. To share cost data for similar jobs, use the separate ModelCost contribution flow. Preview the data before opting in.', '項目ごとの確認には、選んだタスクファイルを収集ツールで読み込みます。同じ作業の費用を他の人に役立てたい場合は、ModelCost の作業データ提供画面で内容を確認してから統計への参加を決められます。')}</p>
       <div class="actions">${action('summary', L('返回脱敏摘要', 'Back to redacted summaries', '匿名化した概要に戻る'))}<a class="portal" href="${collectorGuide}" target="_blank" rel="noopener noreferrer">${L('试用本地采集器 ↗', 'Try the local collector ↗', 'ローカル収集ツールを試す ↗')}</a>${action('contributeInfo', L('怎样比较成本？', 'How do I compare costs?', '費用を比べるには？'))}</div>`,
       'summaryGuide featureGuide',

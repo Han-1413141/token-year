@@ -123,7 +123,8 @@ test('已绑定的记录可直接隐藏，丢失凭据后可通过主站登录�
   assert.equal(local.state.refreshed, 1);
   const remote = setup(null);
   remote.replies.push(status(true), new Response());
-  await remote.click('hide');
+  await remote.click('githubAccount');
+  assert.equal(remote.root.firstElementChild.textContent, '@alice');
   await remote.click('hide @alice');
   assert.deepEqual(remote.calls.map((r) => r.url), [account, account]);
   assert.deepEqual(JSON.parse(remote.calls[1].body), { action: 'hide', login: 'alice' });
@@ -133,7 +134,8 @@ test('已绑定的记录可直接隐藏，丢失凭据后可通过主站登录�
 test('无本人记录时不允许公开，失败时不回显挑战或自动重试', async () => {
   const guest = setup(null);
   guest.replies.push(status());
-  await guest.click('hide');
+  assert.deepEqual(guest.buttons().map((b) => b.textContent), ['githubAccount']);
+  await guest.click('githubAccount');
   assert.equal(guest.root.firstElementChild.textContent, '@alice · unlinked');
   assert.deepEqual(guest.buttons().map((b) => b.textContent), ['cancel']);
   const me = setup();

@@ -73,6 +73,7 @@
   $('#historyLink').onclick = () => watchHistory();
   $('#valueLink').textContent = 'ModelCost   /   ' + window.YearValueText[lang].lab + '   ↗';
   $('#valueLink').onclick = () => window.YearValue.open(cost, { origin: boardOrigin });
+  $('#valueLink').after(window.YearValue.caption());
   $('#source').textContent = cost.version;
   $('#fx').textContent = '1 USD = ' + cost.fx + ' CNY' + (cost.fxDay ? ' · ' + cost.fxDay : '');
   $('#write').hidden = !cost.breakdown.some((row) => row.name === 'cacheWrite' && row.cny > 0);
