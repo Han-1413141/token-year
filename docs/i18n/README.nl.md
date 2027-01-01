@@ -216,6 +216,39 @@ We vergelijken catalogusprijzen in CNY per miljoen tokens op basis van de verhou
 
 **Probeer dit de volgende keer** · Zet lange stukken tekst die je vaker gebruikt vooraan in je vraag en wisselende eisen achteraan. Vergelijk daarna het percentage cachetreffers. Geef twee modellen dezelfde reeks soortgelijke taken. Gebruik dezelfde goedkeuringscriteria en noteer het aantal nieuwe pogingen en de totale kosten.
 
+### [Taakcategorie en complexiteit](https://year.modelcost-ai.com/?lang=nl#tasks)
+
+Elk hoofdgesprek in Codex wordt ingedeeld op basis van de eerste vraag die je dat jaar in dat gesprek hebt gesteld. De complexiteit wordt vooraf geschat op basis van de taakcategorie, de diepgang van de analyse, de stappen, de controles, de lengte van de tekst en de code. De regels werken het best voor Chinese en Engelse vragen.
+
+**Taakcategorie** · Programmeren · Schrijven · Onderzoek · Gegevens · Wiskunde · Vertalen · Plannen · Creatief werk · Ondersteuning · Handelingen uitvoeren · Informatie opzoeken · Overig
+
+**Complexiteit van de eerste vraag** · Laag · Gemiddeld · Hoog · Niet ingedeeld
+
+De cijfers voor verbruik en catalogusprijzen per gesprek bevatten alleen gegevens die aan een hoofdgesprek te koppelen zijn. Het onderwerp kan later veranderen. Een gesprek met meerdere modellen kan in meerdere rijen voorkomen. Vervolgvragen en verzoeken om iets opnieuw te doen geven een indicatie van je behoeften.
+
+**[Taakuitvoering](https://year.modelcost-ai.com/?lang=nl#execution)** · Mediane duur per beurt · Toolaanroepen · Expliciete foutmeldingen van tools · Beurten van subagenten · Overstappen naar dit model
+
+Gebaseerd op uitvoeringsgegevens die Codex heeft vastgelegd. De duur kan wachttijd omvatten. Het einde van een beurt betekent niet dat het resultaat is goedgekeurd. Lege velden duiden op te weinig gegevens. Alleen je eigen vervolgberichten in de hoofdgesprekken van Codex tellen mee. Een bericht kan meerdere doelen hebben. Een verzoek om controle of een bevestiging bewijst niet dat het resultaat is goedgekeurd.
+
+### [Vergelijking van soortgelijke taken](https://year.modelcost-ai.com/?lang=nl#business)
+
+Model · Harness · Abonnement
+
+Per vergelijking verandert één voorwaarde. De opties staan op volgorde van oplopende kosten per goedgekeurde taak. Mislukte, afgebroken en herhaalde pogingen tellen mee. Alleen goedkeuring bij de eerste poging telt als directe goedkeuring. De vergelijking gebruikt alleen vastgelegde resultaten uit dezelfde groep. Overstappen biedt geen garantie op hetzelfde resultaat.
+
+- [Goedkeuringsgegevens van ModelCost importeren](../delivery-boards.md) · `--delivery-boards`
+- [Verbruik en kosten per week en maand bekijken](../period-report.md) · `scripts/period-report.mjs`
+- [ModelCost Stats · 600 (207 + 393)](../feature-report.md) · `scripts/feature-report.py`
+- [OpenCost Stats 0.5.0 · pool-v1](../pool-report.md) · `scripts/pool-report.py`
+
+Maak weekrapporten, maandrapporten en verbruiksprognoses op basis van het lokale rapport over verbruik en kosten. Er worden geen bestanden geüpload.
+
+### [Ranglijst op basis van praktijktests van de community](https://year.modelcost-ai.com/?lang=nl#community)
+
+We vergelijken alleen taken uit dezelfde maand, van hetzelfde type en met dezelfde goedkeuringscriteria. Elke optie moet minstens 20 taken uit minstens 5 bronnen omvatten. Geen enkele bron mag meer dan 35% bijdragen. Alleen geverifieerde overzichten van de community tellen mee. Hier zie je alleen openbare overzichten. Kies ‘Vergelijken met anderen’ om te zien hoe je het doet ten opzichte van anderen.
+
+**Vergelijken met anderen** · Zodra er minstens 20 eerste vragen zijn beoordeeld, kun je ervoor kiezen gegevens te delen. Er worden dan alleen 3 samenvattende cijfers verstuurd — het aantal categorieën, het aandeel zeer complexe vragen en de steekproefgrootte. Namen van categorieën, specifieke taken en chatberichten worden niet verstuurd. Alleen eerste vragen waarvan zowel de categorie als de complexiteit bekend is, tellen mee voor de vergelijking.
+
 ### Kosten per goedgekeurde taak · Optioneel
 
 [Goedkeuringsgegevens van ModelCost importeren](../modelcost-outcomes.md) · `--outcomes`
@@ -291,7 +324,7 @@ npm run build
 
 Open `http://127.0.0.1:4326/`. Bij lokale ontwikkeling voert SQLite de SQL van de Worker uit in het geheugen. Bij het opnieuw starten wordt de database teruggezet naar de begintoestand. Met `npm run demo` maak je een vast fictief voorbeeld. De build valideert Cloudflare Build Output en bundelt de openbare website en de Worker zonder ze te publiceren.
 
-Wil je [zelf hosten](../../worker/README.md), vul dan bij `reportHost` in `public/site.js` alleen je hostnaam in en configureer D1 en de naamruimte voor verzoeklimieten in `cloudflare.config.ts`. De standaardnamen zijn `modelcost-token-year` voor de Worker en `modelcost-year-2026` voor D1. Pas de migraties van `migrations/0001.sql` tot en met `0005.sql` in volgorde toe en sla de al uitgevoerde migraties over. Maak eerst de build en publiceer die vervolgens met `cf deploy --prebuilt`. Bij een nieuwe hostnaam moet je ook de rapporten en deelkaarten opnieuw genereren. Bestaande HTML- en PNG-bestanden blijven naar de oude bestemming verwijzen.
+Wil je [zelf hosten](../../worker/README.md), vul dan bij `reportHost` in `public/site.js` alleen je hostnaam in en configureer D1 en de naamruimte voor verzoeklimieten in `cloudflare.config.ts`. De standaardnamen zijn `modelcost-token-year` voor de Worker en `modelcost-year-2026` voor D1. Pas de migraties van `migrations/0001.sql` tot en met `0006.sql` in volgorde toe en sla de al uitgevoerde migraties over. Maak eerst de build en publiceer die vervolgens met `cf deploy --prebuilt`. Bij een nieuwe hostnaam moet je ook de rapporten en deelkaarten opnieuw genereren. Bestaande HTML- en PNG-bestanden blijven naar de oude bestemming verwijzen.
 
 ## Bronvermeldingen en licenties
 

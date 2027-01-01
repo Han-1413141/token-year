@@ -216,6 +216,39 @@ Bandingkan harga resmi dalam CNY per sejuta token berdasarkan proporsi input, pe
 
 **Coba lain kali** · Letakkan materi panjang yang berulang di awal pertanyaan dan permintaan yang berubah di akhir. Bandingkan rasio hit cache pada percobaan berikutnya. Berikan beberapa tugas sejenis kepada dua model. Gunakan kriteria penerimaan yang sama, lalu catat jumlah percobaan ulang dan total biaya.
 
+### [Kategori dan kompleksitas tugas](https://year.modelcost-ai.com/?lang=id#tasks)
+
+Setiap percakapan utama Codex diklasifikasikan berdasarkan permintaan pertama yang Anda kirim di percakapan tersebut pada tahun itu. Sebelum tugas dikerjakan, kompleksitasnya diperkirakan dari kategori tugas, kedalaman analisis, tahapan, verifikasi, panjang teks, dan kode. Aturan ini paling baik mencakup permintaan dalam bahasa Mandarin dan Inggris.
+
+**Kategori tugas** · Pemrograman · Penulisan · Riset · Data · Matematika · Penerjemahan · Perencanaan · Karya kreatif · Dukungan · Operasi · Pencarian informasi · Lainnya
+
+**Kompleksitas permintaan pertama** · Rendah · Sedang · Tinggi · Belum diklasifikasikan
+
+Penggunaan dan biaya berdasarkan harga resmi per percakapan hanya mencakup catatan yang dapat dikaitkan dengan percakapan utama. Topik bisa berubah. Percakapan yang memakai beberapa model dapat muncul di beberapa baris. Pesan lanjutan dan permintaan pengerjaan ulang memberi petunjuk tentang kebutuhan Anda.
+
+**[Pelaksanaan tugas](https://year.modelcost-ai.com/?lang=id#execution)** · Median durasi per putaran · Pemanggilan alat · Kesalahan yang dilaporkan langsung oleh alat · Putaran subagen · Peralihan ke model ini
+
+Data berasal dari catatan pelaksanaan tugas di Codex. Durasi bisa mencakup waktu tunggu. Berakhirnya putaran tidak berarti hasil tugas sudah diperiksa dan diterima. Kolom kosong berarti catatan belum cukup. Hanya pesan lanjutan Anda di percakapan utama Codex yang dihitung. Satu pesan bisa memiliki beberapa tujuan. Permintaan pemeriksaan atau konfirmasi tidak membuktikan bahwa hasil tugas sudah diperiksa dan diterima.
+
+### [Perbandingan tugas sejenis](https://year.modelcost-ai.com/?lang=id#business)
+
+Model · Harness · Paket langganan
+
+Hanya satu kondisi yang berubah dalam setiap perbandingan. Opsi diurutkan dari biaya terendah per tugas yang diterima. Biaya mencakup percobaan yang gagal, dihentikan, atau diulang. Tugas dianggap langsung lolos jika hasilnya diterima pada percobaan pertama. Perbandingan hanya mencakup hasil yang tercatat dalam kelompok yang sama. Hasil setelah beralih opsi tidak dijamin sama.
+
+- [Impor catatan penerimaan tugas ModelCost](../delivery-boards.md) · `--delivery-boards`
+- [Tinjau penggunaan dan biaya per minggu dan per bulan](../period-report.md) · `scripts/period-report.mjs`
+- [ModelCost Stats · 600 (207 + 393)](../feature-report.md) · `scripts/feature-report.py`
+- [OpenCost Stats 0.5.0 · pool-v1](../pool-report.md) · `scripts/pool-report.py`
+
+Buat laporan mingguan, laporan bulanan, dan perkiraan penggunaan dari laporan penggunaan dan biaya di perangkat Anda. Tidak ada berkas yang diunggah.
+
+### [Peringkat berdasarkan hasil nyata komunitas](https://year.modelcost-ai.com/?lang=id#community)
+
+Setiap opsi harus mencakup setidaknya 20 tugas sejenis dari minimal 5 sumber pada bulan yang sama, dengan kriteria penerimaan yang sama. Porsi tiap sumber maksimal 35%. Hanya data agregat komunitas yang telah diverifikasi yang ditampilkan. Di sini hanya ditampilkan data agregat yang tersedia untuk umum. Untuk melihat posisi Anda, pilih “Bandingkan dengan pengguna lain”.
+
+**Bandingkan dengan pengguna lain** · Jika setidaknya 20 permintaan pertama telah diklasifikasikan, Anda dapat memilih untuk membagikan hanya 3 angka agregat, yaitu jumlah kategori, persentase permintaan berkompleksitas tinggi, dan ukuran sampel. Nama kategori, tugas spesifik, dan isi percakapan tidak dikirim. Perbandingan hanya mencakup permintaan pertama yang kategori dan kompleksitasnya sama-sama teridentifikasi.
+
 ### Biaya per tugas yang diterima · Opsional
 
 [Impor catatan penerimaan tugas ModelCost](../modelcost-outcomes.md) · `--outcomes`
@@ -291,7 +324,7 @@ npm run build
 
 Buka `http://127.0.0.1:4326/`. Lingkungan pengembangan lokal menjalankan SQL Worker di memori dengan SQLite dan diatur ulang setiap kali dimulai ulang. `npm run demo` menghasilkan contoh fiktif yang selalu sama. Proses build memvalidasi Cloudflare Build Output dan mengemas situs publik serta Worker tanpa menerapkannya ke server.
 
-Untuk [menghosting sendiri](../../worker/README.md), isi `reportHost` di `public/site.js` hanya dengan nama host Anda, lalu konfigurasikan D1 dan namespace pembatasan laju permintaan di `cloudflare.config.ts`. Nama default adalah `modelcost-token-year` untuk Worker dan `modelcost-year-2026` untuk D1. Terapkan migrasi dari `migrations/0001.sql` hingga `0005.sql` secara berurutan dengan melewati migrasi yang sudah diterapkan. Jalankan build, lalu publikasikan dengan `cf deploy --prebuilt`. Jika nama host berubah, buat ulang laporan dan kartu berbagi. Berkas HTML dan PNG yang sudah ada tetap mengarah ke tujuan lama.
+Untuk [menghosting sendiri](../../worker/README.md), isi `reportHost` di `public/site.js` hanya dengan nama host Anda, lalu konfigurasikan D1 dan namespace pembatasan laju permintaan di `cloudflare.config.ts`. Nama default adalah `modelcost-token-year` untuk Worker dan `modelcost-year-2026` untuk D1. Terapkan migrasi dari `migrations/0001.sql` hingga `0006.sql` secara berurutan dengan melewati migrasi yang sudah diterapkan. Jalankan build, lalu publikasikan dengan `cf deploy --prebuilt`. Jika nama host berubah, buat ulang laporan dan kartu berbagi. Berkas HTML dan PNG yang sudah ada tetap mengarah ke tujuan lama.
 
 ## Kredit dan lisensi
 

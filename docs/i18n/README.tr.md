@@ -216,6 +216,39 @@ Milyon token başına liste fiyatlarını Çin yuanı cinsinden karşılaştır�
 
 **Bir dahaki sefere deneyin** · Tekrarlanan uzun metinleri isteğin başına, değişen gereksinimleri sonuna koyun. Bir sonraki istekte önbellek isabet oranını karşılaştırın. Aynı türden birkaç görevi iki modele de verin. Aynı kabul ölçütlerini kullanın, yeniden deneme sayısını ve toplam maliyeti kaydedin.
 
+### [Görev türü ve karmaşıklığı](https://year.modelcost-ai.com/?lang=tr#tasks)
+
+Her ana Codex sohbeti, o yıl sizin sorduğunuz ilk soruya göre sınıflandırılır. Karmaşıklık, işe başlamadan önce görev türü, beklenen analiz derinliği, adımlar, doğrulama ihtiyacı, uzunluk ve kod gereksinimine göre tahmin edilir. Kurallar Çince ve İngilizcede daha kapsamlıdır.
+
+**Görev türü** · Programlama · Yazma · Araştırma · Veri · Matematik · Çeviri · Planlama · Yaratıcı üretim · Destek · İşlemler · Bilgi arama · Diğer
+
+**İlk sorunun karmaşıklığı** · Düşük · Orta · Yüksek · Sınıflandırılmamış
+
+Sohbete göre gruplandırılan kullanım ve liste fiyatlarına yalnızca ana sohbetle eşleştirilebilen kayıtlar dahildir. Konu sonradan değişebilir. Birden çok model kullanılan sohbetler birden fazla satırda görünebilir. Ek sorular ve yeniden yapma istekleri ihtiyaçlara işaret eder.
+
+**[Görev yürütme](https://year.modelcost-ai.com/?lang=tr#execution)** · Medyan tur süresi · Araç çağrıları · Araçların açıkça bildirdiği hatalar · Alt ajan turları · Bu modele geçiş sayısı
+
+Veriler, Codex’in görev sırasında kaydettiği olaylara dayanır. Sürelere bekleme süresi de dahil olabilir. Bir turun bitmesi, işin kontrolden geçip kabul edildiği anlamına gelmez. Boş alanlar için yeterli kayıt yoktur. Yalnızca ana Codex sohbetlerinde ilk mesajınızdan sonra yazdıklarınız sayılır. Bir mesajın birden fazla amacı olabilir. Kontrol istemeniz veya bir şeyi onaylamanız, işin kontrolden geçip kabul edildiğini göstermez.
+
+### [Benzer görevleri karşılaştır](https://year.modelcost-ai.com/?lang=tr#business)
+
+Model · Harness · Abonelik planı
+
+Her seferinde tek bir koşul değişir. Seçenekler, kabul edilen görev başına maliyete göre düşükten yükseğe sıralanır. Başarısız, yarıda bırakılan ve tekrarlanan denemeler de maliyete dahildir. İlk denemede başarı için görevin daha ilk denemede kontrolden geçip kabul edilmesi gerekir. Yalnızca aynı grupta kaydedilen sonuçlar karşılaştırılır. Başka bir seçeneğe geçince aynı sonuçları alacağınız garanti edilmez.
+
+- [ModelCost kabul kayıtlarını içe aktar](../delivery-boards.md) · `--delivery-boards`
+- [Haftalık ve aylık kullanım ve maliyetleri inceleyin](../period-report.md) · `scripts/period-report.mjs`
+- [ModelCost Stats · 600 (207 + 393)](../feature-report.md) · `scripts/feature-report.py`
+- [OpenCost Stats 0.5.0 · pool-v1](../pool-report.md) · `scripts/pool-report.py`
+
+Cihazınızdaki kullanım ve maliyet raporundan haftalık ve aylık raporlar ile kullanım tahminleri oluşturun. Dosyalar yüklenmez.
+
+### [Topluluğun gerçek kullanım sıralaması](https://year.modelcost-ai.com/?lang=tr#community)
+
+Her seçenek için aynı ayda, aynı türde ve aynı kabul koşullarına tabi en az 20 görev gerekir. Veriler en az 5 kaynaktan gelmeli ve tek bir kaynağın payı %35’i geçmemelidir. Yalnızca topluluğa ait doğrulanmış özet veriler gösterilir. Burada yalnızca herkese açık toplu veriler gösterilir. Kendi konumunuzu görmek için “Başkalarıyla karşılaştır” seçeneğini seçin.
+
+**Başkalarıyla karşılaştır** · En az 20 ilk soru sınıflandırıldığında paylaşım yapmayı seçebilirsiniz. Yalnızca görev türü sayısı, yüksek karmaşıklıktaki soruların oranı ve örneklem büyüklüğünden oluşan üç toplu değer gönderilir. Tür adları, görev ayrıntıları ve sohbetler gönderilmez. Karşılaştırmaya yalnızca hem türü hem de karmaşıklığı belirlenmiş ilk sorular dahil edilir.
+
 ### Kabul edilen görev başına maliyet · İsteğe bağlı
 
 [ModelCost kabul kayıtlarını içe aktar](../modelcost-outcomes.md) · `--outcomes`
@@ -291,7 +324,7 @@ npm run build
 
 `http://127.0.0.1:4326/` adresini açın. Yerel geliştirme ortamında Worker’ın SQL sorguları SQLite ile bellekte çalıştırılır. Yeniden başlatıldığında veriler sıfırlanır. `npm run demo` sabit bir kurgusal örnek oluşturur. Derleme işlemi Cloudflare Build Output’u doğrular ve herkese açık site ile Worker’ı dağıtıma göndermeden paketler.
 
-[Kendi sunucunuzda barındırmak](../../worker/README.md) için `public/site.js` dosyasındaki `reportHost` değerine yalnızca ana makine adınızı girin. D1’i ve istek hızı sınırlandırma ad alanını `cloudflare.config.ts` dosyasında yapılandırın. Varsayılan adlar Worker için `modelcost-token-year`, D1 için `modelcost-year-2026` şeklindedir. `migrations/0001.sql` ile `0005.sql` arasındaki geçişleri ilk ve son dosya dahil sırayla uygulayın. Daha önce uygulanmış geçişleri atlayın. Derledikten sonra `cf deploy --prebuilt` ile yayımlayın. Ana makine adını değiştirirseniz raporları ve paylaşım kartlarını yeniden oluşturmanız gerekir. Mevcut HTML ve PNG dosyaları eski adrese yönlendirmeye devam eder.
+[Kendi sunucunuzda barındırmak](../../worker/README.md) için `public/site.js` dosyasındaki `reportHost` değerine yalnızca ana makine adınızı girin. D1’i ve istek hızı sınırlandırma ad alanını `cloudflare.config.ts` dosyasında yapılandırın. Varsayılan adlar Worker için `modelcost-token-year`, D1 için `modelcost-year-2026` şeklindedir. `migrations/0001.sql` ile `0006.sql` arasındaki geçişleri ilk ve son dosya dahil sırayla uygulayın. Daha önce uygulanmış geçişleri atlayın. Derledikten sonra `cf deploy --prebuilt` ile yayımlayın. Ana makine adını değiştirirseniz raporları ve paylaşım kartlarını yeniden oluşturmanız gerekir. Mevcut HTML ve PNG dosyaları eski adrese yönlendirmeye devam eder.
 
 ## Katkıda bulunanlar ve lisanslar
 

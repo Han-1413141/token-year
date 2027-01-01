@@ -32,7 +32,10 @@ POST 使用 UTF-8 的 `application/json`，包括空白在内最多 1,024 字节
   "outputPct": 24,
   "coveragePct": 90,
   "verifyPct": 60,
-  "requestCount": 100
+  "requestCount": 100,
+  "highPct": 12,
+  "kindCount": 6,
+  "profileCount": 92
 }
 ```
 
@@ -49,12 +52,17 @@ POST 使用 UTF-8 的 `application/json`，包括空白在内最多 1,024 字节
 | `coveragePct` | 90–100 | 费用组。全年 Token 中已计价的占比 |
 | `verifyPct` | 0–100 | 首问组。纳入分析的首次提问中，明确写出验收条件的比例 |
 | `requestCount` | 10–10,000,000 | 首问组。纳入分析的首次提问数量 |
+| `highPct` | 0–100 | 已判定首问中事前复杂度为高的比例 |
+| `kindCount` | 1–12 | 已判定首问涉及的不同大类数 |
+| `profileCount` | 20–10,000,000 | 类别和复杂度都已判定的首问总数 |
+
+上述三项为单独勾选的一组，同时提供或同时省略。不发送分类名称、分组明细或模型关联。
 
 费用组三个字段同时提供或同时省略，计价覆盖率不足 90% 时应省略。首问组两个字段也须成对提供，少于 10 条首问时应省略。费用和首问均仅上传数字摘要。
 
 ## 如何读结果
 
-响应中的 `me` 是本人提交的字段。`comparison` 包含 `activeDays`、`modelCount`、`topPct` 和 `peakPct`，以及本人已提交的 `cachePct`、`unitMilliCny` 和 `verifyPct`。其余字段仅用于解释口径、筛选或校验。
+响应中的 `me` 是本人提交的字段。`comparison` 包含 `activeDays`、`modelCount`、`topPct` 和 `peakPct`，以及本人已提交的 `cachePct`、`unitMilliCny`、`verifyPct`、`highPct` 和 `kindCount`。其余字段仅用于解释口径、筛选或校验。
 
 每项结果包含 `n` 和 `lowerPct`。`n` 是其他有该项数据的样本数，不含本人，最小为 0。费用还限定双方计价覆盖率均达到 90%，且 `outputPct` 在同一档，分为 0–9、10–24、25–49 和 50–100 四档。首问条数只用于判断是否符合提交条件。每份有效记录在比较中权重相同。
 
@@ -66,6 +74,6 @@ POST 使用 UTF-8 的 `application/json`，包括空白在内最多 1,024 字节
 
 错误响应含 `code` 和中文 `error`。常见情况包括 400（年份、内容或字段有误）、401（凭据）、403（来源）、404（路径）、405（方法）、413（过大）、415（格式）、429（访问频繁）和 503（服务不可用）。启用 `LIMITER` 后，同一服务位置按方法共享额度，键仅为 `peers-2026:GET`、`peers-2026:POST` 或 `peers-2026:DELETE`。
 
-接口复用现有 `DB` 绑定。已有年榜的数据库只需补充 [0004.sql](../migrations/0004.sql)，该迁移仅创建对比表，可重复执行。凭据摘要主键用于定位本人。一次查询汇总全部对比项，已加入用户的查询会扫描其他样本。
+接口复用现有 `DB` 绑定。年榜按顺序应用缺少的迁移，建表见 [0004.sql](../migrations/0004.sql)，画像组见 [0006.sql](../migrations/0006.sql)，后者只执行一次。凭据摘要主键用于定位本人。一次查询汇总全部对比项，已加入用户的查询会扫描其他样本。
 
 在项目根目录用 Node.js 24 运行 `node --test test/peers.test.js`。测试使用内存 SQLite 和 D1 批处理适配器，无需生产数据库。

@@ -216,6 +216,39 @@ Bandingkan harga senarai dalam CNY bagi sejuta token mengikut nisbah input, baca
 
 **Cuba lain kali** · Letakkan bahan panjang yang berulang di awal soalan dan permintaan yang berubah di akhir. Bandingkan kadar hit cache pada percubaan seterusnya. Beri dua model beberapa tugasan sejenis. Gunakan kriteria penerimaan yang sama dan catat bilangan percubaan semula serta jumlah kos.
 
+### [Kategori dan kerumitan tugasan](https://year.modelcost-ai.com/?lang=ms#tasks)
+
+Setiap perbualan utama dalam Codex dikelaskan mengikut soalan pertama yang anda ajukan dalam perbualan itu pada tahun berkenaan. Kerumitan dianggarkan sebelum kerja bermula berdasarkan kategori tugasan, kedalaman analisis, pembahagian langkah, pengesahan, panjang teks dan kod. Peraturan ini lebih menyeluruh untuk bahasa Cina dan Inggeris.
+
+**Kategori tugasan** · Pengaturcaraan · Penulisan · Penyelidikan · Data · Matematik · Terjemahan · Perancangan · Karya kreatif · Sokongan · Operasi · Carian maklumat · Lain-lain
+
+**Kerumitan soalan pertama** · Rendah · Sederhana · Tinggi · Belum dikelaskan
+
+Penggunaan dan harga senarai yang dikumpulkan mengikut perbualan hanya merangkumi rekod yang dapat dipadankan dengan perbualan utama. Topik mungkin berubah kemudian. Perbualan yang menggunakan beberapa model boleh muncul dalam beberapa baris. Soalan susulan dan permintaan untuk membuat semula memberi petunjuk tentang keperluan anda.
+
+**[Pelaksanaan tugas](https://year.modelcost-ai.com/?lang=ms#execution)** · Median tempoh setiap giliran · Panggilan alat · Ralat yang dilaporkan oleh alat · Giliran subejen · Bilangan pertukaran ke model ini
+
+Statistik ini berdasarkan peristiwa pelaksanaan yang direkodkan oleh Codex. Tempoh mungkin termasuk masa menunggu. Tamatnya satu giliran tidak bermakna hasil kerja telah lulus semakan. Ruang kosong menandakan rekod tidak mencukupi. Hanya mesej susulan yang anda hantar sendiri dalam perbualan utama Codex dikira. Satu mesej boleh mempunyai beberapa tujuan. Permintaan semakan atau pengesahan daripada anda tidak membuktikan bahawa hasil kerja telah lulus semakan.
+
+### [Perbandingan tugas sejenis](https://year.modelcost-ai.com/?lang=ms#business)
+
+Model · Harness · Pelan langganan
+
+Hanya satu faktor diubah pada satu masa. Pilihan disusun mengikut kos setiap tugas yang lulus semakan, daripada terendah hingga tertinggi. Kos merangkumi percubaan yang gagal, ditinggalkan atau diulang. Tugas mesti lulus semakan pada percubaan pertama untuk dikira sebagai kejayaan kali pertama. Hanya hasil yang direkodkan dalam kumpulan yang sama dibandingkan. Hasil selepas bertukar pilihan tidak dijamin.
+
+- [Import rekod penerimaan tugasan ModelCost](../delivery-boards.md) · `--delivery-boards`
+- [Semak penggunaan dan kos mingguan serta bulanan](../period-report.md) · `scripts/period-report.mjs`
+- [ModelCost Stats · 600 (207 + 393)](../feature-report.md) · `scripts/feature-report.py`
+- [OpenCost Stats 0.5.0 · pool-v1](../pool-report.md) · `scripts/pool-report.py`
+
+Jana laporan mingguan, laporan bulanan dan ramalan penggunaan daripada laporan penggunaan dan kos pada peranti anda. Fail tidak akan dimuat naik.
+
+### [Kedudukan berdasarkan ujian sebenar komuniti](https://year.modelcost-ai.com/?lang=ms#community)
+
+Perbandingan hanya melibatkan tugasan daripada bulan dan jenis yang sama dengan kriteria penerimaan yang sama. Setiap pilihan memerlukan sekurang-kurangnya 20 tugasan daripada sekurang-kurangnya 5 sumber. Bahagian setiap sumber tidak boleh melebihi 35%. Hanya ringkasan data komuniti yang telah disahkan digunakan. Hanya ringkasan awam dipaparkan di sini. Untuk melihat kedudukan anda berbanding pengguna lain, pilih “Bandingkan dengan pengguna lain”.
+
+**Bandingkan dengan pengguna lain** · Selepas sekurang-kurangnya 20 soalan pertama dinilai, anda boleh memilih untuk berkongsi data. Hanya 3 angka ringkasan dihantar, iaitu bilangan kategori, peratus soalan berkerumitan tinggi dan saiz sampel. Nama kategori, butiran tugasan dan kandungan perbualan tidak dihantar. Hanya soalan pertama yang telah dikenal pasti kategori dan tahap kerumitannya boleh dibandingkan.
+
 ### Kos bagi setiap tugasan yang diterima · Pilihan
 
 [Import rekod penerimaan tugasan ModelCost](../modelcost-outcomes.md) · `--outcomes`
@@ -291,7 +324,7 @@ npm run build
 
 Buka `http://127.0.0.1:4326/`. Dalam persekitaran pembangunan setempat, SQL Worker dijalankan dalam memori menggunakan SQLite. Data ditetapkan semula apabila persekitaran dimulakan semula. Perintah `npm run demo` menjana contoh rekaan yang sama setiap kali. Proses binaan mengesahkan Cloudflare Build Output dan membungkus laman web awam serta Worker tanpa menerbitkannya.
 
-Untuk [pengehosan sendiri](../../worker/README.md), tetapkan `reportHost` dalam `public/site.js` kepada nama hos anda sahaja dan konfigurasikan D1 serta ruang nama had kadar permintaan dalam `cloudflare.config.ts`. Nama lalai ialah `modelcost-token-year` untuk Worker dan `modelcost-year-2026` untuk D1. Jalankan migrasi daripada `migrations/0001.sql` hingga `0005.sql` mengikut urutan dan langkau migrasi yang sudah dijalankan. Bina projek, kemudian terbitkannya dengan `cf deploy --prebuilt`. Jika nama hos berubah, anda juga perlu menjana semula laporan dan kad perkongsian. Fail HTML dan PNG sedia ada masih menghala ke destinasi lama.
+Untuk [pengehosan sendiri](../../worker/README.md), tetapkan `reportHost` dalam `public/site.js` kepada nama hos anda sahaja dan konfigurasikan D1 serta ruang nama had kadar permintaan dalam `cloudflare.config.ts`. Nama lalai ialah `modelcost-token-year` untuk Worker dan `modelcost-year-2026` untuk D1. Jalankan migrasi daripada `migrations/0001.sql` hingga `0006.sql` mengikut urutan dan langkau migrasi yang sudah dijalankan. Bina projek, kemudian terbitkannya dengan `cf deploy --prebuilt`. Jika nama hos berubah, anda juga perlu menjana semula laporan dan kad perkongsian. Fail HTML dan PNG sedia ada masih menghala ke destinasi lama.
 
 ## Penghargaan dan lesen
 

@@ -57,10 +57,10 @@ function validate(result, size) {
 }
 
 // Pass text only through the local child's stdin. Command lines, files and errors contain no prompts.
-async function run(command, prompts) {
+async function run(command, prompts, classify) {
   const child = spawn(
     command,
-    ['-B', '-I', '-S', '-X', 'utf8', join(import.meta.dirname, 'request-stats.py')],
+    ['-B', '-I', '-S', '-X', 'utf8', join(import.meta.dirname, 'request-stats.py'), ...(classify ? ['--classify'] : [])],
     {
       windowsHide: true,
       stdio: ['pipe', 'pipe', 'ignore'],
@@ -80,7 +80,7 @@ async function run(command, prompts) {
   let raw = '';
   child.stdout.setEncoding('utf8');
   child.stdout.on('data', (chunk) => {
-    if (raw.length + chunk.length > 16 * 1024) child.kill();
+    if (raw.length + chunk.length > 16 * 1024 + (classify ? 10 * prompts.size : 0)) child.kill();
     else raw += chunk;
   });
   try {
@@ -88,13 +88,25 @@ async function run(command, prompts) {
   } finally {
     if (child.exitCode === null && child.pid) child.kill();
   }
-  return validate(JSON.parse(raw), prompts.size);
+  const result = JSON.parse(raw);
+  const tags = result.classes;
+  if (classify) {
+    if (!Array.isArray(tags) || tags.length !== prompts.size || !tags.every(r => Array.isArray(r) &&
+        r.length === 2 && count(r[0]) && r[0] <= 12 && count(r[1]) && r[1] <= 3)) throw new Error();
+    delete result.classes;
+  }
+  const safe = validate(result, prompts.size);
+  if (classify) {
+    let i = 0;
+    for (const session of prompts.keys()) classify(session, ...tags[i++]);
+  }
+  return safe;
 }
 
-export async function requestStats(prompts, log) {
+export async function requestStats(prompts, log, classify) {
   if (!prompts?.size) return null;
   try {
-    const result = await run(process.platform === 'win32' ? 'python' : 'python3', prompts);
+    const result = await run(process.platform === 'win32' ? 'python' : 'python3', prompts, classify);
     log(`ModelCost · ${result.version} · ${result.analyzed} 段首问，已在本机汇总。`);
     return result;
   } catch {

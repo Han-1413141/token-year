@@ -1,4 +1,5 @@
 import { YearEntry } from '../public/entry.js';
+import { buildFactBoards } from '../public/fact-boards.js';
 import { handlePeers } from './peers.js';
 import { hasPayload } from './body.js';
 import { handleIdentity } from './identity.js';
@@ -184,9 +185,43 @@ async function board(db, method, digest, submission) {
   return reply({ count, leaders, me });
 }
 
+// A fixed, anonymous public read. Never forward a visitor's credentials, URL or headers.
+async function community(request, env, url) {
+  if (request.method !== 'GET') return reply({ error: 'GET only' }, 405, { Allow: 'GET' });
+  if (url.search !== '?year=2026') return reply({ error: '2026' }, 400);
+  const origin = request.headers.get('Origin');
+  if (origin !== null && origin !== url.origin) return reply({ error: 'Origin' }, 403);
+  if (env.LIMITER) {
+    const { success } = await env.LIMITER.limit({ key: 'community-2026:public', delta: 3 });
+    if (!success) return reply({ error: 'Rate limit' }, 429, { 'Retry-After': '60' });
+  }
+  const target = 'https://modelcost-ai.com/api/explore?source=community&evidence=verified';
+  const response = await fetch(target, {
+    method: 'GET', headers: { Accept: 'application/json' }, redirect: 'error',
+    signal: AbortSignal.timeout(9000),
+  });
+  const fail = () => reply({ error: 'ModelCost' }, 502);
+  if (!response.ok || !response.body || !/^application\/json\b/i.test(response.headers.get('Content-Type'))) return fail();
+  const reader = response.body.getReader(), decoder = new TextDecoder('utf-8', { fatal: true });
+  let raw = '', bytes = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    bytes += value.byteLength;
+    if (bytes > 4 * 1024 * 1024) {
+      await reader.cancel();
+      return fail();
+    }
+    raw += decoder.decode(value, { stream: true });
+  }
+  const projected = buildFactBoards(JSON.parse(raw + decoder.decode()));
+  return reply(projected, 200, { 'Cache-Control': 'public, max-age=60' });
+}
+
 async function handle(request, env) {
   const url = new URL(request.url);
   const { headers, method } = request;
+  if (url.pathname === '/api/community') return community(request, env, url);
   if (url.pathname === '/api/peers') return handlePeers(request, env);
   const identity = url.pathname === '/api/identity';
   if (!identity && url.pathname !== '/api/board') return reply({ error: '接口不存在。' }, 404);

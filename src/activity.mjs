@@ -27,7 +27,7 @@ function cleanText(t) {
 }
 
 // Conversation categories describe the first identifiable request. They never assert task completion.
-export function activity(year, firstRequests = null, asOf = year + '-12-31') {
+export function activity(year, firstRequests = null, asOf = year + '-12-31', { execution, dialogue, taskUsage } = {}) {
   const deliveries = deliveryIndex();
   const moments = scenes();
   const turns = new Map(),
@@ -128,7 +128,11 @@ export function activity(year, firstRequests = null, asOf = year + '-12-31') {
     )
       return false;
     const accept = () => {
-      direct(t, time, session, turnId, source);
+      // Keep fenced-code evidence for the local request classifier. The
+      // ModelCost extractor masks payloads before matching instructions.
+      const request = firstRequests && source === 'codex'
+        ? text.replace(/^\s*# Files mentioned by the user:[\s\S]*?# My request:\s*/i, '').trim() : t;
+      direct(t, time, session, turnId, source, request);
       onAccepted?.();
     };
     if (
@@ -139,7 +143,7 @@ export function activity(year, firstRequests = null, asOf = year + '-12-31') {
     )
       accept();
   }
-  function direct(t, time, session, turnId, source) {
+  function direct(t, time, session, turnId, source, request) {
     observeInput(time, source, session, turnId, t);
     inputs++;
     length += Array.from(t).length;
@@ -159,6 +163,9 @@ export function activity(year, firstRequests = null, asOf = year + '-12-31') {
     if (source === 'codex' && session && time) {
       const d = new Date(time);
       if (d.getFullYear() !== year) return;
+      if (dayKey(d) > asOf) return;
+      taskUsage?.start(session, +d);
+      dialogue?.add(session, +d, t);
       hourCounts[d.getHours()]++;
       const log = day(d);
       if (!sessions.has(session)) sessions.set(session, { child: false, depth: 0 });
@@ -173,12 +180,13 @@ export function activity(year, firstRequests = null, asOf = year + '-12-31') {
       if (!current || +d < current.time) {
         prompts.set(session, { time: +d, label });
         // One earliest visible message per main thread. Transient input, outside the report.
-        if (firstRequests) firstRequests.set(session, [t.slice(0, 8192), t.length > 8192]);
+        if (firstRequests) firstRequests.set(session, [request.slice(0, 8192), request.length > 8192]);
       }
     }
   }
-  function event(kind, p, stamp, session, child, depth) {
+  function event(kind, p, stamp, session, child, depth, activeTurn) {
     if (!session) return;
+    execution?.event(kind, p, stamp, session, child, depth, activeTurn);
     const start =
       kind === 'turn_context' || (kind === 'event_msg' && ['task_started', 'turn_started'].includes(p.type));
     const finished =

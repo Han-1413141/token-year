@@ -216,6 +216,39 @@ Confronta i prezzi di listino in CNY per milione di token in base alla distribuz
 
 **Da provare la prossima volta** · Metti i testi lunghi che riutilizzi all’inizio della richiesta e le istruzioni che cambiano alla fine. La prossima volta confronta la percentuale di riscontri nella cache. Affida a due modelli le stesse attività di un unico tipo. Applica gli stessi criteri di approvazione e annota i tentativi ripetuti e il costo totale.
 
+### [Categoria e complessità delle attività](https://year.modelcost-ai.com/?lang=it#tasks)
+
+Ogni conversazione principale di Codex viene classificata in base alla prima domanda che hai posto in quella conversazione nel corso dell’anno. La complessità viene stimata prima di iniziare, considerando la categoria, il livello di analisi, le fasi, le verifiche, la lunghezza e il codice richiesti. Le regole coprono meglio il cinese e l’inglese.
+
+**Categoria di attività** · Programmazione · Scrittura · Ricerca · Dati · Matematica · Traduzione · Pianificazione · Creazione di contenuti · Assistenza · Operazioni · Ricerca di informazioni · Altro
+
+**Complessità della prima domanda** · Bassa · Media · Alta · Non classificata
+
+I dati di utilizzo e i prezzi di listino raggruppati per conversazione includono solo le voci associabili alla conversazione principale. L’argomento può cambiare in seguito. Le conversazioni con più modelli possono comparire su più righe. Le domande successive e le richieste di rifare il lavoro danno indicazioni sulle tue esigenze.
+
+**[Esecuzione delle attività](https://year.modelcost-ai.com/?lang=it#execution)** · Durata mediana per turno · Chiamate agli strumenti · Errori segnalati esplicitamente dagli strumenti · Turni dei sottoagenti · Passaggi a questo modello
+
+I dati provengono dagli eventi di esecuzione registrati da Codex. La durata può includere i tempi di attesa. La fine di un turno non implica che il lavoro sia stato verificato e approvato. I campi vuoti indicano che i dati non sono sufficienti. Si contano solo i tuoi messaggi successivi al primo nelle conversazioni principali di Codex. Un messaggio può avere più scopi. Chiedere una verifica o dare conferma non dimostra che il lavoro sia stato verificato e approvato.
+
+### [Confronto tra attività simili](https://year.modelcost-ai.com/?lang=it#business)
+
+Modello · Harness · Piano di abbonamento
+
+Si cambia una sola condizione alla volta. Le opzioni sono ordinate per costo crescente per attività approvata, includendo tentativi falliti, abbandonati e ripetuti. Conta come approvazione al primo tentativo solo un’attività che supera subito la verifica. Il confronto riguarda solo i risultati registrati nello stesso gruppo. Cambiare opzione non garantisce gli stessi risultati.
+
+- [Importa i dati di approvazione di ModelCost](../delivery-boards.md) · `--delivery-boards`
+- [Rivedi consumi e costi per settimana e per mese](../period-report.md) · `scripts/period-report.mjs`
+- [ModelCost Stats · 600 (207 + 393)](../feature-report.md) · `scripts/feature-report.py`
+- [OpenCost Stats 0.5.0 · pool-v1](../pool-report.md) · `scripts/pool-report.py`
+
+Genera resoconti settimanali e mensili e previsioni di utilizzo a partire dal report su utilizzo e costi salvato sul dispositivo. Nessun file viene caricato online.
+
+### [Classifica basata sui dati reali della community](https://year.modelcost-ai.com/?lang=it#community)
+
+Per ogni opzione servono almeno 20 attività dello stesso tipo, nello stesso mese e con gli stessi criteri di approvazione, provenienti da almeno 5 fonti. Nessuna fonte può superare il 35% del totale. Sono inclusi solo dati aggregati e verificati della community. Qui trovi solo dati aggregati pubblici. Per vedere come ti posizioni, seleziona «Confronto con gli altri».
+
+**Confronto con gli altri** · Quando sono state classificate almeno 20 prime domande, puoi scegliere se condividere solo tre dati aggregati, ossia il numero di categorie, la percentuale di domande ad alta complessità e la dimensione del campione. Non vengono inviati i nomi delle categorie, le singole attività o le conversazioni. Il confronto include solo le prime domande per cui sono state determinate sia la categoria sia la complessità.
+
 ### Costo per attività approvata · Facoltativo
 
 [Importa i dati di approvazione di ModelCost](../modelcost-outcomes.md) · `--outcomes`
@@ -291,7 +324,7 @@ npm run build
 
 Apri `http://127.0.0.1:4326/`. In locale, SQLite esegue in memoria le istruzioni SQL del Worker e i dati vengono azzerati al riavvio. `npm run demo` genera un esempio fittizio sempre uguale. La build verifica Cloudflare Build Output e crea il pacchetto del sito pubblico e del Worker senza pubblicarlo.
 
-Per [ospitare il sito autonomamente](../../worker/README.md), imposta `reportHost` in `public/site.js` con il solo nome host e configura D1 e il namespace per la limitazione delle richieste in `cloudflare.config.ts`. I nomi predefiniti sono `modelcost-token-year` per il Worker e `modelcost-year-2026` per D1. Applica in ordine le migrazioni da `migrations/0001.sql` a `0005.sql`, saltando quelle già applicate. Esegui la build e pubblica con `cf deploy --prebuilt`. Se cambi nome host devi anche rigenerare rapporti e schede da condividere. I file HTML e PNG già creati mantengono la destinazione precedente.
+Per [ospitare il sito autonomamente](../../worker/README.md), imposta `reportHost` in `public/site.js` con il solo nome host e configura D1 e il namespace per la limitazione delle richieste in `cloudflare.config.ts`. I nomi predefiniti sono `modelcost-token-year` per il Worker e `modelcost-year-2026` per D1. Applica in ordine le migrazioni da `migrations/0001.sql` a `0006.sql`, saltando quelle già applicate. Esegui la build e pubblica con `cf deploy --prebuilt`. Se cambi nome host devi anche rigenerare rapporti e schede da condividere. I file HTML e PNG già creati mantengono la destinazione precedente.
 
 ## Riconoscimenti e licenze
 

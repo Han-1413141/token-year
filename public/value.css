@@ -41,7 +41,21 @@ body:has(#mcValue[open]) { overflow: hidden }
   display: inline-block; padding: 3px 11px; border: 1px solid #91edd63d; border-radius: 18px;
   background: #96efcf0d; color: #a9ecdd; font-size: 13px
 }
-#mcValue .mvTabs { margin: 24px 0 28px; gap: 10px }
+#mcValue .mvTabs { margin: 24px 0 28px; gap: 8px }
+#mcValue .mvHeat { margin-block-start: 12px }
+#mcValue .mvHeat :is(th,td) { text-align: center; padding: 6px }
+#mcValue .mvHeat tr > :first-child { text-align: start }
+#mcValue .mvHeat td { font-weight: 550; vertical-align: middle }
+#mcValue .mvHeat tr:last-child td { border-top: 1px solid #b9e4ff66 }
+#mcValue .mvHeat .mvCell {
+  width: 100%; border-radius: 6px; min-height: 35px; padding: 7px 8px;
+  background-color: rgb(72 206 193 / var(--heat, 0.05)); color: var(--ink); font-variant-numeric: tabular-nums
+}
+#mcValue .mvHeat .mvCell:hover, #mcValue .mvHeat .mvCell[aria-pressed=true] {
+  color: #ffdf95; outline: 1px solid var(--warm); outline-offset: -1px;
+}
+#mcValue .mvHeat .mvCell:focus-visible { outline: 3px solid #fff; outline-offset: 0 }
+#mcValue .mvTabs .mvTab { padding-inline: 14px }
 #mcValue button, #mcValue .mvLink, .mvOpen, .mvHandoff button {
   cursor: pointer; border: 0; border-radius: 50px; min-height: 42px; max-width: 100%;
   color: inherit; background: transparent; font: 600 14px/1.4 system-ui, sans-serif;
@@ -64,6 +78,16 @@ body:has(#mcValue[open]) { overflow: hidden }
 #mcValue .mvText, #mcValue .mvMessage { margin: 14px 0; color: var(--soft); font: inherit }
 #mcValue .mvMessage { color: var(--warm) }
 #mcValue .mvRow { margin: 12px 0 }
+#mcValue .mvSelect { display: grid; gap: 7px; min-width: 0; flex: 1 1 210px; font-size: 13px; color: var(--soft) }
+#mcValue .mvSelect:first-child { flex-basis: 340px }
+#mcValue .mvSelect select {
+  width: 100%; min-width: 0; height: 45px; padding: 0 12px; border-radius: 10px; background: #132b43;
+  color: var(--ink); border: 1px solid #bedcff45; font: 500 14px system-ui; text-overflow: ellipsis;
+}
+#mcValue .mvRow:has(> .mvSelect) { align-items: flex-end; margin: 16px 0 26px }
+#mcValue .mvWide table { min-width: 940px; font-size: 14px }
+#mcValue .mvWide :is(td,th) { padding: 11px 9px }
+#mcValue .mvWide :is(td,th):first-child { position: sticky; inset-inline-start: 0; background-color: #12253c }
 #mcValue .mvGrid, #mcValue .mvScores, #mcValue .mvChoice {
   display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(214px, 100%), 1fr)); margin: 20px 0
 }

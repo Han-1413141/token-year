@@ -216,6 +216,39 @@ node cli.mjs --extra usage.json --extra-only --out my-year/import
 
 **下一次可以试试** · 把重复的长材料放在提问开头，变化的需求放到最后。对照下一次的缓存命中率。挑几项同类型任务交给两种模型，用相同的验收标准，记下重试次数和总成本。
 
+### [任务类别与复杂度](https://year.modelcost-ai.com/?lang=zh-CN#tasks)
+
+每个 Codex 主会话以年内最早的本人提问归类。事前复杂度结合任务类别、分析深度、分步、验证、篇幅和代码估计，中英文规则覆盖较好。
+
+**任务类别** · 编程 · 写作 · 研究 · 数据 · 数学 · 翻译 · 规划 · 创作 · 支持 · 操作 · 信息查询 · 其他
+
+**首问复杂度** · 低 · 中 · 高 · 未分类
+
+按会话归组的用量和标价仅含能关联的主会话记录。后续可能换题，多模型会话可出现在多行。追问和重做表示需求信号。
+
+**[任务执行](https://year.modelcost-ai.com/?lang=zh-CN#execution)** · 单轮时长中位数 · 工具调用 · 工具明确报错 · 子代理回合 · 切换至此模型
+
+来自 Codex 已记录的执行事件。耗时可能包含等待，回合结束不代表通过验收。空白表示没有足够的记录。 只统计本人在 Codex 主会话的后续发言。一次发言可以有多个意图。提出核验要求或表示确认，不能证明任务已通过验收。
+
+### [同类任务对比](https://year.modelcost-ai.com/?lang=zh-CN#business)
+
+模型 · Harness · 套餐
+
+每次只换一个条件，按每项验收成本从低到高排列。成本含失败、放弃和重试。一次通过要求首次尝试就通过验收。 只比较同组已记录的结果，不能保证换用后的效果。
+
+- [导入 ModelCost 验收记录](../delivery-boards.md) · `--delivery-boards`
+- [按周和月回顾用量与费用](../period-report.md) · `scripts/period-report.mjs`
+- [ModelCost Stats · 600 (207 + 393)](../feature-report.md) · `scripts/feature-report.py`
+- [OpenCost Stats 0.5.0 · pool-v1](../pool-report.md) · `scripts/pool-report.py`
+
+从本地用量与费用报告生成周报、月报和用量预测。不会上传文件。
+
+### [社区实测榜](https://year.modelcost-ai.com/?lang=zh-CN#community)
+
+每个方案限同一月份、同类任务和相同验收条件，至少 20 项任务、5 个来源，单一来源占比不超过 35%。只看已核验的社区汇总。 这里只展示公开汇总。查看个人相对位置，请选择「和其他人比」。
+
+**和其他人比** · 至少有 20 条已判定首问时，可选择分享类别数、高复杂度占比和样本数。不会发送各类名称、具体任务或聊天。 参与比较的首问需要同时识别类别和复杂度。
+
 ### 每项验收成本 · 可选
 
 [导入 ModelCost 验收记录](../modelcost-outcomes.md) · `--outcomes`
@@ -289,7 +322,7 @@ npm run dev
 npm run build
 ```
 
-开发页默认在 `http://127.0.0.1:4326/`。本地版用内存 SQLite 执行 Worker 的同一份 SQL，重启清空。`npm run demo` 只生成固定的虚构示例。构建命令校验 Cloudflare Build Output 并打包含公开页面和榜单服务的产物，不会部署。自托管详见[部署说明](../../worker/README.md)。默认 Worker 名为 `modelcost-token-year`，D1 名为 `modelcost-year-2026`。请设置 `cloudflare.config.ts` 中的数据库和限速命名空间。更换年报域名只需修改 `public/site.js` 里的 `reportHost`，填入完整主机名，不带协议、路径或参数。二维码、年报跳转与 Cloudflare 自定义域名共用这个设置。改动后重新构建网站、生成本地年报，并重新导出分享图。已保存的 HTML 和 PNG 仍会指向原域名。初始化 D1 后按编号执行 `migrations/0001.sql` 到 `0005.sql`，旧库仅补未应用的迁移。Cloudflare CLI 使用 `cf deploy --prebuilt` 发布。
+开发页默认在 `http://127.0.0.1:4326/`。本地版用内存 SQLite 执行 Worker 的同一份 SQL，重启清空。`npm run demo` 只生成固定的虚构示例。构建命令校验 Cloudflare Build Output 并打包含公开页面和榜单服务的产物，不会部署。自托管详见[部署说明](../../worker/README.md)。默认 Worker 名为 `modelcost-token-year`，D1 名为 `modelcost-year-2026`。请设置 `cloudflare.config.ts` 中的数据库和限速命名空间。更换年报域名只需修改 `public/site.js` 里的 `reportHost`，填入完整主机名，不带协议、路径或参数。二维码、年报跳转与 Cloudflare 自定义域名共用这个设置。改动后重新构建网站、生成本地年报，并重新导出分享图。已保存的 HTML 和 PNG 仍会指向原域名。初始化 D1 后按编号执行 `migrations/0001.sql` 到 `0006.sql`，旧库仅补未应用的迁移。Cloudflare CLI 使用 `cf deploy --prebuilt` 发布。
 
 ## 素材与许可
 

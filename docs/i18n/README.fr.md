@@ -216,6 +216,39 @@ Comparez les tarifs catalogue en CNY par million de tokens selon la répartition
 
 **À essayer la prochaine fois** · Placez les longs textes réutilisés au début de la demande et les consignes qui changent à la fin. Comparez ensuite le taux de succès du cache. Confiez les mêmes tâches d’un même type à deux modèles. Appliquez les mêmes critères de validation et notez le nombre de nouvelles tentatives et le coût total.
 
+### [Catégories et complexité des tâches](https://year.modelcost-ai.com/?lang=fr#tasks)
+
+Chaque conversation principale de Codex est classée selon votre première demande de l’année dans cette conversation. La complexité est estimée en amont à partir de la catégorie de tâche, de la profondeur de l’analyse, des étapes, des vérifications nécessaires, de la longueur et du code. Les règles couvrent mieux le chinois et l’anglais.
+
+**Catégorie de tâche** · Programmation · Rédaction · Recherche · Données · Mathématiques · Traduction · Planification · Création · Assistance · Opérations · Recherche d’informations · Autres
+
+**Complexité de la demande initiale** · Faible · Moyenne · Élevée · Non classée
+
+L’utilisation et les tarifs catalogue regroupés par conversation se limitent aux données pouvant être rattachées à une conversation principale. Le sujet peut changer en cours de route. Une conversation faisant appel à plusieurs modèles peut figurer sur plusieurs lignes. Les relances et les demandes de reprise donnent des indications sur vos besoins.
+
+**[Exécution des tâches](https://year.modelcost-ai.com/?lang=fr#execution)** · Durée médiane par tour · Appels d’outils · Erreurs signalées par les outils · Tours des sous-agents · Passages à ce modèle
+
+D’après les événements d’exécution enregistrés par Codex. La durée peut inclure des temps d’attente. La fin d’un tour ne vaut pas validation de la tâche. Une case vide indique un manque de données. Seuls vos messages de suivi dans les conversations principales de Codex sont comptés. Un message peut exprimer plusieurs intentions. Demander une vérification ou donner une confirmation ne prouve pas que la tâche a été validée.
+
+### [Comparaison de tâches similaires](https://year.modelcost-ai.com/?lang=fr#business)
+
+Modèle · Harness · Formule d’abonnement
+
+Un seul paramètre varie à la fois. Les options sont classées par coût croissant par tâche validée, échecs, abandons et nouvelles tentatives compris. Une tâche n’est validée du premier coup que si elle est acceptée dès le premier essai. La comparaison se limite aux résultats enregistrés dans un même groupe. Elle ne garantit pas les résultats après un changement.
+
+- [Importer les relevés de validation de ModelCost](../delivery-boards.md) · `--delivery-boards`
+- [Consulter l’utilisation et les coûts par semaine et par mois](../period-report.md) · `scripts/period-report.mjs`
+- [ModelCost Stats · 600 (207 + 393)](../feature-report.md) · `scripts/feature-report.py`
+- [OpenCost Stats 0.5.0 · pool-v1](../pool-report.md) · `scripts/pool-report.py`
+
+Générez des rapports hebdomadaires et mensuels ainsi que des prévisions d’utilisation à partir du rapport d’utilisation et de coûts stocké sur votre appareil. Aucun fichier n’est envoyé.
+
+### [Classement de la communauté en conditions réelles](https://year.modelcost-ai.com/?lang=fr#community)
+
+Chaque option doit réunir au moins 20 tâches issues d’au moins 5 sources, pour un même mois, un même type de tâche et les mêmes critères d’acceptation. Aucune source ne peut représenter plus de 35% des tâches. Seules les données agrégées et vérifiées de la communauté sont affichées. Seules les données agrégées publiques sont affichées ici. Pour savoir où vous vous situez, sélectionnez « Me comparer aux autres ».
+
+**Me comparer aux autres** · Une fois au moins 20 demandes initiales classées, vous pouvez choisir de transmettre uniquement 3 chiffres agrégés, à savoir le nombre de catégories, la part des demandes de complexité élevée et la taille de l’échantillon. Les noms des catégories, les tâches précises et les discussions ne sont pas transmis. Seules les demandes initiales dont la catégorie et la complexité ont toutes deux été déterminées entrent dans la comparaison.
+
 ### Coût par tâche validée · Facultatif
 
 [Importer les relevés de validation de ModelCost](../modelcost-outcomes.md) · `--outcomes`
@@ -291,7 +324,7 @@ npm run build
 
 Ouvrez `http://127.0.0.1:4326/`. En développement local, SQLite exécute le SQL du Worker en mémoire et la base est réinitialisée à chaque redémarrage. La commande `npm run demo` génère un exemple fictif fixe. La compilation valide Cloudflare Build Output et regroupe le site public et le Worker sans les déployer.
 
-Pour l’[auto-hébergement](../../worker/README.md), indiquez uniquement votre nom d’hôte dans `reportHost` dans `public/site.js`, puis configurez D1 et l’espace de noms de limitation du débit dans `cloudflare.config.ts`. Les noms par défaut sont `modelcost-token-year` pour le Worker et `modelcost-year-2026` pour D1. Appliquez les migrations de `migrations/0001.sql` à `0005.sql` dans l’ordre en ignorant celles déjà appliquées. Compilez, puis publiez avec `cf deploy --prebuilt`. Si le nom d’hôte change, régénérez aussi les bilans et les cartes de partage. Les fichiers HTML et PNG existants conservent l’ancienne destination.
+Pour l’[auto-hébergement](../../worker/README.md), indiquez uniquement votre nom d’hôte dans `reportHost` dans `public/site.js`, puis configurez D1 et l’espace de noms de limitation du débit dans `cloudflare.config.ts`. Les noms par défaut sont `modelcost-token-year` pour le Worker et `modelcost-year-2026` pour D1. Appliquez les migrations de `migrations/0001.sql` à `0006.sql` dans l’ordre en ignorant celles déjà appliquées. Compilez, puis publiez avec `cf deploy --prebuilt`. Si le nom d’hôte change, régénérez aussi les bilans et les cartes de partage. Les fichiers HTML et PNG existants conservent l’ancienne destination.
 
 ## Crédits et licences
 

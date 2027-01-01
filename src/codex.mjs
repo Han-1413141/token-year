@@ -36,12 +36,19 @@ function* walk(folder, seen, fail) {
 }
 
 const filter =
-  /"type"\s*:\s*"(?:session_meta|turn_context|token_usage_record|token_count|user_message|turn_started|task_started|task_complete|turn_complete|turn_aborted|function_call|custom_tool_call|web_search_call|file_search_call|computer_call)"|"role"\s*:\s*"user"/;
+  /"type"\s*:\s*"(?:session_meta|turn_context|token_usage_record|token_count|user_message|turn_started|task_started|task_complete|turn_complete|turn_aborted|function_call(?:_output)?|custom_tool_call(?:_output)?|web_search_call|file_search_call|computer_call|local_shell_call|code_interpreter_call|exec_command_end|patch_apply_end|mcp_tool_call_end|tool_call_end|turn_retry|request_retry|response_retry|stream_retry|tool_retry)"|"role"\s*:\s*"user"/;
 const digest = (key) => createHash('sha256').update(key).digest('base64url').slice(0, 22);
 const messageHash = (text) => digest(text.trim().replace(/\r\n?/g, '\n'));
 const block = 512 * 1024;
 
-// First inspect only the record header. Large tool outputs and images never need decoding.
+// Don't decode output text just to discover whether a tool result carried
+// an explicit status. Scanner and deferred-message replay must visit identical lines.
+const toolOutput = /"type"\s*:\s*"(?:function_call_output|custom_tool_call_output)"/;
+const statusFields = ['"is_error"', '"isError"', '"status"', '"exit_code"', '"success"', '"Err"'];
+function relevant(line) {
+  const header = line.toString('latin1', 0, 512);
+  return filter.test(header) && (!toolOutput.test(header) || statusFields.some(key => line.includes(key)));
+}
 async function readLog(path, visit) {
   const stages = [createReadStream(path, { highWaterMark: block })];
   if (!path.endsWith('.jsonl')) stages.push(createZstdDecompress({ chunkSize: block }));
@@ -60,7 +67,7 @@ async function readLog(path, visit) {
             skip = (!match && line.length >= 512) || line.length > 4 * 1024 * 1024;
             rest = skip ? Buffer.alloc(0) : Buffer.from(line);
           } else {
-            if (match) visit(line);
+            if (match && relevant(line)) visit(line);
             if (rest.length) rest = Buffer.alloc(0);
           }
         }
@@ -69,7 +76,7 @@ async function readLog(path, visit) {
         i = end + 1;
       }
     }
-    if (rest.length && filter.test(rest.toString('latin1', 0, 512))) visit(rest);
+    if (rest.length && relevant(rest)) visit(rest);
   });
 }
 
@@ -184,7 +191,7 @@ function matchPlans(records, snapshots) {
   }
 }
 
-export async function scanCodex(root, year, progress = () => {}, withText = true, yesterday, activity) {
+export async function scanCodex(root, year, progress = () => {}, withText = true, yesterday, activity, taskUsage) {
   let errors = 0,
     mixedSnapshots = false,
     invalid = 0,
@@ -199,6 +206,8 @@ export async function scanCodex(root, year, progress = () => {}, withText = true
     messages = new Map(),
     rows = new Map();
   const threads = new Map();
+  const priorResponses = taskUsage && new Set();
+  const yearStart = +new Date(year, 0, 1);
   const turnKinds = new Map();
   const turnKey = (session, file, turn) => JSON.stringify([session || file, turn]);
   // Bound the temporary prompt cache. Re-read only files with uncached inputs,
@@ -208,6 +217,7 @@ export async function scanCodex(root, year, progress = () => {}, withText = true
     const path = files[file];
     let model = '',
       subagent = false,
+      owner = null,
       sessionKind,
       turnKind,
       awaitingContext = false,
@@ -245,6 +255,8 @@ export async function scanCodex(root, year, progress = () => {}, withText = true
         awaitingContext = false;
         subagent = !!(p.parent_thread_id || p.source?.subagent || p.agent_role);
         sessionKind = inputKind(p);
+        owner = taskUsage && !subagent && !sessionKind && typeof session === 'string' && session.trim()
+          ? session : null;
         const level = p.source?.subagent?.thread_spawn?.depth;
         depth = Number.isSafeInteger(level) && level >= 0 && level < 100 ? level : subagent ? 1 : 0;
         return;
@@ -268,7 +280,7 @@ export async function scanCodex(root, year, progress = () => {}, withText = true
         turnKind = undefined;
         awaitingContext = false;
       }
-      activity?.event(type, p, timestamp, session, subagent, depth);
+      activity?.event(type, p, timestamp, session, subagent, depth, turnId);
       if (withText && type === 'response_item') activity?.command?.(p, timestamp);
       if (type === 'turn_context') {
         model = p.model || '';
@@ -279,6 +291,7 @@ export async function scanCodex(root, year, progress = () => {}, withText = true
         const at = +new Date(timestamp);
         const record = {
           at,
+          owner,
           model: p.model || model,
           n: p.usage.total_tokens,
           id: p.response_id,
@@ -303,7 +316,7 @@ export async function scanCodex(root, year, progress = () => {}, withText = true
         if (total != null) previous = total;
         const id = session && total != null ? ['snapshot', session, total, n].join('/') : null;
         if (n) {
-          const snapshot = { at, model, n, id, turn, plan, rank: plan ? 3 : 0, usage: info.last_token_usage };
+          const snapshot = { at, model, n, id, turn, owner, plan, rank: plan ? 3 : 0, usage: info.last_token_usage };
           takeQuota(snapshot);
           legacy.push(snapshot);
         }
@@ -360,25 +373,52 @@ export async function scanCodex(root, year, progress = () => {}, withText = true
 
   function remember(record) {
     const { at, model, n, id, usage } = record;
+    if (priorResponses && id && at < yearStart) priorResponses.add(digest(id));
     if (!Number.isSafeInteger(n) || n <= 0 || !includesUsage(new Date(at), year, yesterday)) return;
     const key = digest(id || [at, model, n].join('/'));
     const parts = codexParts(usage, n);
     const prior = ids.get(key);
     if (prior) {
-      if (prior.n === n) {
-        addPlan(prior, record.plan, record.rank);
-        if (!prior.parts || (prior.parts.reasoning === null && parts?.reasoning != null)) prior.parts = parts;
-        prior.model ||= model;
+      // Archives and forked threads may repeat a response. Never choose a
+      // task owner by file arrival order or by a matching parent session_id.
+      if (taskUsage) {
+        if (prior.owner !== record.owner || prior.n !== n) prior.owner = null;
+        if (at < (prior.firstAt ?? prior.at)) prior.firstAt = at;
       }
+      // A contradictory archive must not decide model, price or plan by I/O order.
+      prior.at = Math.min(at, prior.at);
+      if (prior.n !== n) {
+        prior.n = Math.min(prior.n, n);
+        prior.conflictingTotal = true;
+        prior.model = prior.plan = '';
+        prior.parts = null;
+        prior.rank = Infinity;
+      }
+      if (prior.conflictingTotal) return prior;
+      addPlan(prior, record.plan, record.rank);
+      if (prior.model && model && prior.model !== model) {
+        if (typeof prior.model !== 'string' || typeof model !== 'string' ||
+            prior.model.toLowerCase() !== model.toLowerCase()) prior.conflictingModel = true;
+        else prior.model = model.toLowerCase();
+      }
+      if (prior.parts && parts && ['input','output','cached'].some(k => prior.parts[k] !== parts[k]))
+        prior.conflictingParts = true;
+      if (prior.conflictingParts) prior.parts = null;
+      else if (!prior.parts || (prior.parts.reasoning === null && parts?.reasoning != null)) prior.parts = parts;
+      prior.model = prior.conflictingModel ? '' : prior.model || model;
       return prior;
     }
     const saved = { at, model, n, parts, turn: record.turn, rank: record.rank, plan: record.plan };
+    if (taskUsage) saved.owner = record.owner;
     ids.set(key, saved);
     return saved;
   }
 
   function aggregate() {
-    for (const { at, model: m, n, plan: tier, parts } of ids.values()) {
+    for (const [key, event] of ids) {
+      const { at, model: m, n, plan: tier, parts } = event;
+      if (event.owner && !priorResponses.has(key))
+        taskUsage.add(event.owner, { at: event.firstAt ?? at, model: m, n, parts });
       const hour = new Date(at).setMinutes(0, 0, 0);
       const label = m || 'unknown';
       // Keep partial events from invalidating otherwise billable requests in this hour.

@@ -17,7 +17,7 @@ const empty = { me: null, comparison: null };
 function setup(t) {
   const sqlite = new DatabaseSync(':memory:');
   t.after(() => sqlite.close());
-  for (const name of ['0001', '0002', '0003', '0004']) sqlite.exec(migration(name));
+  for (const name of ['0001', '0002', '0003', '0004', '0005', '0006']) sqlite.exec(migration(name));
   const batches = [];
   const env = {
     DB: {
@@ -86,7 +86,7 @@ test('独立凭据和表，重跑迁移保留旧榜，未加入或重复撤回�
   const [row] = sqlite.prepare('SELECT * FROM peers_2026').all();
   assert.deepEqual(Object.keys(row), [
     'digest', 'active_days', 'model_count', 'top_pct', 'peak_pct', 'cache_pct',
-    'unit_milli_cny', 'output_pct', 'coverage_pct', 'verify_pct', 'request_count',
+    'unit_milli_cny', 'output_pct', 'coverage_pct', 'verify_pct', 'request_count', 'high_pct', 'kind_count', 'profile_count',
   ]);
   assert.match(row.digest, /^[a-f0-9]{64}$/);
   assert.notEqual(row.digest, boardDigest);

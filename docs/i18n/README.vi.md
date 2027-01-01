@@ -216,6 +216,39 @@ So sánh giá niêm yết bằng CNY trên mỗi triệu token theo tỷ lệ đ
 
 **Gợi ý cho lần sau** · Đặt tài liệu dài dùng nhiều lần ở đầu câu hỏi và yêu cầu thay đổi ở cuối. So sánh tỷ lệ trúng bộ nhớ đệm ở lần sau. Giao một số tác vụ cùng loại cho hai mô hình. Dùng cùng tiêu chí nghiệm thu, ghi lại số lần thử lại và tổng chi phí.
 
+### [Loại tác vụ và độ phức tạp](https://year.modelcost-ai.com/?lang=vi#tasks)
+
+Mỗi cuộc trò chuyện chính trên Codex được phân loại theo câu hỏi đầu tiên bạn đặt trong cuộc trò chuyện đó trong năm. Độ phức tạp được ước tính trước khi thực hiện, dựa trên loại tác vụ, độ sâu phân tích, các bước, yêu cầu xác minh, độ dài và phần mã cần viết. Các quy tắc bao quát tiếng Trung và tiếng Anh tốt hơn.
+
+**Loại tác vụ** · Lập trình · Viết lách · Nghiên cứu · Dữ liệu · Toán học · Dịch thuật · Lập kế hoạch · Sáng tạo · Hỗ trợ · Thao tác · Tra cứu thông tin · Khác
+
+**Độ phức tạp của câu hỏi đầu tiên** · Thấp · Trung bình · Cao · Chưa phân loại
+
+Lượng sử dụng và giá niêm yết theo cuộc trò chuyện chỉ tính các bản ghi có thể liên kết với cuộc trò chuyện chính. Chủ đề có thể thay đổi về sau. Cuộc trò chuyện dùng nhiều mô hình có thể xuất hiện ở nhiều dòng. Câu hỏi tiếp theo và yêu cầu làm lại phản ánh nhu cầu của bạn.
+
+**[Thực hiện tác vụ](https://year.modelcost-ai.com/?lang=vi#execution)** · Thời lượng trung vị mỗi lượt · Lượt gọi công cụ · Lỗi do công cụ báo rõ · Lượt của tác nhân phụ · Số lần chuyển sang mô hình này
+
+Dữ liệu lấy từ các sự kiện Codex ghi lại khi thực hiện tác vụ. Thời lượng có thể bao gồm cả thời gian chờ. Một lượt kết thúc không có nghĩa là công việc đã được nghiệm thu. Ô trống cho biết chưa có đủ dữ liệu. Chỉ tính những tin nhắn bạn gửi sau tin nhắn đầu tiên trong các cuộc trò chuyện chính trên Codex. Mỗi tin nhắn có thể có nhiều mục đích. Việc bạn yêu cầu kiểm tra hoặc xác nhận điều gì đó không chứng minh rằng công việc đã được nghiệm thu.
+
+### [So sánh các tác vụ cùng loại](https://year.modelcost-ai.com/?lang=vi#business)
+
+Mô hình · Harness · Gói đăng ký
+
+Mỗi lần chỉ thay đổi một điều kiện. Các phương án được xếp theo chi phí mỗi tác vụ đạt nghiệm thu từ thấp đến cao. Chi phí bao gồm cả những lần thất bại, bỏ dở và thử lại. Chỉ tính là đạt ngay lần đầu nếu tác vụ được nghiệm thu thành công ngay trong lần thử đầu tiên. Chỉ so sánh kết quả đã ghi nhận trong cùng một nhóm. Khi đổi phương án, bạn có thể nhận được kết quả khác.
+
+- [Nhập hồ sơ nghiệm thu của ModelCost](../delivery-boards.md) · `--delivery-boards`
+- [Xem lại lượng sử dụng và chi phí theo tuần, tháng](../period-report.md) · `scripts/period-report.mjs`
+- [ModelCost Stats · 600 (207 + 393)](../feature-report.md) · `scripts/feature-report.py`
+- [OpenCost Stats 0.5.0 · pool-v1](../pool-report.md) · `scripts/pool-report.py`
+
+Tạo báo cáo tuần, báo cáo tháng và dự báo lượng sử dụng từ báo cáo sử dụng và chi phí trên thiết bị. Không tệp nào được tải lên.
+
+### [Bảng xếp hạng thực tế của cộng đồng](https://year.modelcost-ai.com/?lang=vi#community)
+
+Mỗi phương án cần ít nhất 20 tác vụ cùng loại, trong cùng tháng, có cùng tiêu chí nghiệm thu và đến từ ít nhất 5 nguồn. Mỗi nguồn chỉ được chiếm tối đa 35%. Chỉ hiển thị số liệu tổng hợp đã xác minh của cộng đồng. Ở đây chỉ hiển thị số liệu tổng hợp công khai. Để xem vị trí của mình, hãy chọn “So sánh với người khác”.
+
+**So sánh với người khác** · Khi có ít nhất 20 câu hỏi đầu tiên đã được phân loại, bạn có thể chọn chỉ chia sẻ ba số liệu tổng hợp gồm số loại tác vụ, tỷ lệ câu hỏi có độ phức tạp cao và cỡ mẫu. Tên các loại, tác vụ cụ thể và nội dung trò chuyện sẽ không được gửi đi. Chỉ những câu hỏi đầu tiên đã xác định được cả loại tác vụ lẫn độ phức tạp mới được đưa vào so sánh.
+
 ### Chi phí mỗi tác vụ được nghiệm thu · Tùy chọn
 
 [Nhập hồ sơ nghiệm thu của ModelCost](../modelcost-outcomes.md) · `--outcomes`
@@ -291,7 +324,7 @@ npm run build
 
 Mở `http://127.0.0.1:4326/`. Khi phát triển cục bộ, các lệnh SQL của Worker chạy bằng SQLite trong bộ nhớ và dữ liệu được đặt lại khi khởi động lại. `npm run demo` tạo một ví dụ hư cấu cố định. Quá trình dựng kiểm tra tính hợp lệ của Cloudflare Build Output và đóng gói trang web công khai cùng Worker mà không triển khai.
 
-Để [tự lưu trữ](../../worker/README.md), đặt `reportHost` trong `public/site.js` thành tên máy chủ của bạn, không kèm thành phần nào khác, rồi cấu hình D1 và không gian tên giới hạn tần suất trong `cloudflare.config.ts`. Tên mặc định là `modelcost-token-year` cho Worker và `modelcost-year-2026` cho D1. Áp dụng lần lượt từ `migrations/0001.sql` đến `0005.sql`, bỏ qua các bản di chuyển đã áp dụng. Dựng xong, hãy phát hành bằng `cf deploy --prebuilt`. Khi đổi tên máy chủ, bạn cũng cần tạo lại báo cáo và thẻ chia sẻ. Các tệp HTML và PNG hiện có vẫn trỏ đến địa chỉ cũ.
+Để [tự lưu trữ](../../worker/README.md), đặt `reportHost` trong `public/site.js` thành tên máy chủ của bạn, không kèm thành phần nào khác, rồi cấu hình D1 và không gian tên giới hạn tần suất trong `cloudflare.config.ts`. Tên mặc định là `modelcost-token-year` cho Worker và `modelcost-year-2026` cho D1. Áp dụng lần lượt từ `migrations/0001.sql` đến `0006.sql`, bỏ qua các bản di chuyển đã áp dụng. Dựng xong, hãy phát hành bằng `cf deploy --prebuilt`. Khi đổi tên máy chủ, bạn cũng cần tạo lại báo cáo và thẻ chia sẻ. Các tệp HTML và PNG hiện có vẫn trỏ đến địa chỉ cũ.
 
 ## Ghi công và giấy phép
 

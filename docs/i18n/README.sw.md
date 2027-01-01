@@ -216,6 +216,39 @@ Linganisha bei zilizotangazwa kwa tokeni milioni moja kwa yuan za China kulingan
 
 **Jaribu hivi wakati ujao** · Weka nyenzo ndefu unazotumia mara kwa mara mwanzoni mwa swali na mahitaji yanayobadilika mwishoni. Linganisha asilimia ya ingizo linalopatikana kwenye kashe wakati ujao. Zipe modeli mbili kazi kadhaa zinazofanana. Tumia vigezo sawa vya kukubali kazi na uandike idadi ya majaribio ya kurudia na jumla ya gharama.
 
+### [Aina na utata wa kazi](https://year.modelcost-ai.com/?lang=sw#tasks)
+
+Kila mazungumzo makuu ya Codex huainishwa kwa kuzingatia swali la kwanza ulilouliza mwenyewe humo katika mwaka husika. Utata hukadiriwa kabla ya kazi kuanza kwa kuzingatia aina ya kazi, kina cha uchambuzi, hatua, uthibitishaji, urefu wa jibu na msimbo unaohitajika. Kanuni hizi hushughulikia Kichina na Kiingereza kwa upana zaidi.
+
+**Aina ya kazi** · Uandishi wa programu · Uandishi · Utafiti · Data · Hisabati · Tafsiri · Upangaji · Ubunifu · Usaidizi · Uendeshaji · Utafutaji wa taarifa · Nyingine
+
+**Utata wa swali la kwanza** · Mdogo · Wa kati · Mkubwa · Haijaainishwa
+
+Takwimu za matumizi na bei zilizoorodheshwa kwa kila mazungumzo zinajumuisha tu rekodi zinazoweza kuhusishwa na mazungumzo makuu. Mada inaweza kubadilika baadaye. Mazungumzo yanayotumia modeli kadhaa yanaweza kuonekana katika safu mlalo zaidi ya moja. Maswali ya kufuatilia na maombi ya kurudia kazi hutoa dalili kuhusu mahitaji yako.
+
+**[Utekelezaji wa kazi](https://year.modelcost-ai.com/?lang=sw#execution)** · Muda wa kati kwa kila zamu · Miito ya zana · Hitilafu zilizoripotiwa na zana · Zamu za mawakala wasaidizi · Mara za kuhamia modeli hii
+
+Takwimu zinatokana na matukio ya utekelezaji yaliyorekodiwa na Codex. Muda unaweza kujumuisha muda wa kusubiri. Zamu kuisha hakumaanishi kuwa matokeo yamekubaliwa. Sehemu tupu zinaonyesha kuwa hakuna rekodi za kutosha. Ni ujumbe wako tu uliofuata ule wa kwanza katika mazungumzo makuu ya Codex unaohesabiwa. Ujumbe mmoja unaweza kuwa na malengo kadhaa. Kuomba ukaguzi au kutoa uthibitisho hakuthibitishi kuwa matokeo yamekubaliwa.
+
+### [Ulinganisho wa kazi zinazofanana](https://year.modelcost-ai.com/?lang=sw#business)
+
+Modeli · Harness · Mpango wa usajili
+
+Kila ulinganisho hubadilisha sharti moja tu. Chaguo zimepangwa kuanzia gharama ndogo hadi kubwa kwa kila kazi iliyokubaliwa. Gharama inajumuisha majaribio yaliyoshindikana, yaliyoachwa na yaliyorudiwa. Kazi huhesabiwa kuwa imekubaliwa mara ya kwanza ikiwa ilikubaliwa katika jaribio la kwanza. Ni matokeo yaliyorekodiwa katika kundi moja tu yanayolinganishwa. Kubadili chaguo hakuhakikishi matokeo sawa.
+
+- [Leta rekodi za kukubaliwa kwa kazi za ModelCost](../delivery-boards.md) · `--delivery-boards`
+- [Pitia matumizi na gharama kwa wiki na kwa mwezi](../period-report.md) · `scripts/period-report.mjs`
+- [ModelCost Stats · 600 (207 + 393)](../feature-report.md) · `scripts/feature-report.py`
+- [OpenCost Stats 0.5.0 · pool-v1](../pool-report.md) · `scripts/pool-report.py`
+
+Tumia ripoti ya matumizi na gharama iliyohifadhiwa kwenye kifaa hiki kuunda ripoti za kila wiki na kila mwezi na kutabiri matumizi. Hakuna faili zinazopakiwa mtandaoni.
+
+### [Nafasi kulingana na matokeo halisi ya jumuiya](https://year.modelcost-ai.com/?lang=sw#community)
+
+Kila chaguo linahitaji angalau kazi 20 za aina moja katika mwezi mmoja, zenye vigezo sawa vya kukubaliwa. Kazi hizo lazima zitoke katika angalau vyanzo 5, na hakuna chanzo kimoja kinachoweza kuchangia zaidi ya 35%. Tunaonyesha tu takwimu za jumuiya zilizojumlishwa na kuthibitishwa. Hapa tunaonyesha tu takwimu zilizojumlishwa na kuwekwa wazi kwa umma. Ili kuona nafasi yako, chagua “Jilinganishe na wengine”.
+
+**Jilinganishe na wengine** · Baada ya angalau maswali 20 ya kwanza kuainishwa, unaweza kuchagua kushiriki takwimu tatu tu za jumla, yaani idadi ya aina za kazi, asilimia ya maswali yenye utata mkubwa na ukubwa wa sampuli. Majina ya aina za kazi, kazi mahususi na mazungumzo hayatumwi. Tunalinganisha maswali ya kwanza tu ambayo tumetambua aina ya kazi na kiwango cha utata wake.
+
 ### Gharama kwa kazi iliyokubaliwa · Si lazima
 
 [Leta rekodi za kukubaliwa kwa kazi za ModelCost](../modelcost-outcomes.md) · `--outcomes`
@@ -291,7 +324,7 @@ npm run build
 
 Fungua `http://127.0.0.1:4326/`. Katika mazingira ya uundaji kwenye kifaa, SQLite huendesha SQL ya Worker kwenye kumbukumbu ya muda na data hurudi katika hali ya awali kila unapowasha programu upya. `npm run demo` hutengeneza mfano uleule wa kubuni kila mara. Mchakato wa kujenga programu huhakiki Cloudflare Build Output na kufungasha tovuti ya umma na Worker bila kuvichapisha.
 
-Ili [kuendesha tovuti kwenye seva yako](../../worker/README.md), weka jina la seva yako pekee katika `reportHost` ndani ya `public/site.js` na usanidi D1 na nafasi ya majina ya kudhibiti kasi ya maombi katika `cloudflare.config.ts`. Majina ya chaguo-msingi ni `modelcost-token-year` kwa Worker na `modelcost-year-2026` kwa D1. Tekeleza mabadiliko ya hifadhidata kuanzia `migrations/0001.sql` hadi `0005.sql` kwa mpangilio, ukiruka yale yaliyotekelezwa tayari. Jenga programu, kisha ichapishe kwa `cf deploy --prebuilt`. Ukibadili jina la seva, lazima pia utengeneze upya ripoti na kadi za kushiriki. Faili zilizopo za HTML na PNG bado zitaelekeza kwenye anwani ya zamani.
+Ili [kuendesha tovuti kwenye seva yako](../../worker/README.md), weka jina la seva yako pekee katika `reportHost` ndani ya `public/site.js` na usanidi D1 na nafasi ya majina ya kudhibiti kasi ya maombi katika `cloudflare.config.ts`. Majina ya chaguo-msingi ni `modelcost-token-year` kwa Worker na `modelcost-year-2026` kwa D1. Tekeleza mabadiliko ya hifadhidata kuanzia `migrations/0001.sql` hadi `0006.sql` kwa mpangilio, ukiruka yale yaliyotekelezwa tayari. Jenga programu, kisha ichapishe kwa `cf deploy --prebuilt`. Ukibadili jina la seva, lazima pia utengeneze upya ripoti na kadi za kushiriki. Faili zilizopo za HTML na PNG bado zitaelekeza kwenye anwani ya zamani.
 
 ## Shukrani na leseni
 

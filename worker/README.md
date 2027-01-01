@@ -2,7 +2,7 @@
 
 [English guide](../README.md) · [简体中文](../README.zh-CN.md) · [日本語](../README.ja.md)
 
-The Worker serves `/api/board`. The website and API share an origin. Entries are voluntary and self-reported. The board cannot verify bills or enforce one entry per person.
+The Worker serves `/api/board`. `GET /api/community?year=2026` reads only the verified public aggregate snapshot at ModelCost. It never forwards a visitor's login, personal report, or query parameters. A valid empty snapshot is distinct from an upstream failure. The endpoint uses a fixed official upstream even on self-hosted installations. The website and API share an origin. Entries are voluntary and self-reported. The board cannot verify bills or enforce one entry per person.
 
 The [comparison service](peers.md) uses its own credential and table. No individual rows are published. Only a contributor can read their relative position, after ten other comparable submissions exist for that metric. Clearing browser storage loses the ability to update or withdraw that entry.
 
@@ -24,7 +24,7 @@ Open `http://127.0.0.1:4326/`. Tests run the migrations and SQL in memory using 
 
 1. Use a Cloudflare account with access to the target domain and D1. Authenticate the `cf` CLI for that account. In [public/site.js](../public/site.js), set `reportHost` to a hostname you control, without a scheme, path or query. The project default is `year.modelcost-ai.com`. This one value sets the custom domain, the report's HTTPS destination and the invitation QR code.
 2. Review [cloudflare.config.ts](../cloudflare.config.ts). The default Worker is `modelcost-token-year`. Create or select the D1 database `modelcost-year-2026` or set your own name, keeping the `DB` binding. Choose a rate-limit namespace for this service. Deploy the `LIMITER` configuration and Worker together so the budget matches the request weights below.
-3. On a new database, execute [0001.sql](../migrations/0001.sql), [0002.sql](../migrations/0002.sql), [0003.sql](../migrations/0003.sql), [0004.sql](../migrations/0004.sql) and [0005.sql](../migrations/0005.sql) in that order. You can use the D1 console for the selected database. For an existing board, apply only missing migrations. The later migrations preserve entries and leave new fields empty. Changing the database name alone does not copy existing data.
+3. On a new database, execute [0001.sql](../migrations/0001.sql), [0002.sql](../migrations/0002.sql), [0003.sql](../migrations/0003.sql), [0004.sql](../migrations/0004.sql) [0005.sql](../migrations/0005.sql) and [0006.sql](../migrations/0006.sql) in that order. Apply 0006 only once. You can use the D1 console for the selected database. For an existing board, apply only missing migrations. The later migrations preserve entries and leave new fields empty. Changing the database name alone does not copy existing data.
 4. Review hosting logs and retention settings separately. Then test and build from the project root. The build validates Cloudflare Build Output and bundles the Worker and public assets. Only the last command publishes the build.
 
 ```sh

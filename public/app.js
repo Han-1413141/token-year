@@ -1368,7 +1368,7 @@ npm start</textarea>
   acceptReport();
   if (!offline) window.YearPeers.receive(entry =>
     window.YearValue.open(null, { origin: boardOrigin, tab: 'peers', entry }));
-  if (location.hash === '#value' || location.hash === '#habits') {
+  if (['#value','#habits','#execution','#business','#community','#tasks'].includes(location.hash)) {
     window.YearValue.open(data || window.SAMPLE, { origin: boardOrigin, tab: location.hash.slice(1) });
   } else if (location.hash === '#peers') {
     window.YearValue.open(data, { origin: boardOrigin, tab: 'peers' });

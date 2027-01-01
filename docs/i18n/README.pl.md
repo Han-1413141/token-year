@@ -217,6 +217,39 @@ Porównujemy ceny katalogowe w CNY za milion tokenów zgodnie z proporcjami wyce
 
 **Wypróbuj następnym razem** · Długie materiały, których używasz wielokrotnie, umieść na początku zapytania, a zmienne wymagania na końcu. Potem porównaj odsetek trafień w pamięci podręcznej. Zleć dwóm modelom te same zadania jednego typu. Zastosuj jednakowe kryteria akceptacji i zapisz liczbę ponownych prób oraz łączny koszt.
 
+### [Kategorie i złożoność zadań](https://year.modelcost-ai.com/?lang=pl#tasks)
+
+O klasyfikacji każdej głównej rozmowy w Codex decyduje Twoje pierwsze pytanie w danym roku. Złożoność szacujemy przed rozpoczęciem pracy na podstawie kategorii zadania, głębokości analizy, podziału na etapy, weryfikacji, objętości tekstu i kodu. Reguły najlepiej sprawdzają się w języku chińskim i angielskim.
+
+**Kategoria zadania** · Programowanie · Pisanie · Badania · Dane · Matematyka · Tłumaczenie · Planowanie · Twórczość · Wsparcie · Operacje · Wyszukiwanie informacji · Inne
+
+**Złożoność pierwszego pytania** · Niska · Średnia · Wysoka · Bez klasyfikacji
+
+Użycie i ceny katalogowe w podziale na rozmowy obejmują tylko dane, które można powiązać z głównymi rozmowami. Temat może się później zmienić. Rozmowa z wieloma modelami może pojawić się w kilku wierszach. Dodatkowe pytania i prośby o ponowne wykonanie sygnalizują Twoje potrzeby.
+
+**[Wykonanie zadania](https://year.modelcost-ai.com/?lang=pl#execution)** · Mediana czasu trwania tury · Wywołania narzędzi · Błędy zgłoszone przez narzędzia · Tury podagentów · Przełączenia na ten model
+
+Dane pochodzą ze zdarzeń zarejestrowanych przez Codex podczas wykonywania zadań. Czas może obejmować oczekiwanie. Koniec tury nie oznacza akceptacji wyniku. Puste pola oznaczają, że brakuje danych. Liczą się tylko Twoje kolejne wiadomości w głównych rozmowach w Codex. Jedna wiadomość może mieć kilka celów. Prośba o weryfikację lub potwierdzenie z Twojej strony nie dowodzi, że wynik został zaakceptowany.
+
+### [Porównanie podobnych zadań](https://year.modelcost-ai.com/?lang=pl#business)
+
+Model · Harness · Plan subskrypcji
+
+W każdym porównaniu zmienia się tylko jeden warunek. Warianty są uporządkowane rosnąco według kosztu na przyjęte zadanie. Koszt obejmuje próby nieudane, porzucone i ponowne. Przyjęcie za pierwszym razem oznacza akceptację wyniku już przy pierwszej próbie. Porównanie obejmuje tylko zapisane wyniki z tej samej grupy. Zmiana wariantu nie gwarantuje takiego samego efektu.
+
+- [Importuj dane o akceptacji zadań z ModelCost](../delivery-boards.md) · `--delivery-boards`
+- [Tygodniowe i miesięczne zestawienia użycia i kosztów](../period-report.md) · `scripts/period-report.mjs`
+- [ModelCost Stats · 600 (207 + 393)](../feature-report.md) · `scripts/feature-report.py`
+- [OpenCost Stats 0.5.0 · pool-v1](../pool-report.md) · `scripts/pool-report.py`
+
+Twórz raporty tygodniowe, miesięczne i prognozy użycia na podstawie lokalnego raportu o użyciu i kosztach. Pliki nie są przesyłane.
+
+### [Ranking społeczności na podstawie rzeczywistych zadań](https://year.modelcost-ai.com/?lang=pl#community)
+
+Porównujemy zadania z tego samego miesiąca, tego samego typu i z tymi samymi kryteriami odbioru. Każdy wariant musi obejmować co najmniej 20 zadań z co najmniej 5 źródeł. Udział jednego źródła nie może przekraczać 35%. Uwzględniamy tylko zweryfikowane zestawienia społeczności. Tutaj znajdziesz tylko publiczne zestawienia. Aby sprawdzić swoją pozycję na tle innych, wybierz „Porównanie z innymi”.
+
+**Porównanie z innymi** · Po ocenie co najmniej 20 pierwszych pytań możesz udostępnić dane. Wysyłamy tylko 3 zbiorcze wartości — liczbę kategorii, odsetek pytań o wysokiej złożoności i liczebność próby. Nie wysyłamy nazw kategorii, treści zadań ani rozmów. Porównanie obejmuje tylko pierwsze pytania, dla których określono zarówno kategorię, jak i poziom złożoności.
+
 ### Koszt zaakceptowanego zadania · Opcjonalnie
 
 [Importuj dane o akceptacji zadań z ModelCost](../modelcost-outcomes.md) · `--outcomes`
@@ -292,7 +325,7 @@ npm run build
 
 Otwórz `http://127.0.0.1:4326/`. Lokalne środowisko deweloperskie wykonuje kod SQL Workera w bazie SQLite w pamięci i resetuje jej stan przy ponownym uruchomieniu. Polecenie `npm run demo` generuje stały, fikcyjny przykład. Proces kompilacji sprawdza Cloudflare Build Output i pakuje publiczną witrynę oraz Workera bez ich wdrażania.
 
-Aby [uruchomić własną instancję](../../worker/README.md), ustaw `reportHost` w pliku `public/site.js` na samą nazwę hosta i skonfiguruj D1 oraz przestrzeń nazw limitowania żądań w `cloudflare.config.ts`. Domyślne nazwy to `modelcost-token-year` dla Workera i `modelcost-year-2026` dla D1. Zastosuj kolejno migracje od `migrations/0001.sql` do `0005.sql`, pomijając już wykonane. Skompiluj projekt, a następnie opublikuj go poleceniem `cf deploy --prebuilt`. Zmiana nazwy hosta wymaga też ponownego wygenerowania raportów i kart do udostępniania. Istniejące pliki HTML i PNG zachowują poprzedni adres docelowy.
+Aby [uruchomić własną instancję](../../worker/README.md), ustaw `reportHost` w pliku `public/site.js` na samą nazwę hosta i skonfiguruj D1 oraz przestrzeń nazw limitowania żądań w `cloudflare.config.ts`. Domyślne nazwy to `modelcost-token-year` dla Workera i `modelcost-year-2026` dla D1. Zastosuj kolejno migracje od `migrations/0001.sql` do `0006.sql`, pomijając już wykonane. Skompiluj projekt, a następnie opublikuj go poleceniem `cf deploy --prebuilt`. Zmiana nazwy hosta wymaga też ponownego wygenerowania raportów i kart do udostępniania. Istniejące pliki HTML i PNG zachowują poprzedni adres docelowy.
 
 ## Autorzy i licencje
 

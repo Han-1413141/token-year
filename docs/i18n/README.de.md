@@ -216,6 +216,39 @@ Verglichen werden die Listenpreise in CNY pro Million Token. Die Gewichtung ents
 
 **Das kannst du beim nächsten Mal ausprobieren** · Stelle lange, wiederkehrende Inhalte an den Anfang deiner Anfrage und wechselnde Anforderungen ans Ende. Vergleiche anschließend die Cache-Trefferquote. Gib zwei Modellen dieselben Aufgaben eines Typs. Nutze dieselben Abnahmekriterien und notiere die Zahl der Wiederholungen und die Gesamtkosten.
 
+### [Aufgabenkategorien und Komplexität](https://year.modelcost-ai.com/?lang=de#tasks)
+
+Für die Einordnung jedes Codex-Hauptchats zählt deine erste Anfrage in diesem Chat im jeweiligen Jahr. Die Komplexität wird vor der Bearbeitung anhand von Aufgabenkategorie, Analysetiefe, Arbeitsschritten, Prüfungen, Textumfang und Code geschätzt. Die Regeln decken chinesische und englische Anfragen besonders gut ab.
+
+**Aufgabenkategorie** · Programmierung · Schreiben · Recherche · Daten · Mathematik · Übersetzung · Planung · Kreative Arbeit · Support · Bedienung · Informationssuche · Sonstiges
+
+**Komplexität der ersten Anfrage** · Niedrig · Mittel · Hoch · Nicht klassifiziert
+
+Die Angaben zu Nutzung und Kosten nach Listenpreis je Chat enthalten nur Daten, die sich einem Hauptchat zuordnen lassen. Später kann sich das Thema ändern. Chats mit mehreren Modellen können in mehreren Zeilen erscheinen. Folgeanfragen und Bitten um erneute Bearbeitung geben Hinweise auf deinen Bedarf.
+
+**[Aufgabenausführung](https://year.modelcost-ai.com/?lang=de#execution)** · Mediandauer pro Runde · Werkzeugaufrufe · Von Werkzeugen gemeldete Fehler · Runden von Unteragenten · Wechsel zu diesem Modell
+
+Die Angaben beruhen auf den von Codex erfassten Ausführungsereignissen. Die Dauer kann Wartezeiten enthalten. Das Ende einer Runde sagt nichts darüber aus, ob die Aufgabe die Abnahme bestanden hat. Bei unzureichenden Daten bleibt das Feld leer. Gezählt werden nur deine Folgenachrichten in den Hauptgesprächen mit Codex. Eine Nachricht kann mehrere Absichten ausdrücken. Weder eine Bitte um Prüfung noch eine Bestätigung belegt, dass die Aufgabe abgenommen wurde.
+
+### [Ähnliche Aufgaben vergleichen](https://year.modelcost-ai.com/?lang=de#business)
+
+Modell · Harness · Abo-Tarif
+
+Pro Vergleich ändert sich nur eine Bedingung. Die Varianten sind nach den Kosten pro abgenommener Aufgabe aufsteigend sortiert. Fehlversuche, Abbrüche und Wiederholungen zählen mit. Für die Erstabnahmequote muss die Aufgabe gleich beim ersten Versuch abgenommen werden. Verglichen werden nur erfasste Ergebnisse derselben Gruppe. Ein Wechsel garantiert kein bestimmtes Ergebnis.
+
+- [Abnahmeprotokolle von ModelCost importieren](../delivery-boards.md) · `--delivery-boards`
+- [Nutzung und Kosten im Wochen- und Monatsrückblick](../period-report.md) · `scripts/period-report.mjs`
+- [ModelCost Stats · 600 (207 + 393)](../feature-report.md) · `scripts/feature-report.py`
+- [OpenCost Stats 0.5.0 · pool-v1](../pool-report.md) · `scripts/pool-report.py`
+
+Erstelle Wochenberichte, Monatsberichte und Nutzungsprognosen aus deinem lokalen Nutzungs- und Kostenbericht. Es werden keine Dateien hochgeladen.
+
+### [Community-Rangliste aus der Praxis](https://year.modelcost-ai.com/?lang=de#community)
+
+Verglichen werden gleichartige Aufgaben aus demselben Monat mit denselben Abnahmekriterien. Pro Variante sind mindestens 20 Aufgaben aus mindestens 5 Quellen nötig. Auf eine einzelne Quelle dürfen höchstens 35% entfallen. Angezeigt werden nur geprüfte, zusammengefasste Community-Daten. Hier siehst du nur öffentlich zugängliche, zusammengefasste Daten. Wähle „Vergleich mit anderen“, um zu sehen, wo du im Vergleich stehst.
+
+**Vergleich mit anderen** · Sobald mindestens 20 Erstanfragen klassifiziert sind, kannst du auf Wunsch genau 3 Kennzahlen teilen – die Anzahl der Kategorien, den Anteil hochkomplexer Anfragen und die Stichprobengröße. Kategorienamen, konkrete Aufgaben und Chatverläufe werden nicht gesendet. Für den Vergleich zählen nur Erstanfragen, bei denen sowohl die Kategorie als auch die Komplexität erkannt wurden.
+
 ### Kosten je abgenommener Aufgabe · Optional
 
 [Abnahmeprotokolle von ModelCost importieren](../modelcost-outcomes.md) · `--outcomes`
@@ -291,7 +324,7 @@ npm run build
 
 Öffne `http://127.0.0.1:4326/`. Bei der lokalen Entwicklung führt SQLite die SQL-Anweisungen des Workers im Arbeitsspeicher aus. Beim Neustart werden die Daten zurückgesetzt. `npm run demo` erzeugt ein fest vorgegebenes fiktives Beispiel. Der Build prüft Cloudflare Build Output und bündelt die öffentliche Website und den Worker ohne Bereitstellung.
 
-Für das [Selbsthosting](../../worker/README.md) trägst du in `public/site.js` unter `reportHost` ausschließlich deinen Hostnamen ein und konfigurierst D1 und den Namespace für die Ratenbegrenzung in `cloudflare.config.ts`. Die Standardnamen sind `modelcost-token-year` für den Worker und `modelcost-year-2026` für D1. Wende `migrations/0001.sql` bis `0005.sql` der Reihe nach an und überspringe bereits ausgeführte Migrationen. Erstelle den Build und veröffentliche ihn dann mit `cf deploy --prebuilt`. Bei einem neuen Hostnamen musst du auch Berichte und Karten zum Teilen neu erzeugen. Vorhandene HTML- und PNG-Dateien behalten das alte Ziel.
+Für das [Selbsthosting](../../worker/README.md) trägst du in `public/site.js` unter `reportHost` ausschließlich deinen Hostnamen ein und konfigurierst D1 und den Namespace für die Ratenbegrenzung in `cloudflare.config.ts`. Die Standardnamen sind `modelcost-token-year` für den Worker und `modelcost-year-2026` für D1. Wende `migrations/0001.sql` bis `0006.sql` der Reihe nach an und überspringe bereits ausgeführte Migrationen. Erstelle den Build und veröffentliche ihn dann mit `cf deploy --prebuilt`. Bei einem neuen Hostnamen musst du auch Berichte und Karten zum Teilen neu erzeugen. Vorhandene HTML- und PNG-Dateien behalten das alte Ziel.
 
 ## Mitwirkende und Lizenzen
 

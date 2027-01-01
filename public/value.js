@@ -62,6 +62,12 @@
       v.verifyPct = ratio(proof.hits, proof.measured);
       v.requestCount = proof.measured;
     }
+    const profile = report.activity?.taskProfile ?? report.taskProfile;
+    if (profile?.known >= 20) {
+      v.highPct = ratio(profile.high, profile.known);
+      v.kindCount = profile.kinds;
+      v.profileCount = profile.known;
+    }
     return v;
   }
 
@@ -69,6 +75,8 @@
     if (document.getElementById('mcValue')) return;
     const lang = document.documentElement.lang;
     const t = window.YearValueText[lang];
+    const u = t.executionLabels, v = t.boardLabels, h = t.taskLabels, c = t.communityLabels;
+    const tasks = report?.activity?.taskProfile ?? report?.taskProfile;
     const hosted = location.protocol === 'https:' || location.protocol === 'http:';
     const source = (hash) => 'https://modelcost-ai.com/?lang=' + lang + '#' + hash;
     const local = report ? overview(report) : null;
@@ -76,7 +84,13 @@
     const fromReport = entry;
     const own = !demo && local && window.YearPeers.parse(JSON.stringify(local));
     const money = n => n == null ? '—' : '¥' + n.toLocaleString(lang, { minimumFractionDigits: 2, maximumFractionDigits: 4 });
-    const format = n => n.toLocaleString(lang, { notation: 'compact', maximumFractionDigits: 2 });
+    const format = n => {
+      if (Math.abs(n) >= 1e6) {
+        const b = Math.abs(n) >= 1e9;
+        return (n / (b ? 1e9 : 1e6)).toLocaleString(lang, { maximumFractionDigits: 2 }) + (b ? ' B' : ' M');
+      }
+      return n.toLocaleString(lang, { notation: 'compact', maximumFractionDigits: 2 });
+    };
     const pct = n => n == null ? '—' : n.toLocaleString(lang, { maximumFractionDigits: 1 }) + '%';
     const desc = s => el('p', s, 'mvText');
     const row = (...items) => {
@@ -117,9 +131,13 @@
     const selections = new WeakMap();
     let busy = false;
     const buttons = {};
-    for (const id of ['value', 'habits', 'peers']) {
+    const titles = { execution: u.execution, business: v.business, tasks: h.profile, community: c.community };
+    for (const id of ['value', 'business', 'tasks', 'habits', 'execution', 'community', 'peers']) {
+      if (id === 'tasks' && !tasks?.rows?.length) continue;
+      if (id === 'community' && (!hosted || !demo)) continue;
+      if (id === 'execution' && !report?.activity?.execution && !report?.execution && !report?.activity?.dialogue) continue;
       if (!report && id !== 'peers') continue;
-      const btn = action(t[id], () => show(id), 'mvTab');
+      const btn = action(titles[id] ?? t[id], () => show(id), 'mvTab');
       btn.dataset.view = id;
       nav.append(btn);
       buttons[id] = btn;
@@ -127,12 +145,16 @@
     function show(id) {
       if (busy) return;
       view++;
-      head.children[1].textContent = id === 'peers' ? 'ModelCost' : demo ? t.example : t.local;
+      head.children[1].textContent = id === 'peers' || id === 'community' ? 'ModelCost' : demo ? t.example : t.local;
       for (const [name, b] of Object.entries(buttons)) b.setAttribute('aria-pressed', String(id === name));
       status.textContent = '';
       content.replaceChildren();
       if (id === 'value') costs();
       if (id === 'habits') habits();
+      if (id === 'business') businessView(report.deliveryBoards);
+      if (id === 'community') communityView(view);
+      if (id === 'tasks') profileView();
+      if (id === 'execution') processView();
       if (id === 'peers') peers(view);
       dialog.scrollTop = 0;
     }
@@ -189,7 +211,7 @@
           content.append(desc(t.saving + '  ·  ' + e.ranking[0].name + '   ' + money(e.savingsCny)));
         }
       } else content.append(desc(t.noRate));
-      content.append(row(link(t.public, source('ranking')), link('AgentRates', 'https://modelcost-ai.com/rates/?lang=' + lang + '#prices')));
+      content.append(row(action(v.business, () => show('business')), link(t.public, source('ranking')), link('AgentRates', 'https://modelcost-ai.com/rates/?lang=' + lang + '#prices')));
       content.append(el('h3', t.accept));
       const outcomes = report.outcomes;
       if (outcomes?.groups?.length) {
@@ -199,7 +221,7 @@
           const moneyMinor = x => x == null ? '—' : (x / 100).toLocaleString(lang, { style: 'currency', currency: g.currency, maximumFractionDigits: 4 });
           const labels = t.outcomeLabels;
           content.append(el('h4', [i + 1, g.month, labels[g.kind], g.harness,
-            labels[g.verification], labels[g.acceptance] + ' × ' + g.acceptanceTotal,
+            labels[g.verification], labels[g.acceptance] + ' × ' + (g.acceptanceTotal ?? g.acceptanceBand),
             labels[g.payment], labels[g.billing], labels[g.allocation], labels[g.costCoverage]].join('  ·  ')));
           content.append(table([t.rank, t.model, t.tasks, t.passed, t.rate, t.tries, t.spend, t.accept],
             g.rows.map(m => [m.rank, name(m.model), m.tasks + (m.smallSample ? ' *' : ''), m.accepted, pct(m.completion * 100),
@@ -261,9 +283,365 @@
       content.append(el('h3', t.model), sort, section);
     }
 
+
+
+    function profileView() {
+      const w = tasks.rows;
+      const sum = (rows, key) => rows.reduce((n, r) => n + (r[key] ?? 0), 0);
+      const kinds = [...new Set(w.map(g => g.category))].sort((a, b) =>
+        sum(w.filter(r => r.category === b), 'count') - sum(w.filter(r => r.category === a), 'count'));
+      const levels = ['low', 'medium', 'high', 'unknown'].filter(key => w.some(g => g.level === key));
+      const rate = (n, total) => total ? pct(n / total * 100) : '—';
+      const heading = grid(stat(h.sample, tasks.count, h.profileCount + '   ' + tasks.known));
+      if (tasks.known) {
+        heading.append(stat(h.highPct, rate(tasks.high, tasks.known), tasks.high + ' / ' + tasks.known));
+        const main = kinds.find(x => x !== 'unknown' && x !== 'other');
+        const other = sum(w.filter(g => g.category === 'other'), 'count');
+        const tail = h.kindCount + '   ' + tasks.kinds + (other ? '  ·  ' + h.other + '   ' + other : '');
+        if (main) heading.append(stat(h.top, h[main] + '  ' + sum(w.filter(g => g.category === main), 'count'), tail));
+        else heading.append(stat(h.kindCount, tasks.kinds, h.other + '   ' + other));
+      }
+      content.append(el('h2', h.profile), heading, desc(h.definition));
+      const kind = el('select'), difficulty = el('select'), field = el('select');
+      const indicator = [
+        ['count', h.sample], ['tokens', 'Token'], ['cny', h.estimate], ['turns', u.turns],
+        ['durationMs', h.duration + ' (' + u.seconds + ')'], ['aborted', u.aborted],
+        ['later', h.later], ['redo', h.redo], ['corrections', u.corrections], ['verify', h.verify],
+      ].filter(([key]) => key === 'count' || sum(w, key) > 0 || key === 'cny' && sum(w, 'covered'));
+      const names = keys => ['all', ...keys].map(k => [k, h[k]]);
+      const select = (label, control, options) => {
+        const wrapper = el('label', label, 'mvSelect');
+        control.setAttribute('aria-label', label);
+        for (const [key, text] of options) {
+          const option = el('option', text);
+          option.value = key;
+          control.append(option);
+        }
+        wrapper.append(control);
+        return wrapper;
+      };
+      const matrix = el('div'), detail = el('div');
+      content.append(row(select(h.spread, field, indicator), select(h.category, kind, names(kinds)),
+        select(h.complexity, difficulty, names(levels))), matrix, detail, desc(h.note));
+      function refresh() {
+        const key = field.value;
+        const metric = rows => {
+          if (!rows.length || key === 'cny' && !sum(rows,'covered') ||
+              key === 'durationMs' && !sum(rows,'timed') ||
+              key === 'aborted' && !sum(rows,'ended') ||
+              key === 'turns' && !sum(rows,'turns') ||
+              key === 'later' && !sum(rows,'measured') ||
+              ['redo','corrections','verify'].includes(key) && !sum(rows,'eligible') ||
+              key === 'tokens' && !sum(rows,'active')) return null;
+          return sum(rows, key);
+        };
+        const label = value => value === null ? '—' : key === 'cny' ? money(value)
+          : key === 'durationMs' ? format(value / 1000) : format(value);
+        const filter = (a,b) => w.filter(g =>
+          (a === 'all' || g.category === a) && (b === 'all' || g.level === b));
+        const current = difficulty.value;
+        const priority = k => k === 'unknown' ? 2 : k === 'other' ? 1 : 0;
+        const ordered = kinds.slice().sort((a,b) => priority(a) - priority(b) ||
+          (metric(filter(b, current)) ?? -1) - (metric(filter(a, current)) ?? -1));
+        const peak = Math.max(1, ...w.map(r => metric([r]) ?? 0));
+        const heat = table([h.category, ...levels.map(x => h[x]), h.all], [...ordered,'all'].map(a => [
+          h[a], ...[...levels,'all'].map(b => {
+            const value = metric(filter(a, b));
+            if (value == null) return '—';
+            const button = action(label(value), () => {
+              kind.value = a;
+              difficulty.value = b;
+              refresh();
+              matrix.querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
+            }, 'mvCell');
+            button.title = h[a] + ' · ' + h[b] + ' · ' + value.toLocaleString(lang) +
+              (key === 'durationMs' ? ' ms' : '');
+            button.setAttribute('aria-label', h[a] + ' / ' + h[b] + ' / ' + label(value));
+            button.setAttribute('aria-pressed', String(kind.value === a && difficulty.value === b));
+            if (a !== 'all' && b !== 'all') button.style.setProperty('--heat', .04 + .38 * Math.sqrt(value / peak));
+            return button;
+          }),
+        ]));
+        heat.classList.add('mvHeat');
+        matrix.replaceChildren(heat);
+        const rows = filter(kind.value, current);
+        detail.replaceChildren(el('h3', h[kind.value] + '  /  ' + h[current]));
+        if (!rows.length) {
+          detail.append(desc(v.neutral));
+          return;
+        }
+        const statRow = grid(stat(h.sample, sum(rows,'count'), h.activity + '  ' + sum(rows,'active')));
+        const tokens = sum(rows,'tokens'), covered = sum(rows,'covered');
+        if (tokens) statRow.append(stat(t.usage, format(tokens), h.average + '  ' + format(tokens / sum(rows,'active'))));
+        if (covered) statRow.append(stat(h.estimate, money(sum(rows,'cny')), t.coverage + '  ' + rate(covered, tokens)));
+        detail.append(statRow);
+        const measured = sum(rows,'measured');
+        if (measured) {
+          const intents = [['later',h.later], ['redo',h.redo], ['verify',h.verify], ['corrections',u.corrections]];
+          detail.append(table([u.intent, h.sample, '%'], intents.map(([key,txt]) => {
+            const denominator = key === 'later' ? measured : sum(rows, 'eligible');
+            return denominator ? [txt, sum(rows,key) + ' / ' + denominator,
+              meter(rate(sum(rows,key),denominator), sum(rows,key)/denominator)] : [txt, '—', '—'];
+          })));
+          if (sum(rows, 'limited') || measured !== sum(rows,'count')) detail.append(desc(u.limited));
+        }
+        const models = new Map();
+        for (const r of rows) for (const m of r.models) {
+          if (!models.has(m.name)) models.set(m.name, []);
+          models.get(m.name).push(m);
+        }
+        if (models.size) {
+          const ranked = [...models].sort(([,a],[,b]) => sum(b,'tokens') - sum(a,'tokens'));
+          detail.append(table([t.model, h.activity, t.usage, h.average, h.estimate, t.coverage], ranked.map(([model, items]) => {
+            const n = sum(items, 'active'), part = sum(items,'tokens'), priced = sum(items,'covered');
+            return [model ? name(model) : h.unknown, n, meter(format(part), part/tokens, part.toLocaleString(lang)),
+              format(part/n), priced ? money(sum(items,'cny')) : '—', rate(priced,part)];
+          })));
+        }
+      }
+      field.onchange = kind.onchange = difficulty.onchange = refresh;
+      refresh();
+      content.append(row(action(t.export, () => save('modelcost-task-profile-2026.json', {
+        year: 2026, synthetic: !!demo, taskProfile: tasks,
+      }), 'mvLink'), action(v.business, () => show('business')), action(t.peers, () => show('peers'), 'mvLink')));
+    }
+
+    function processView() {
+      const results = report.activity?.execution ?? report.execution;
+      const d = report.activity?.dialogue;
+      const count = n => n == null ? '—' : n.toLocaleString(lang, {maximumFractionDigits: 2});
+      const seconds = n => n == null ? '—' : count(n / 1000) + ' ' + u.seconds;
+      content.append(el('h2', u.process));
+      if (results) {
+        const overall = results.total;
+        const summary = grid(stat(u.turns, count(overall.turns), u.children + '  ' + count(overall.childTurns)));
+        if (overall.timed) summary.append(stat(u.medianMs, seconds(overall.medianMs), u.duration + '  ' + count(overall.timed)));
+        if (overall.toolCalls) summary.append(stat(u.calls, count(overall.toolCalls),
+          overall.toolResults ? u.failures + '  ' + count(overall.toolFailures) + ' / ' + count(overall.toolResults) : ''));
+        if (overall.aborted != null) summary.append(stat(u.aborted, count(overall.aborted)));
+        content.append(summary, desc(u.note));
+        const modelRows = results.models.filter(m => m.model);
+        const metrics = [
+          ['turns', u.turns], ['medianMs', u.medianMs], ['toolCalls', u.calls], ['modelCalls', u.modelCalls],
+          ['toolFailures', u.failures], ['modelSwitches', u.switches], ['childTurns', u.children],
+          ['aborted', u.aborted], ['retries', u.retry],
+        ].filter(([key]) => modelRows.some(m => m[key] != null && (m[key] || key === 'turns')));
+        if (modelRows.length && metrics.length) {
+          const controls = row(), board = el('div');
+          function paint(key) {
+            const sorted = modelRows.slice().sort((a,b) =>
+              (b[key] ?? -1) - (a[key] ?? -1) || a.model.localeCompare(b.model));
+            let rank = null;
+            const records = sorted.map((item,i) => {
+              if (item[key] == null) rank = null;
+              else if (i === 0 || sorted[i - 1][key] !== item[key]) rank = i + 1;
+              return [rank, name(item.model), ...metrics.map(([field]) => {
+                if (item[field] == null) return '—';
+                if (field === 'medianMs') return seconds(item[field]) + ' (' + count(item.timed) + ')';
+                if (field === 'toolFailures') return count(item[field]) + ' / ' + count(item.toolResults);
+                return count(item[field]);
+              })];
+            });
+            const output = table([t.rank, t.model, ...metrics.map(([,label]) => label)], records);
+            output.classList.add('mvWide');
+            board.replaceChildren(output);
+            for (const btn of controls.children) btn.setAttribute('aria-pressed', String(btn.dataset.sort === key));
+          }
+          for (const [key, label] of metrics) {
+            const btn = action(label, () => paint(key), 'mvTab');
+            btn.dataset.sort = key;
+            controls.append(btn);
+          }
+          paint(metrics[0][0]);
+          content.append(controls, board);
+        }
+        content.append(row(action(v.download, () => save('modelcost-process-2026.json', {
+          year: 2026, synthetic: !!demo, execution: results, ...(d && { dialogue: d }),
+        }), 'mvLink'), action(v.business, () => show('business'))));
+      }
+      if (d?.measured) {
+        content.append(el('h3', u.dialogue), grid(stat(u.multi, count(d.multiSessions)),
+          stat(u.followups, count(d.followups)), stat(u.measured, count(d.measured))), desc(u.dialogueNote));
+        if (d.omitted || d.limitedSessions) content.append(desc(u.limited));
+        const hits = Object.entries(d.counts)
+          .filter(([,pair]) => pair[0] > 0)
+          .sort(([,a],[,b]) => b[0]-a[0]);
+        const rows = hits.map(([label,[n,threads]]) => [
+          u[label.replace(/^dialogue_/, '').replace(/^followup_questions$/, 'questions')],
+          count(n), count(threads), meter(pct(100 * n / d.measured), n / d.measured),
+        ]);
+        if (rows.length) content.append(table([u.intent,u.mentions,u.sessions,u.measured + ' %'],rows));
+        if (d.counts.dialogue_redos?.[0] > 0) content.append(el('p', u.redoTip, 'mvAdvice'));
+      }
+      if (results?.total?.aborted > 0) content.append(el('p',u.stopTip,'mvAdvice'));
+      content.append(row(link(t.feedback, source('feedback')), link(t.public, source('ranking'))));
+    }
+
+    const communityURL = origin + '/?lang=' + lang + '#community';
+    async function communityView(expected) {
+      content.append(el('h2', c.community), desc(c.gate));
+      const state = el('p', '…', 'mvText');
+      content.append(state);
+      try {
+        const response = await fetch('/api/community?year=2026', {
+          credentials: 'omit', redirect: 'error', signal: AbortSignal.timeout(12500),
+        });
+        if (!response.ok) throw Error();
+        const board = await response.json();
+        if (board?.source !== 'community' || board.year !== 2026 || board.synthetic !== false ||
+            board.evidence !== 'verified' || !Array.isArray(board.groups)) throw Error();
+        if (view !== expected || !dialog.open) return;
+        state.remove();
+        if (board.groups.length) businessView(board, true);
+        else {
+          content.append(el('p', c.empty, 'mvAdvice'), desc(c.communityTip),
+            row(action(v.sample, () => show('business')), link(t.submitGuide, source('contribute')),
+              link(t.public, source('ranking')), action(t.peers, () => show('peers'), 'mvLink')));
+        }
+      } catch {
+        if (view !== expected || !dialog.open) return;
+        state.textContent = t.retry;
+        content.append(row(action(c.community, () => show('community')), link(t.public,source('ranking'))));
+      }
+    }
+
+    function businessView(board, community = false) {
+      const axisName = { model: t.model, harness: 'Harness', plan: v.plan };
+      const guide = 'https://github.com/Han-1413141/token-year/blob/main/docs/delivery-boards.md';
+      const extra = report.outcomes;
+      if (!community) content.append(el('h2', v.business));
+      if (!board?.groups.length) {
+        content.append(desc(t.modelcostIntro));
+        if (extra?.groups.length) content.append(action(t.accept, () => show('value')));
+        if (board?.excluded) content.append(desc(v.exclude + '  ' + board.excluded));
+        content.append(row(link(v.sample, origin + '/?lang=' + lang + '#business'), link(c.community, communityURL),
+          link(t.guide,guide),link(t.submitGuide,source('contribute')),link(v.fallback,source('ranking'))));
+        return;
+      }
+      const info = row(el('span',community ? 'ModelCost · C2 / W2' : board.synthetic ? t.example : v.personal,'mvFlag'),
+        el('span', v.totalGoals + '  ' + board.tasks.toLocaleString(lang)));
+      if (!community) info.append(el('span', v.exclude + '  ' + board.excluded));
+      else info.append(el('time', new Date(board.updatedAt).toLocaleDateString(lang)));
+      content.append(info,desc(community ? c.basis : v.explain),desc(v.observe));
+      const axes = row(), filter = row(), frame = el('div');
+      content.append(axes,filter,frame);
+      const measure = el('select');
+      measure.setAttribute('aria-label', v.rank);
+      const summary = el('select');
+      summary.setAttribute('aria-label', v.business);
+      const base = el('select');
+      base.setAttribute('aria-label', v.reference);
+      const columns = [
+        [t.accept, m => m.costPerAcceptedMinor, 1],
+        [v.quality, m => m.completion, -1],
+        [v.first, m => m.firstPassRate, -1],
+        [v.minutes, m => m.accepted && m.humanMinutes != null ? m.humanMinutes/m.accepted : null, 1],
+        [v.tokenPer, m => m.accepted && m.tokens != null ? m.tokens/m.accepted : null, 1],
+        [v.counter, m => m.spendMinor/m.tasks, 1],
+      ];
+      const picker = (label,select) => {
+        const l = el('label',label,'mvSelect');
+        l.append(select);
+        return l;
+      };
+      filter.append(picker(c.selector,summary),picker(v.rank,measure),picker(v.reference,base));
+      const number = n => n == null ? '—' : n.toLocaleString(lang,{maximumFractionDigits:2});
+      function addOption(select,txt,i) {
+        const o = el('option',txt);
+        o.value = i;
+        select.append(o);
+      }
+      function render() {
+        const g = board.groups[+summary.value];
+        const ref = g.rows[+base.value];
+        const selected = +measure.value;
+        const [,metric,order] = columns[selected];
+        const currency = x => x == null ? '—' : (x/100).toLocaleString(lang, {
+          style:'currency',currency:g.currency,maximumFractionDigits:4,
+        });
+        const delta = (m, metric, format, scale=1) => {
+          const a = metric(m), b = metric(ref);
+          if (a == null || b == null) return '—';
+          const diff = (a-b)*scale;
+          return (diff > 0 ? '+' : '') + format(diff);
+        };
+        const labels = t.outcomeLabels;
+        frame.replaceChildren(el('h4', [g.month, labels[g.kind], g.model, g.harness, g.plan, labels[g.billing],
+          labels[g.payment], labels[g.allocation], labels[g.costCoverage], labels[g.verification],
+          labels[g.acceptance] + ' × ' + (g.acceptanceTotal ?? g.acceptanceBand)].filter(Boolean).join('  ·  ')));
+        const precomputed = ['rank','completionRank',null,'humanRank','tokensRank'][selected];
+        const exactRank = precomputed && g.rows.every(r => Object.hasOwn(r, precomputed));
+        const records = g.rows.slice().sort((a,b) => {
+          if (exactRank) return (a[precomputed] ?? Infinity) - (b[precomputed] ?? Infinity);
+          const av = metric(a), bv = metric(b);
+          if (av == null || bv == null) return Number(av == null) - Number(bv == null);
+          return order * (av - bv);
+        });
+        const comparable = records.filter(x => metric(x) != null).length >= 2;
+        let position = null;
+        const fmtMetric = (m,i) => {
+          const x = columns[i][1](m);
+          if (x == null) return '—';
+          if (i === 0 || i === 5) return currency(x);
+          if (i === 1 || i === 2) return pct(100*x);
+          if (i === 4) return format(x);
+          return number(x);
+        };
+        const ranked = table([t.rank,axisName[g.axis],columns[selected][0],v.saved,v.timeDiff,v.passDiff],
+          records.map((m,i) => {
+            if (!comparable || metric(m) == null) position = null;
+            else if (!i || metric(m) !== metric(records[i-1])) position = i+1;
+            return [exactRank ? m[precomputed] : position,(g.axis === 'model' ? name : x => el('bdi', x))(m.name + (m.smallSample ? ' *' : '')),fmtMetric(m,selected),
+              delta(m,columns[0][1],currency),delta(m,columns[3][1],number),delta(m,columns[1][1],number,100)];
+          }));
+        frame.append(ranked,desc(v.interpret));
+        if (!comparable) frame.append(desc(v.neutral));
+        if (records.some(x => x.smallSample)) frame.append(desc('* ' + labels.smallSample));
+        const visible = [...measure.options].map(o => +o.value);
+        const evidence = table([axisName[g.axis],v.totalGoals,...(community ? [c.sources] : []),
+          t.passed,t.tries,v.bill,...visible.map(i=>columns[i][0])],
+          records.map(m => [m.name,number(m.tasks),...(community ? [number(m.sources)] : []),
+            number(m.accepted),number(m.retries),currency(m.spendMinor),...visible.map(i=>fmtMetric(m,i))]));
+        evidence.classList.add('mvWide');
+        frame.append(el('h3',v.logbook),evidence);
+      }
+      function setGroup() {
+        const g = board.groups[+summary.value];
+        base.replaceChildren();
+        measure.replaceChildren();
+        g.rows.forEach((m,i) => addOption(base,m.name,i));
+        columns.forEach(([label,metric],i) => {
+          if (!i || g.rows.some(m => metric(m) != null)) addOption(measure,label,i);
+        });
+        render();
+      }
+      function setAxis(axis) {
+        summary.replaceChildren();
+        board.groups.forEach((g,i) => {
+          if (g.axis === axis) addOption(summary,
+            [i+1,g.month,t.outcomeLabels[g.kind],g.model,g.harness,g.plan].filter(Boolean).join(' · '),i);
+        });
+        for (const btn of axes.children) btn.setAttribute('aria-pressed', String(btn.dataset.axis===axis));
+        setGroup();
+      }
+      for (const key of Object.keys(axisName)) {
+        if (!board.groups.some(g => g.axis === key)) continue;
+        const btn = action(axisName[key], () => setAxis(key), 'mvTab');
+        btn.dataset.axis = key;
+        axes.append(btn);
+      }
+      summary.onchange = setGroup;
+      base.onchange = measure.onchange = render;
+      setAxis(axes.firstElementChild.dataset.axis);
+      const links = row(link(t.guide,guide),link(v.fallback,source('ranking')),link(t.submitGuide,source('contribute')));
+      if (!community) links.prepend(buttons.community ? action(c.community, () => show('community')) : link(c.community, communityURL));
+      content.append(links);
+    }
+
     const labels = { activeDays:t.days, modelCount:t.modelCount, topPct:t.topPct, peakPct:t.peakPct,
       cachePct:t.hit, unitMilliCny:t.mix + ' · ' + t.unit, outputPct:t.outputPct,
-      coveragePct:t.coverage, verifyPct:t.acceptance, requestCount:t.inputs };
+      coveragePct:t.coverage, verifyPct:t.acceptance, requestCount:t.inputs,
+      highPct:h.highPct, kindCount:h.kindCount, profileCount:h.profileCount };
     const display = (key, n) => key === 'unitMilliCny' ? money(n / 1000) : key.endsWith('Pct') ? pct(n) : n.toLocaleString(lang);
     function peers(expectedView) {
       content.append(el('h2', t.year), desc(t.modelcostIntro));
@@ -306,18 +684,20 @@
     }
     function choices(data, previous) {
       content.append(el('h3', t.preview), desc(t.privacy));
+      if (data.profileCount) content.append(desc(h.upload));
       const group = el('div', null, 'mvChoice');
       const state = selections.get(data) || {};
       selections.set(data, state);
       const selected = { ...data };
       for (const keys of [['activeDays','modelCount','peakPct','topPct'],['cachePct'],
-        ['unitMilliCny','outputPct','coveragePct'],['verifyPct','requestCount']]) {
+        ['unitMilliCny','outputPct','coveragePct'],['verifyPct','requestCount'],['highPct','kindCount','profileCount']]) {
         if (!(keys[0] in data)) continue;
         const line = el('label');
         const check = el('input');
         check.type = 'checkbox';
         check.disabled = keys[0] === 'activeDays';
-        check.checked = check.disabled || (state[keys[0]] ?? (hosted && (data === fromReport || !previous || keys[0] in previous)));
+        const offered = keys[0] === 'highPct' ? !!previous?.profileCount : !previous || keys[0] in previous;
+        check.checked = check.disabled || (state[keys[0]] ?? (hosted && (data === fromReport || offered)));
         check.onchange = () => {
           state[keys[0]] = check.checked;
           for (const key of keys) {
@@ -374,7 +754,7 @@
       content.append(row(remove,link(t.public,source('ranking'))));
     }
     dialog.showModal();
-    show(tab);
+    show(Object.hasOwn(buttons, tab) ? tab : Object.keys(buttons)[0]);
     exit.focus();
   }
   window.YearValue = Object.freeze({ open, overview });

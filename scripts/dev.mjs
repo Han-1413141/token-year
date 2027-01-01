@@ -7,7 +7,7 @@ import worker from '../worker/index.js';
 
 const sqlite = new DatabaseSync(':memory:');
 sqlite.exec(
-  ['0001', '0002', '0003', '0004', '0005']
+  ['0001', '0002', '0003', '0004', '0005', '0006']
     .map((name) => readFileSync(new URL('../migrations/' + name + '.sql', import.meta.url), 'utf8'))
     .join('\n'),
 );
@@ -53,7 +53,7 @@ const server = createServer(async (req, res) => {
       return;
     }
     const url = new URL('http://' + host + ':' + port + req.url);
-    if (['/api/board', '/api/peers', '/api/identity'].includes(url.pathname)) {
+    if (['/api/board', '/api/peers', '/api/identity', '/api/community'].includes(url.pathname)) {
       const init = { headers: req.headers, method: req.method };
       if (req.headers['transfer-encoding'] || Number(req.headers['content-length']) > 0) {
         init.body = Readable.toWeb(req);

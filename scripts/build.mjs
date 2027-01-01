@@ -42,6 +42,13 @@ const bodyModule = readFileSync(join(root, 'worker', 'body.js'), 'utf8');
 if (!bodyModule.includes('export async function hasPayload')) throw Error('Missing body validator');
 singleModule = bodyModule.replace('export async function', 'async function') +
   '\n' + singleModule.replaceAll(bodyImport, '');
+const factImport = "import { buildFactBoards } from '../public/fact-boards.js';";
+const facts = readFileSync(join(root, 'public', 'fact-boards.js'), 'utf8');
+if (!singleModule.includes(factImport) || !facts.includes('export function buildFactBoards('))
+  throw Error('Missing ModelCost public facts');
+singleModule = singleModule.replace(factImport, () => 'const buildFactBoards = (() => {\n' +
+  facts.replace('export function buildFactBoards', 'function buildFactBoards') +
+  '\nreturn buildFactBoards;\n})();');
 const output = join(bundle, 'index.js');
 writeFileSync(output, singleModule);
 const bundled = await import(pathToFileURL(output));

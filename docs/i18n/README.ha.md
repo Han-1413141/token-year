@@ -216,6 +216,39 @@ Kwatanta farashin da aka sanar a yuan na Sin ga kowane token miliyan ɗaya, bisa
 
 **Ka gwada haka a gaba** · Saka dogayen bayanan da kake maimaitawa a farkon tambaya, sannan ka sa buƙatun da ke sauyawa a ƙarshe. A gaba, kwatanta kason da aka samu a ma'ajiyar wucin gadi. Ba wa samfura biyu wasu ayyuka iri ɗaya. Yi amfani da sharuɗɗan karɓa iri ɗaya, ka rubuta sau nawa aka sake gwadawa da jimillar kuɗin da aka kashe.
 
+### [Nau’in aiki da matakin wahalarsa](https://year.modelcost-ai.com/?lang=ha#tasks)
+
+Ana rarraba kowace babbar tattaunawa a Codex bisa tambayar farko da ka yi a cikinta a wannan shekarar. Kafin a fara aikin, ana kimanta wahalarsa bisa nau’in aiki, zurfin nazari, matakai, buƙatar tantancewa, tsawon rubutu da lambar kwamfuta. Ƙa’idojin sun fi aiki da kyau a Sinanci da Turanci.
+
+**Nau’in aiki** · Rubuta lambar kwamfuta · Rubutu · Bincike · Bayanai · Lissafi · Fassara · Tsara aiki · Ƙirƙira · Taimako · Gudanar da ayyuka · Neman bayani · Sauran
+
+**Wahalar tambayar farko** · Ƙasa · Matsakaici · Babba · Ba a rarraba ba
+
+Idan an haɗa bayanai bisa tattaunawa, ana ƙididdige amfani da farashin da aka jera daga bayanan da za a iya dangantawa da babbar tattaunawar kawai. Batun na iya canzawa daga baya. Idan an yi amfani da samfura da dama, tattaunawa ɗaya na iya bayyana a layuka da dama. Ƙarin tambayoyi da neman a sake aiki suna nuna abin da ake buƙata.
+
+**[Gudanar da ayyuka](https://year.modelcost-ai.com/?lang=ha#execution)** · Tsawon lokaci na tsakiya a kowane zagaye · Kiran kayan aiki · Kurakuran da kayan aiki suka bayyana · Zagayen ƙananan mataimaka · Sau nawa aka koma wannan samfurin AI
+
+An samo bayanan ne daga abubuwan da Codex ya rubuta yayin aiki. Lokacin jira na iya shiga cikin jimillar lokaci. Ƙarshen zagaye ba ya nufin an duba aikin kuma an amince da shi. Idan wuri ya kasance babu komai, bayanai ba su isa ba. Saƙonninka da suka biyo bayan saƙon farko a manyan tattaunawar Codex kaɗai ake ƙirgawa. Saƙo ɗaya na iya ƙunsar manufofi da yawa. Neman a bincika abu ko bayar da tabbaci ba ya tabbatar da cewa an duba aikin kuma an amince da shi.
+
+### [Kwatanta ayyuka iri ɗaya](https://year.modelcost-ai.com/?lang=ha#business)
+
+Samfuri · Harness · Tsarin biyan kuɗin shiga
+
+Ana sauya sharadi ɗaya a lokaci guda. An jera zaɓuɓɓukan daga mafi ƙarancin kuɗin kowane aikin da aka amince da shi zuwa mafi tsada. Kuɗin ya haɗa da ƙoƙarin da bai yi nasara ba, wanda aka bari da wanda aka maimaita. Sai an amince da aikin a ƙoƙarin farko ake ƙirga shi a matsayin nasara a karon farko. Ana kwatanta sakamakon da aka rubuta a rukuni ɗaya kawai. Babu tabbacin za a samu irin wannan sakamako idan an sauya zaɓi.
+
+- [Shigo da bayanan karɓar aiki na ModelCost](../delivery-boards.md) · `--delivery-boards`
+- [Duba amfani da kuɗaɗen da aka kashe a kowane mako da kowane wata](../period-report.md) · `scripts/period-report.mjs`
+- [ModelCost Stats · 600 (207 + 393)](../feature-report.md) · `scripts/feature-report.py`
+- [OpenCost Stats 0.5.0 · pool-v1](../pool-report.md) · `scripts/pool-report.py`
+
+Yi amfani da rahoton amfani da kuɗaɗen da aka kashe da ke kan na’urarka don samar da rahotannin mako da na wata da hasashen amfani. Ba za a loda fayil ɗin ba.
+
+### [Jerin matsayi bisa gwajin al’umma](https://year.modelcost-ai.com/?lang=ha#community)
+
+Ga kowane zaɓi, sai an samu aƙalla ayyuka 20 daga aƙalla tushe 5 a wata ɗaya. Dole ne ayyukan su kasance iri ɗaya kuma a yi amfani da ƙa’idojin karɓa iri ɗaya. Babu tushen da zai samar da fiye da 35% na ayyukan. Ana nuna taƙaitattun bayanan al’umma da aka tantance kawai. Taƙaitattun bayanan da kowa zai iya gani kawai ake nunawa a nan. Don ganin matsayinka, zaɓi “Kwatanta da sauran mutane”.
+
+**Kwatanta da sauran mutane** · Idan an tantance aƙalla tambayoyin farko 20, za ka iya zaɓar raba ƙididdiga 3 da aka taƙaita kawai. Su ne yawan nau’o’in aiki, kason tambayoyi masu matuƙar wahala da yawan samfuran da aka bincika. Ba a aika sunayen nau’o’in aiki, ainihin ayyukan ko tattaunawarka. Don a haɗa tambayar farko cikin kwatanci, dole ne a iya tantance nau’in aikin da matakin wahalarsa.
+
 ### Kuɗin kowane aiki da aka karɓa · Na zaɓi
 
 [Shigo da bayanan karɓar aiki na ModelCost](../modelcost-outcomes.md) · `--outcomes`
@@ -291,7 +324,7 @@ npm run build
 
 Ka buɗe `http://127.0.0.1:4326/`. Yayin haɓaka manhajar a kwamfutarka, ana gudanar da SQL na Worker da SQLite a ƙwaƙwalwar wucin gadi. Ana komawa yadda aka fara duk lokacin da aka sake kunna shirin. `npm run demo` yana samar da ƙagaggen misali iri ɗaya a kowane lokaci. Yayin gina manhajar, ana tantance Cloudflare Build Output sannan a haɗa shafin jama'a da Worker a cikin ƙunshi ba tare da tura su zuwa sabar ba.
 
-Don [ɗaukar nauyin shafin da kanka](../../worker/README.md), ka sa sunan mai masaukin shafinka kaɗai a matsayin `reportHost` a `public/site.js`, sannan ka saita D1 da yankin sunaye na ƙayyade yawan buƙatu a `cloudflare.config.ts`. Sunayen da aka sa tun farko su ne `modelcost-token-year` na Worker da `modelcost-year-2026` na D1. Ka aiwatar da canje-canje daga `migrations/0001.sql` zuwa `0005.sql` a jere, ka tsallake waɗanda aka riga aka yi. Ka gina manhajar sannan ka wallafa ta da `cf deploy --prebuilt`. Idan ka sauya sunan mai masaukin shafin, sai ka sake ƙirƙirar rahotanni da katunan rabawa. Fayilolin HTML da PNG da ake da su za su ci gaba da kai masu amfani tsohon adireshin.
+Don [ɗaukar nauyin shafin da kanka](../../worker/README.md), ka sa sunan mai masaukin shafinka kaɗai a matsayin `reportHost` a `public/site.js`, sannan ka saita D1 da yankin sunaye na ƙayyade yawan buƙatu a `cloudflare.config.ts`. Sunayen da aka sa tun farko su ne `modelcost-token-year` na Worker da `modelcost-year-2026` na D1. Ka aiwatar da canje-canje daga `migrations/0001.sql` zuwa `0006.sql` a jere, ka tsallake waɗanda aka riga aka yi. Ka gina manhajar sannan ka wallafa ta da `cf deploy --prebuilt`. Idan ka sauya sunan mai masaukin shafin, sai ka sake ƙirƙirar rahotanni da katunan rabawa. Fayilolin HTML da PNG da ake da su za su ci gaba da kai masu amfani tsohon adireshin.
 
 ## Godiya da lasisi
 

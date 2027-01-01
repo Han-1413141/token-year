@@ -11,10 +11,13 @@ const peerFields = {
   coveragePct: ['coverage_pct', 90, 100],
   verifyPct: ['verify_pct', 0, 100],
   requestCount: ['request_count', 10, 10000000],
+  highPct: ['high_pct', 0, 100],
+  kindCount: ['kind_count', 1, 12],
+  profileCount: ['profile_count', 20, 10000000],
 };
 const peerNames = Object.keys(peerFields);
 const peerRequired = ['activeDays', 'modelCount', 'topPct', 'peakPct'];
-const peerMetrics = [...peerRequired, 'cachePct', 'unitMilliCny', 'verifyPct'];
+const peerMetrics = [...peerRequired, 'cachePct', 'unitMilliCny', 'verifyPct', 'highPct', 'kindCount'];
 const peerColumns = Object.values(peerFields).map(([column]) => column);
 const peerLimit = 1024;
 
@@ -47,6 +50,8 @@ function peerValid(data, text) {
     (data.unitMilliCny === undefined) === (data.outputPct === undefined) &&
     (data.unitMilliCny === undefined) === (data.coveragePct === undefined) &&
     (data.verifyPct === undefined) === (data.requestCount === undefined) &&
+    (data.highPct === undefined) === (data.kindCount === undefined) &&
+    (data.highPct === undefined) === (data.profileCount === undefined) &&
     JSON.stringify(data) === text.replace(/[ \r\n\t]/g, '')
   );
 }

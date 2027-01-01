@@ -216,6 +216,39 @@ node cli.mjs --extra usage.json --extra-only --out my-year/import
 
 **下次可以試試** · 把會重複使用的長篇資料放在提問開頭，每次不同的要求放在最後。下次再看看快取命中率有什麼變化。挑幾項同類任務交給兩個模型，採用相同的驗收標準，記下重試次數和總成本。
 
+### [任務類別與複雜度](https://year.modelcost-ai.com/?lang=zh-TW#tasks)
+
+每個 Codex 主要對話都依你當年在該對話中的第一次提問分類。事前複雜度依任務類別、分析深度、步驟、驗證需求、篇幅和程式碼估算。分類規則對中文和英文的涵蓋較完整。
+
+**任務類別** · 程式設計 · 寫作 · 研究 · 資料 · 數學 · 翻譯 · 規劃 · 創作 · 支援 · 操作 · 資訊查詢 · 其他
+
+**首次提問的複雜度** · 低 · 中 · 高 · 未分類
+
+按對話彙整的用量和牌價只包含能對應到主要對話的紀錄。後續可能換話題，使用多個模型的對話可能出現在多列。追問和要求重做反映使用需求。
+
+**[任務執行](https://year.modelcost-ai.com/?lang=zh-TW#execution)** · 每回合耗時中位數 · 工具呼叫 · 工具明確回報的錯誤 · 子代理回合 · 切換至此模型的次數
+
+資料來自 Codex 記錄的執行事件。耗時可能包含等待時間，回合結束不代表任務已通過驗收。空白表示紀錄不足。 只統計你在 Codex 主要對話中傳送的後續訊息。一則訊息可以有多個意圖。要求查核或表示確認，都不代表任務已通過驗收。
+
+### [同類任務比較](https://year.modelcost-ai.com/?lang=zh-TW#business)
+
+模型 · Harness · 訂閱方案
+
+每次只變更一項條件，依每件驗收通過任務的成本由低到高排列。成本包含失敗、放棄和重試的費用。只有第一次嘗試就通過驗收，才算首次通過。 僅比較同一群組內已記錄的結果，無法保證改用其他方案後也有相同成效。
+
+- [匯入 ModelCost 驗收紀錄](../delivery-boards.md) · `--delivery-boards`
+- [按週和月回顧用量與費用](../period-report.md) · `scripts/period-report.mjs`
+- [ModelCost Stats · 600 (207 + 393)](../feature-report.md) · `scripts/feature-report.py`
+- [OpenCost Stats 0.5.0 · pool-v1](../pool-report.md) · `scripts/pool-report.py`
+
+使用本機的用量與費用報告產生週報、月報及用量預測。檔案不會上傳。
+
+### [社群實測排行榜](https://year.modelcost-ai.com/?lang=zh-TW#community)
+
+每個方案僅採計同一月份、同類型且驗收條件相同的任務。每個方案至少須有 20 項任務、5 個來源，單一來源占比不得超過 35%。僅顯示已查證的社群彙整資料。 這裡僅顯示公開的彙整資料。想知道自己的相對位置，請選擇「和其他人比較」。
+
+**和其他人比較** · 至少有 20 個已完成判定的首次提問時，你可以選擇只上傳 3 項彙整數據，包括類別數、高複雜度占比和樣本數。各類別名稱、具體任務和對話內容都不會傳送。 首次提問的類別和複雜度都能判定，才會納入比較。
+
 ### 每項通過驗收的任務成本 · 選用
 
 [匯入 ModelCost 驗收紀錄](../modelcost-outcomes.md) · `--outcomes`
@@ -289,7 +322,7 @@ npm run dev
 npm run build
 ```
 
-開發頁預設在 `http://127.0.0.1:4326/`。本機版用記憶體 SQLite 執行 Worker 的同一份 SQL，重啟清空。`npm run demo` 只產生固定的虛構範例。建置指令驗證 Cloudflare Build Output 並打包含公開頁面和排行榜服務的產物，不會部署。自託管詳見[部署說明](../../worker/README.md)。預設 Worker 名為 `modelcost-token-year`，D1 名為 `modelcost-year-2026`。請設定 `cloudflare.config.ts` 中的資料庫和速率限制命名空間。更換年報網域名稱只需修改 `public/site.js` 裡的 `reportHost`，填入完整主機名，不帶通訊協定、路徑或參數。二維碼、年報跳轉與 Cloudflare 自訂網域名稱共用這個設定。改動後重新建置網站、產生本機年報，並重新匯出分享圖。已儲存的 HTML 和 PNG 仍會指向原網域名稱。初始化 D1 後按編號執行 `migrations/0001.sql` 到 `0005.sql`，舊庫僅補未應用的遷移。Cloudflare CLI 使用 `cf deploy --prebuilt` 釋出。
+開發頁預設在 `http://127.0.0.1:4326/`。本機版用記憶體 SQLite 執行 Worker 的同一份 SQL，重啟清空。`npm run demo` 只產生固定的虛構範例。建置指令驗證 Cloudflare Build Output 並打包含公開頁面和排行榜服務的產物，不會部署。自託管詳見[部署說明](../../worker/README.md)。預設 Worker 名為 `modelcost-token-year`，D1 名為 `modelcost-year-2026`。請設定 `cloudflare.config.ts` 中的資料庫和速率限制命名空間。更換年報網域名稱只需修改 `public/site.js` 裡的 `reportHost`，填入完整主機名，不帶通訊協定、路徑或參數。二維碼、年報跳轉與 Cloudflare 自訂網域名稱共用這個設定。改動後重新建置網站、產生本機年報，並重新匯出分享圖。已儲存的 HTML 和 PNG 仍會指向原網域名稱。初始化 D1 後按編號執行 `migrations/0001.sql` 到 `0006.sql`，舊庫僅補未應用的遷移。Cloudflare CLI 使用 `cf deploy --prebuilt` 釋出。
 
 ## 素材與授權
 

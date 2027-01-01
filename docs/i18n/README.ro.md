@@ -216,6 +216,39 @@ Comparăm prețurile de listă în CNY pe milion de tokeni, păstrând proporți
 
 **Ce poți încerca data viitoare** · Pune materialele lungi pe care le refolosești la începutul cererii și cerințele care se schimbă la final. Compară apoi procentul de tokeni găsiți în cache. Dă ambelor modele aceleași câteva sarcini de același tip. Folosește criterii de acceptare identice și notează numărul de reluări și costul total.
 
+### [Categorii și complexitatea sarcinilor](https://year.modelcost-ai.com/?lang=ro#tasks)
+
+Fiecare conversație principală din Codex este clasificată după prima întrebare pe care ai pus-o în acea conversație în anul analizat. Complexitatea se estimează înainte de începerea sarcinii, în funcție de categorie, profunzimea analizei, etapele de lucru, verificările necesare, lungimea textului și cod. Regulile acoperă mai bine întrebările în chineză și engleză.
+
+**Categoria sarcinii** · Programare · Redactare · Cercetare · Date · Matematică · Traducere · Planificare · Creație · Asistență · Operațiuni · Căutare de informații · Altele
+
+**Complexitatea primei întrebări** · Scăzută · Medie · Ridicată · Neclasificată
+
+Calculul consumului și al costului la prețurile de listă pe conversație include doar înregistrările care pot fi asociate conversației principale. Subiectul se poate schimba ulterior. O conversație în care ai folosit mai multe modele poate apărea pe mai multe rânduri. Întrebările suplimentare și cererile de refacere oferă indicii despre nevoile tale.
+
+**[Executarea sarcinilor](https://year.modelcost-ai.com/?lang=ro#execution)** · Durata mediană pe rundă · Apeluri de instrumente · Erori raportate de instrumente · Runde ale subagenților · Treceri la acest model
+
+Datele provin din evenimentele înregistrate de Codex în timpul executării. Durata poate include timpul de așteptare. Încheierea unei runde nu înseamnă că rezultatul a fost acceptat. Câmpurile goale indică date insuficiente. Se iau în calcul doar mesajele tale de după primul mesaj din conversațiile principale din Codex. Un mesaj poate avea mai multe scopuri. O cerere de verificare sau o confirmare nu dovedește că rezultatul a fost acceptat.
+
+### [Comparația sarcinilor similare](https://year.modelcost-ai.com/?lang=ro#business)
+
+Model · Harness · Abonament
+
+La fiecare comparație se schimbă o singură condiție. Variantele sunt ordonate crescător după costul per sarcină acceptată. Costul include încercările eșuate, abandonate și repetate. Acceptarea din prima presupune ca rezultatul să fie acceptat la prima încercare. Se compară doar rezultatele înregistrate în același grup. Schimbarea variantei nu garantează același rezultat.
+
+- [Importă datele de acceptare din ModelCost](../delivery-boards.md) · `--delivery-boards`
+- [Verifică utilizarea și costurile pe săptămâni și luni](../period-report.md) · `scripts/period-report.mjs`
+- [ModelCost Stats · 600 (207 + 393)](../feature-report.md) · `scripts/feature-report.py`
+- [OpenCost Stats 0.5.0 · pool-v1](../pool-report.md) · `scripts/pool-report.py`
+
+Generează rapoarte săptămânale și lunare și o prognoză de utilizare pe baza raportului de utilizare și costuri de pe dispozitiv. Fișierul nu este încărcat pe server.
+
+### [Clasamentul testelor din comunitate](https://year.modelcost-ai.com/?lang=ro#community)
+
+Pentru fiecare opțiune sunt necesare cel puțin 20 de sarcini de același tip, din aceeași lună, cu aceleași criterii de acceptare și din cel puțin 5 surse. Nicio sursă nu poate furniza mai mult de 35% din sarcini. Sunt afișate doar date agregate și verificate din comunitate. Aici sunt afișate doar date agregate publice. Pentru a vedea unde te situezi, selectează „Comparație cu alți utilizatori”.
+
+**Comparație cu alți utilizatori** · După evaluarea a cel puțin 20 de întrebări inițiale, poți alege să trimiți doar 3 valori agregate. Acestea sunt numărul de categorii, ponderea întrebărilor cu complexitate ridicată și mărimea eșantionului. Nu se trimit denumirile categoriilor, sarcinile propriu-zise sau conversațiile. În comparație intră doar întrebările inițiale pentru care s-au putut identifica atât categoria, cât și complexitatea.
+
 ### Cost pe sarcină acceptată · Opțional
 
 [Importă datele de acceptare din ModelCost](../modelcost-outcomes.md) · `--outcomes`
@@ -291,7 +324,7 @@ npm run build
 
 Deschide `http://127.0.0.1:4326/`. Mediul local de dezvoltare execută instrucțiunile SQL ale Worker-ului în memorie cu SQLite și se resetează la repornire. `npm run demo` generează un exemplu fictiv fix. Procesul de compilare validează Cloudflare Build Output și împachetează site-ul public și Worker-ul fără a le publica.
 
-Pentru [găzduirea pe infrastructura proprie](../../worker/README.md), setează `reportHost` în `public/site.js` doar la numele gazdei tale și configurează D1 și spațiul de nume pentru limitarea frecvenței cererilor în `cloudflare.config.ts`. Valorile implicite sunt `modelcost-token-year` pentru Worker și `modelcost-year-2026` pentru D1. Aplică în ordine migrările de la `migrations/0001.sql` până la `0005.sql`, omițându-le pe cele deja aplicate. Compilează proiectul, apoi publică-l cu `cf deploy --prebuilt`. Schimbarea numelui gazdei necesită și regenerarea rapoartelor și a cardurilor de partajare. Fișierele HTML și PNG existente păstrează vechea destinație.
+Pentru [găzduirea pe infrastructura proprie](../../worker/README.md), setează `reportHost` în `public/site.js` doar la numele gazdei tale și configurează D1 și spațiul de nume pentru limitarea frecvenței cererilor în `cloudflare.config.ts`. Valorile implicite sunt `modelcost-token-year` pentru Worker și `modelcost-year-2026` pentru D1. Aplică în ordine migrările de la `migrations/0001.sql` până la `0006.sql`, omițându-le pe cele deja aplicate. Compilează proiectul, apoi publică-l cu `cf deploy --prebuilt`. Schimbarea numelui gazdei necesită și regenerarea rapoartelor și a cardurilor de partajare. Fișierele HTML și PNG existente păstrează vechea destinație.
 
 ## Mulțumiri și licențe
 

@@ -216,6 +216,39 @@ Ihambing ang nakalistang presyo sa CNY bawat milyong token batay sa proporsyon n
 
 **Subukan sa susunod** · Ilagay sa unahan ng tanong ang mahahabang materyal na paulit-ulit gamitin at sa dulo ang mga kahilingang nagbabago. Ihambing ang cache hit rate sa susunod. Ibigay sa dalawang modelo ang ilang magkakatulad na gawain. Gamitin ang parehong pamantayan sa pagtanggap at itala ang bilang ng muling pagsubok at kabuuang gastos.
 
+### [Kategorya at antas ng pagiging kumplikado ng gawain](https://year.modelcost-ai.com/?lang=fil#tasks)
+
+Ang bawat pangunahing pag-uusap sa Codex ay inuuri ayon sa unang tanong mo sa pag-uusap na iyon sa loob ng taon. Bago simulan ang gawain, tinataya ang pagiging kumplikado nito batay sa kategorya, lalim ng pagsusuri, paghahati sa mga hakbang, beripikasyon, haba ng teksto at code. Mas malawak ang saklaw ng mga panuntunan para sa mga tanong sa Tsino at Ingles.
+
+**Kategorya ng gawain** · Programming · Pagsulat · Pananaliksik · Datos · Matematika · Pagsasalin · Pagpaplano · Malikhaing gawain · Suporta · Mga operasyon · Paghahanap ng impormasyon · Iba pa
+
+**Gaano kakumplikado ang unang tanong** · Mababa · Katamtaman · Mataas · Wala pang kategorya
+
+Ang paggamit at nakalistang presyo na pinangkat ayon sa pag-uusap ay nakabatay lang sa mga talang maiuugnay sa mga pangunahing pag-uusap. Puwedeng magbago ang paksa. Kung maraming modelong ginamit sa isang pag-uusap, maaari itong lumitaw sa ilang hilera. Ang mga kasunod na tanong at hiling na ulitin ang gawain ay mga palatandaan ng mga pangangailangan mo.
+
+**[Pagpapatupad ng gawain](https://year.modelcost-ai.com/?lang=fil#execution)** · Median na tagal ng bawat palitan · Mga pagtawag sa tool · Mga error na iniulat ng mga tool · Mga palitan ng subagent · Dalas ng paglipat sa modelong ito
+
+Batay ito sa mga pangyayaring itinala ng Codex habang isinasagawa ang gawain. Maaaring kasama sa tagal ang oras ng paghihintay. Ang pagtatapos ng isang palitan ay hindi nangangahulugang pumasa sa pagsusuri ang gawain. Blangko ang mga patlang kapag kulang ang tala. Ang binibilang lang ay ang mga kasunod mong mensahe sa mga pangunahing usapan sa Codex. Maaaring may higit sa isang layunin ang isang mensahe. Ang paghiling na suriin ang isang bagay o ang pagkumpirma nito ay hindi patunay na pumasa sa pagsusuri ang gawain.
+
+### [Paghambingin ang mga katulad na gawain](https://year.modelcost-ai.com/?lang=fil#business)
+
+Modelo · Harness · Plan sa subscription
+
+Iisang kondisyon lang ang binabago sa bawat paghahambing. Nakaayos ang gastos bawat tinanggap na gawain mula pinakamababa hanggang pinakamataas. Kasama sa gastos ang mga nabigo, itinigil at inulit na pagsubok. Para mabilang na tagumpay sa unang subok, kailangang pumasa agad sa pagsusuri ang gawain. Mga naitalang resulta sa loob ng iisang grupo lang ang pinaghahambing. Walang garantiyang pareho ang resulta kapag lumipat ka ng opsyon.
+
+- [Mag-import ng tala ng pagtanggap ng gawain sa ModelCost](../delivery-boards.md) · `--delivery-boards`
+- [Balikan ang paggamit at gastos kada linggo at buwan](../period-report.md) · `scripts/period-report.mjs`
+- [ModelCost Stats · 600 (207 + 393)](../feature-report.md) · `scripts/feature-report.py`
+- [OpenCost Stats 0.5.0 · pool-v1](../pool-report.md) · `scripts/pool-report.py`
+
+Gumawa ng lingguhan at buwanang ulat at pagtataya ng paggamit mula sa ulat ng paggamit at gastos sa iyong device. Walang file na ia-upload.
+
+### [Ranggo batay sa aktuwal na pagsubok ng komunidad](https://year.modelcost-ai.com/?lang=fil#community)
+
+Magkakapareho dapat ang buwan, uri ng gawain at pamantayan sa pagtanggap. Bawat opsyon ay dapat may hindi bababa sa 20 gawain mula sa hindi bababa sa 5 pinagmulan. Hindi dapat lumampas sa 35% ang bahagi ng alinmang pinagmulan. Mga beripikadong buod lang ng komunidad ang ginagamit. Mga pampublikong buod lang ang makikita rito. Para makita ang puwesto mo kumpara sa ibang gumagamit, piliin ang “Ihambing sa iba”.
+
+**Ihambing sa iba** · Kapag nasuri na ang hindi bababa sa 20 unang tanong, puwede mong piliing magbahagi. 3 pinagsama-samang bilang lang ang ipapadala — ang bilang ng mga kategorya, porsiyento ng mga tanong na lubhang kumplikado at laki ng sample. Hindi ipapadala ang mga pangalan ng kategorya, detalye ng gawain o nilalaman ng mga pag-uusap. Ang mga unang tanong lang na natukoy ang kategorya at antas ng pagiging kumplikado ang isasama sa paghahambing.
+
 ### Gastos bawat tinanggap na gawain · Opsyonal
 
 [Mag-import ng tala ng pagtanggap ng gawain sa ModelCost](../modelcost-outcomes.md) · `--outcomes`
@@ -291,7 +324,7 @@ npm run build
 
 Buksan ang `http://127.0.0.1:4326/`. Sa lokal na pagbuo, pinapatakbo ng SQLite sa memorya ang SQL ng Worker at nabubura ang datos sa bawat pag-restart. Gumagawa ang `npm run demo` ng iisang kathang-isip na halimbawa sa bawat pagtakbo. Sinusuri ng build ang bisa ng Cloudflare Build Output at pinapakete ang pampublikong site at Worker nang walang pag-deploy.
 
-Para sa [sariling pagho-host](../../worker/README.md), ilagay lang ang iyong hostname sa `reportHost` sa `public/site.js` at i-configure ang D1 at ang namespace para sa rate limit sa `cloudflare.config.ts`. Ang mga default na pangalan ay `modelcost-token-year` para sa Worker at `modelcost-year-2026` para sa D1. Ilapat nang sunod-sunod ang `migrations/0001.sql` hanggang `0005.sql` at laktawan ang mga nailapat nang migration. Patakbuhin ang build, saka i-publish gamit ang `cf deploy --prebuilt`. Kung magpapalit ng hostname, kailangan ding gumawa ulit ng mga ulat at card na ibabahagi. Sa dating destinasyon pa rin nakaturo ang mga kasalukuyang HTML at PNG file.
+Para sa [sariling pagho-host](../../worker/README.md), ilagay lang ang iyong hostname sa `reportHost` sa `public/site.js` at i-configure ang D1 at ang namespace para sa rate limit sa `cloudflare.config.ts`. Ang mga default na pangalan ay `modelcost-token-year` para sa Worker at `modelcost-year-2026` para sa D1. Ilapat nang sunod-sunod ang `migrations/0001.sql` hanggang `0006.sql` at laktawan ang mga nailapat nang migration. Patakbuhin ang build, saka i-publish gamit ang `cf deploy --prebuilt`. Kung magpapalit ng hostname, kailangan ding gumawa ulit ng mga ulat at card na ibabahagi. Sa dating destinasyon pa rin nakaturo ang mga kasalukuyang HTML at PNG file.
 
 ## Mga pagkilala at lisensiya
 

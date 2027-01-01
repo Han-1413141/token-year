@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { statSync } from 'node:fs';
+import { parseDeliveryBoards } from './src/delivery-boards.mjs';
 import { parseOutcomes } from './src/outcomes.mjs';
 import { homedir } from 'node:os';
 import { readFileSync, writeFileSync, mkdirSync, existsSync, openSync, closeSync, unlinkSync } from 'node:fs';
@@ -9,10 +10,14 @@ import { YEAR, dayKey, previous, readClients, customRows } from './src/report.mj
 import { pairedReports } from './src/pair.mjs';
 import { costOffline } from './src/cost-offline.mjs';
 import { scanCodex } from './src/codex.mjs';
+import { createTaskUsage } from './src/task-usage.mjs';
+import { taskProfile } from './src/task-profile.mjs';
 import { scanDsh } from './src/dsh.mjs';
 import { scanExtra } from './src/extra.mjs';
 import { attachPlans } from './src/plans.mjs';
 import { activity } from './src/activity.mjs';
+import { createDialogueStats } from './src/dialogue-stats.mjs';
+import { execution } from './src/execution.mjs';
 import { requestStats } from './src/request-stats.mjs';
 import { YearEntry } from './public/entry.js';
 import { offline } from './src/offline.mjs';
@@ -46,14 +51,22 @@ async function main() {
       'extra-only': { type: 'boolean' },
       'no-text': { type: 'boolean' },
       outcomes: { type: 'string' },
+      'delivery-boards': { type: 'string' },
+      timings: { type: 'boolean' },
       memories: { type: 'string' },
       help: { type: 'boolean', short: 'h' },
     },
   });
+  let lastPhase = performance.now();
+  const mark = label => {
+    const now = performance.now();
+    if (v.timings) log(`[time] ${label} · ${((now - lastPhase) / 1000).toFixed(3)} s`);
+    lastPhase = now;
+  };
   if (v.help) {
     console.log('一次本地扫描，生成用量和费用两份 HTML 年报。');
     console.log(
-      'Token Year · 2026\nnode cli.mjs [--out 输出目录] [--home 用户目录] [--no-text] [--extra 补充记录.json] [--extra-only] [--memories 本地回忆.json] [--outcomes 验收汇总.json]\n默认离线扫描并按可识别的发言生成任务手记。--extra-only 仅使用补充文件，--no-text 跳过字频、常用短句与基于输入的分析。--memories 可补充已核对的本地手记。',
+      'Token Year · 2026\nnode cli.mjs [--out 输出目录] [--home 用户目录] [--no-text] [--extra 补充记录.json] [--extra-only] [--memories 本地回忆.json] [--outcomes 验收汇总.json] [--delivery-boards 同类任务.json] [--timings]\n默认离线扫描并按可识别的发言生成任务手记。--extra-only 仅使用补充文件，--no-text 跳过字频、常用短句与基于输入的分析。--memories 可补充已核对的本地手记。',
     );
     return;
   }
@@ -75,6 +88,12 @@ async function main() {
       throw Error('请指定不超过 1 MiB 的验收汇总 JSON。');
     args.outcomes = parseOutcomes(readFileSync(v.outcomes, 'utf8').replace(/^\uFEFF/, ''));
   }
+  if (v['delivery-boards']) {
+    const inputFile = statSync(v['delivery-boards']);
+    if (!inputFile.isFile() || inputFile.size > 4 * 1024 * 1024)
+      throw Error('请指定不超过 4 MiB 的同类任务汇总 JSON。');
+    args.deliveryBoards = parseDeliveryBoards(readFileSync(v['delivery-boards'], 'utf8'));
+  }
   if (v.memories) args.notes = parseNotes(readFileSync(v.memories, 'utf8'));
   if (!v['extra-only']) {
     const home = v.home ? resolve(v.home) : homedir();
@@ -84,9 +103,14 @@ async function main() {
     } catch {
       throw Error('无法完成 Tokscale 扫描。请检查依赖与当前平台，在本机运行 npm ci 后重试。');
     }
+    mark('Tokscale');
     const yesterday = previous(asOf);
     const requests = v['no-text'] ? null : new Map();
-    const profile = activity(YEAR, requests, asOf);
+    const dialogue = requests && createDialogueStats();
+    const tracker = execution(YEAR, asOf);
+    const taskUsage = requests && createTaskUsage(YEAR, asOf);
+    const workloads = requests ? taskProfile() : null;
+    const profile = activity(YEAR, requests, asOf, { execution: tracker, dialogue, taskUsage });
     const codex = await scanCodex(
       (!v.home && process.env.CODEX_HOME) || join(home, '.codex'),
       YEAR,
@@ -94,20 +118,32 @@ async function main() {
       !v['no-text'],
       yesterday,
       profile,
+      taskUsage,
     );
+    mark('Codex');
     args.mixedSnapshots = codex.mixedSnapshots;
     const extra = await scanExtra(home, YEAR, !v['no-text'], yesterday, profile);
     attachPlans(args.daily, extra.planUsage);
     const dsh = v['no-text'] ? { errors: 0, chars: {} } : await scanDsh(home, YEAR, profile);
     args.activity = profile.finish();
-    const stats = await requestStats(requests, log);
+    mark('Other clients');
+    const processStats = tracker.finish(workloads?.main);
+    if (processStats.models.length) args.activity.execution = processStats;
+    mark('Execution statistics');
+    const [stats, followups] = await Promise.all([
+      requestStats(requests, log, workloads?.classify), dialogue?.finish(log, workloads?.dialogue),
+    ]);
+    if (stats) args.activity.taskProfile = workloads.finish(taskUsage);
     if (stats) args.activity.requestStats = stats;
+    if (followups) args.activity.dialogue = followups;
+    mark('Opening prompts and follow-ups');
     args.rows = [...codex.rows, ...extra.rows, ...input];
     if (!v['no-text']) args.frequencies = [codex.chars, extra.chars, dsh.chars];
     args.errors = codex.errors + codex.invalid + extra.errors + dsh.errors;
   }
   const { report, cost } = pairedReports(args);
   if (!report.total) throw Error('未找到 2026 年的有效用量。可指定 --home 或通过 --extra 补充记录。');
+  mark('Usage and costs');
   const entry = YearEntry.fromReport(report);
   if (!entry) throw Error('年报汇总数字不在有效范围内。');
   mkdirSync(dir, { recursive: true });
@@ -117,6 +153,7 @@ async function main() {
     [json, JSON.stringify(report)],
     [entryFile, JSON.stringify(entry)],
   ]);
+  mark('Report files');
   log(
     `合计 ${report.total.toLocaleString('en-US')} tokens · ${report.clients.length} 个工具。${report.warnings.join(' ')}`,
   );

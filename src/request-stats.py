@@ -66,6 +66,8 @@ def aggregate(stream):
     if (dictionary["version"], len(fields), request_fields) != ("task-features/1.3", 600, 207):
         raise ValueError
     selected = counters(fields)
+    classify = "--classify" in sys.argv
+    classes = []
     dimensions = {key: {"hits": 0, "measured": 0} for key in DIMENSIONS}
     analyzed = shortened = 0
     for line in stream:
@@ -73,6 +75,9 @@ def aggregate(stream):
         if not isinstance(text, str) or not text or type(clipped) is not bool:
             raise ValueError
         row = extract_task({"messages": [{"role": "user", "content": text}]})
+        if classify:
+            # One transient pair of enum positions per input, in stream order.
+            classes.append([fields[field]["domain"].index(row[field]) for field in ("category", "difficulty")])
         analyzed += 1
         shortened += int(clipped or row["first_truncated"] is True)
         # This classifier depends on the fraction of material in the complete input.
@@ -99,6 +104,7 @@ def aggregate(stream):
 
     return {
         "version": dictionary["version"], "fields": len(fields), "requestFields": request_fields,
+        **({"classes": classes} if classify else {}),
         "analyzed": analyzed, "shortened": shortened,
         "counts": {name: selected[name][2] for name in COLUMNS},
         "signals": {number: bucket for number, _, bucket in selected.values() if bucket[-1]},

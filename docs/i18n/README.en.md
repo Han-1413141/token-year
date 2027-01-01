@@ -214,6 +214,39 @@ Compare list prices in CNY per million tokens using your mix of priced input, ca
 
 **Try this next time** · Put long, reusable material at the start of your prompt and changing instructions at the end. See how your cache hit rate changes next time. Give two models a few similar tasks. Use the same acceptance criteria and track retries and total cost.
 
+### [Task categories and complexity](https://year.modelcost-ai.com/?lang=en#tasks)
+
+Each main Codex conversation is classified by your first request in that conversation during the year. Complexity is estimated up front based on the task category, depth of analysis, steps, verification needs, length and code involved. The rules cover Chinese and English best.
+
+**Task category** · Coding · Writing · Research · Data · Math · Translation · Planning · Creative work · Support · Operations · Information lookup · Other
+
+**Initial request complexity** · Low · Medium · High · Unclassified
+
+Usage and list prices grouped by conversation include only records that can be linked to a main conversation. Topics may change later, and conversations using multiple models may appear in several rows. Follow-ups and requests for a redo signal what you need.
+
+**[Task execution](https://year.modelcost-ai.com/?lang=en#execution)** · Median turn duration · Tool calls · Errors reported by tools · Subagent turns · Switches to this model
+
+Based on execution events recorded by Codex. Durations may include waiting time. A turn ending does not mean the task passed its acceptance checks. Blank fields indicate insufficient data. Only your follow-up messages in main Codex conversations are counted. A message can have multiple intents. Asking for a check or confirming something does not prove that the task passed its acceptance checks.
+
+### [Compare similar tasks](https://year.modelcost-ai.com/?lang=en#business)
+
+Model · Harness · Subscription plan
+
+Only one condition changes at a time. Options are sorted by cost per accepted task, lowest first. Costs include failed attempts, abandoned work and retries. A task counts as a first-attempt success only if it passes acceptance checks on the first try. Only recorded results within the same group are compared. Switching options does not guarantee the same results.
+
+- [Import ModelCost acceptance records](../delivery-boards.md) · `--delivery-boards`
+- [Review weekly and monthly usage and costs](../period-report.md) · `scripts/period-report.mjs`
+- [ModelCost Stats · 600 (207 + 393)](../feature-report.md) · `scripts/feature-report.py`
+- [OpenCost Stats 0.5.0 · pool-v1](../pool-report.md) · `scripts/pool-report.py`
+
+Generate weekly reports, monthly reports and usage forecasts from a local usage and cost report. Your file stays on your device.
+
+### [Community rankings based on real tasks](https://year.modelcost-ai.com/?lang=en#community)
+
+Each option needs at least 20 tasks from 5 or more sources in the same month, all of the same type and subject to the same acceptance criteria. No single source may account for more than 35% of tasks. Only verified community summaries are shown. Only public summaries are shown here. To see where you stand, select “Compare with others”.
+
+**Compare with others** · Once at least 20 initial requests have been classified, you can opt to upload just 3 aggregate figures, covering the number of categories, the share of high-complexity requests and the sample size. Category names, individual tasks and chats are never sent. An initial request is included in the comparison only if both its category and complexity are identified.
+
 ### Cost per accepted task · Optional
 
 [Import ModelCost acceptance records](../modelcost-outcomes.md) · `--outcomes`
@@ -289,7 +322,7 @@ npm run build
 
 Open `http://127.0.0.1:4326/`. Local development runs the Worker's SQL in memory with SQLite and resets on restart. `npm run demo` generates a fixed fictional example. The build validates Cloudflare Build Output and bundles the public site and Worker without deploying.
 
-For [self-hosting](../../worker/README.md), set `reportHost` in `public/site.js` to your hostname alone and configure D1 and the rate-limit namespace in `cloudflare.config.ts`. Defaults are `modelcost-token-year` for the Worker and `modelcost-year-2026` for D1. Apply `migrations/0001.sql` through `0005.sql` in order, skipping applied migrations. Build, then publish with `cf deploy --prebuilt`. A new hostname also requires regenerating reports and sharing cards. Existing HTML and PNG files retain the old destination.
+For [self-hosting](../../worker/README.md), set `reportHost` in `public/site.js` to your hostname alone and configure D1 and the rate-limit namespace in `cloudflare.config.ts`. Defaults are `modelcost-token-year` for the Worker and `modelcost-year-2026` for D1. Apply `migrations/0001.sql` through `0006.sql` in order, skipping applied migrations. Build, then publish with `cf deploy --prebuilt`. A new hostname also requires regenerating reports and sharing cards. Existing HTML and PNG files retain the old destination.
 
 ## Credits and licenses
 

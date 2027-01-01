@@ -13,9 +13,16 @@
     coveragePct: [90, 100],
     verifyPct: [0, 100],
     requestCount: [10, 10000000],
+    highPct: [0, 100],
+    kindCount: [1, 12],
+    profileCount: [20, 10000000],
   };
   const required = ['year', 'activeDays', 'modelCount', 'topPct', 'peakPct'];
-  const groups = [['unitMilliCny', 'outputPct', 'coveragePct'], ['verifyPct', 'requestCount']];
+  const groups = [
+    ['unitMilliCny', 'outputPct', 'coveragePct'],
+    ['verifyPct', 'requestCount'],
+    ['highPct', 'kindCount', 'profileCount'],
+  ];
   const record = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
 
   // Project primitives before any serialization, including when a caller passes a report by mistake.
@@ -133,7 +140,10 @@
   const key = 'token-year-2026/peers-key';
   const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
   const failure = (status) => Object.assign(new Error('YearPeers'), { status });
-  const metrics = ['activeDays', 'modelCount', 'topPct', 'peakPct', 'cachePct', 'unitMilliCny', 'verifyPct'];
+  const metrics = [
+    'activeDays', 'modelCount', 'topPct', 'peakPct', 'cachePct', 'unitMilliCny', 'verifyPct',
+    'highPct', 'kindCount',
+  ];
 
   function validResult(result, method, submitted) {
     if (!record(result)) return false;

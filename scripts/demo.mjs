@@ -1,4 +1,7 @@
-import { writeFileSync } from 'node:fs';
+import { parseDeliveryBoards } from '../src/delivery-boards.mjs';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { createTaskUsage } from '../src/task-usage.mjs';
+import { taskProfile } from '../src/task-profile.mjs';
 import { pairedReports } from '../src/pair.mjs';
 import { dayKey } from '../src/report.mjs';
 import { memories } from '../src/memories.mjs';
@@ -51,7 +54,26 @@ for (let i = 4; i < 365; i++) {
 const early = rows.filter((r) => r.client === 'codex' && new Date(r.hour).getHours() === 1);
 const lastMessage = early.at(-1);
 const nightJob = early[0];
+// 254 fictitious main sessions. Reuse the sample's actual per-model mix and list prices.
+const usage = createTaskUsage(2026);
+const profile = taskProfile();
+const categories = [0,0,0,0,0,0,1,1,1,2,2,2,3,3,4,5,6,7,7,8,9,10,11];
+for (let i = 0; i < 254; i++) {
+  const session = 'sample-' + i;
+  usage.start(session, +new Date('2026-01-01'));
+  const level = [0,0,0,0,1,1,1,1,2,2,1][i % 11];
+  profile.classify(session, categories[i % categories.length], level);
+  profile.dialogue(session, [i < 205 ? 1 : 0, i < 35 ? 1 : 0,
+    i < 92 ? 1 : 0, i < 76 ? 1 : 0], false);
+  for (let j = i; j < 1342; j += 254) profile.main(session, j < 1107 ? 118000 : null, j < 1185 ? j >= 1136 : null);
+}
+rows.filter(r => r.client === 'codex').forEach((r,i) => usage.add('sample-' + i % 254, {
+  at: r.hour, model: r.model, n: r.total, parts: r.parts,
+}));
+const deliveryBoards = parseDeliveryBoards(readFileSync(new URL('../examples/delivery-boards.json', import.meta.url), 'utf8'));
+if (!deliveryBoards.synthetic) throw Error('Only synthetic task data belongs in the public demo.');
 const { report: sample } = pairedReports({
+  deliveryBoards,
   asOf: dayKey(new Date(2026, 11, 31)),
   rows,
   frequencies: [{ 再: 2189 }],
@@ -77,6 +99,30 @@ const { report: sample } = pairedReports({
         materials: 102, steps: 110, acceptance: 79, scope: 117, safeguards: 45,
         format: 156, sources: 36, comparison: 68, iteration: 93, autonomy: 82,
       }).map(([key, hits]) => [key, { hits, measured: 254 }])),
+    },
+    taskProfile: profile.finish(usage),
+    execution: {
+      total: { turns: 1552, mainTurns: 1342, childTurns: 210, completed: 1136, aborted: 49, timed: 1107,
+        medianMs: 118000, modelCalls: 14587, toolCalls: 12408, toolResults: 9520, toolFailures: 349,
+        retries: 125, modelSwitches: 56 },
+      models: [
+        { model: 'gpt-5.2', turns: 823, childTurns: 130, aborted: 36, timed: 605, medianMs: 126000,
+          modelCalls: 8341, toolCalls: 7206, toolResults: 5500, toolFailures: 206, retries: 77, modelSwitches: 23 },
+        { model: 'gpt-5.4', turns: 729, childTurns: 80, aborted: 13, timed: 502, medianMs: 105000,
+          modelCalls: 6246, toolCalls: 5202, toolResults: 4020, toolFailures: 143, retries: 48, modelSwitches: 33 },
+      ],
+    },
+    dialogue: {
+      sessions: 254, multiSessions: 205, messages: 1952, followups: 1698, measured: 1524,
+      limitedSessions: 0, omitted: 0,
+      counts: {
+        dialogue_followup_questions: [326, 128], dialogue_corrections: [112, 76],
+        dialogue_supplements: [201, 110], dialogue_expansions: [82, 46], dialogue_redos: [55, 35],
+        dialogue_continuations: [302, 124], dialogue_confirmations: [155, 98],
+        dialogue_narrowings: [28, 19], dialogue_format_changes: [112, 67],
+        dialogue_verification_requests: [185, 92], dialogue_shorten_requests: [38, 30],
+        dialogue_detail_requests: [86, 64],
+      },
     },
     inputs: 1952,
     questions: 577,

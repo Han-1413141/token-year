@@ -4,7 +4,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { test } from 'node:test';
 import worker from '../worker/index.js';
 
-const migration = ['0001', '0002', '0003', '0004', '0005']
+const migration = ['0001', '0002', '0003', '0004', '0005', '0006']
   .map((name) => readFileSync(new URL('../migrations/' + name + '.sql', import.meta.url), 'utf8'))
   .join('\n');
 const origin = 'https://board.example';
