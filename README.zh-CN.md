@@ -9,7 +9,7 @@
 
 [English](README.md) · **简体中文** · [日本語](README.ja.md)
 
-[打开年度报告网站](https://year.modelcost-ai.com/?lang=zh) · [ModelCost 官网](https://modelcost-ai.com/) · [ModelCost 源码](https://github.com/Han-1413141/ModelCost)
+[打开年度报告网站](https://year.modelcost-ai.com/?lang=zh) · [ModelCost 官网](https://modelcost-ai.com/?lang=zh-CN) · [ModelCost 源码](https://github.com/Han-1413141/ModelCost/blob/main/docs/i18n/README.zh-CN.md)
 
 从电脑里留下的记录，生成一本可以离线翻阅的 2026 年度 Token 报告。看看你最晚几点给 AI 发过消息，哪天用量最高，最常用的模型陪你走过了多少天。
 
@@ -28,7 +28,15 @@ npm start
 
 双击 `my-year/token-year-2026.html`，用 Chrome 或 Edge 查看。按左右键或点击底部站点切换章节。点击用量数字显示完整整数，选中热力图后可用方向键逐格查看。点击有用量的日期或按 Enter 打开明细，移动鼠标或用左右键查看小时用量。封面和最后一站都能打开「微信分享」。
 
-目录里有三份文件。用 `token-year-2026.html` 阅读年报，`token-year-2026.json` 保留完整统计，`token-year-2026.entry.json` 仅包含可上榜的用量、模型和使用时间汇总。三份文件都请留在自己的电脑上，不要提交到公开仓库。再生成请换一个输出目录。
+请将三份文件留在自己的电脑上，不要提交到公开仓库。
+
+| `my-year/` 里的文件 | 内容 |
+| --- | --- |
+| `token-year-2026.html` | 可独立打开的交互式年报 |
+| `token-year-2026.json` | 完整统计与私人手记 |
+| `token-year-2026.entry.json` | 仅包含可自愿上榜的全年用量、模型和使用时间汇总 |
+
+为防止覆盖原有报告，再次生成时请换一个输出目录。
 
 ```sh
 node cli.mjs --out ./my-year/second --no-text
@@ -80,7 +88,13 @@ node cli.mjs --home /path/to/profile --out ./my-year/another
 }
 ```
 
-在项目目录执行 `node cli.mjs --memories .local/story.memories.json --out my-year/with-notes`。请将文件路径换成实际位置，原来使用的 `--home`、`--extra` 等参数也一同带上。日期、分钟、工具或高峰日总量与重新扫描的记录不符时会停止，避免把故事配错。`--no-text` 与 `--memories` 不能同时使用。
+在项目目录运行下面的命令。
+
+```sh
+node cli.mjs --memories .local/story.memories.json --out my-year/with-notes
+```
+
+请将文件路径换成实际位置，原来使用的 `--home`、`--extra` 等参数也一同带上。日期、分钟、工具、后台事件类型或高峰日总量与重新扫描的记录不符时会停止，避免把故事配错。`--no-text` 与 `--memories` 不能同时使用。
 
 - `minute` 是从本机自然日零点起的分钟数。`latest` 只写本人直接输入。`background` 只写「幕后」，`kind` 取自报告的 `relay`（任务交接）或 `schedule`（定时触发）。旧版标有 `relayed` 的手记需要核对新记录、移除该字段并重新归类。两类时间线都不能晚于记录时刻。凌晨五点前的记录可用 `前晚 22:40` 等形式补上前一晚 18:00 以后的背景。
 - 标题最多 24 字，摘要最多 110 字。可选 `steps` 按时间先后写 1 至 4 条，每条最多 124 字。高峰日有时间线时可加 `groups`，最多列 3 组互不重叠的任务用量，组名不能重复，每个最多 20 字。先按响应去重，再把同一天的子任务沿父线程归回主对话。归属不明的部分不要分摊。程序校验字段和合计上限，不替作者验证事实。
@@ -132,15 +146,15 @@ node cli.mjs --extra usage.json --extra-only --out my-year/import
 
 首页点「什么是脱敏摘要？」即可试用一张虚构工作卡。在「怎样用 ModelCost 比较成本？」中查看工作贡献与私人日记的区别。打开这两页、切换类别或保存日记都不提交数据。
 
-年报复用了 [ModelCost Stats](https://github.com/Han-1413141/ModelCost/tree/main/opencost-stats) 0.5.0 的本地提取代码，字段版本为 `task-features/1.3`。600 个字段中，207 个只使用请求发起时可得的证据。单任务版本还能读取执行、费用、验收等记录。年报按 Codex 主对话汇总首问，每段取当年最早可辨认的发言，沿用本项目的清洗规则，至多取前 8,192 个 UTF-16 代码单元。通过本机管道交给 Python，年报只保存 12 个布尔特征的命中和可判断数量、对话数、截短数与版本信息。这些特征可同时出现，不能据此判断交付成功。缺 Python 或解析失败时仍会生成基础年报。使用 `--no-text` 就会跳过该步骤。
+年报复用了 [ModelCost Stats](https://github.com/Han-1413141/ModelCost/blob/main/modelcost-stats/i18n/README.zh-CN.md) 0.5.0 的本地提取代码，字段版本为 `task-features/1.3`。600 个字段中，207 个只使用请求发起时可得的证据。单任务版本还能读取执行、费用、验收等记录。年报按 Codex 主对话汇总首问，每段取当年最早可辨认的发言，沿用本项目的清洗规则，至多取前 8,192 个 UTF-16 代码单元。通过本机管道交给 Python，年报只保存 12 个布尔特征的命中和可判断数量、对话数、截短数与版本信息。这些特征可同时出现，不能据此判断交付成功。缺 Python 或解析失败时仍会生成基础年报。使用 `--no-text` 就会跳过该步骤。
 
-源码中的 `src/opencost_stats/` 仅包含本地计算依赖，遵循 [OpenCost contributors 的 MIT 许可](public/opencost.LICENSE.txt)，网页构建不包含 Python 源码和本机统计。用真实业务比较费用时，请另行选取工作内容与验收标准相近的任务，在 ModelCost 客户端核对贡献字段、费用依据和分享范围。
+源码中的 `src/modelcost_stats/` 仅包含本地计算依赖，遵循 [OpenCost contributors 的 MIT 许可](public/opencost.LICENSE.txt)，网页构建不包含 Python 源码和本机统计。用真实业务比较费用时，请另行选取工作内容与验收标准相近的任务，在 ModelCost 客户端核对贡献字段、费用依据和分享范围。
 
-本地复用 [ModelCost 的 VBTI 规则](https://github.com/Han-1413141/ModelCost/blob/main/docs/vbti.md)，使用有证据支持的代理、轮次、深度和工具指标，不能替代完整测评。可以直接到 [VBTI 页面](https://modelcost-ai.com/vbti/test/) 体验测评，或查看 [ModelCost 首页](https://modelcost-ai.com/)的成本比较与脱敏摘要。
+本地复用 [ModelCost 的 VBTI 规则](https://github.com/Han-1413141/ModelCost/blob/main/docs/vbti.md)，使用有证据支持的代理、轮次、深度和工具指标，不能替代完整测评。可以直接到 [VBTI 页面](https://modelcost-ai.com/vbti/test/?lang=zh-CN) 体验测评，或查看 [ModelCost 首页](https://modelcost-ai.com/?lang=zh-CN)的成本比较与脱敏摘要。
 
 需要把数据用于自己的 VBTI 反馈时，在年报里选一天，预览、导出 ModelCost 私人日记。只带当天的 Codex 汇总计量。可自行勾选少量已核对的任务类别。默认不带任务，不传对话、路径、账号、会话标识、用量或金额。导出文件包含日期、时区和计量，仍应妥善保管。
 
-将导出的 JSON 交给 [ModelCost 官方客户端](https://github.com/Han-1413141/ModelCost)，按页面提示用 `journal-prepare` 本地验证。只有本人确认预览和存储范围后才可另行提交。私人回执应仅在本机查看，避免把凭证贴进对话或公开仓库。此流程独立于榜单。
+将导出的 JSON 交给 [ModelCost 官方客户端](https://github.com/Han-1413141/ModelCost/blob/main/docs/i18n/README.zh-CN.md#contribute)，按页面提示用 `journal-prepare` 本地验证。只有本人确认预览和存储范围后才可另行提交。私人回执应仅在本机查看，避免把凭证贴进对话或公开仓库。此流程独立于榜单。
 
 ## 公开与分享
 
@@ -168,5 +182,5 @@ npm run build
 
 - 经典立绘出自 [ZipZipPipe《AI 娘化》](https://www.pixiv.net/artworks/148186519) 和[续作](https://www.pixiv.net/artworks/150718881)，鲸鱼娘原型由上善无形设计，MiMo 兔娘来自[甶丶](https://github.com/lmy414/ai-girl-stickers/issues/35)。保留来源与署名，非商业使用。各图的授权范围、生图去底及转码说明和上游透明版来源见[立绘说明](public/portraits.LICENSE.txt)，请勿将整套角色按 MIT 分发。
 - 本地 VBTI 排序与角色图集来自 [OpenCost contributors](https://github.com/Han-1413141/ModelCost/tree/6cbcbd219098df8e6e33e016e0a159a131f15448/shared)，见 [MIT 声明](public/opencost.LICENSE.txt)。
-- 邀请码使用 [qrcode-generator 2.0.4](https://github.com/kazuhikoarase/qrcode-generator)。`public/qrcode.js` 是该版本的 `dist/qrcode.js`，见 [MIT 声明](public/qrcode.LICENSE.txt)。
+- 二维码使用 [qrcode-generator 2.0.4](https://github.com/kazuhikoarase/qrcode-generator)。`public/qrcode.js` 是该版本的 `dist/qrcode.js`，见 [MIT 声明](public/qrcode.LICENSE.txt)。
 - 图标选自 [Lobe Icons](https://github.com/lobehub/lobe-icons)，见 [MIT 声明](public/icons.LICENSE.txt)。品牌名称及商标归各自权利人所有。

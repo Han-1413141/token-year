@@ -63,3 +63,24 @@ test('browser detection, RTL and local template values work without storage or n
   assert.ok(ui.msg`You used ${value} on ${'April 5'}.`.includes(value));
   assert.equal(ui.label('non-catalogued value'), 'non-catalogued value');
 });
+
+test('report panels link to the selected language without passing any report data', () => {
+  const context = { window: {}, URL };
+  runInNewContext(read('chapters.js'), context);
+  const root = 'https://github.com/Han-1413141/ModelCost/blob/main/';
+  for (const { value: code } of boot('').options) {
+    context.window.YearLocale = boot('?lang=' + code);
+    let body;
+    const { actions } = context.window.yearChapters({
+      get: () => ({}),
+      modal: (_, html) => { body = html; },
+    });
+    const collector = root + 'modelcost-stats/i18n/README.' + code + '.md';
+    const contribution = root + 'docs/i18n/README.' + code + '.md#contribute';
+    const links = () => [...body.matchAll(/href="(https:\/\/github\.com[^"]+)"/g)].map(match => match[1]);
+    actions.contributeInfo();
+    assert.deepEqual(links(), [collector, contribution]);
+    actions.features();
+    assert.deepEqual(links(), [collector]);
+  }
+});

@@ -1,4 +1,4 @@
-# Token Year · Filipino
+# Token Year · Ang iyong 2026 kasama ang AI
 
 <details>
 <summary>🌐 Mga wika (39)</summary>
@@ -7,13 +7,16 @@
 
 </details>
 
-[Website](https://year.modelcost-ai.com/?lang=fil) · [Source code](https://github.com/Han-1413141/token-year) · [Buong gabay · en](../../README.md) · [Lisensiya · MIT](../../LICENSE)
+[Buksan ang Token Year](https://year.modelcost-ai.com/?lang=fil) · [ModelCost](https://modelcost-ai.com/?lang=fil) · [ModelCost sa GitHub](https://github.com/Han-1413141/ModelCost/blob/main/docs/i18n/README.fil.md)
 
-Ginagawang interactive na ulat para sa 2026 ng Token Year ang kasaysayan ng mga AI session na nakaimbak sa device mo.
+Hanggang anong oras ka nagpuyat sa pakikipag-usap sa AI? Saang araw ka gumamit ng pinakamaraming token, at aling modelo ang lagi mong binabalikan? Ginagawang ulat ng Token Year ang kasaysayan ng mga session sa iyong computer para mabalikan mo ang 2026 kahit offline.
 
-Balikan ang araw na pinakaabala ka, tingnan ang paggamit mo kada oras at alamin kung aling mga modelo ang pinakamadalas mong ginamit.
+![Isang tren sa ilalim ng buwan](../../public/art/cover.webp)
 
-## Mabilis na pagsisimula
+Pumipili ng wika ang website at offline na ulat ayon sa mga kagustuhan mo sa browser. Pumili sa 39 na wika at panrehiyong baryante sa kanang sulok sa itaas o idagdag ang `?lang=en`, `?lang=zh` o `?lang=ja` sa URL. Hindi kailangang mag-scan muli kapag nagpapalit ng wika. Mananatili ang mga tala mo sa wikang ginamit mo sa pagsulat.
+
+<details>
+<summary>Mabilis na pagsisimula</summary>
 
 Gamitin ang computer na pinag-imbakan ng mga session mo. I-install ang Git, Node.js 24 at npm. Kung gusto mong suriin ang mga unang kahilingan, kailangan mo ng Python 3.11 o mas bago.
 
@@ -34,17 +37,17 @@ Sa ikalawang pagpapatakbo, pumili ng bagong folder para sa output. Sa halimbawan
 node cli.mjs --out ./my-year/second --no-text
 ```
 
-## Ano ang binibilang
+### Ano ang binibilang
 
 Kasama sa kabuuan ang naitalang paggamit ng input, output at cache, pati sa mga gawaing tumakbo sa background. Maaaring may kulang dahil sa mga naburang file at session na nasa cloud lang.
 
 Maaaring iba ang tinatayang gastos sa API sa aktuwal mong bayarin.
 
-## Pagkapribado
+### Pagkapribado
 
 Panatilihing pribado ang HTML at buong JSON. Kung sasali ka sa ranggo, suriin at isumite lang ang `my-year/token-year-2026.entry.json`.
 
-## Prompt para sa lokal na AI assistant
+### Prompt para sa lokal na AI assistant
 
 Gumamit ng assistant na pinapanatili sa computer mo ang nilalaman ng mga file at ang output ng terminal. Kung hindi ito posible, ikaw mismo ang magpatakbo ng mga command.
 
@@ -55,6 +58,174 @@ Ibuod ang kabuuang bilang ng token, araw na pinakaabala ako, pinakamadalas kong 
 Huwag ipadala kahit saan ang datos ko o isali ako sa ranggo.
 ```
 
-## Kaugnay na proyekto
+</details>
 
-[ModelCost](https://modelcost-ai.com/?lang=fil) · [Source code](https://github.com/Han-1413141/ModelCost)
+## Gumawa ng sarili mong ulat
+
+Sa computer kung saan nakatago ang kasaysayan ng mga session mo, i-download o i-clone ang [Token Year](https://github.com/Han-1413141/token-year). Buksan sa terminal ang direktoryo ng proyekto. Gamitin ang Node.js 24 at npm. Gumagamit ng Python 3.11+ at ng karaniwang library nito ang opsiyonal na pagsusuri sa mga unang kahilingan. Kailangan ng internet para mai-install ang mga dependency. Sa paggawa ng ulat, binabasa ang mga lokal na log sa mismong kinalalagyan ng mga ito. Gumagana ito offline at hindi kailangang mag-sign in.
+
+```sh
+npm ci
+npm start
+```
+
+Buksan ang `my-year/token-year-2026.html` sa Chrome o Edge. Gamitin ang mga arrow key o ang mga hintuan sa ibaba para lumipat ng kabanata. I-click ang bilang ng token para makita ang eksaktong dami. Ituon ang focus sa heatmap at gamitin ang mga arrow key para magpalipat-lipat ng petsa. I-click ang araw na may aktibidad o pindutin ang Enter para makita ang mga detalye. Pagkatapos, itapat ang pointer sa tsart o gamitin ang mga arrow pakaliwa at pakanan para suriin ang bawat oras.
+
+Itago sa computer mo ang tatlong file at huwag ilagay sa mga pampublikong repository.
+
+| File sa `my-year/` | Nilalaman |
+| --- | --- |
+| `token-year-2026.html` | Interaktibong ulat na may lahat ng kailangan para gumana nang mag-isa |
+| `token-year-2026.json` | Kumpletong estadistika at mga pribadong tala |
+| `token-year-2026.entry.json` | Mga kabuuan lang para sa taon, modelo at aktibidad na puwedeng isama sa opsiyonal na ranggo |
+
+Pumili ng bagong direktoryo para sa output sa bawat pagpapatakbo. Pinipigilan ng CLI ang pagpatong sa mga dati nang ulat.
+
+```sh
+node cli.mjs --out ./my-year/second --no-text
+node cli.mjs --home /path/to/profile --out ./my-year/another
+```
+
+Bilang default, ginagamit ng scanner ang home directory mo at sinusunod nito ang `CODEX_HOME` para sa Codex. Gamitin ang `--home` para pumili ng dati nang profile. Gamitin ang `--no-text` para laktawan ang pagsusuri ng mga mensahe, kabilang ang bilang ng mga karakter, mga parirala, kategorya ng unang kahilingan at mga kaugnay na sukatan sa talaan. Kailangan pa ring suriin ang mga event ng session para mabilang ang mga token.
+
+### Kopyahin ang prompt na ito sa isang lokal na AI assistant
+
+Gumamit ng assistant na kayang panatilihin sa computer mo ang pribadong datos. Kung nagpapadala ito ng nilalaman ng file o output ng terminal sa isang serbisyo sa cloud, ikaw mismo ang magpatakbo ng mga utos sa itaas.
+
+> Gawin sa computer na ito ang ulat ko sa Token Year para sa 2026 gamit ang https://github.com/Han-1413141/token-year. Suriin ang code at mga dependency, tiyaking may Node.js 24 at tingnan kung may opsiyonal na Python 3.11+, pagkatapos ay sundin ang README. I-scan nang offline ang lahat ng sinusuportahang lokal na AI tool, pati ang mga naka-compress at naka-archive na session, at alisin ang mga dobleng tala hangga't maaari. Unahin ang paggawa ng HTML, kumpletong JSON at hiwalay na token-year-2026.entry.json. Gamitin ang mga timestamp at tool para matiyak kung aling mensahe ang ipinadala ko sa pinakagabing oras at ano ang mga pangunahing gawain ko sa araw na pinakamataas ang paggamit ko. Para sa maiikling follow-up, balikan lamang ang parehong pag-uusap. Ihiwalay sa sarili kong mga mensahe ang mga pagpapasa ng gawain, nakaiskedyul na pagpapatakbo at mga pagpapatuloy sa background. Kung mapapatunayan mo ang mga detalye, gamitin ang --memories at bagong direktoryo para sa output at ilarawan sa sarili mong pananalita ang mga gawain at mahahalagang pagbabago. Ilagay sa seksiyon ng background ang mga pagpapasa ng gawain at nakaiskedyul na pagpapatakbo. Buksan ang HTML sa wikang Filipino. Ibuod ang kabuuang token sa taon, petsa, oras at gawain sa mensaheng iyon, araw na may pinakamaraming paggamit kasama ang nangunang modelo at mga oras ng pinakamataas na paggamit, pinakamataas na paggamit kahapon, nangunang modelo at saklaw ng datos. Tantiyahin sa CNY ang katumbas na gastos sa API ayon sa modelo, input, cache at output. Isama ang saklaw at petsa ng mga presyo. Lokal na suriin ang mga parirala, unang kahilingan, buod ng mga gawain, antas ng pagsisikap sa pangangatwiran, paraan ng pagtutulungan at VBTI. Laktawan ang anumang walang ebidensiya. Huwag kailanman magpadala ng mga log, pag-uusap, ulat o personal na impormasyon sa ibang lugar. Huwag mo akong isali sa ranggo.
+
+## Ano ang nakikita ng scanner
+
+Gumagana offline ang [Tokscale](https://github.com/junhoyeo/tokscale) 4.30.0 para sa mga client gaya ng Claude Code, OpenCode, DeepSeek Harness, Cursor, Gemini CLI, Copilot, Antigravity, Qwen, Kimi, Trae at WorkBuddy. Para sa bawat araw, inihahambing ang mga kabuuan kada araw at kada oras at isang beses lang binibilang ang mga ito. Ang Synthetic ay isang channel na hinango sa ibang mga client at walang idinaragdag na hiwalay na kabuuan. May kani-kaniyang lokal na parser ang Codex at SClaw.
+
+- Sinusuri ng Codex ang `sessions`, `archived_sessions`, mga naka-compress na archive at mga inilipat na direktoryong nakaayos ayon sa petsa. Inuuna nito ang mga tala ng tugon, inaalis ang mga doble batay sa ID ng tugon at nilalaktawan ang mga mas lumang snapshot sa mga pag-uusap na may mga tala ng tugon. Sa mga session na pawang lumang format ang gamit, umaasa ito sa `token_count`. Maaaring may makaligtaan o mabilang nang doble kung halo-halo ang format, may mga nawawalang ID o sira ang mga log.
+- Kasama sa mga kabuuan ang naitalang input, output at aktibidad sa cache, pati ang trabaho sa background at ng mga subagent. Isang beses lang binibilang ang mga token para sa pangangatwiran at cache na kasama na sa kabuuan. Mga tala ito ng paggamit. Tingnan ang mga singil sa bill ng provider para malaman ang aktuwal na halaga.
+- Maaaring may mga puwang kung nasa cloud lamang ang kasaysayan, walang kopya sa cache ng mga tala ng Cursor, may kulang na field ng paggamit o may naburang file. Maaaring matagalan ang unang pag-scan kung maraming datos. Hintaying matapos ito bago buksan ang ulat.
+
+### Mag-import mula sa ibang tool
+
+Magbigay ng timestamp na may time zone, client, modelo at nakuwenta nang kabuuang bilang ng token. Hindi kailangan ang teksto ng mensahe. Idagdag lamang ang mga event na wala sa resulta ng pag-scan. Hindi maaasahan ang importer na matukoy at maalis ang lahat ng dobleng tala mula sa magkakaibang pinagmulan.
+
+```json
+[{"timestamp":"2026-12-30T21:20:00+08:00","client":"My CLI","model":"example","total":182900}]
+```
+
+Gamitin ang unang utos para pagsamahin ang mga pinagmulan ng datos o ang pangalawa para gamitin lang ang inangkat na datos.
+
+```sh
+node cli.mjs --extra usage.json --out my-year/combined
+node cli.mjs --extra usage.json --extra-only --out my-year/import
+```
+
+## Mga pribadong tala
+
+Kapag pinatakbo ang `npm start`, gumagawa rin ito ng mga tala mula sa mga mensaheng matutukoy na galing sa user sa Codex, Claude Code, WorkBuddy, DSH, OpenCode, MiMo Code at SClaw. Kasama pa rin sa kalendaryo at mga pinakamataas na antas ng paggamit ang mga client na paggamit lang ang itinatala. Pangunahing saklaw ng mga tuntunin sa keyword ang Tsino at Ingles. Gumagamit ang mga awtomatikong tala ng mga paunang itinakdang paksa, label para sa mga detalye at oras, at may timeline na mapapalawak kung maaari. Puwedeng magkamali sa pag-uuri ng gawain.
+
+- Para sa maikling follow-up gaya ng “ituloy”, maaaring balikan ang hanggang 12 oras na konteksto sa parehong client at pag-uusap. Kapag tumawid sa hatinggabi, maaaring bumalik hanggang 18:00 ng nakaraang gabi. Kung malabo ang paksa, maaaring oras lang ang ipakita ng ulat.
+- Sa araw na may pinakamataas na paggamit, sa iisang paksa binibilang ang bawat mensaheng maaaring uriin. Ang dalawang pinakamadalas na paksa ang naglalarawan sa pinag-usapan ninyo. Hindi matutukoy sa bilang ng mensahe kung ilang token ang ginamit sa bawat gawain.
+- Hiwalay na ipinapakita ang mga pagpapasa ng gawain ng assistant at mga nakaiskedyul na gawain kapag alam ang oras ng mga ito.
+
+### Magdagdag ng mga detalyeng napatunayan
+
+Ihambing ang `activity.latestMessage`, `activity.background`, `peak` at `dates[peak]` sa kumpletong JSON mo sa mga lokal na tala. Mag-save ng isa o higit pang katugmang tala sa isang pribadong file gaya ng `.local/story.memories.json`. Gawa-gawa ang halimbawa sa ibaba.
+
+```json
+{
+  "latest": {
+    "date": "2026-03-08", "minute": 85, "client": "codex",
+    "title": "Mga huling pixel",
+    "summary": "Lumampas sa plataporma ang tren. Nang ilipat ang tanda ng hintuan, tumigil ito sa ilalim ng ilaw.",
+    "steps": [["01:12", "Pinabagal ang tren para matukoy kung saan ito lumilihis."], ["01:25", "Sinubukan ang bagong tanda."]]
+  },
+  "background": {
+    "date": "2026-04-06", "minute": 167, "client": "dsh", "kind": "relay",
+    "title": "Huling pangkat ng kuha",
+    "summary": "Ipinasa ng dalawang assistant ang indeks ng album. May ilang petsa pang dapat suriin.",
+    "steps": [["02:47", "Natanggap ng ikalawang assistant ang indeks."]]
+  },
+  "peak": {
+    "date": "2026-08-15", "total": 2000000,
+    "title": "Sabado ng mga litrato",
+    "summary": "Inalis ang mga duplikado at ginamit ang mga tiket sa tren para suriin ang oras sa kamera.",
+    "steps": [["10:00", "Pinagsama ang magkakaparehong litrato."], ["15:10", "Pumili ng pabalat."]],
+    "groups": [["Pag-ayos ng litrato", 1200000], ["Mga pahina ng album", 500000]]
+  }
+}
+```
+
+```sh
+node cli.mjs --memories .local/story.memories.json --out my-year/with-notes
+```
+
+Gamitin muli ang anumang orihinal na opsiyong `--home` at `--extra`. Hihinto ang CLI kung hindi tugma sa bagong scan ang petsa, minuto, client, uri ng aktibidad sa background o kabuuan sa araw ng pinakamataas na paggamit. Hindi puwedeng pagsabayin ang `--memories` at `--no-text`.
+
+- Binibilang ng `minute` ang mga minuto mula hatinggabi sa lokal na oras. Gamitin lang ang `latest` para sa direktang input ng user at ang `background` para sa event na `relay` o `schedule`. Suriin muli ang mga lumang tala na may `relayed`, alisin ang field na iyon at uriin muli ang mga tala. Walang alinman sa dalawang timeline ang dapat lumampas sa oras ng kaukulang event. Para sa mga event bago mag-05:00, gamitin ang eksaktong unlapi sa `前晚 22:40` para tukuyin ang nakaraang gabi mula 18:00.
+- Hanggang 24 na karakter ang pamagat at 110 ang buod. Ang opsiyonal na `steps` ay tumatanggap ng 1–4 na entry na hanggang 124 na karakter bawat isa. Dapat na mas huli ang oras ng bawat kasunod na entry. Kung may mga hakbang ang tala ng pinakamataas na paggamit, maaari itong magsama ng hanggang tatlong `groups` na walang magkakaparehong miyembro at may magkakaibang pangalang hanggang 20 karakter. Alisin muna ang mga dobleng tugon, saka tuntunin ang mga subtask sa parehong araw pabalik sa mga pinagmulan nitong thread. Huwag italaga sa anumang pangkat ang hindi tiyak na paggamit. Format at kabuuan ang sinusuri sa validation. Tiyakin ang mga detalye gamit ang mga orihinal na tala.
+- Nananatili ang mga tala sa kumpletong HTML at JSON. Huwag isama ang mga sipi, path, pangalan, account at kredensiyal. Walang ganitong mga tala sa mga card, entry sa ranggo at pang-isang-araw na talaan ng VBTI.
+
+## Pag-unawa sa mga bilang
+
+Ang 1 trilyon ay katumbas ng 1,000 B. Ang B, M at K ay nangangahulugang bilyon, milyon at libo. Eksaktong buong bilang ang batayan ng ranggo.
+
+- **Mga petsa** ang sumusunod sa time zone ng computer mo. Saklaw ng ulat ang 2026. Ang kahapon ay ang araw bago ginawa ang ulat. Ang aktibidad mula 22:00 hanggang 04:59 ay itinuturing na iisang gabi na nakatala sa petsa ng pagsisimula nito. Sinusunod ng mga kabuuang token ang mga petsa sa kalendaryo kahit sa paglipat ng taon.
+- **Mga modelo** ang isinasaayos ayon sa bilang ng token. Batay sa mga pangalan ang pagpapangkat sa mga pamilya ayon sa provider. Nakabatay ang una at huling bersiyon sa naitalang mga petsa. Kung pang-araw-araw na tala lang ang mayroon, walang ipinapalagay na pagkakasunod-sunod sa loob ng isang araw. Mula sa mga label ng log ang mga plan ng Codex. Maaaring mabilang sa higit sa isang plan ang mga araw na may maraming label. Buksan ang mga detalye ng plan para makita ang mga petsa at bersiyon. Nagbabago ang konstelasyon ayon sa modelo at may mga modelong iisa ang larawang gamit. Saklaw ng galeriya sa kanang sulok sa itaas ang 14 na pamilya, kabilang ang klasikong larawan ng DeepSeek na nakasuot ng asul at puting bestida at may buntot ng balyena sa kanan. Kasama pa rin sa bilang ang mga hindi nakilalang modelo.
+- **Teksto** ang sinusuri mula sa mga mensaheng matutukoy na galing sa user sa pitong client sa itaas. Sinisikap ng mga filter na ibukod ang mga tool, isiningit na tagubilin at agent. Maaaring makalusot ang idinikit na materyal at mga awtomatikong prosesong walang marka. Itinatago ng pribadong ulat ang pinakamadalas na karakter na Han at pinakamadalas na inuulit na pariralang puro karakter na Han, pati ang bilang ng bawat isa. Ang mga parirala ay may 2–18 karakter mula sa mga mensaheng hanggang 1,000 karakter at isang beses lang binibilang bawat mensahe. Maaaring maiwan ang mga pangalan o sensitibong detalye kahit matapos salain. Gamitin ang `--no-text` para laktawan ito.
+- **Mga gawain** ang hinihinuha mula sa unang makikilalang mensahe sa bawat pangunahing thread ng Codex. Inilalarawan ng mga kategorya ang layunin. Para matukoy ang antas ng pagsisikap sa pangangatwiran at paraan ng pagtutulungan, kailangan ang mga tahasang marka sa pangunahing palitan. Hiwalay na binibilang ang mga pagtawag sa tool at ang mga subagent na may marka.
+- **Mga mensahe sa hatinggabi at madaling araw** ang isinasaayos mula 05:00 hanggang 04:59 ng susunod na umaga. Kung magkatabla, inuuna ang mas kamakailang petsa. Tanging mga direktang mensaheng may timestamp at ipinadala noong 2026 ang kasama. Ipinapakita ng ulat ang aktuwal na petsa at binibilang ang magkakaibang petsa sa kalendaryo na may mensahe mula 00:00 hanggang 04:59. Lalabas lang ang modelo ng Codex kapag nagtutugma ang ebidensiya sa loob ng palitan. Nilalaktawan ang pahina kung walang tumutugmang mensahe o kung ginamit ang `--no-text`. Hindi kailanman ipinapalit sa mensahe ang timestamp ng paggamit.
+- **Trabaho sa background** ang seksiyong nagpapakita ng pinakahuling matutukoy na pagpapasa ng gawain o nakaiskedyul na pagsisimula. Sinusuri ng scanner ang mga marka ng thread, pinagmulan at automation. Ibinubukod nito sa direktang input ang di-interaktibong Codex exec, mga pagpapatakbong walang interface at mga subagent. Minamarkahan ng ilang tool ang mga papasok na tagubilin bilang mga mensahe ng user. Sa memorya, ipinapares ng scanner ang mga palabas na tagubilin ng Codex sa mga natanggap na mensahe batay sa client, mga available na session ID, pagkakasunod-sunod, pagitan na hanggang sampung minuto at magkatugmang argumento para sa maiikling mensahe o buong tekstong pinagpareho ang format para sa mahahaba. Isang beses lang ginagamit ang bawat pares. Hindi sapat ang mga RPC ID lang. Maaaring hindi matukoy ang maiikling pagpapasa, mga nawawalang log at iba pang script. Ipinapakita ng trigger na nagsimula ang trabaho. Walang katiyakang natapos ito.
+- **Mga araw ng pinakamataas na paggamit** ang pinagbabatayan sa pagsasama ng paggamit ng iisang modelo sa iba't ibang tool. Mga araw lang na may aktibidad ang kasama sa pagkuha ng average. Kung tabla, nangunguna ang mas maagang araw o oras. Suriin ang limang nangungunang araw o pumili ng anumang petsang may aktibidad sa heatmap para makita ang ranggo, mga modelo at tool nito. Para maipakita ang tsart kada oras, dapat na katumbas ng kabuuan sa araw ang pinagsamang bilang ng bawat oras. Matutukoy lang ang nangungunang modelo sa isang oras kung kumpleto ang datos ng mga modelo sa oras na iyon. Nananatili sa pribadong ulat at kumpletong JSON ang mga eksaktong kabuuan bawat araw at mga oras. Ipinapakita ng mga opsiyonal na heatmap sa card ang paghahambing ng antas ng aktibidad.
+
+## Tinatayang katumbas na halaga sa API sa CNY
+
+Ginagamit ng [offline na talaan ng presyo](../../src/pricing.mjs) ang mga batayang singil ng text API at ang [gitnang palitan ng USD/CNY](https://www1.xinhuanet.com/fortune/20261231/84274289c8bb42bdbfc99fe53ad90667/c.html) noong Disyembre 31, 2026 na 6.6988 CNY bawat USD. Walang ipinadadalang kahilingan para sa presyo habang ginagawa ang ulat.
+
+Para sa [OpenAI](https://developers.openai.com/api/docs/pricing) at [Gemini](https://aistudio.google.com/docs/pricing), ginagamit ang karaniwang singil sa maikling konteksto. Para sa [Gemini Argon](https://cloud.google.com/blog/products/ai-machine-learning/gemini-4-argon-available-on-google-cloud), ginagamit ang karaniwang singil matapos ang promosyon, at para sa [DeepSeek](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/), ang singil sa mga oras na mababa ang demand. Hindi saklaw ng tantiya ang mga pagbabago ng presyo sa nakaraan, mahahabang konteksto, antas ng serbisyo, mga saklaw ng oras, subscription at diskuwento.
+
+Magkakaiba ang singil bawat milyong token para sa input na wala sa cache, pagbabasa mula sa cache, hiwalay na pagsusulat sa cache at output. Sa Codex, kasama sa input ang mga cache hit at sa output ang pangangatwiran. Pinaghihiwalay ng Tokscale ang mga bahaging iyon. Ginagamit lang ang mga lokal na presyo kung tugma sa kabuuan ang suma ng mga bahagi. Kung hindi, maaaring gamitin ang mapagkakatiwalaang halaga mula sa tool o ang tantiya sa USD mula sa katalogo ng Tokscale kung mayroon. Isang beses lang binibilang ang bawat tala.
+
+Saklaw lang ng pangunahing halaga ang paggamit na may nakatalang presyo. Nagsisimula ang kalkulador para sa buong taon sa average na singil para rito, na maaari mong baguhin. Maaaring iba ang proporsiyon ng mga modelo o paggamit ng cache sa bahaging walang presyo.
+
+## ModelCost at VBTI
+
+Tingnan sa homepage ang isang kathang-isip na gawain na may ilang detalyeng itinago. Makikita mo kung paano naiiba ang pagbabahagi ng gawain para sa paghahambing ng gastos sa pagtatago ng pribadong talaarawan. Walang isinusumite kapag nagbukas ka ng mga halimbawa, lumipat ng kategorya o nag-save ng talaarawan.
+
+Ginagamit ng [ModelCost Stats](https://github.com/Han-1413141/ModelCost/blob/main/modelcost-stats/i18n/README.fil.md) 0.5.0 ang `task-features/1.3`. Sa 600 field nito, 207 ang maaaring gumamit ng ebidensiyang mayroon na noong humiling ang user. Pinoproseso rin ng hiwalay na tool ang datos tungkol sa pagsasagawa, gastos at pagtanggap sa resulta. Sa bawat pangunahing pag-uusap sa Codex, sinasala ng Token Year ang unang makikilalang kahilingan noong 2026 at ipinapasa sa Python ang hanggang 8,192 UTF-16 code unit nito sa pamamagitan ng lokal na pipe. Ang itinatago lang nito ay ang bilang ng mga tumugma at ng mga maaaring suriin para sa bawat isa sa 12 katangiang Boolean, bilang ng mga pag-uusap at pagputol ng teksto, at mga detalye ng bersiyon. Maaaring magsabay ang mga katangian at hindi sapat ang mga ito para patunayang matagumpay ang gawain. Magagawa pa rin ang ulat kahit walang Python o pumalya ang pag-parse. Nilalaktawan ng `--no-text` ang hakbang na ito.
+
+Lokal na tumatakbo ang bahagi ng tool sa `src/modelcost_stats/` na saklaw ng [lisensiyang MIT](../../public/opencost.LICENSE.txt). Hindi kasama sa build ng site ang Python at mga personal na estadistika. Para sa aktuwal na paghahambing, pumili ng mga gawaing magkatulad ang saklaw at pamantayan sa pagtanggap. Suriin sa ModelCost ang ebidensiya, gastos at mga opsiyon sa pagbabahagi.
+
+Ginagamit ng lokal na [mga tuntunin ng VBTI](https://github.com/Han-1413141/ModelCost/blob/main/docs/vbti.md) ang mga makukuhang palatandaan tungkol sa mga agent, palitan, lalim at mga tool. Para sa buong pagtatasa, bisitahin ang [VBTI](https://modelcost-ai.com/vbti/test/?lang=fil).
+
+Para sa pribadong puna, pumili ng isang araw at suriin ang talaarawan bago ito i-export. Kasama rito ang petsa, time zone at pinagsama-samang sukatan ng aktibidad sa Codex. Opsiyonal ang mga beripikadong kategorya ng gawain at hindi kasama ang mga ito bilang default. Hindi kasama ang mga pag-uusap, path, account, session ID, bilang ng token at halaga ng gastos. Suriin ang bisa ng JSON sa iyong device gamit ang `journal-prepare` sa [client ng ModelCost](https://github.com/Han-1413141/ModelCost/blob/main/docs/i18n/README.fil.md#contribute). Isumite ito nang hiwalay pagkatapos mo lang makumpirma ang preview at saklaw ng pag-iimbak. Panatilihing pribado ang mga resibo at kredensiyal. Hiwalay ang prosesong ito sa leaderboard.
+
+## Magbahagi ng card o sumali sa leaderboard
+
+Naka-embed sa HTML ang mga script at larawan. Hinaharangan nito ang mga kahilingan para sa datos sa network. Opsiyonal ang pagbabahagi.
+
+**Mga card.** Buksan ang mga opsiyon sa pagbabahagi mula sa pabalat o huling hintuan. Piliin ang tren sa liwanag ng buwan o isa sa 14 na kasamang AI. Kung may katugma ang nangunguna mong modelo, iyon ang kasamang awtomatikong pipiliin. Walang ipinahihiwatig tungkol sa paggamit mo ang pagpili ng ibang karakter. Makikita sa card ang pinaikling kabuuan para sa taon, bilang ng mga araw na aktibo ka at QR code na ginawa sa iyong device at tumuturo lang sa homepage ng Token Year. Maaari mong idagdag ang natukoy na modelo o pamilya nito, bilang ng mga gabing aktibo ka at heatmap na naghahambing ng antas ng aktibidad. Suriin ang preview, saka kopyahin ang larawan para i-paste sa WeChat o i-save bilang 1200 × 1600 na PNG. Walang awtomatikong ipinapadala. Tingnan sa ibaba ang hiwalay na mga tuntunin para sa di-komersiyal na paggamit ng mga larawan ng karakter.
+
+**Leaderboard.** Buksan ito mula sa pabalat ng ulat. Ang mga pinagsama-samang datos lang na maaari mong ibahagi ang ipinapasa ng ulat sa bagong window para masuri mo. Kung naka-block ang mga popup, piliin ang `token-year-2026.entry.json` sa site. Binabasa ng browser ang file sa iyong device. Isusumite lang sa API ang mga pinili mo kapag kinumpirma mo ang mga ito.
+
+Kasama sa paunang pagpili ang eksaktong bilang ng token sa buong taon, ang nangungunang indibidwal na modelo at bilang ng token nito, bilang ng mga araw na aktibo ka at anumang naitalang minuto ng mga pangunahing palitan sa Codex. Kasama sa mga minuto ang paghihintay at hiwalay na binibilang ang magkakasabay na palitan. Tanging mga pampublikong pangalan ng modelo o matutukoy na pamilya ng modelo ang lalabas. Alisin ang pagkakapili sa modelo at aktibidad para kabuuan lang ang maibahagi. Naaalala ang mga pinili mo sa mga susunod na pag-update. Hindi lalabas sa leaderboard ang mga petsa, chat, parirala, presyo, pagsusuri ng gawain, katangian mula sa ModelCost at account.
+
+Niraranggo sa leaderboard ang mga kusang isinumiteng tala ayon sa bilang ng token sa buong taon. Maaaring makilala ka dahil sa pampublikong alyas at mga eksaktong kabuuan. Ang host ang nangangasiwa sa trapiko sa network at walang iniimbak na IP address ang application. Hindi matitiyak kung iisa lang ang tala ng bawat tao o kung tama ang pagsingil. Gamitin ang parehong browser para mag-update o magbawi ng tala. Kapag binura mo ang datos ng site, maaari mong mawala ang kredensiyal na kailangan para pamahalaan ang tala. Tingnan ang [gabay sa leaderboard](../../worker/README.md).
+
+## Pagbuo ng software
+
+```sh
+npm test
+npm run dev
+npm run build
+```
+
+Buksan ang `http://127.0.0.1:4326/`. Sa lokal na pagbuo, pinapatakbo ng SQLite sa memorya ang SQL ng Worker at nabubura ang datos sa bawat pag-restart. Gumagawa ang `npm run demo` ng iisang kathang-isip na halimbawa sa bawat pagtakbo. Sinusuri ng build ang bisa ng Cloudflare Build Output at pinapakete ang pampublikong site at Worker nang walang pag-deploy.
+
+Para sa [sariling pagho-host](../../worker/README.md), ilagay lang ang iyong hostname sa `reportHost` sa `public/site.js` at i-configure ang D1 at ang namespace para sa rate limit sa `cloudflare.config.ts`. Ang mga default na pangalan ay `modelcost-token-year` para sa Worker at `modelcost-year-2026` para sa D1. Ilapat nang sunod-sunod ang `migrations/0001.sql` hanggang `0003.sql` at laktawan ang mga nailapat nang migration. Patakbuhin ang build, saka i-publish gamit ang `cf deploy --prebuilt`. Kung magpapalit ng hostname, kailangan ding gumawa ulit ng mga ulat at card na ibabahagi. Sa dating destinasyon pa rin nakaturo ang mga kasalukuyang HTML at PNG file.
+
+## Mga pagkilala at lisensiya
+
+Saklaw ng [lisensiyang MIT](../../LICENSE) ang code at mga orihinal na larawan ng tanawing ginawa gamit ang AI. Nananatiling saklaw ng kani-kanilang tuntunin ang mga materyal mula sa ibang pinagmulan.
+
+- Mula sa [serye ng AI ni ZipZipPipe](https://www.pixiv.net/artworks/148186519) at sa [kasunod na serye](https://www.pixiv.net/artworks/150718881) ang mga klasikong larawan ng karakter. Si 上善无形 ang nagdisenyo ng karakter na balyena at si [甶丶](https://github.com/lmy414/ai-girl-stickers/issues/35) ang lumikha ng kunehong MiMo. Panatilihin ang pagkilala sa mga lumikha at ang mga sanggunian. Para lang sa di-komersiyal na paggamit. Tingnan sa [mga tuntunin sa paggamit ng mga larawan](../../public/portraits.LICENSE.txt) ang mga pahintulot para sa bawat larawan, mga orihinal na may transparent na background, pag-alis ng background at pagpapalit ng format. Hindi saklaw ng lisensiyang MIT ang koleksiyong ito.
+- Ang ranggo sa VBTI at mga guhit ng karakter ay gawa ng [mga nag-ambag sa OpenCost](https://github.com/Han-1413141/ModelCost/tree/6cbcbd219098df8e6e33e016e0a159a131f15448/shared) sa ilalim ng [MIT](../../public/opencost.LICENSE.txt).
+- Mula sa [qrcode-generator 2.0.4](https://github.com/kazuhikoarase/qrcode-generator) ang `dist/qrcode.js` na ginagamit bilang `public/qrcode.js` sa ilalim ng [MIT](../../public/qrcode.LICENSE.txt).
+- Ang [Lobe Icons](https://github.com/lobehub/lobe-icons) ay saklaw ng [MIT](../../public/icons.LICENSE.txt). Pag-aari ng kani-kanilang may-ari ang mga trademark.

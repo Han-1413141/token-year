@@ -1,4 +1,4 @@
-# Token Year · Bahasa Indonesia
+# Token Year · Tahun 2026 Anda bersama AI
 
 <details>
 <summary>🌐 Bahasa (39)</summary>
@@ -7,13 +7,16 @@
 
 </details>
 
-[Situs web](https://year.modelcost-ai.com/?lang=id) · [Kode sumber](https://github.com/Han-1413141/token-year) · [Panduan lengkap · en](../../README.md) · [Lisensi · MIT](../../LICENSE)
+[Buka Token Year](https://year.modelcost-ai.com/?lang=id) · [ModelCost](https://modelcost-ai.com/?lang=id) · [ModelCost di GitHub](https://github.com/Han-1413141/ModelCost/blob/main/docs/i18n/README.id.md)
 
-Token Year mengubah riwayat sesi AI di perangkat Anda menjadi laporan interaktif tahun 2026.
+Sampai jam berapa Anda pernah begadang mengobrol dengan AI? Pada hari apa Anda menggunakan token terbanyak, dan model mana yang sering Anda gunakan kembali? Token Year mengubah riwayat sesi di komputer Anda menjadi laporan 2026 yang dapat dibaca secara luring.
 
-Temukan hari tersibuk Anda, telusuri penggunaan per jam, dan lihat model yang paling sering Anda gunakan.
+![Kereta api di bawah sinar bulan](../../public/art/cover.webp)
 
-## Mulai cepat
+Situs web dan laporan luring memilih bahasa berdasarkan preferensi peramban Anda. Pilih salah satu dari 39 bahasa dan varian regional di kanan atas atau tambahkan `?lang=en`, `?lang=zh`, atau `?lang=ja` ke URL. Anda dapat berganti bahasa tanpa memindai ulang. Catatan pribadi tetap menggunakan bahasa yang Anda gunakan saat menulisnya.
+
+<details>
+<summary>Mulai cepat</summary>
 
 Gunakan komputer tempat sesi Anda tersimpan. Instal Git, Node.js 24, dan npm. Analisis opsional atas permintaan pertama memerlukan Python 3.11 atau yang lebih baru.
 
@@ -34,17 +37,17 @@ Saat menjalankannya lagi, pilih direktori keluaran baru. Contoh ini melewati ana
 node cli.mjs --out ./my-year/second --no-text
 ```
 
-## Apa saja yang dihitung
+### Apa saja yang dihitung
 
 Total mencakup penggunaan input, output, dan cache yang tercatat, termasuk aktivitas di latar belakang. Berkas yang terhapus dan sesi yang hanya tersimpan di cloud bisa membuat data tidak lengkap.
 
 Estimasi biaya API bisa berbeda dari tagihan Anda.
 
-## Privasi
+### Privasi
 
 Jaga kerahasiaan berkas HTML dan JSON lengkap. Jika Anda memilih ikut papan peringkat, periksa dan kirim hanya `my-year/token-year-2026.entry.json`.
 
-## Prompt untuk asisten AI lokal
+### Prompt untuk asisten AI lokal
 
 Gunakan asisten yang menyimpan isi berkas dan keluaran terminal hanya di komputer Anda. Jika tidak, jalankan perintah sendiri.
 
@@ -55,6 +58,174 @@ Ringkas total token, hari tersibuk saya, model yang paling sering digunakan, dan
 Jangan kirim data saya ke mana pun atau ikut papan peringkat.
 ```
 
-## Proyek terkait
+</details>
 
-[ModelCost](https://modelcost-ai.com/?lang=id) · [Kode sumber](https://github.com/Han-1413141/ModelCost)
+## Buat laporan Anda
+
+Di komputer yang menyimpan riwayat sesi Anda, unduh atau klon [Token Year](https://github.com/Han-1413141/token-year). Buka direktori proyek di terminal. Gunakan Node.js 24 dan npm. Analisis opsional untuk permintaan pertama menggunakan Python 3.11+ dengan pustaka standar. Pemasangan dependensi memerlukan koneksi internet. Pembuatan laporan membaca log lokal langsung dari lokasinya, dapat berjalan secara luring, dan tidak mengharuskan Anda masuk.
+
+```sh
+npm ci
+npm start
+```
+
+Buka `my-year/token-year-2026.html` di Chrome atau Edge. Gunakan tombol panah atau titik pemberhentian di bagian bawah untuk berpindah bab. Klik jumlah token untuk melihat angka persisnya. Arahkan fokus ke peta panas dan gunakan tombol panah untuk berpindah tanggal. Klik hari aktif atau tekan Enter untuk melihat detail, lalu arahkan penunjuk ke grafik atau gunakan panah kiri dan kanan untuk menelusuri data per jam.
+
+Simpan ketiga berkas di komputer Anda dan jangan masukkan ke repositori publik.
+
+| Berkas di `my-year/` | Isi |
+| --- | --- |
+| `token-year-2026.html` | Laporan interaktif yang dapat dibuka secara mandiri |
+| `token-year-2026.json` | Statistik lengkap dan catatan pribadi |
+| `token-year-2026.entry.json` | Hanya total tahunan, total per model, dan total aktivitas yang memenuhi syarat untuk dibagikan secara sukarela di papan peringkat |
+
+Pilih direktori keluaran baru setiap kali menjalankan perintah. CLI mencegah laporan yang sudah ada tertimpa.
+
+```sh
+node cli.mjs --out ./my-year/second --no-text
+node cli.mjs --home /path/to/profile --out ./my-year/another
+```
+
+Secara default, pemindai menggunakan direktori beranda Anda dan mengikuti pengaturan `CODEX_HOME` untuk Codex. Gunakan `--home` untuk memilih profil yang sudah ada. Gunakan `--no-text` untuk melewati analisis pesan, termasuk jumlah karakter, frasa, kategori permintaan pertama, dan metrik jurnal terkait. Penghitungan token tetap memerlukan penguraian peristiwa sesi.
+
+### Salin prompt ini ke asisten AI lokal
+
+Gunakan asisten yang dapat menjaga data pribadi tetap di komputer Anda. Jika asisten mengirim isi berkas atau keluaran terminal ke layanan cloud, jalankan sendiri perintah di atas.
+
+> Buat laporan Token Year 2026 saya di komputer ini menggunakan https://github.com/Han-1413141/token-year. Tinjau kode dan dependensinya, periksa Node.js 24 dan Python 3.11+ yang bersifat opsional, lalu ikuti README. Pindai semua alat AI lokal yang didukung secara luring, termasuk sesi terkompresi dan sesi yang diarsipkan. Hapus duplikat jika memungkinkan. Buat dahulu HTML, JSON lengkap, dan berkas token-year-2026.entry.json terpisah. Gunakan stempel waktu dan informasi alat untuk memverifikasi pesan yang saya kirim paling larut malam serta tugas utama pada hari dengan penggunaan tertinggi. Untuk pesan tindak lanjut yang singkat, telusuri hanya percakapan yang sama. Jangan hitung pengalihan tugas antaragen, eksekusi terjadwal, dan kelanjutan pekerjaan di latar belakang sebagai pesan saya sendiri. Jika detailnya dapat diverifikasi, gunakan --memories dan direktori keluaran baru untuk menguraikan tugas dan titik balik dengan kata-kata sendiri. Tempatkan pengalihan tugas dan eksekusi terjadwal di bagian latar belakang. Buka HTML dalam bahasa Indonesia. Ringkas total token tahunan, tanggal, waktu dan tugas terkait pesan tersebut, hari tersibuk beserta model yang paling banyak digunakan dan jam puncaknya, puncak penggunaan kemarin, model teratas, serta cakupan data. Perkirakan biaya API yang setara dalam CNY menurut model, masukan, cache, dan keluaran. Sertakan cakupan harga dan tanggal acuan harga. Analisis frasa, permintaan pertama, ringkasan tugas, tingkat upaya penalaran, mode kolaborasi, dan VBTI secara lokal. Lewati apa pun yang tidak didukung bukti. Jangan pernah mengirim log, percakapan, laporan, atau informasi pribadi ke tempat lain. Jangan daftarkan saya di papan peringkat.
+
+## Data yang dapat dibaca pemindai
+
+[Tokscale](https://github.com/junhoyeo/tokscale) 4.30.0 berjalan secara luring untuk berbagai klien, termasuk Claude Code, OpenCode, DeepSeek Harness, Cursor, Gemini CLI, Copilot, Antigravity, Qwen, Kimi, Trae, dan WorkBuddy. Agregat harian dan per jam dibandingkan untuk setiap hari dan dihitung hanya sekali. Synthetic merupakan kanal yang disimpulkan dari klien lain sehingga tidak menambah total tersendiri. Codex dan SClaw menggunakan pengurai lokal khusus.
+
+- Pemindai Codex memeriksa `sessions`, `archived_sessions`, arsip terkompresi, dan direktori tanggal hasil migrasi. Pemindai mengutamakan catatan respons, menghapus duplikat berdasarkan ID respons, dan melewati rekaman status lama dalam percakapan yang memiliki catatan respons. Untuk sesi yang hanya memakai format lama, pemindai menggunakan `token_count`. Campuran format, ID yang hilang, atau log yang rusak dapat membuat sebagian data terlewat atau terhitung ganda.
+- Total mencakup masukan, keluaran, dan aktivitas cache yang tercatat, termasuk pekerjaan di latar belakang dan subagen. Token penalaran dan cache yang sudah masuk dalam total hanya dihitung sekali. Angka ini menunjukkan penggunaan yang tercatat. Periksa tagihan penyedia untuk mengetahui biaya sebenarnya.
+- Riwayat yang hanya ada di cloud, catatan Cursor yang tidak tersimpan di cache, kolom penggunaan yang hilang, dan berkas yang dihapus dapat membuat data tidak lengkap. Pemindaian pertama untuk data berukuran besar bisa memakan waktu. Tunggu hingga selesai sebelum membuka laporan.
+
+### Impor data dari alat lain
+
+Sertakan stempel waktu dengan zona waktu, klien, model, dan total token yang telah dihitung. Teks pesan tidak diperlukan. Tambahkan hanya peristiwa yang belum tercakup dalam pemindaian. Pengimpor tidak dapat mengenali duplikat lintas sumber secara andal.
+
+```json
+[{"timestamp":"2026-12-30T21:20:00+08:00","client":"My CLI","model":"example","total":182900}]
+```
+
+Gunakan perintah pertama untuk menggabungkan sumber atau perintah kedua untuk hanya menggunakan data impor.
+
+```sh
+node cli.mjs --extra usage.json --out my-year/combined
+node cli.mjs --extra usage.json --extra-only --out my-year/import
+```
+
+## Catatan pribadi
+
+Menjalankan `npm start` juga menghasilkan catatan dari pesan pengguna yang dapat dikenali di Codex, Claude Code, WorkBuddy, DSH, OpenCode, MiMo Code, dan SClaw. Klien yang hanya menyediakan data penggunaan tetap diperhitungkan dalam kalender dan penentuan waktu puncak. Aturan kata kunci terutama mencakup bahasa Mandarin dan Inggris. Catatan otomatis menggunakan topik dan label detail yang telah ditentukan serta informasi waktu, dengan linimasa yang dapat diperluas jika memungkinkan. Pengelompokan tugas bisa keliru.
+
+- Pesan tindak lanjut singkat seperti “lanjutkan” dapat menggunakan konteks hingga 12 jam sebelumnya dalam klien dan percakapan yang sama. Jika melewati tengah malam, penelusuran hanya sampai pukul 18:00 pada hari sebelumnya. Jika topiknya tidak jelas, laporan dapat menampilkan waktunya saja.
+- Pada hari tersibuk, setiap pesan yang dapat diklasifikasikan dihitung dalam 1 topik. Dua topik yang paling sering muncul menggambarkan isi pembicaraan Anda. Jumlah pesan tidak menunjukkan berapa token yang digunakan setiap tugas.
+- Pengalihan tugas antarasisten dan pekerjaan terjadwal ditampilkan secara terpisah jika waktunya diketahui.
+
+### Tambahkan detail yang telah diverifikasi
+
+Cocokkan `activity.latestMessage`, `activity.background`, `peak`, dan `dates[peak]` dalam JSON lengkap dengan catatan lokal. Simpan 1 atau beberapa catatan yang sesuai dalam berkas pribadi seperti `.local/story.memories.json`. Contoh berikut bersifat fiktif.
+
+```json
+{
+  "latest": {
+    "date": "2026-03-08", "minute": 85, "client": "codex",
+    "title": "Beberapa piksel terakhir",
+    "summary": "Kereta melewati peron. Setelah penanda digeser, kereta berhenti di bawah lampu.",
+    "steps": [["01:12", "Saya memperlambat kereta untuk menemukan penyebab pergeseran."], ["01:25", "Saya menguji penanda baru."]]
+  },
+  "background": {
+    "date": "2026-04-06", "minute": 167, "client": "dsh", "kind": "relay",
+    "title": "Kumpulan foto terakhir",
+    "summary": "Seorang asisten menyerahkan indeks album kepada rekannya. Beberapa tanggal masih perlu dicek.",
+    "steps": [["02:47", "Asisten kedua menerima indeks."]]
+  },
+  "peak": {
+    "date": "2026-08-15", "total": 2000000,
+    "title": "Sabtu bersama foto",
+    "summary": "Saya menghapus duplikat dan memeriksa jam kamera dengan tiket kereta.",
+    "steps": [["10:00", "Saya menggabungkan foto yang sama."], ["15:10", "Saya memilih sampul."]],
+    "groups": [["Menyortir foto", 1200000], ["Halaman album", 500000]]
+  }
+}
+```
+
+```sh
+node cli.mjs --memories .local/story.memories.json --out my-year/with-notes
+```
+
+Gunakan kembali opsi `--home` dan `--extra` jika sebelumnya digunakan. CLI berhenti jika tanggal, menit, klien, jenis aktivitas latar belakang, atau total puncak tidak cocok dengan hasil pemindaian baru. Anda tidak dapat menggabungkan `--memories` dengan `--no-text`.
+
+- `minute` menyatakan jumlah menit sejak tengah malam waktu setempat. Gunakan `latest` hanya untuk masukan langsung pengguna dan `background` untuk peristiwa `relay` atau `schedule`. Periksa kembali catatan lama yang memuat `relayed`, hapus kolom itu, lalu klasifikasikan ulang. Kedua linimasa tidak boleh melewati waktu peristiwa masing-masing. Untuk peristiwa sebelum pukul 05:00, gunakan awalan persis seperti pada `前晚 22:40` untuk waktu mulai pukul 18:00 pada hari sebelumnya.
+- Panjang judul maksimal 24 karakter dan ringkasan 110 karakter. Jika digunakan, `steps` memuat 1–4 entri yang masing-masing harus memiliki waktu lebih akhir dari entri sebelumnya dan panjang maksimal 124 karakter. Data puncak yang memiliki langkah dapat menyertakan hingga 3 `groups` yang tidak tumpang tindih, masing-masing dengan nama unik sepanjang maksimal 20 karakter. Hapus dahulu respons duplikat, lalu telusuri subtugas pada hari yang sama ke utas induknya. Jangan tetapkan penggunaan yang belum pasti ke kelompok mana pun. Validasi memeriksa format dan total. Cocokkan fakta dengan catatan asli.
+- Catatan hanya tersimpan dalam HTML dan JSON lengkap. Jangan sertakan kutipan, jalur berkas, nama, akun, atau kredensial. Kartu, entri papan peringkat, dan jurnal VBTI harian tidak memuat catatan.
+
+## Cara membaca angka
+
+1 triliun sama dengan 1.000 B. B, M, dan K masing-masing berarti miliar, juta, dan ribu. Peringkat menggunakan bilangan bulat tanpa pembulatan.
+
+- **Tanggal** mengikuti zona waktu komputer Anda. Laporan mencakup tahun 2026. Kemarin berarti sehari sebelum laporan dibuat. Aktivitas dari pukul 22:00 hingga 04:59 dihitung sebagai 1 malam dengan tanggal saat malam itu dimulai. Total token mengikuti tanggal kalender, termasuk saat pergantian tahun.
+- **Model** diurutkan berdasarkan jumlah token. Nama model menentukan kelompok penyedianya. Versi pertama dan terakhir mengikuti tanggal yang tercatat. Data harian saja tidak digunakan untuk menyimpulkan urutan versi dalam hari yang sama. Paket Codex diidentifikasi dari label log. Hari dengan beberapa label dapat tercakup dalam beberapa paket. Buka detail paket untuk melihat tanggal dan versi. Rasi bintang berubah sesuai model dan beberapa model menggunakan ilustrasi yang sama. Galeri di kanan atas mencakup 14 keluarga model, termasuk potret klasik DeepSeek dengan gaun biru putih dan ekor paus di sebelah kanan. Model yang tidak dikenali tetap dihitung.
+- Analisis **teks** menggunakan pesan pengguna yang dapat dikenali dari 7 klien di atas. Filter berupaya menyisihkan pesan alat, instruksi yang disisipkan, dan pesan agen. Materi yang ditempel dan otomatisasi tanpa penanda dapat lolos. Laporan pribadi menyimpan karakter Han yang paling sering muncul dan frasa berulang yang hanya terdiri dari karakter Han beserta jumlah kemunculannya. Frasa terdiri dari 2–18 karakter dalam pesan sepanjang maksimal 1.000 karakter dan dihitung sekali per pesan. Nama atau detail sensitif dapat lolos dari filter. Gunakan `--no-text` untuk melewati analisis ini.
+- **Tugas** disimpulkan dari pesan pertama yang dapat dikenali di setiap utas utama Codex. Kategori menggambarkan maksud pengguna. Tingkat upaya penalaran dan mode kolaborasi memerlukan penanda eksplisit pada giliran utama. Panggilan alat dan subagen yang ditandai dihitung secara terpisah.
+- **Pesan larut malam** diurutkan dari pukul 05:00 hingga 04:59 keesokan paginya. Jika waktunya sama, tanggal yang lebih baru diutamakan. Hanya pesan langsung dengan stempel waktu yang dikirim pada 2026 yang memenuhi syarat. Laporan menampilkan tanggal sebenarnya dan menghitung jumlah tanggal kalender yang berbeda dengan pesan antara pukul 00:00 dan 04:59. Model Codex hanya ditampilkan jika bukti dalam giliran tersebut konsisten. Halaman ini dilewati jika tidak ada pesan yang cocok atau jika `--no-text` digunakan. Stempel waktu penggunaan tidak pernah menggantikan waktu pesan.
+- **Pekerjaan di latar belakang** menampilkan pengalihan tugas atau pemicu terjadwal paling larut yang dapat dikenali. Pemindai memeriksa penanda utas, asal, dan otomatisasi. Codex exec noninteraktif, eksekusi tanpa antarmuka, dan subagen dikecualikan dari masukan langsung. Beberapa alat menandai instruksi masuk sebagai pesan pengguna. Di memori, pemindai memasangkan instruksi keluar Codex dengan pesan yang diterima berdasarkan klien, ID sesi yang tersedia, urutan, rentang waktu 10 menit, serta kecocokan argumen untuk pesan singkat atau teks lengkap yang dinormalisasi untuk pesan lebih panjang. Setiap kecocokan hanya digunakan sekali. ID RPC saja tidak cukup. Pengalihan tugas singkat, log yang hilang, dan skrip lain dapat luput dari deteksi. Pemicu menunjukkan bahwa pekerjaan dimulai, tanpa menjamin pekerjaan selesai.
+- **Hari puncak** menggabungkan penggunaan model yang sama di berbagai alat. Rata-rata hanya memperhitungkan hari aktif. Jika nilainya sama, hari atau jam yang lebih awal diutamakan. Telusuri 5 hari teratas atau pilih tanggal aktif mana pun di peta panas untuk melihat peringkat, model, dan alatnya. Grafik per jam hanya tersedia jika jumlah seluruh jam sama dengan total harian. Model teratas per jam hanya ditampilkan jika data model untuk jam tersebut lengkap. Total harian yang persis dan informasi waktu tetap tersimpan dalam laporan pribadi dan JSON lengkap. Peta panas opsional pada kartu menunjukkan aktivitas relatif.
+
+## Perkiraan nilai penggunaan API dalam CNY
+
+[Tabel harga luring](../../src/pricing.mjs) menggunakan tarif acuan API teks dan [kurs tengah USD/CNY](https://www1.xinhuanet.com/fortune/20261231/84274289c8bb42bdbfc99fe53ad90667/c.html) pada 31 Desember 2026 sebesar 6,6988 CNY per USD. Pembuatan laporan tidak mengirim permintaan data harga.
+
+[OpenAI](https://developers.openai.com/api/docs/pricing) dan [Gemini](https://aistudio.google.com/docs/pricing) menggunakan tarif standar untuk konteks pendek, [Gemini Argon](https://cloud.google.com/blog/products/ai-machine-learning/gemini-4-argon-available-on-google-cloud) menggunakan tarif standar setelah masa promosi, dan [DeepSeek](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/) menggunakan tarif di luar jam sibuk. Perkiraan ini tidak memperhitungkan perubahan harga sebelumnya, konteks panjang, tingkat layanan, pembagian waktu tarif, langganan, atau diskon.
+
+Tarif per juta token dibedakan menurut masukan yang tidak tersimpan di cache, pembacaan cache, penulisan cache yang ditagih terpisah, dan keluaran. Di Codex, masukan mencakup token yang ditemukan di cache dan keluaran mencakup penalaran. Tokscale memisahkan komponen tersebut. Harga lokal hanya digunakan jika jumlah komponen sesuai dengan total. Jika tidak, nilai tepercaya dari alat atau perkiraan katalog Tokscale dalam USD dapat digunakan bila tersedia. Setiap catatan dihitung sekali.
+
+Angka utama hanya mencakup penggunaan yang diketahui harganya. Kalkulator setahun penuh menggunakan tarif rata-rata penggunaan tersebut sebagai nilai awal yang dapat Anda ubah. Penggunaan tanpa data harga mungkin memiliki komposisi model atau cache yang berbeda.
+
+## ModelCost dan VBTI
+
+Jelajahi contoh tugas fiktif dengan informasi sensitif yang disamarkan di beranda untuk melihat perbedaan antara berbagi tugas guna membandingkan biaya dan membuat jurnal pribadi. Membuka contoh, berganti kategori, dan menyimpan jurnal tidak mengirim data apa pun.
+
+[ModelCost Stats](https://github.com/Han-1413141/ModelCost/blob/main/modelcost-stats/i18n/README.id.md) 0.5.0 menggunakan `task-features/1.3`. Dari 600 kolomnya, 207 dapat menggunakan bukti yang tersedia saat permintaan diajukan. Alat mandiri ini juga menangani data pelaksanaan, biaya, dan penerimaan hasil. Untuk setiap percakapan utama Codex, Token Year menyaring permintaan pertama yang dapat dikenali pada 2026, lalu meneruskan hingga 8.192 unit kode UTF-16 dari permintaan itu ke Python melalui pipa lokal. Data yang disimpan hanya jumlah kecocokan dan jumlah yang memenuhi syarat untuk 12 fitur Boolean, jumlah percakapan dan pemotongan teks, serta detail versi. Fitur dapat tumpang tindih dan tidak dapat membuktikan keberhasilan. Laporan tetap berfungsi jika Python tidak tersedia atau penguraian gagal. `--no-text` melewati langkah ini.
+
+Sebagian kode [berlisensi MIT](../../public/opencost.LICENSE.txt) di `src/modelcost_stats/` dijalankan secara lokal. Hasil build situs tidak menyertakan Python atau statistik pribadi. Untuk membandingkan pekerjaan nyata, pilih tugas dengan cakupan dan kriteria penerimaan serupa, lalu tinjau bukti, biaya, dan opsi berbagi di ModelCost.
+
+[Aturan VBTI](https://github.com/Han-1413141/ModelCost/blob/main/docs/vbti.md) lokal menggunakan sinyal yang tersedia mengenai agen, giliran, kedalaman, dan alat. Untuk penilaian lengkap, kunjungi [VBTI](https://modelcost-ai.com/vbti/test/?lang=id).
+
+Untuk memberikan umpan balik pribadi, pilih 1 hari dan tinjau jurnal sebelum mengekspornya. Jurnal memuat tanggal, zona waktu, dan metrik agregat aktivitas Codex. Kategori tugas yang telah diverifikasi bersifat opsional dan dinonaktifkan secara default. Percakapan, jalur berkas, akun, ID sesi, jumlah token, dan nilai uang tidak disertakan. Validasi JSON secara lokal dengan `journal-prepare` di [klien ModelCost](https://github.com/Han-1413141/ModelCost/blob/main/docs/i18n/README.id.md#contribute). Kirim secara terpisah hanya setelah Anda mengonfirmasi pratinjau dan cakupan penyimpanan. Jaga kerahasiaan tanda terima dan kredensial. Alur kerja ini terpisah dari papan peringkat.
+
+## Bagikan kartu atau ikuti papan peringkat
+
+Berkas HTML menyematkan skrip dan gambar serta memblokir permintaan data melalui jaringan. Anda bebas memilih apakah ingin berbagi.
+
+**Kartu.** Buka menu berbagi dari sampul atau pemberhentian terakhir. Pilih kereta di bawah sinar bulan atau salah satu dari 14 pendamping AI. Jika tersedia, pendamping awal mengikuti model teratas Anda. Memilih karakter lain tidak mencerminkan penggunaan Anda. Kartu menampilkan total tahunan dalam bentuk singkat, jumlah hari aktif, dan kode QR yang dibuat secara lokal dan hanya mengarah ke beranda Token Year. Anda dapat memilih untuk menampilkan model atau keluarga model yang dikenali, jumlah malam aktif, dan peta panas relatif. Periksa pratinjau, lalu salin gambar untuk ditempel di WeChat atau simpan sebagai PNG berukuran 1200 × 1600. Tidak ada data yang dikirim secara otomatis. Potret memiliki ketentuan penggunaan nonkomersial tersendiri di bawah ini.
+
+**Papan peringkat.** Buka papan peringkat dari sampul laporan. Laporan hanya meneruskan data agregat yang diusulkan ke jendela baru untuk ditinjau. Jika jendela pop-up diblokir, pilih `token-year-2026.entry.json` di situs. Peramban membacanya secara lokal. Pilihan Anda hanya dikirim ke API setelah Anda mengonfirmasinya.
+
+Pilihan default mencakup jumlah token tahunan tanpa pembulatan, 1 model teratas beserta jumlah tokennya, jumlah hari aktif, serta durasi giliran utama Codex dalam menit jika tercatat. Durasi mencakup waktu tunggu dan menghitung setiap giliran paralel secara terpisah. Hanya nama model publik atau keluarga model yang dikenali yang ditampilkan. Batalkan pilihan model dan aktivitas untuk membagikan total saja. Pilihan Anda diingat saat memperbarui entri. Tanggal, percakapan, frasa, harga, analisis tugas, fitur ModelCost, dan akun tidak dimuat di papan peringkat.
+
+Papan peringkat mengurutkan entri sukarela berdasarkan jumlah token tahunan. Nama samaran publik dan total yang persis dapat membuat Anda dikenali. Penyedia hosting menangani lalu lintas jaringan dan aplikasi tidak menyimpan alamat IP. Tidak ada cara untuk memastikan setiap orang hanya mengirim 1 entri atau angka yang dikirim sesuai dengan tagihan. Gunakan peramban yang sama untuk memperbarui atau menarik entri. Menghapus data situs dapat menghilangkan kredensial untuk mengelola entri Anda. Lihat [panduan papan peringkat](../../worker/README.md).
+
+## Pengembangan
+
+```sh
+npm test
+npm run dev
+npm run build
+```
+
+Buka `http://127.0.0.1:4326/`. Lingkungan pengembangan lokal menjalankan SQL Worker di memori dengan SQLite dan diatur ulang setiap kali dimulai ulang. `npm run demo` menghasilkan contoh fiktif yang selalu sama. Proses build memvalidasi Cloudflare Build Output dan mengemas situs publik serta Worker tanpa menerapkannya ke server.
+
+Untuk [menghosting sendiri](../../worker/README.md), isi `reportHost` di `public/site.js` hanya dengan nama host Anda, lalu konfigurasikan D1 dan namespace pembatasan laju permintaan di `cloudflare.config.ts`. Nama default adalah `modelcost-token-year` untuk Worker dan `modelcost-year-2026` untuk D1. Terapkan migrasi dari `migrations/0001.sql` hingga `0003.sql` secara berurutan dengan melewati migrasi yang sudah diterapkan. Jalankan build, lalu publikasikan dengan `cf deploy --prebuilt`. Jika nama host berubah, buat ulang laporan dan kartu berbagi. Berkas HTML dan PNG yang sudah ada tetap mengarah ke tujuan lama.
+
+## Kredit dan lisensi
+
+Kode dan ilustrasi lanskap orisinal yang dibuat dengan AI menggunakan [lisensi MIT](../../LICENSE). Aset pihak ketiga tetap tunduk pada ketentuan masing-masing.
+
+- Potret klasik berasal dari [seri AI karya ZipZipPipe](https://www.pixiv.net/artworks/148186519) dan [lanjutannya](https://www.pixiv.net/artworks/150718881). 上善无形 merancang karakter paus dan [甶丶](https://github.com/lmy414/ai-girl-stickers/issues/35) membuat kelinci MiMo. Pertahankan atribusi dan sumber. Hanya untuk penggunaan nonkomersial. Lihat [ketentuan potret](../../public/portraits.LICENSE.txt) untuk izin masing-masing karya, sumber dengan latar transparan, penghapusan latar belakang, dan konversi. Lisensi MIT tidak mencakup koleksi ini.
+- Peringkat VBTI dan ilustrasi karakter merupakan karya [kontributor OpenCost](https://github.com/Han-1413141/ModelCost/tree/6cbcbd219098df8e6e33e016e0a159a131f15448/shared) dengan [lisensi MIT](../../public/opencost.LICENSE.txt).
+- [qrcode-generator 2.0.4](https://github.com/kazuhikoarase/qrcode-generator) menyediakan `dist/qrcode.js` sebagai `public/qrcode.js` dengan [lisensi MIT](../../public/qrcode.LICENSE.txt).
+- [Lobe Icons](https://github.com/lobehub/lobe-icons) menggunakan [lisensi MIT](../../public/icons.LICENSE.txt). Merek dagang merupakan milik pemiliknya masing-masing.

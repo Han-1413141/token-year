@@ -1,4 +1,4 @@
-# Token Year · Nederlands
+# Token Year · Jouw 2026 met AI
 
 <details>
 <summary>🌐 Talen (39)</summary>
@@ -7,13 +7,16 @@
 
 </details>
 
-[Website](https://year.modelcost-ai.com/?lang=nl) · [Broncode](https://github.com/Han-1413141/token-year) · [Volledige handleiding · en](../../README.md) · [Licentie · MIT](../../LICENSE)
+[Open Token Year](https://year.modelcost-ai.com/?lang=nl) · [ModelCost](https://modelcost-ai.com/?lang=nl) · [ModelCost op GitHub](https://github.com/Han-1413141/ModelCost/blob/main/docs/i18n/README.nl.md)
 
-Token Year maakt van je lokale AI-sessiegeschiedenis een interactief jaaroverzicht van 2026.
+Tot hoe laat bleef je op om met AI te praten? Op welke dag gebruikte je de meeste tokens en naar welk model keerde je steeds terug? Token Year maakt van de sessiegeschiedenis op je computer een jaaroverzicht van 2026 dat je offline kunt lezen.
 
-Ontdek je drukste dag, bekijk je verbruik per uur en zie welke modellen je het meest gebruikte.
+![Een trein in het maanlicht](../../public/art/cover.webp)
 
-## Snel aan de slag
+De website en het offline rapport kiezen een taal op basis van je browservoorkeuren. Kies rechtsboven uit 39 talen en regionale varianten of voeg `?lang=en`, `?lang=zh` of `?lang=ja` toe aan de URL. Je hoeft niet opnieuw te scannen als je van taal wisselt. Je eigen notities blijven in de taal waarin je ze hebt geschreven.
+
+<details>
+<summary>Snel aan de slag</summary>
 
 Gebruik de computer waarop je sessies zijn opgeslagen. Installeer Git, Node.js 24 en npm. Voor de optionele analyse van de eerste verzoeken heb je Python 3.11 of hoger nodig.
 
@@ -34,17 +37,17 @@ Kies bij een tweede uitvoering een nieuwe uitvoermap. Dit voorbeeld slaat de ber
 node cli.mjs --out ./my-year/second --no-text
 ```
 
-## Wat telt mee?
+### Wat telt mee?
 
 De totalen omvatten het geregistreerde verbruik voor invoer, uitvoer en cache, ook bij achtergrondtaken. Door verwijderde bestanden en sessies die alleen in de cloud staan, kunnen gegevens ontbreken.
 
 De geschatte API-kosten kunnen afwijken van je factuur.
 
-## Privacy
+### Privacy
 
 Houd het HTML-bestand en het volledige JSON-bestand privé. Wil je meedoen aan de ranglijst, controleer dan alleen `my-year/token-year-2026.entry.json` en dien uitsluitend dat bestand in.
 
-## Prompt voor een lokale AI-assistent
+### Prompt voor een lokale AI-assistent
 
 Gebruik een assistent die de inhoud van bestanden en de uitvoer van de terminal op je computer houdt. Voer anders de opdrachten zelf uit.
 
@@ -55,6 +58,174 @@ Geef een overzicht van het totale aantal tokens, mijn drukste dag, mijn meest ge
 Stuur mijn gegevens nergens heen en meld me niet aan voor de ranglijst.
 ```
 
-## Verwant project
+</details>
 
-[ModelCost](https://modelcost-ai.com/?lang=nl) · [Broncode](https://github.com/Han-1413141/ModelCost)
+## Je rapport maken
+
+Download of kloon [Token Year](https://github.com/Han-1413141/token-year) op de computer waarop je sessiegeschiedenis staat. Open de projectmap in een terminal. Gebruik Node.js 24 en npm. Voor de optionele analyse van eerste verzoeken heb je Python 3.11+ met de standaardbibliotheek nodig. Voor het installeren van afhankelijkheden is internettoegang nodig. Het rapport wordt offline aangemaakt door de lokale logboeken op hun oorspronkelijke locatie te lezen. Je hoeft je niet aan te melden.
+
+```sh
+npm ci
+npm start
+```
+
+Open `my-year/token-year-2026.html` in Chrome of Edge. Ga met de pijltjestoetsen of de haltes onderaan van hoofdstuk naar hoofdstuk. Klik op een tokenaantal voor het exacte getal. Geef de heatmap de focus en navigeer met de pijltjestoetsen tussen datums. Klik op een actieve dag of druk op Enter voor details. Beweeg daarna de aanwijzer over de grafiek of gebruik de pijltjes naar links en rechts om afzonderlijke uren te bekijken.
+
+Bewaar alle drie de bestanden op je computer en houd ze buiten openbare repository’s.
+
+| Bestand in `my-year/` | Inhoud |
+| --- | --- |
+| `token-year-2026.html` | Zelfstandig werkend interactief rapport |
+| `token-year-2026.json` | Volledige statistieken en privénotities |
+| `token-year-2026.entry.json` | Alleen de jaar-, model- en activiteitstotalen die je desgewenst op de ranglijst kunt delen |
+
+Kies voor elke uitvoering een nieuwe uitvoermap. De CLI voorkomt dat bestaande rapporten worden overschreven.
+
+```sh
+node cli.mjs --out ./my-year/second --no-text
+node cli.mjs --home /path/to/profile --out ./my-year/another
+```
+
+De scanner gebruikt standaard je persoonlijke map en houdt voor Codex rekening met `CODEX_HOME`. Kies een bestaand profiel met `--home`. Gebruik `--no-text` om berichtanalyse over te slaan, inclusief het tellen van tekens, woordgroepen, categorieën van eerste verzoeken en bijbehorende dagboekstatistieken. Om tokens te tellen moet de scanner nog steeds sessiegebeurtenissen uitlezen.
+
+### Kopieer deze prompt naar een lokale AI-assistent
+
+Gebruik een assistent die privégegevens op je computer kan houden. Als de assistent bestandsinhoud of terminaluitvoer naar een clouddienst stuurt, voer dan zelf de bovenstaande opdrachten uit.
+
+> Maak op deze computer mijn Token Year-rapport voor 2026 met https://github.com/Han-1413141/token-year. Beoordeel de code en afhankelijkheden, controleer Node.js 24 en eventueel Python 3.11+ en volg daarna de README. Scan alle ondersteunde lokale AI-tools offline, inclusief gecomprimeerde en gearchiveerde sessies, en verwijder waar mogelijk dubbeltellingen. Maak eerst het HTML-bestand, het volledige JSON-bestand en het afzonderlijke bestand token-year-2026.entry.json. Controleer aan de hand van tijdstempels en tools welk bericht ik het laatst in de nacht verstuurde en wat de belangrijkste taken waren op de dag met het hoogste gebruik. Kijk voor korte vervolgberichten alleen terug in hetzelfde gesprek. Reken overdrachten, geplande uitvoeringen en voortzettingen op de achtergrond niet tot mijn eigen berichten. Als je de details kunt verifiëren, gebruik dan --memories en een nieuwe uitvoermap om de taken en keerpunten in je eigen woorden te beschrijven. Laat overdrachten en geplande uitvoeringen in het onderdeel over achtergrondwerk staan. Open het HTML-bestand in het Nederlands. Geef een overzicht van het jaarlijkse tokengebruik, de datum, het tijdstip en de taak van dat bericht, de drukste dag met het meest gebruikte model en de piekuren, de piek van gisteren, het meest gebruikte model van het jaar en de gegevensdekking. Schat de overeenkomstige API-kosten in CNY per model, uitgesplitst naar invoer, cache en uitvoer. Vermeld voor welk deel prijzen beschikbaar zijn en van welke datum die prijzen zijn. Analyseer woordgroepen, eerste verzoeken, taaksamenvattingen, redeneerinspanning, samenwerkingsmodi en VBTI lokaal. Sla alles over waarvoor bewijs ontbreekt. Stuur nooit logboeken, gesprekken, rapporten of persoonsgegevens naar elders. Meld me niet aan voor de ranglijst.
+
+## Wat de scanner kan zien
+
+[Tokscale](https://github.com/junhoyeo/tokscale) 4.30.0 werkt offline voor onder meer Claude Code, OpenCode, DeepSeek Harness, Cursor, Gemini CLI, Copilot, Antigravity, Qwen, Kimi, Trae en WorkBuddy. De scanner vergelijkt per dag de dag- en uurtotalen en telt het gebruik één keer. Synthetic is een kanaal dat uit andere clients wordt afgeleid en geen apart totaal toevoegt. Codex en SClaw hebben elk een eigen lokale parser.
+
+- Voor Codex scant de tool `sessions`, `archived_sessions`, gecomprimeerde archieven en gemigreerde datummappen. De scanner geeft voorrang aan antwoordrecords, verwijdert dubbeltellingen op basis van de antwoord-ID en slaat oudere momentopnamen over in gesprekken met antwoordrecords. Voor sessies die alleen het oude formaat gebruiken, valt de scanner terug op `token_count`. Gemengde formaten, ontbrekende ID’s of beschadigde logboeken kunnen leiden tot hiaten of dubbeltellingen.
+- De totalen omvatten geregistreerde invoer, uitvoer en cacheactiviteit, ook van achtergrondwerk en subagenten. Redeneer- en cachetokens die al in een totaal zitten, tellen maar één keer mee. Dit zijn gebruiksgegevens. Raadpleeg de facturen van de aanbieder voor de werkelijke kosten.
+- Geschiedenis die alleen in de cloud staat, Cursor-gegevens buiten de cache, ontbrekende gebruiksvelden en verwijderde bestanden kunnen hiaten veroorzaken. Een grote eerste scan kan even duren. Wacht tot de scan klaar is voordat je het rapport opent.
+
+### Gegevens uit een andere tool importeren
+
+Geef een tijdstempel met tijdzone, de client, het model en het vooraf berekende tokentotaal op. Berichttekst is niet nodig. Voeg alleen gebeurtenissen toe die in de scan ontbreken. De importfunctie kan dubbele gegevens uit verschillende bronnen niet betrouwbaar herkennen.
+
+```json
+[{"timestamp":"2026-12-30T21:20:00+08:00","client":"My CLI","model":"example","total":182900}]
+```
+
+Gebruik de eerste opdracht om bronnen te combineren of de tweede om alleen de geïmporteerde gegevens te gebruiken.
+
+```sh
+node cli.mjs --extra usage.json --out my-year/combined
+node cli.mjs --extra usage.json --extra-only --out my-year/import
+```
+
+## Privénotities
+
+Met `npm start` maak je ook notities op basis van herkenbare gebruikersberichten in Codex, Claude Code, WorkBuddy, DSH, OpenCode, MiMo Code en SClaw. Clients die alleen gebruiksgegevens leveren, tellen mee voor de kalender en de pieken. De trefwoordregels zijn vooral gericht op Chinees en Engels. Automatische notities gebruiken vooraf vastgestelde onderwerpen, labels voor details en tijdstippen, waar mogelijk met een uitklapbare tijdlijn. Soms wordt een taak verkeerd ingedeeld.
+
+- Bij een kort vervolgbericht zoals ‘ga door’ kan de scanner tot 12 uur terugkijken binnen dezelfde client en hetzelfde gesprek. Over de middernachtgrens kijkt de scanner op zijn vroegst terug tot 18:00 op de vorige avond. Als het onderwerp onduidelijk is, kan het rapport alleen het tijdstip tonen.
+- Op de drukste dag telt elk indeelbaar bericht mee voor één onderwerp. De twee meest voorkomende onderwerpen beschrijven waarover je sprak. Uit het aantal berichten kun je niet afleiden hoeveel tokens elke taak vergde.
+- Overdrachten tussen assistenten en gepland werk staan apart vermeld als de tijdstippen bekend zijn.
+
+### Geverifieerde details toevoegen
+
+Vergelijk `activity.latestMessage`, `activity.background`, `peak` en `dates[peak]` uit het volledige JSON-bestand met de lokale gegevens. Bewaar een of meer bijpassende notities in een privébestand zoals `.local/story.memories.json`. Het voorbeeld hieronder is fictief.
+
+```json
+{
+  "latest": {
+    "date": "2026-03-08", "minute": 85, "client": "codex",
+    "title": "De laatste paar pixels",
+    "summary": "De trein reed het perron voorbij. Na het verplaatsen van de stopmarkering stopte hij onder de lamp.",
+    "steps": [["01:12", "De trein langzamer laten rijden om de afwijking op te sporen."], ["01:25", "De nieuwe markering getest."]]
+  },
+  "background": {
+    "date": "2026-04-06", "minute": 167, "client": "dsh", "kind": "relay",
+    "title": "De laatste reeks foto’s",
+    "summary": "Twee assistenten droegen de albumindex over. Een paar datums moesten nog worden gecontroleerd.",
+    "steps": [["02:47", "De tweede assistent ontving de index."]]
+  },
+  "peak": {
+    "date": "2026-08-15", "total": 2000000,
+    "title": "Een zaterdag met foto’s",
+    "summary": "Dubbele foto’s verwijderd en de cameraklok gecontroleerd aan de hand van treinkaartjes.",
+    "steps": [["10:00", "Dubbele foto’s samengevoegd."], ["15:10", "Een omslag gekozen."]],
+    "groups": [["Foto’s sorteren", 1200000], ["Albumpagina’s", 500000]]
+  }
+}
+```
+
+```sh
+node cli.mjs --memories .local/story.memories.json --out my-year/with-notes
+```
+
+Gebruik de oorspronkelijke opties `--home` en `--extra` opnieuw als je die had opgegeven. De CLI stopt als de datum, minuut, client, het type achtergrondwerk of het piektotaal afwijkt van de nieuwe scan. Je kunt `--memories` niet combineren met `--no-text`.
+
+- `minute` geeft het aantal minuten sinds lokale middernacht aan. Gebruik `latest` alleen voor directe gebruikersinvoer en `background` voor een gebeurtenis van het type `relay` of `schedule`. Controleer oudere notities met `relayed` opnieuw, verwijder dat veld en deel de notities opnieuw in. Geen van beide tijdlijnen mag voorbij het tijdstip van de bijbehorende gebeurtenis lopen. Gebruik bij gebeurtenissen vóór 05:00 het letterlijke voorvoegsel uit `前晚 22:40` voor tijdstippen vanaf 18:00 op de vorige avond.
+- Titels mogen 24 tekens bevatten en samenvattingen 110. Het optionele veld `steps` bevat 1–4 items in strikt oplopende tijdsvolgorde, elk van maximaal 124 tekens. Een piek met stappen mag maximaal drie niet-overlappende `groups` bevatten met unieke namen van maximaal 20 tekens. Verwijder eerst dubbele antwoorden en koppel daarna deeltaken van dezelfde dag aan hun bovenliggende gesprekken. Laat onzeker gebruik zonder toewijzing. De validatie controleert het formaat en het totaal. Controleer de feiten aan de hand van de oorspronkelijke gegevens.
+- Notities blijven in de volledige HTML- en JSON-bestanden. Laat citaten, paden, namen, accounts en toegangsgegevens weg. Kaarten, ranglijstvermeldingen en VBTI-dagboeken voor één dag bevatten geen notities.
+
+## De cijfers lezen
+
+1 biljoen is gelijk aan 1.000 B. B, M en K staan voor miljard, miljoen en duizend. De rangschikking gebruikt de exacte gehele getallen.
+
+- **Datums** volgen de tijdzone van je computer. Het rapport gaat over 2026. Gisteren is de dag vóór de aanmaakdatum van het rapport. Activiteit van 22:00 tot en met 04:59 telt als één nacht en hoort bij de datum waarop die nacht begon. Tokentotalen volgen de kalenderdatums, ook rond de jaarwisseling.
+- **Modellen** staan op volgorde van het aantal tokens. De naam bepaalt bij welke aanbiedersfamilie een model hoort. De eerste en laatste versie volgen uit de geregistreerde datums. Op basis van alleen daggegevens wordt geen volgorde binnen een dag bepaald. De Codex-abonnementen zijn afgeleid van labels in de logboeken. Dagen met meerdere labels kunnen bij verschillende abonnementen meetellen. Open de abonnementsdetails voor de datums en versies. Het sterrenbeeld verschilt per model. Sommige modellen delen dezelfde illustratie. De galerij rechtsboven toont 14 families, waaronder het klassieke DeepSeek-portret met een blauwwitte jurk en rechts een walvisstaart. Ook niet-herkende modellen tellen mee.
+- **Tekstanalyse** gebruikt herkenbare gebruikersberichten uit de zeven hierboven genoemde clients. Filters proberen berichten van tools en agenten en ingevoegde instructies uit te sluiten. Geplakte tekst en ongemarkeerde automatisering kunnen erdoorheen glippen. Het privérapport bewaart het meest voorkomende Han-teken en de meest voorkomende herhaalde woordgroep die uitsluitend uit Han-tekens bestaat, met de bijbehorende aantallen. Woordgroepen zijn 2–18 tekens lang, komen uit berichten van maximaal 1.000 tekens en tellen één keer per bericht mee. Namen of gevoelige details kunnen na filtering nog zichtbaar zijn. Gebruik `--no-text` om deze analyse over te slaan.
+- **Taken** worden afgeleid uit het eerste herkenbare bericht in elk hoofdgesprek in Codex. De categorieën geven aan wat je wilde bereiken. Voor redeneerinspanning en samenwerkingsmodi zijn expliciete aanduidingen bij de beurt in het hoofdgesprek nodig. Aanroepen van tools en als zodanig gemarkeerde subagenten worden apart geteld.
+- **Nachtelijke berichten** worden gerangschikt van 05:00 tot en met 04:59 de volgende ochtend. Bij gelijke tijdstippen krijgt de recentste datum voorrang. Alleen rechtstreeks in 2026 verstuurde berichten met een tijdstempel komen in aanmerking. Het rapport toont de werkelijke datum en telt het aantal afzonderlijke kalenderdagen met berichten tussen 00:00 en 04:59. Een Codex-model verschijnt alleen als de gegevens binnen de beurt overeenstemmen. Zonder passend bericht of met `--no-text` wordt deze pagina overgeslagen. Tijdstempels van gebruiksgegevens worden nooit als vervanging voor berichten gebruikt.
+- **Achtergrondwerk** toont de laatste herkenbare overdracht of geplande start. De scanner controleert aanduidingen voor het gesprek, de herkomst en de automatisering. Niet-interactieve uitvoeringen van Codex exec, uitvoeringen zonder gebruikersinterface en subagenten tellen niet mee als directe invoer. Sommige tools markeren binnenkomende instructies als gebruikersberichten. De scanner koppelt uitgaande Codex-instructies in het geheugen aan ontvangen berichten op basis van de client, beschikbare sessie-ID’s, de volgorde en een tijdvenster van tien minuten. Bij korte berichten moeten de argumenten overeenkomen, bij langere de volledige genormaliseerde tekst. Elke overeenkomst wordt maar één keer gebruikt. RPC-ID’s alleen volstaan niet. Korte overdrachten, ontbrekende logboeken en andere scripts kunnen ervoor zorgen dat de scanner een overdracht mist. Een startsignaal geeft aan dat het werk is begonnen. Het garandeert niet dat het is voltooid.
+- **Piekdagen** tonen het gebruik van hetzelfde model in verschillende tools bij elkaar opgeteld. Alleen actieve dagen tellen mee voor de gemiddelden. Bij gelijke aantallen krijgt de eerdere dag of het eerdere uur voorrang. Bekijk de vijf drukste dagen of kies een actieve datum op de heatmap om de positie, modellen en tools te zien. Uurgrafieken verschijnen alleen als de som van de uurtotalen gelijk is aan het dagtotaal. Het meest gebruikte model per uur wordt alleen getoond als voor dat hele uur bekend is welk gebruik bij welk model hoort. Exacte dagtotalen en tijdstippen blijven in het privérapport en het volledige JSON-bestand. De optionele heatmaps op kaarten tonen de relatieve activiteit.
+
+## Geschatte API-waarde in CNY
+
+De [offline prijstabel](../../src/pricing.mjs) gebruikt referentietarieven voor tekst-API’s en de [middenkoers van USD/CNY](https://www1.xinhuanet.com/fortune/20261231/84274289c8bb42bdbfc99fe53ad90667/c.html) van 31 december 2026 van 6,6988 CNY per USD. Bij het maken van het rapport worden geen prijzen opgevraagd.
+
+Voor [OpenAI](https://developers.openai.com/api/docs/pricing) en [Gemini](https://aistudio.google.com/docs/pricing) gelden de standaardtarieven voor korte contexten, voor [Gemini Argon](https://cloud.google.com/blog/products/ai-machine-learning/gemini-4-argon-available-on-google-cloud) het standaardtarief na de actieperiode en voor [DeepSeek](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/) de daluurtarieven. Historische prijswijzigingen, lange contexten, serviceniveaus, tijdvakken, abonnementen en kortingen vallen buiten de schatting.
+
+De tarieven per miljoen tokens onderscheiden invoer buiten de cache, lezen uit de cache, afzonderlijk in rekening gebrachte schrijfacties naar de cache en uitvoer. Bij Codex omvat de invoer ook treffers in de cache en de uitvoer ook redeneertokens. Tokscale splitst deze onderdelen uit. Lokale prijzen gelden alleen als de som van de onderdelen overeenkomt met het totaal. Anders kan de schatting, indien beschikbaar, een betrouwbaar bedrag uit de tool of een raming uit de Tokscale-catalogus in USD gebruiken. Elk record telt één keer mee.
+
+Het hoofdbedrag omvat alleen gebruik waarvoor een prijs bekend is. De calculator voor het hele jaar neemt het gemiddelde tarief van dat gebruik als uitgangspunt. Je kunt dit tarief aanpassen. Bij gebruik zonder bekende prijs kan de verdeling over modellen of het aandeel cachegebruik anders zijn.
+
+## ModelCost en VBTI
+
+Bekijk op de startpagina een fictieve taak waarin gevoelige gegevens zijn afgeschermd. Zo zie je het verschil tussen een taak delen om kosten te vergelijken en een privéwerkdagboek bijhouden. Als je voorbeelden opent, van categorie wisselt of een dagboek opslaat, worden er geen gegevens verstuurd.
+
+[ModelCost Stats](https://github.com/Han-1413141/ModelCost/blob/main/modelcost-stats/i18n/README.nl.md) 0.5.0 gebruikt `task-features/1.3`. Van de 600 velden kunnen er 207 gebruikmaken van gegevens die al beschikbaar zijn bij het indienen van het verzoek. Het zelfstandige programma verwerkt ook gegevens over uitvoering, kosten en acceptatie. Token Year stuurt na filtering per Codex-hoofdgesprek maximaal 8.192 UTF-16-code-eenheden van het eerste herkenbare verzoek van 2026 via een lokale pipe naar Python. Voor elk van de 12 booleaanse kenmerken bewaart het alleen hoeveel verzoeken aan het kenmerk voldeden en hoeveel voor beoordeling in aanmerking kwamen. Daarnaast bewaart het het aantal gesprekken en afkappingen en de versiegegevens. Kenmerken kunnen overlappen en tonen niet aan dat een taak is geslaagd. Het rapport blijft werken als Python ontbreekt of het ontleden van de gegevens mislukt. Met `--no-text` sla je deze stap over.
+
+De [onder de MIT-licentie uitgebrachte](../../public/opencost.LICENSE.txt) onderdelen in `src/modelcost_stats/` werken lokaal. De websitebuild bevat geen Python of persoonlijke statistieken. Kies voor een echte vergelijking taken met een vergelijkbare omvang en vergelijkbare acceptatiecriteria. Bekijk in ModelCost het bewijsmateriaal, de kosten en de opties voor het delen van gegevens.
+
+De lokale [VBTI-regels](https://github.com/Han-1413141/ModelCost/blob/main/docs/vbti.md) gebruiken beschikbare gegevens over agenten, beurten, diepgang en tools. Ga voor de volledige beoordeling naar [VBTI](https://modelcost-ai.com/vbti/test/?lang=nl).
+
+Kies voor privéfeedback één dag en controleer het dagboek voordat je het exporteert. Het bevat de datum, de tijdzone en samengevoegde statistieken over je activiteit in Codex. Geverifieerde taakcategorieën zijn optioneel en staan standaard uit. Gesprekken, paden, accounts, sessie-ID’s, tokenaantallen en bedragen worden weggelaten. Valideer het JSON-bestand lokaal met `journal-prepare` in de [ModelCost-client](https://github.com/Han-1413141/ModelCost/blob/main/docs/i18n/README.nl.md#contribute). Dien het pas in een aparte stap in nadat je het voorbeeld hebt gecontroleerd en hebt bevestigd welke gegevens mogen worden opgeslagen. Houd ontvangstbewijzen en inloggegevens privé. Deze procedure staat los van de ranglijst.
+
+## Een kaart delen of meedoen aan de ranglijst
+
+Het HTML-bestand bevat alle scripts en afbeeldingen en blokkeert gegevensverzoeken via het netwerk. Je bepaalt zelf of je iets deelt.
+
+**Kaarten.** Open het deelmenu op de omslag of bij de laatste halte. Kies de trein in het maanlicht of een van de 14 AI-metgezellen. Standaard wordt waar mogelijk de metgezel van je meest gebruikte model gekozen. Een andere figuur kiezen zegt niets over je gebruik. Kaarten tonen een verkort jaartotaal, het aantal actieve dagen en een lokaal gegenereerde QR-code die alleen naar de startpagina van Token Year verwijst. Je kunt zelf een herkend model of een herkende familie, het aantal actieve nachten en een heatmap van de relatieve activiteit toevoegen. Controleer het voorbeeld en kopieer de afbeelding om die in WeChat te plakken of sla een PNG van 1200 × 1600 pixels op. Er wordt niets automatisch verstuurd. Voor de portretten gelden aparte voorwaarden voor niet-commercieel gebruik. Je vindt ze hieronder.
+
+**Ranglijst.** Open de ranglijst vanaf de omslag van het rapport. Het rapport geeft alleen de samengevoegde gegevens die je kunt delen ter controle door aan het nieuwe venster. Als pop-ups worden geblokkeerd, selecteer je op de website `token-year-2026.entry.json`. De browser leest het bestand lokaal. Pas na je bevestiging wordt je selectie naar de API gestuurd.
+
+Standaard deel je het exacte aantal tokens voor het hele jaar, je meest gebruikte afzonderlijke model en het bijbehorende aantal tokens, het aantal actieve dagen en de eventueel geregistreerde minuten van beurten in Codex-hoofdgesprekken. Wachttijd telt mee en gelijktijdige beurten tellen afzonderlijk. Alleen openbare modelnamen of herkenbare families worden weergegeven. Schakel model en activiteit uit om alleen het totaal te delen. Bij updates blijven je keuzes bewaard. Datums, chats, woordgroepen, prijzen, taakanalyses, ModelCost-kenmerken en accounts verschijnen niet op de ranglijst.
+
+De ranglijst rangschikt vrijwillige inzendingen op het jaarlijkse aantal tokens. Een openbare schuilnaam en exacte totalen kunnen je herkenbaar maken. De hostingprovider handelt het netwerkverkeer af. De toepassing slaat geen IP-adressen op. Het is niet mogelijk om te controleren of iedereen maar één keer meedoet en of de cijfers kloppen met de facturen. Gebruik dezelfde browser om je inzending te wijzigen of in te trekken. Als je de sitegegevens wist, kun je de toegang tot het beheer van je inzending verliezen. Zie de [handleiding voor de ranglijst](../../worker/README.md).
+
+## Ontwikkeling
+
+```sh
+npm test
+npm run dev
+npm run build
+```
+
+Open `http://127.0.0.1:4326/`. Bij lokale ontwikkeling voert SQLite de SQL van de Worker uit in het geheugen. Bij het opnieuw starten wordt de database teruggezet naar de begintoestand. Met `npm run demo` maak je een vast fictief voorbeeld. De build valideert Cloudflare Build Output en bundelt de openbare website en de Worker zonder ze te publiceren.
+
+Wil je [zelf hosten](../../worker/README.md), vul dan bij `reportHost` in `public/site.js` alleen je hostnaam in en configureer D1 en de naamruimte voor verzoeklimieten in `cloudflare.config.ts`. De standaardnamen zijn `modelcost-token-year` voor de Worker en `modelcost-year-2026` voor D1. Pas de migraties van `migrations/0001.sql` tot en met `0003.sql` in volgorde toe en sla de al uitgevoerde migraties over. Maak eerst de build en publiceer die vervolgens met `cf deploy --prebuilt`. Bij een nieuwe hostnaam moet je ook de rapporten en deelkaarten opnieuw genereren. Bestaande HTML- en PNG-bestanden blijven naar de oude bestemming verwijzen.
+
+## Bronvermeldingen en licenties
+
+De [MIT-licentie](../../LICENSE) geldt voor de code en de oorspronkelijke met AI gegenereerde landschappen. Voor materiaal van derden blijven de eigen voorwaarden gelden.
+
+- De klassieke portretten komen uit [de AI-serie van ZipZipPipe](https://www.pixiv.net/artworks/148186519) en [het vervolg](https://www.pixiv.net/artworks/150718881). 上善无形 ontwierp de walvisfiguur en [甶丶](https://github.com/lmy414/ai-girl-stickers/issues/35) maakte het MiMo-konijn. Behoud de naams- en bronvermeldingen. Alleen niet-commercieel gebruik is toegestaan. Zie de [voorwaarden voor de portretten](../../public/portraits.LICENSE.txt) voor afzonderlijke toestemmingen, transparante bronafbeeldingen, het verwijderen van achtergronden en conversie. De MIT-licentie geldt niet voor deze verzameling.
+- De VBTI-rangschikking en de illustraties van de personages zijn gemaakt door [medewerkers van OpenCost](https://github.com/Han-1413141/ModelCost/tree/6cbcbd219098df8e6e33e016e0a159a131f15448/shared) en vallen onder de [MIT-licentie](../../public/opencost.LICENSE.txt).
+- `dist/qrcode.js` uit [qrcode-generator 2.0.4](https://github.com/kazuhikoarase/qrcode-generator) is opgenomen als `public/qrcode.js` onder de [MIT-licentie](../../public/qrcode.LICENSE.txt).
+- [Lobe Icons](https://github.com/lobehub/lobe-icons) valt onder de [MIT-licentie](../../public/icons.LICENSE.txt). De handelsmerken zijn eigendom van hun respectieve eigenaren.

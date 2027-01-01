@@ -9,7 +9,7 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · **日本語**
 
-[Token Year を開く](https://year.modelcost-ai.com/?lang=ja) · [ModelCost 公式サイト](https://modelcost-ai.com/) · [ModelCost のソースコード](https://github.com/Han-1413141/ModelCost)
+[Token Year を開く](https://year.modelcost-ai.com/?lang=ja) · [ModelCost 公式サイト](https://modelcost-ai.com/?lang=ja) · [ModelCost のソースコード](https://github.com/Han-1413141/ModelCost/blob/main/docs/i18n/README.ja.md)
 
 夜中の何時まで AI と話していたのか。いちばん多くのトークンを使った日は、どのモデルで何をしていたのか。パソコンに残る会話の記録から、オフラインで読める年間レポートを作れます。
 
@@ -146,13 +146,13 @@ node cli.mjs --memories .local/story.memories.json --out my-year/with-notes
 
 トップページで架空の作業例を開くと、費用比較に使う匿名化した要約と非公開の日記の違いがわかります。例の閲覧、分類の切り替え、日記の保存だけでデータが送信されることはありません。
 
-[ModelCost Stats](https://github.com/Han-1413141/ModelCost/tree/main/opencost-stats) 0.5.0 の `task-features/1.3` は全 600 項目のうち 207 項目を依頼時点の情報で判定できます。単体版は実行、費用、検収の記録も扱います。年間レポートは Codex のメイン会話ごとに、2026 年の最初の識別可能な依頼を整形し、最大 8,192 UTF-16 コード単位をローカルのパイプで Python に渡します。保存するのは 12 個の真偽値の該当数と判定可能数、会話数、切り詰め件数、バージョン情報です。項目は重複し、成功の判定には使えません。Python がない場合や解析に失敗した場合も基本レポートは生成できます。`--no-text` でこの処理を省略できます。
+[ModelCost Stats](https://github.com/Han-1413141/ModelCost/blob/main/modelcost-stats/i18n/README.ja.md) 0.5.0 の `task-features/1.3` は全 600 項目のうち 207 項目を依頼時点の情報で判定できます。単体版は実行、費用、検収の記録も扱います。年間レポートは Codex のメイン会話ごとに、2026 年の最初の識別可能な依頼を整形し、最大 8,192 UTF-16 コード単位をローカルのパイプで Python に渡します。保存するのは 12 個の真偽値の該当数と判定可能数、会話数、切り詰め件数、バージョン情報です。項目は重複し、成功の判定には使えません。Python がない場合や解析に失敗した場合も基本レポートは生成できます。`--no-text` でこの処理を省略できます。
 
-`src/opencost_stats/` は [MIT ライセンス](public/opencost.LICENSE.txt)のローカル処理用コードです。サイトのビルドには Python や個人の統計を含めません。実際の費用を比べる場合は、作業内容と検収基準の近い事例を選び、ModelCost で共有項目、費用の根拠、公開範囲を確認してください。
+`src/modelcost_stats/` は [MIT ライセンス](public/opencost.LICENSE.txt)のローカル処理用コードです。サイトのビルドには Python や個人の統計を含めません。実際の費用を比べる場合は、作業内容と検収基準の近い事例を選び、ModelCost で共有項目、費用の根拠、公開範囲を確認してください。
 
-端末内の [VBTI 判定](https://github.com/Han-1413141/ModelCost/blob/main/docs/vbti.md)は記録に残るエージェント、ターン数、深さ、ツールの情報を使います。[正式な質問票](https://modelcost-ai.com/vbti/test/)も利用できます。
+端末内の [VBTI 判定](https://github.com/Han-1413141/ModelCost/blob/main/docs/vbti.md)は記録に残るエージェント、ターン数、深さ、ツールの情報を使います。[正式な質問票](https://modelcost-ai.com/vbti/test/?lang=ja)も利用できます。
 
-個人向けのフィードバックには、レポートで 1 日を選び、日記を確認して書き出します。日付、タイムゾーン、当日の Codex の集計指標が含まれます。確認した作業の分類は任意で、初期状態では含みません。会話、パス、アカウント、セッション ID、トークン数、金額も含みません。[ModelCost クライアント](https://github.com/Han-1413141/ModelCost)で `journal-prepare` を使って JSON を端末内で検証し、プレビューと保存範囲を本人が確認した場合のみ別途送信します。受領情報と認証情報は手元で保管してください。ランキングとは独立した手続きです。
+個人向けのフィードバックには、レポートで 1 日を選び、日記を確認して書き出します。日付、タイムゾーン、当日の Codex の集計指標が含まれます。確認した作業の分類は任意で、初期状態では含みません。会話、パス、アカウント、セッション ID、トークン数、金額も含みません。[ModelCost クライアント](https://github.com/Han-1413141/ModelCost/blob/main/docs/i18n/README.ja.md#contribute)で `journal-prepare` を使って JSON を端末内で検証し、プレビューと保存範囲を本人が確認した場合のみ別途送信します。受領情報と認証情報は手元で保管してください。ランキングとは独立した手続きです。
 
 ## 画像の共有とランキング
 

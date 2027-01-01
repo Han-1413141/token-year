@@ -1,4 +1,4 @@
-# Token Year · Türkçe
+# Token Year · Yapay zekâyla geçen 2026 yılınız
 
 <details>
 <summary>🌐 Diller (39)</summary>
@@ -7,13 +7,16 @@
 
 </details>
 
-[Web sitesi](https://year.modelcost-ai.com/?lang=tr) · [Kaynak kodu](https://github.com/Han-1413141/token-year) · [Ayrıntılı kılavuz · en](../../README.md) · [Lisans · MIT](../../LICENSE)
+[Token Year’ı açın](https://year.modelcost-ai.com/?lang=tr) · [ModelCost](https://modelcost-ai.com/?lang=tr) · [GitHub’da ModelCost](https://github.com/Han-1413141/ModelCost/blob/main/docs/i18n/README.tr.md)
 
-Token Year, cihazınızdaki yapay zekâ oturum geçmişini 2026 yılına ait etkileşimli bir rapora dönüştürür.
+Yapay zekâyla sohbet ederken en geç saat kaça kadar uyanık kaldınız? En çok hangi gün token kullandınız, hangi modele tekrar tekrar döndünüz? Token Year, bilgisayarınızdaki oturum geçmişini çevrimdışı okuyabileceğiniz bir 2026 raporuna dönüştürür.
 
-En yoğun gününüzü bulun, saatlik kullanımı inceleyin ve en çok hangi modelleri kullandığınızı görün.
+![Ay ışığında bir tren](../../public/art/cover.webp)
 
-## Hızlı başlangıç
+Web sitesi ve çevrimdışı rapor, tarayıcı tercihlerinize göre dil seçer. Sağ üstteki 39 dil ve bölgesel dil seçeneğinden birini seçin veya URL’ye `?lang=en`, `?lang=zh` ya da `?lang=ja` ekleyin. Dili değiştirmek için yeniden tarama gerekmez. Kendi notlarınız yazdığınız dilde kalır.
+
+<details>
+<summary>Hızlı başlangıç</summary>
 
 Oturumlarınızın kayıtlı olduğu bilgisayarı kullanın. Git, Node.js 24 ve npm kurun. İlk isteklerin isteğe bağlı analizi için Python 3.11 veya üzeri gerekir.
 
@@ -34,17 +37,17 @@ npm start
 node cli.mjs --out ./my-year/second --no-text
 ```
 
-## Neler sayılır?
+### Neler sayılır?
 
 Toplamlara arka plandaki işler de dâhil olmak üzere kayıtlı girdi, çıktı ve önbellek kullanımı girer. Silinen dosyalar ve yalnızca bulutta bulunan oturumlar eksiklere yol açabilir.
 
 Tahmini API maliyeti, fatura tutarınızdan farklı olabilir.
 
-## Gizlilik
+### Gizlilik
 
 HTML ve tam JSON dosyalarını gizli tutun. Sıralamaya katılmayı seçerseniz yalnızca `my-year/token-year-2026.entry.json` dosyasını inceleyip gönderin.
 
-## Yerel yapay zekâ asistanı için istem
+### Yerel yapay zekâ asistanı için istem
 
 Dosya içeriklerini ve terminal çıktılarını bilgisayarınızda tutan bir asistan kullanın. Aksi hâlde komutları kendiniz çalıştırın.
 
@@ -55,6 +58,174 @@ Toplam token sayısını, en yoğun günümü, en çok kullandığım modeli ve 
 Verilerimi hiçbir yere gönderme ve sıralamaya katılma.
 ```
 
-## İlgili proje
+</details>
 
-[ModelCost](https://modelcost-ai.com/?lang=tr) · [Kaynak kodu](https://github.com/Han-1413141/ModelCost)
+## Raporunuzu oluşturun
+
+Oturum geçmişinizin bulunduğu bilgisayara [Token Year](https://github.com/Han-1413141/token-year) projesini indirin veya klonlayın. Terminalde proje dizinini açın. Node.js 24 ve npm kullanın. İsteğe bağlı ilk istek analizi, Python 3.11+ ve standart kitaplığını kullanır. Bağımlılıkları kurmak için internet bağlantısı gerekir. Rapor oluşturulurken yerel günlükler bulundukları yerde okunur. İşlem çevrimdışı çalışır ve oturum açmayı gerektirmez.
+
+```sh
+npm ci
+npm start
+```
+
+Chrome veya Edge’de `my-year/token-year-2026.html` dosyasını açın. Bölümler arasında geçmek için ok tuşlarını veya alttaki durakları kullanın. Tam değeri görmek için token sayısına tıklayın. Isı haritasına odaklanıp ok tuşlarıyla tarihler arasında gezinin. Ayrıntılar için etkin bir güne tıklayın veya Enter tuşuna basın. Saatleri tek tek incelemek için imleci grafik üzerinde gezdirin veya sol ve sağ ok tuşlarını kullanın.
+
+Üç dosyayı da bilgisayarınızda saklayın ve herkese açık depolara koymayın.
+
+| `my-year/` içindeki dosya | İçerik |
+| --- | --- |
+| `token-year-2026.html` | Tek başına çalışan etkileşimli rapor |
+| `token-year-2026.json` | Tüm istatistikler ve özel notlar |
+| `token-year-2026.entry.json` | Yalnızca isteğe bağlı liderlik tablosuna uygun yıllık toplamlar, model ve etkinlik toplamları |
+
+Her çalıştırmada yeni bir çıktı dizini seçin. CLI mevcut raporların üzerine yazılmasını önler.
+
+```sh
+node cli.mjs --out ./my-year/second --no-text
+node cli.mjs --home /path/to/profile --out ./my-year/another
+```
+
+Tarayıcı varsayılan olarak kullanıcı ana dizininizi kullanır ve Codex için `CODEX_HOME` ayarını dikkate alır. Mevcut bir profili seçmek için `--home` kullanın. Karakter sayıları, ifadeler, ilk istek kategorileri ve ilgili günlük ölçümleri dahil mesaj analizini atlamak için `--no-text` kullanın. Token sayımı için yine de oturum olaylarının ayrıştırılması gerekir.
+
+### Bu istemi yerel bir yapay zekâ asistanına kopyalayın
+
+Özel verileri bilgisayarınızda tutabilen bir asistan kullanın. Asistan dosya içeriklerini veya terminal çıktısını bir bulut hizmetine gönderiyorsa yukarıdaki komutları kendiniz çalıştırın.
+
+> Bu bilgisayarda https://github.com/Han-1413141/token-year kullanarak 2026 Token Year raporumu oluştur. Kodu ve bağımlılıkları incele, Node.js 24 ile isteğe bağlı Python 3.11+ kurulumlarını kontrol et, ardından README’yi izle. Sıkıştırılmış ve arşivlenmiş oturumlar dahil, desteklenen tüm yerel yapay zekâ araçlarını çevrimdışı tara ve mümkün olduğunda yinelenen kayıtları ayıkla. Önce HTML’yi, eksiksiz JSON’u ve ayrı token-year-2026.entry.json dosyasını oluştur. Zaman damgalarını ve araçları kullanarak gece en geç saatte gönderdiğim mesajı ve kullanımımın en yüksek olduğu gündeki başlıca görevleri doğrula. Kısa takip mesajlarının bağlamı için yalnızca aynı konuşmanın geçmişine bak. Görev devirlerini, zamanlanmış çalıştırmaları ve arka planda sürdürülen işleri kendi mesajlarımın dışında tut. Ayrıntıları doğrulayabiliyorsan --memories seçeneğini ve yeni bir çıktı dizinini kullanarak görevleri ve dönüm noktalarını kendi sözlerinle anlat. Görev devirleri ve zamanlanmış çalıştırmalar arka plan bölümünde kalsın. HTML’yi Türkçe aç. Yıllık token toplamını, söz konusu mesajın tarihini, saatini ve ilgili görevi, en yoğun günü, o günün önde gelen modelini ve zirve saatlerini, dünkü zirveyi, genel olarak en çok kullandığım modeli ve verilerin kapsamını özetle. API karşılığını model, girdi, önbellek ve çıktı bazında CNY cinsinden tahmin et. Fiyatlandırmanın kapsamını ve fiyat tarihini belirt. İfadeleri, ilk istekleri, görev özetlerini, akıl yürütme düzeyini, iş birliği modlarını ve VBTI’yi yerel olarak analiz et. Kanıtı olmayan her şeyi atla. Günlükleri, konuşmaları, raporları veya kişisel bilgileri asla başka bir yere gönderme. Beni liderlik tablosuna ekleme.
+
+## Tarama hangi verileri görebilir?
+
+[Tokscale](https://github.com/junhoyeo/tokscale) 4.30.0, Claude Code, OpenCode, DeepSeek Harness, Cursor, Gemini CLI, Copilot, Antigravity, Qwen, Kimi, Trae ve WorkBuddy dahil çeşitli istemciler için çevrimdışı çalışır. Her gün için günlük ve saatlik toplamlar karşılaştırılır ve yalnızca bir kez sayılır. Synthetic, diğer istemcilerden çıkarılan bir kanaldır ve toplama ayrıca eklenmez. Codex ve SClaw için özel yerel ayrıştırıcılar kullanılır.
+
+- Codex taraması `sessions`, `archived_sessions`, sıkıştırılmış arşivler ve taşınmış tarih dizinlerini kapsar. Yanıt kayıtlarına öncelik verir, yinelenenleri yanıt kimliğine göre ayıklar ve yanıt kaydı bulunan konuşmalardaki eski anlık görüntüleri atlar. Yalnızca eski biçimi kullanan oturumlarda `token_count` kullanılır. Karışık biçimler, eksik kimlikler veya bozuk günlükler eksik ya da çift sayıma yol açabilir.
+- Toplamlar, arka plandaki işler ve alt ajanlar dahil olmak üzere kayıtlı girdi, çıktı ve önbellek etkinliğini kapsar. Toplama zaten dahil edilen akıl yürütme ve önbellek tokenları yalnızca bir kez sayılır. Bunlar kullanım kayıtlarıdır. Gerçek ücretler için sağlayıcının faturalarını kontrol edin.
+- Yalnızca bulutta bulunan geçmiş, önbelleğe alınmamış Cursor kayıtları, eksik kullanım alanları ve silinmiş dosyalar boşluklara yol açabilir. İlk tarama büyükse zaman alabilir. Raporu açmadan önce taramanın bitmesini bekleyin.
+
+### Başka bir araçtan veri aktarma
+
+Saat dilimiyle birlikte zaman damgasını, istemciyi, modeli ve önceden hesaplanmış token toplamını belirtin. Mesaj metni gerekmez. Yalnızca taramada eksik kalan olayları ekleyin. İçe aktarma aracı farklı kaynaklardaki yinelenen kayıtları güvenilir biçimde ayıklayamaz.
+
+```json
+[{"timestamp":"2026-12-30T21:20:00+08:00","client":"My CLI","model":"example","total":182900}]
+```
+
+Kaynakları birleştirmek için ilk komutu, yalnızca içe aktarılan verileri kullanmak için ikinci komutu kullanın.
+
+```sh
+node cli.mjs --extra usage.json --out my-year/combined
+node cli.mjs --extra usage.json --extra-only --out my-year/import
+```
+
+## Özel notlar
+
+`npm start` komutu ayrıca Codex, Claude Code, WorkBuddy, DSH, OpenCode, MiMo Code ve SClaw’da tanınabilen kullanıcı mesajlarından notlar oluşturur. Yalnızca kullanım verisi sunan istemciler de takvim ve zirve hesaplarına katılır. Anahtar sözcük kuralları ağırlıklı olarak Çince ve İngilizceyi kapsar. Otomatik notlarda önceden tanımlanmış konular, ayrıntı etiketleri, saatler ve mümkünse genişletilebilir bir zaman çizelgesi bulunur. Görevler yanlış sınıflandırılabilir.
+
+- “Devam et” gibi kısa bir takip mesajı için aynı istemci ve konuşmadaki en fazla 12 saatlik bağlam kullanılabilir. Gece yarısı aşılırsa en erken bir önceki akşam 18:00’e kadar geri gidilir. Konu belirsizse rapor yalnızca saati gösterebilir.
+- En yoğun günde sınıflandırılabilen her mesaj tek bir konuya yazılır. En sık geçen iki konu, neler konuştuğunuzu özetler. Mesaj sayıları her görevin kaç token kullandığını göstermez.
+- Asistanlar arasındaki görev devirleri ve zamanlanmış işler, saatleri biliniyorsa ayrı gösterilir.
+
+### Doğrulanmış ayrıntılar ekleyin
+
+Tam JSON dosyanızdaki `activity.latestMessage`, `activity.background`, `peak` ve `dates[peak]` alanlarını yerel kayıtlarla karşılaştırın. Eşleşen bir veya daha fazla notu `.local/story.memories.json` gibi özel bir dosyaya kaydedin. Aşağıdaki örnek kurgusaldır.
+
+```json
+{
+  "latest": {
+    "date": "2026-03-08", "minute": 85, "client": "codex",
+    "title": "Son birkaç piksel",
+    "summary": "Tren peronu geçti. Duruş işaretini kaydırınca tren lambanın altında durdu.",
+    "steps": [["01:12", "Sapmayı bulmak için treni yavaşlattım."], ["01:25", "Yeni işareti denedim."]]
+  },
+  "background": {
+    "date": "2026-04-06", "minute": 167, "client": "dsh", "kind": "relay",
+    "title": "Son fotoğraf grubu",
+    "summary": "Albüm dizini bir asistandan diğerine geçti. Birkaç tarihin daha kontrol edilmesi gerekiyordu.",
+    "steps": [["02:47", "İkinci asistan dizini teslim aldı."]]
+  },
+  "peak": {
+    "date": "2026-08-15", "total": 2000000,
+    "title": "Cumartesi fotoğrafları",
+    "summary": "Kopyaları sildim ve tren biletlerinden fotoğraf makinesinin saatini kontrol ettim.",
+    "steps": [["10:00", "Yinelenen fotoğrafları birleştirdim."], ["15:10", "Bir kapak seçtim."]],
+    "groups": [["Fotoğraf düzenleme", 1200000], ["Albüm sayfaları", 500000]]
+  }
+}
+```
+
+```sh
+node cli.mjs --memories .local/story.memories.json --out my-year/with-notes
+```
+
+Başlangıçta kullandığınız `--home` ve `--extra` seçeneklerini tekrar kullanın. Tarih, dakika, istemci, arka plan türü veya zirve toplamı yeni taramayla eşleşmezse CLI durur. `--memories` ile `--no-text` birlikte kullanılamaz.
+
+- `minute` yerel saatle gece yarısından itibaren geçen dakika sayısıdır. `latest` yalnızca doğrudan kullanıcı girdisi, `background` ise `relay` veya `schedule` olayı için kullanılır. `relayed` içeren eski notları yeniden kontrol edin, bu alanı kaldırın ve notları yeniden sınıflandırın. İki zaman çizelgesi de kendi olayının ötesine geçemez. 05:00’ten önceki olaylarda, bir önceki akşam 18:00 ve sonrasını belirtmek için `前晚 22:40` örneğindeki ön eki aynen kullanın.
+- Başlıklar en fazla 24, özetler 110 karakter olabilir. İsteğe bağlı `steps` alanı, saatleri kesin olarak artan sırada, her biri en fazla 124 karakterlik 1–4 kayıt alır. Adımlı bir zirve kaydında, benzersiz adları en fazla 20 karakterden oluşan, birbiriyle örtüşmeyen en fazla üç `groups` grubu bulunabilir. Önce yinelenen yanıtları ayıklayın, ardından aynı günün alt görevlerini ana konuşmalarına kadar izleyin. Belirsiz kullanımı herhangi bir göreve atamayın. Doğrulama işlemi biçimi ve toplamı denetler. Bilgileri özgün kayıtlarla karşılaştırın.
+- Notlar tam HTML ve JSON dosyalarında kalır. Alıntıları, yolları, adları, hesapları ve kimlik bilgilerini dışarıda bırakın. Kartlar, liderlik tablosu kayıtları ve tek günlük VBTI günlükleri not içermez.
+
+## Sayılar ne anlama geliyor?
+
+1 trilyon, 1.000 B’ye eşittir. B milyar, M milyon, K ise bin anlamına gelir. Sıralamada tam sayılar yuvarlanmadan kullanılır.
+
+- **Tarihler** bilgisayarınızın saat dilimine göre belirlenir. Rapor 2026 yılını kapsar. Dün, raporun oluşturulduğu günden bir önceki gündür. 22:00 ile ertesi sabah 04:59 arasındaki etkinlik tek bir gece sayılır ve gecenin başladığı tarihe yazılır. Yıl değişse bile token toplamları takvim günlerine göre hesaplanır.
+- **Modeller** token sayısına göre sıralanır. Sağlayıcı aileleri model adlarından belirlenir. İlk ve son sürümler kayıt tarihlerine göre gösterilir. Yalnızca günlük kayıtlar varsa aynı gün içindeki sürümlerin sırası hakkında varsayım yapılmaz. Codex planları günlüklerdeki etiketlerden alınır. Birden çok etiket taşıyan günler birden fazla planda görünebilir. Tarih ve sürümleri görmek için plan ayrıntılarını açın. Takımyıldız modele göre değişir. Bazı modeller aynı görseli paylaşır. Sağ üstteki galeri 14 aileyi kapsar. Mavi beyaz elbisesi ve sağındaki balina kuyruğuyla klasik DeepSeek portresi de galeride yer alır. Tanınmayan modeller de hesaba katılır.
+- **Metin** analizinde yukarıdaki yedi istemcide kullanıcıya ait olduğu belirlenebilen mesajlar kullanılır. Filtreler araçları, sonradan eklenen talimatları ve ajanları ayıklamaya çalışır. Yapıştırılan içerikler ve işaretlenmemiş otomatik mesajlar filtreden geçebilir. Özel raporda en sık kullanılan Han karakteri ve yalnızca Han karakterlerinden oluşan en sık tekrarlanan ifade, sayılarıyla birlikte saklanır. En fazla 1.000 karakterlik mesajlarda 2–18 karakter uzunluğundaki ifadeler aranır ve her ifade mesaj başına bir kez sayılır. Adlar veya hassas ayrıntılar filtrelerden geçebilir. Bu analizi atlamak için `--no-text` kullanın.
+- **Görevler** her ana Codex konuşmasında tanınabilen ilk mesajdan çıkarılır. Kategoriler kullanıcının amacını belirtir. Akıl yürütme düzeyinin ve iş birliği modlarının belirlenebilmesi için ana konuşma turunda bunların açıkça işaretlenmiş olması gerekir. Araç çağrıları ve işaretli alt ajanlar ayrı ayrı sayılır.
+- **Gece geç saatlerdeki mesajlar** 05:00’ten ertesi sabah 04:59’a kadar sıralanır. Saatler eşitse daha yakın tarih seçilir. Yalnızca 2026’da doğrudan gönderilen, zaman damgalı mesajlar dikkate alınır. Rapor mesajın gerçek tarihini gösterir ve 00:00 ile 04:59 arasında mesaj gönderilen farklı takvim günlerini sayar. Codex modeli yalnızca aynı konuşma turundaki kanıtlar birbiriyle tutarlıysa gösterilir. Eşleşen mesaj yoksa veya `--no-text` kullanılırsa bu sayfa atlanır. Kullanım kayıtlarının zaman damgaları hiçbir zaman mesajların yerine kullanılmaz.
+- **Arka plandaki işler** bölümünde tespit edilebilen en son görev devri veya zamanlanmış tetikleme gösterilir. Tarayıcı konuşma, kaynak ve otomasyon işaretlerini inceler. Etkileşimsiz Codex exec çalıştırmalarını, arayüzsüz çalıştırmaları ve alt ajanları doğrudan kullanıcı girdisi olarak saymaz. Bazı araçlar gelen talimatları kullanıcı mesajı olarak işaretler. Tarayıcı, Codex’ten gönderilen talimatları alınan mesajlarla bellekte eşleştirir. İstemciyi, mevcut oturum kimliklerini, sırayı ve on dakikalık zaman aralığını dikkate alır. Kısa mesajlarda bağımsız değişkenlerin, uzun mesajlarda ise normalleştirilmiş tam metnin eşleşmesini arar. Her eşleşme yalnızca bir kez kullanılır. RPC kimlikleri tek başına yeterli değildir. Kısa görev devirleri, eksik kayıtlar ve diğer betikler nedeniyle bazı işlemler tespit edilemeyebilir. Tetikleme, işin başladığını gösterir. Tamamlandığını garanti etmez.
+- **En yoğun günler** hesaplanırken farklı araçlarda aynı modele ait kullanımlar toplanır. Ortalamalara yalnızca etkin günler katılır. Eşitlik durumunda daha erken gün veya saat öne geçer. En yoğun beş günü inceleyebilir veya ısı haritasında etkin bir tarih seçerek o günün sırasını, modellerini ve araçlarını görebilirsiniz. Saatlik grafikler yalnızca saatlerin toplamı günlük kullanıma eşitse gösterilir. Bir saatin lider modelini belirlemek için o saatteki tüm kullanımın hangi modellere ait olduğu bilinmelidir. Kesin günlük toplamlar ve saatler özel raporda ve tam JSON dosyasında kalır. Kartlara isteğe bağlı olarak eklenen ısı haritaları göreli etkinliği gösterir.
+
+## CNY cinsinden tahmini API değeri
+
+[Çevrimdışı fiyat tablosu](../../src/pricing.mjs), metin API’lerinin referans tarifelerini ve 31 Aralık 2026 tarihli [USD/CNY merkez kurunu](https://www1.xinhuanet.com/fortune/20261231/84274289c8bb42bdbfc99fe53ad90667/c.html) kullanır. Bu kurda 1 USD, 6,6988 CNY’ye eşittir. Rapor oluşturulurken fiyat sorgusu yapılmaz.
+
+[OpenAI](https://developers.openai.com/api/docs/pricing) ve [Gemini](https://aistudio.google.com/docs/pricing) için standart kısa bağlam tarifeleri, [Gemini Argon](https://cloud.google.com/blog/products/ai-machine-learning/gemini-4-argon-available-on-google-cloud) için kampanya sonrası standart tarife, [DeepSeek](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/) için yoğun olmayan saatlerin tarifesi kullanılır. Geçmiş fiyat değişiklikleri, uzun bağlamlar, hizmet kademeleri, zaman dilimlerine göre fiyat farkları, abonelikler ve indirimler tahmine dahil edilmez.
+
+Milyon token başına fiyatlar önbelleğe alınmamış girdi, önbellekten okuma, ayrıca ücretlendirilen önbelleğe yazma ve çıktı için ayrı ayrı belirlenir. Codex girdisi önbellekten karşılanan tokenları, çıktısı ise akıl yürütme tokenlarını içerir. Tokscale bu bileşenleri ayrı gösterir. Yerel fiyatlar yalnızca bileşenlerin toplamı kayıtlı toplamla uyuştuğunda uygulanır. Aksi durumda, varsa aracın bildirdiği güvenilir tutar veya Tokscale kataloğundaki USD cinsinden tahmin kullanılabilir. Her kayıt bir kez sayılır.
+
+Ana tutar yalnızca fiyatı bilinen kullanımı kapsar. Yıllık hesaplayıcı başlangıçta bu kullanımın ortalama birim fiyatını kullanır. Bu değeri değiştirebilirsiniz. Fiyatı bilinmeyen kullanımda modellerin veya önbellek kullanımının dağılımı farklı olabilir.
+
+## ModelCost ve VBTI
+
+Maliyet karşılaştırması için görev paylaşmanın özel günlük tutmaktan nasıl ayrıldığını görmek için ana sayfadaki hassas bilgileri gizlenmiş kurgusal görevi inceleyin. Örnekleri açtığınızda, kategori değiştirdiğinizde veya günlük kaydettiğinizde hiçbir veri gönderilmez.
+
+[ModelCost Stats](https://github.com/Han-1413141/ModelCost/blob/main/modelcost-stats/i18n/README.tr.md) 0.5.0, `task-features/1.3` sürümünü kullanır. Toplam 600 alanın 207’sinde istek anında mevcut kanıtlardan yararlanılabilir. Bağımsız araç ayrıca yürütme, maliyet ve kabul verilerini işler. Token Year, her ana Codex konuşmasında 2026’ya ait tanınabilen ilk isteği filtreler ve bunun en fazla 8.192 UTF-16 kod birimini yerel bir veri kanalı üzerinden Python’a iletir. Yalnızca 12 mantıksal özelliğin her biri için eşleşme ve değerlendirmeye uygun kayıt sayılarını, konuşma ve kırpma sayılarını ve sürüm ayrıntılarını saklar. Özellikler örtüşebilir ve başarıyı kanıtlamaz. Python yüklü olmasa veya ayrıştırma başarısız olsa bile rapor çalışır. `--no-text` bu adımı atlar.
+
+`src/modelcost_stats/` dizinindeki [MIT lisanslı](../../public/opencost.LICENSE.txt) alt küme yerel olarak çalışır. Site derlemesine Python ve kişisel istatistikler dahil edilmez. Gerçek bir karşılaştırma için kapsamı ve kabul ölçütleri benzer görevler seçin. ModelCost’ta kanıtları, maliyetleri ve paylaşım seçeneklerini inceleyin.
+
+Yerel [VBTI kuralları](https://github.com/Han-1413141/ModelCost/blob/main/docs/vbti.md) ajanlar, konuşma turları, derinlik ve araçlarla ilgili mevcut göstergeleri kullanır. Tam değerlendirme için [VBTI](https://modelcost-ai.com/vbti/test/?lang=tr) sayfasını ziyaret edin.
+
+Özel geri bildirim için bir gün seçin ve dışa aktarmadan önce günlüğü inceleyin. Günlükte tarih, saat dilimi ve toplu Codex etkinlik ölçümleri bulunur. Doğrulanmış görev kategorilerini eklemek isteğe bağlıdır ve bu seçenek varsayılan olarak kapalıdır. Konuşmalar, yollar, hesaplar, oturum kimlikleri, token sayıları ve tutarlar dahil edilmez. JSON dosyasını [ModelCost istemcisindeki](https://github.com/Han-1413141/ModelCost/blob/main/docs/i18n/README.tr.md#contribute) `journal-prepare` komutuyla yerel olarak doğrulayın. Önizlemeyi ve hangi verilerin saklanacağını onayladıktan sonra ayrı bir adımda gönderin. Gönderim makbuzlarını ve kimlik bilgilerini gizli tutun. Bu işlem liderlik tablosundan bağımsızdır.
+
+## Kart paylaşın veya liderlik tablosuna katılın
+
+Betikler ve görseller HTML dosyasına gömülüdür. Dosya ağ üzerinden veri isteklerini engeller. Paylaşım isteğe bağlıdır.
+
+**Kartlar.** Kapaktan veya son duraktan paylaşım ekranını açın. Ay ışığındaki treni ya da 14 yapay zekâ yol arkadaşından birini seçin. Varsa en çok kullandığınız modele karşılık gelen yol arkadaşı varsayılan olarak seçilir. Başka bir karakter seçmeniz kullanımınız hakkında bilgi vermez. Kartlarda kısaltılmış yıllık toplam, etkin gün sayısı ve yalnızca Token Year ana sayfasına yönlendiren, yerel olarak oluşturulmuş bir QR kodu bulunur. Tanınan bir modeli veya model ailesini, etkin gece sayısını ve göreli ısı haritasını isterseniz ekleyebilirsiniz. Önizlemeyi inceleyin. Görseli WeChat’e yapıştırmak için kopyalayın veya 1200 × 1600 boyutunda PNG olarak kaydedin. Hiçbir şey otomatik olarak gönderilmez. Portreler için aşağıda ayrı ticari olmayan kullanım koşulları yer alır.
+
+**Liderlik tablosu.** Tabloyu rapor kapağından açın. Rapor, incelemeniz için yeni pencereye yalnızca paylaşıma aday toplu verileri aktarır. Açılır pencereler engelleniyorsa sitede `token-year-2026.entry.json` dosyasını seçin. Tarayıcı bu dosyayı yerel olarak okur. Seçiminiz yalnızca onayınızdan sonra API’ye gönderilir.
+
+Varsayılan seçim yıllık token sayınızın tam değerini, en çok kullandığınız tek modeli ve token sayısını, etkin gün sayısını ve varsa ana Codex konuşma turlarında kaydedilen dakika sayısını içerir. Bekleme süreleri dahildir ve paralel turlar ayrı ayrı sayılır. Yalnızca herkese açık model adları veya tanınabilen model aileleri gösterilir. Yalnızca toplamı paylaşmak için model ve etkinlik seçeneklerinin işaretini kaldırın. Güncellemelerde seçimleriniz korunur. Tarihler, sohbetler, ifadeler, fiyatlar, görev analizi, ModelCost özellikleri ve hesaplar tabloda yer almaz.
+
+Tablo, gönüllü olarak paylaşılan kayıtları yıllık token sayısına göre sıralar. Herkese açık takma adınız ve kesin toplamlarınız kimliğinizi açığa çıkarabilir. Ağ trafiğini barındırma sağlayıcısı yönetir. Uygulama IP adreslerini saklamaz. Her kişinin yalnızca bir kayıt gönderdiği veya faturalandırmanın doğru olduğu doğrulanamaz. Kaydınızı güncellemek veya geri çekmek için aynı tarayıcıyı kullanın. Site verilerini temizlerseniz kaydınızı yönetmek için gereken kimlik bilgisini kaybedebilirsiniz. [Liderlik tablosu kılavuzuna](../../worker/README.md) bakın.
+
+## Geliştirme
+
+```sh
+npm test
+npm run dev
+npm run build
+```
+
+`http://127.0.0.1:4326/` adresini açın. Yerel geliştirme ortamında Worker’ın SQL sorguları SQLite ile bellekte çalıştırılır. Yeniden başlatıldığında veriler sıfırlanır. `npm run demo` sabit bir kurgusal örnek oluşturur. Derleme işlemi Cloudflare Build Output’u doğrular ve herkese açık site ile Worker’ı dağıtıma göndermeden paketler.
+
+[Kendi sunucunuzda barındırmak](../../worker/README.md) için `public/site.js` dosyasındaki `reportHost` değerine yalnızca ana makine adınızı girin. D1’i ve istek hızı sınırlandırma ad alanını `cloudflare.config.ts` dosyasında yapılandırın. Varsayılan adlar Worker için `modelcost-token-year`, D1 için `modelcost-year-2026` şeklindedir. `migrations/0001.sql` ile `0003.sql` arasındaki geçişleri ilk ve son dosya dahil sırayla uygulayın. Daha önce uygulanmış geçişleri atlayın. Derledikten sonra `cf deploy --prebuilt` ile yayımlayın. Ana makine adını değiştirirseniz raporları ve paylaşım kartlarını yeniden oluşturmanız gerekir. Mevcut HTML ve PNG dosyaları eski adrese yönlendirmeye devam eder.
+
+## Katkıda bulunanlar ve lisanslar
+
+Kod ve yapay zekâyla oluşturulan özgün manzaralar [MIT lisansı](../../LICENSE) kapsamındadır. Üçüncü taraflara ait içerikler kendi koşullarına tabidir.
+
+- Klasik portreler [ZipZipPipe’ın yapay zekâ serisinden](https://www.pixiv.net/artworks/148186519) ve [devamından](https://www.pixiv.net/artworks/150718881) alınmıştır. Balina karakterini 上善无形 tasarladı, MiMo tavşanını ise [甶丶](https://github.com/lmy414/ai-girl-stickers/issues/35) oluşturdu. Eser sahiplerinin adlarını ve kaynakları koruyun. Yalnızca ticari olmayan kullanıma izin verilir. Her eser için verilen izinler, şeffaf arka planlı kaynaklar, arka plan kaldırma ve dönüştürme hakkında bilgi için [portre kullanım koşullarına](../../public/portraits.LICENSE.txt) bakın. MIT lisansı bu koleksiyonu kapsamaz.
+- VBTI sıralama ve karakter görselleri [OpenCost’a katkıda bulunanlar](https://github.com/Han-1413141/ModelCost/tree/6cbcbd219098df8e6e33e016e0a159a131f15448/shared) tarafından hazırlanmıştır ve [MIT](../../public/opencost.LICENSE.txt) lisansına tabidir.
+- [qrcode-generator 2.0.4](https://github.com/kazuhikoarase/qrcode-generator) paketindeki `dist/qrcode.js` dosyası [MIT](../../public/qrcode.LICENSE.txt) lisansıyla `public/qrcode.js` olarak sunulur.
+- [Lobe Icons](https://github.com/lobehub/lobe-icons) simgeleri [MIT](../../public/icons.LICENSE.txt) lisansına tabidir. Ticari markalar ilgili sahiplerine aittir.

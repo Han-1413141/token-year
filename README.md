@@ -9,7 +9,7 @@
 
 **English** · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
-[Open Token Year](https://year.modelcost-ai.com/?lang=en) · [ModelCost](https://modelcost-ai.com/) · [ModelCost on GitHub](https://github.com/Han-1413141/ModelCost)
+[Open Token Year](https://year.modelcost-ai.com/?lang=en) · [ModelCost](https://modelcost-ai.com/?lang=en) · [ModelCost on GitHub](https://github.com/Han-1413141/ModelCost/blob/main/docs/i18n/README.en.md)
 
 How late did you stay up talking to AI? Which day used the most tokens, and which model did you keep coming back to? Token Year turns the session history on your computer into a 2026 report you can read offline.
 
@@ -146,13 +146,13 @@ The main figure covers priced usage only. The full-year calculator starts with i
 
 Explore a fictional redacted task on the homepage to see how sharing a task for cost comparison differs from a private journal. Opening the examples, switching categories and saving a journal submit nothing.
 
-[ModelCost Stats](https://github.com/Han-1413141/ModelCost/tree/main/opencost-stats) 0.5.0 uses `task-features/1.3`. Of its 600 fields, 207 can use evidence available at request time. The standalone tool also handles execution, cost and acceptance data. Token Year sends up to 8,192 UTF-16 code units of the first recognizable request of 2026 per Codex main conversation to Python through a local pipe after filtering. It retains only hit and eligible counts for 12 Boolean features, conversation and truncation counts and version details. Features can overlap and cannot establish success. The report still works if Python is missing or parsing fails. `--no-text` skips this step.
+[ModelCost Stats](https://github.com/Han-1413141/ModelCost/blob/main/modelcost-stats/i18n/README.en.md) 0.5.0 uses `task-features/1.3`. Of its 600 fields, 207 can use evidence available at request time. The standalone tool also handles execution, cost and acceptance data. Token Year sends up to 8,192 UTF-16 code units of the first recognizable request of 2026 per Codex main conversation to Python through a local pipe after filtering. It retains only hit and eligible counts for 12 Boolean features, conversation and truncation counts and version details. Features can overlap and cannot establish success. The report still works if Python is missing or parsing fails. `--no-text` skips this step.
 
-The [MIT-licensed](public/opencost.LICENSE.txt) subset in `src/opencost_stats/` runs locally. The site build excludes Python and personal stats. For real comparisons, choose tasks with similar scope and acceptance criteria and review the evidence, costs and sharing options in ModelCost.
+The [MIT-licensed](public/opencost.LICENSE.txt) subset in `src/modelcost_stats/` runs locally. The site build excludes Python and personal stats. For real comparisons, choose tasks with similar scope and acceptance criteria and review the evidence, costs and sharing options in ModelCost.
 
-Local [VBTI rules](https://github.com/Han-1413141/ModelCost/blob/main/docs/vbti.md) use available signals about agents, turns, depth and tools. For the full assessment, visit [VBTI](https://modelcost-ai.com/vbti/test/).
+Local [VBTI rules](https://github.com/Han-1413141/ModelCost/blob/main/docs/vbti.md) use available signals about agents, turns, depth and tools. For the full assessment, visit [VBTI](https://modelcost-ai.com/vbti/test/?lang=en).
 
-For private feedback, select one day and review the journal before export. It contains the date, time zone and aggregate Codex activity metrics. Verified task categories are optional and off by default. Conversations, paths, accounts, session IDs, token counts and amounts are excluded. Validate the JSON locally with `journal-prepare` in the [ModelCost client](https://github.com/Han-1413141/ModelCost). Submit separately only after confirming the preview and storage scope. Keep receipts and credentials private. This workflow is independent of the leaderboard.
+For private feedback, select one day and review the journal before export. It contains the date, time zone and aggregate Codex activity metrics. Verified task categories are optional and off by default. Conversations, paths, accounts, session IDs, token counts and amounts are excluded. Validate the JSON locally with `journal-prepare` in the [ModelCost client](https://github.com/Han-1413141/ModelCost/blob/main/docs/i18n/README.en.md#contribute). Submit separately only after confirming the preview and storage scope. Keep receipts and credentials private. This workflow is independent of the leaderboard.
 
 ## Share a card or join the leaderboard
 

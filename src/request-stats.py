@@ -3,9 +3,9 @@ import json
 import sys
 from pathlib import Path
 
-# The caller uses -I -S. Only load the bundled OpenCost package and the standard library.
+# The caller uses -I -S. Only load the bundled ModelCost package and the standard library.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from opencost_stats import extract_task, feature_dictionary
+from modelcost_stats import extract_task, feature_dictionary
 
 
 def aggregate(stream):

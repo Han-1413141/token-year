@@ -4,6 +4,10 @@ window.yearChapters = ({ $, get, intro, full, fmt, pct, esc, safeModel, arrow, m
   const translate = window.YearLocale?.label ?? ((text) => text);
   const enCount = (n, noun) => full(n) + ' ' + window.YearLocale.msg(noun + (n === 1 ? '' : 's'));
   const turns = (n) => L(`${full(n)} 轮`, enCount(n, 'turn'), `${full(n)} ターン`);
+  const modelCostDocs = 'https://github.com/Han-1413141/ModelCost/blob/main/';
+  const readme = 'README.' + window.YearLocale.code + '.md';
+  const collectorGuide = modelCostDocs + 'modelcost-stats/i18n/' + readme;
+  const contributionGuide = modelCostDocs + 'docs/i18n/' + readme + '#contribute';
   const siteURL = (path) => {
     const target = new URL(path, 'https://modelcost-ai.com/');
     target.searchParams.set('lang', window.YearLocale.code);
@@ -79,8 +83,8 @@ window.yearChapters = ({ $, get, intro, full, fmt, pct, esc, safeModel, arrow, m
       <h3>${L('贡献工作数据需要单独授权', 'Sharing work data requires separate consent', '作業データの提供には別途同意が必要です')}</h3>
       <p>${L('确认工作贡献时，可能提交时间范围、随机标识、任务类别和验收、代理与轮次、模型和用量、资源及费用等结构化字段。请逐项检查。对话、源码、路径、原始账单和密钥不应放进提交包。', 'A submission may include dates and times, random IDs, task categories and acceptance results, agents and turns, models and usage, resources and costs. Check each field. Leave out conversations, source code, paths, raw bills and keys.', '送信内容には期間、ランダム ID、タスク分類と検収結果、エージェントとターン数、モデルと使用量、リソースと費用などが含まれる場合があります。各項目を確認し、会話、ソースコード、パス、請求書の原本、鍵は含めないでください。')}</p>
       <p class="fine">${L('也可以先用仓库自带的虚构任务离线试跑，不需要登录或提供自己的记录。下方外链不附带年报数据。', 'Try the sample task in the repository offline. No sign-in or personal records needed. The links below carry no report data.', 'リポジトリの架空のタスクをオフラインで試せます。ログインや自分の記録は不要です。下のリンクにレポートのデータは含まれません。')}</p>
-      <div class="actions"><a class="portal" href="https://github.com/Han-1413141/ModelCost/tree/main/opencost-stats" target="_blank" rel="noopener noreferrer">${L('试跑一份合成任务 ↗', 'Try a sample task ↗', 'サンプルタスクを試す ↗')}</a>
-      <a class="portal" href="https://github.com/Han-1413141/ModelCost${L('/blob/main/README.zh-CN.md#上传工作摘要', '#readme', '#readme')}" target="_blank" rel="noopener noreferrer">${L('查看参与步骤 ↗', 'How to contribute ↗', '参加手順を見る ↗')}</a>
+      <div class="actions"><a class="portal" href="${collectorGuide}" target="_blank" rel="noopener noreferrer">${L('试跑一份合成任务 ↗', 'Try a sample task ↗', 'サンプルタスクを試す ↗')}</a>
+      <a class="portal" href="${contributionGuide}" target="_blank" rel="noopener noreferrer">${L('查看参与步骤 ↗', 'How to contribute ↗', '参加手順を見る ↗')}</a>
       ${open('', L('打开 ModelCost', 'Open ModelCost', 'ModelCost を開く'))}${action('summary', L('返回脱敏摘要', 'Back to redacted summaries', '匿名化した概要に戻る'))}</div>`,
       'summaryGuide',
     );
@@ -137,7 +141,7 @@ window.yearChapters = ({ $, get, intro, full, fmt, pct, esc, safeModel, arrow, m
       <h3>${L('为什么有 600 项？这些会上传吗？', 'Why 600 fields? Are they uploaded?', 'なぜ600項目？ 送信されるの？')}</h3>
       <p>${L('ModelCost 的本地采集器有 600 项字段，其中 207 项只用提问当时能获得的信息。其余要靠后续记录，缺少证据就留空。年报只汇总其中 12 个首问特征，既不据此判断任务完成，也不把这些特征装进日记或榜单。', 'Of the 600 fields in the local ModelCost collector, 207 use only information available at the time of the request. The rest need later records and stay blank without evidence. This report summarizes 12 opening prompt features. It never uses them to judge completion or includes them in journals or leaderboard submissions.', 'ModelCost が端末で集計する600項目のうち、207項目は依頼時の情報だけを使います。残りはその後の記録が必要で、根拠がなければ空欄です。年次レポートでは最初の依頼の特徴を12項目だけ集計します。完了判定には使わず、日記やランキングの送信内容にも含めません。')}</p>
       <p class="fine">${L('要逐项核算，可用采集器读取自己选的任务文件。想让其他人参考同类工作的费用，可另走 ModelCost 的工作贡献流程，先看预览再决定是否参与统计。', 'To check each field, run the collector on task files you choose. To share cost data for similar jobs, use the separate ModelCost contribution flow. Preview the data before opting in.', '項目ごとの確認には、選んだタスクファイルを収集ツールで読み込みます。同じ作業の費用を他の人に役立てたい場合は、ModelCost の作業データ提供画面で内容を確認してから統計への参加を決められます。')}</p>
-      <div class="actions">${action('summary', L('返回脱敏摘要', 'Back to redacted summaries', '匿名化した概要に戻る'))}<a class="portal" href="https://github.com/Han-1413141/ModelCost/tree/main/opencost-stats" target="_blank" rel="noopener noreferrer">${L('试用本地采集器 ↗', 'Try the local collector ↗', 'ローカル収集ツールを試す ↗')}</a>${action('contributeInfo', L('怎样比较成本？', 'How do I compare costs?', '費用を比べるには？'))}</div>`,
+      <div class="actions">${action('summary', L('返回脱敏摘要', 'Back to redacted summaries', '匿名化した概要に戻る'))}<a class="portal" href="${collectorGuide}" target="_blank" rel="noopener noreferrer">${L('试用本地采集器 ↗', 'Try the local collector ↗', 'ローカル収集ツールを試す ↗')}</a>${action('contributeInfo', L('怎样比较成本？', 'How do I compare costs?', '費用を比べるには？'))}</div>`,
       'summaryGuide featureGuide',
     );
   }

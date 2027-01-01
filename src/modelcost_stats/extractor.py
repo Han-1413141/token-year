@@ -102,7 +102,7 @@ def _catalogue() -> dict:
             "label": title, "section": section, "at_request": section in PRE,
             "source": source, "method": method, "unit": unit, "domain": domain,
             "definition": rule, "use": use, "null_when": _MISSING[section],
-            "implementation": "opencost_stats/" + module + ".py",
+            "implementation": "modelcost_stats/" + module + ".py",
         }
 
     for key, info in _BASE.items():
