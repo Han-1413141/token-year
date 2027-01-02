@@ -125,7 +125,7 @@ Décrivez l’objectif, les contraintes, les étapes et les résultats des véri
 
 **Ajouter un résultat** · Contrôle de conformité / Utilisation du résultat · Vos choix sont ajoutés en chinois à ce résumé comme déclaration personnelle. Ils ne modifient ni les statistiques de coûts ni les vérifications indépendantes de conformité.
 
-Chaque résumé doit tenir sur une seule ligne de texte brut de 12 à 900 caractères. Le nombre de résumés conservés est visible. Il peut dépasser de 4 le nombre arrondi de tâches par groupe. Limites globales de 1 000 000 de tâches et de 256 KiB pour les statistiques groupées. [v2 `briefs` · JSON (UTF-8) ≤ 8 MiB](../research.md#data-sources-and-limits)
+Chaque résumé doit tenir sur une seule ligne de texte brut de 12 à 900 caractères. Le nombre de résumés conservés est visible. Il peut dépasser de 4 le nombre arrondi de tâches par groupe. Les statistiques groupées sont limitées à 256 KiB. Le serveur vérifie chaque nouvel envoi, puis le compresse avec gzip avant de l’enregistrer. [v2 `briefs` · JSON (UTF-8) ≤ 8 MiB](../research.md#data-sources-and-limits)
 
 `modelcost-summary.local.jsonl` conserve tous les résumés sur votre appareil. Ne transmettez pas ce fichier. En dessous de 10 enregistrements, aucun envoi n’est préparé. Au-delà de 8 MiB, seules les statistiques sont incluses.
 
@@ -133,9 +133,9 @@ Vous pouvez modifier, supprimer ou ajouter des résumés dans l’aperçu. Aprè
 
 ☐ J’ai relu tous les résumés à envoyer et je confirme qu’ils ne contiennent aucune information sensible. → **Confirmer et envoyer**
 
-**Retirer tous les résumés** · Vous pouvez aussi envoyer uniquement les statistiques regroupées. Si vous retirez tous les résumés, aucun texte ne sera envoyé. Le remplacement ou le retrait concerne à la fois les statistiques et les résumés.
+**Retirer tous les résumés** · Vous pouvez aussi envoyer uniquement les statistiques regroupées. Si vous retirez tous les résumés, aucun texte ne sera envoyé.
 
-Vous êtes libre de transmettre vos données et de les retirer. Elles restent confidentielles. Votre classement annuel ne change pas. Ce navigateur conserve une clé distincte pour gérer votre envoi. Si vous effacez les données du site ou perdez l’accès à ce navigateur, vous risquez de ne plus pouvoir remplacer ou retirer votre envoi.
+La participation est volontaire et vos données restent confidentielles. Votre classement annuel ne change pas. Ce navigateur conserve sur cet appareil l’empreinte du JSON envoyé et une clé aléatoire. Une nouvelle tentative avec le même contenu réutilise cette clé. Conservez les données du site dans ce navigateur pour consulter le reçu de votre dernier envoi confirmé.
 
 ### Copiez cette consigne dans un assistant IA
 
@@ -365,7 +365,7 @@ npm run build
 
 Ouvrez `http://127.0.0.1:4326/`. En développement local, SQLite exécute le SQL du Worker en mémoire et la base est réinitialisée à chaque redémarrage. La commande `npm run demo` génère un exemple fictif fixe. La compilation valide Cloudflare Build Output et regroupe le site public et le Worker sans les déployer.
 
-Pour l’[auto-hébergement](../../worker/README.md), indiquez uniquement votre nom d’hôte dans `reportHost` dans `public/site.js`, puis configurez D1 et l’espace de noms de limitation du débit dans `cloudflare.config.ts`. Les noms par défaut sont `modelcost-token-year` pour le Worker et `modelcost-year-2026` pour D1. Appliquez les migrations de `migrations/0001.sql` à `0008.sql` dans l’ordre en ignorant celles déjà appliquées. Compilez, puis publiez avec `cf deploy --prebuilt`. Si le nom d’hôte change, régénérez aussi les bilans et les cartes de partage. Les fichiers HTML et PNG existants conservent l’ancienne destination.
+Pour l’[auto-hébergement](../../worker/README.md), indiquez uniquement votre nom d’hôte dans `reportHost` dans `public/site.js`, puis configurez D1 et l’espace de noms de limitation du débit dans `cloudflare.config.ts`. Les noms par défaut sont `modelcost-token-year` pour le Worker et `modelcost-year-2026` pour D1. Appliquez les migrations de `migrations/0001.sql` à `0009.sql` dans l’ordre en ignorant celles déjà appliquées. Compilez, puis publiez avec `cf deploy --prebuilt`. Si le nom d’hôte change, régénérez aussi les bilans et les cartes de partage. Les fichiers HTML et PNG existants conservent l’ancienne destination.
 
 ## Crédits et licences
 

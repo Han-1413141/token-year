@@ -58,7 +58,7 @@ function safeStory(text, units) {
 
 function merge(groups) {
   if (groups.length === 1) return groups[0];
-  const counts = new Uint32Array(size);
+  const counts = new Float64Array(size);
   const labels = groups[0].labels.slice();
   let tasks = 0;
   const briefs = [];
@@ -133,6 +133,7 @@ function pack(groups, basis) {
   // when prose is removed, when a large local archive cannot be shared, and
   // when the input comes from an earlier client.
   let bytes = ResearchSchema.byteSize(result);
+  if (bytes > ResearchSchema.baseLimit) return;
   for (const [pair, [a, b]] of pairs.entries()) {
     const width = fields[b].bins.length;
     for (const [i, item] of items.entries()) {
@@ -151,7 +152,6 @@ function pack(groups, basis) {
       bytes += cost;
     }
   }
-  if (bytes > ResearchSchema.baseLimit) return;
   const briefs = [];
   for (const [group, item] of items.entries()) {
     // Do not publish the order of sessions. Preserve equal descriptions as
@@ -176,7 +176,7 @@ export function createResearch(basis = 'features') {
   let total = 0;
   let storyBytes = 0;
   function add(row, brief, units) {
-    if (total >= 1000000) throw new Error('统计最多支持 100 万条记录。');
+    if (!Number.isSafeInteger(total + 1)) throw new Error('统计记录数超出安全整数范围。');
     const width = row && typeof row === 'object' && !Array.isArray(row) && Object.keys(row).length;
     if (width !== fields.length && width !== ResearchSchema.baseCount)
       throw new Error('需要 task-features/1.3 或 modelcost-research/2 的完整记录。');
@@ -194,7 +194,7 @@ export function createResearch(basis = 'features') {
     }
     const labels = axes.map(i => fields[i].bins[bins[i]] ?? 'pooled');
     const key = labels.join('/');
-    if (!leaves.has(key)) leaves.set(key, { labels, tasks: 0, counts: new Uint32Array(size), briefs: [] });
+    if (!leaves.has(key)) leaves.set(key, { labels, tasks: 0, counts: new Float64Array(size), briefs: [] });
     const group = leaves.get(key);
     const story = brief === undefined ? null : safeStory(brief, units);
     if (story && storyBytes <= ResearchSchema.limit) {
@@ -220,8 +220,9 @@ export function createResearch(basis = 'features') {
   function finish(source = basis) {
     if (total < 10) throw new Error('至少需要 10 条记录才能汇总。');
     const groups = partition([...leaves.values()]);
-    // Dense inputs can hit the wire limit before they reach twelve groups.
-    for (let n = Math.min(12, groups.length); n >= 1; n--) {
+    // Keep every cohort that fits. Even an empty column needs '[],'.
+    const maxRows = Math.floor(ResearchSchema.baseLimit / (fields.length * 3));
+    for (let n = Math.min(maxRows, groups.length); n >= 1; n--) {
       const result = pack([...groups.slice(0, n - 1), merge(groups.slice(n - 1))], source);
       if (!result || result.groups.some(g => !g.columns.some(c => c.length))) continue;
       if (ResearchSchema.byteSize(result) > ResearchSchema.limit) continue;

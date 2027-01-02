@@ -18,7 +18,7 @@ body { overflow-wrap: anywhere; }
 :focus { scroll-margin-block: 32px; }
 .wrap { inline-size: min(1140px, 90%); margin-inline: auto; }
 header { border-bottom: 1px solid var(--line); }
-.top, .brand, .row, .buttons, #receipt, .privacy, h2, button, .command {
+.top, .brand, .row, #receipt, .privacy, h2, button, .command {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -203,10 +203,6 @@ pre { white-space: pre-wrap; max-height: 45vh; overflow: auto; padding: 18px; ba
 #receipt > div:first-child { flex: 1 1 420px; }
 #receipt h2 { font-size: 1.1rem; }
 #result { margin-top: 6px; }
-.buttons { flex-wrap: wrap; }
-dialog { width: min(448px, 92vw); padding: 26px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); color: inherit; }
-dialog::backdrop { background: #10110da6; }
-dialog .buttons { justify-content: flex-end; margin-top: 26px; }
 @media (max-width: 880px) {
   .intro { gap: 4%; grid-template-columns: 1.25fr minmax(265px, 1fr); }
   .scope { padding: 22px; }

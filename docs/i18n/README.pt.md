@@ -125,7 +125,7 @@ Descreva o objetivo, as restrições, as etapas e os resultados da verificação
 
 **Adicionar resultado** · Verificação de aceitação / Uso do resultado · Suas escolhas são incluídas em chinês neste resumo como relato pessoal. Elas não alteram as estatísticas de custos nem as verificações independentes de aceitação.
 
-Cada resumo deve ter de 12 a 900 caracteres em uma única linha de texto simples. A quantidade de resumos mantidos fica visível e pode exceder em até 4 o número arredondado de tarefas por grupo. O limite total é de 1.000.000 de tarefas e 256 KiB de estatísticas agrupadas. [v2 `briefs` · JSON (UTF-8) ≤ 8 MiB](../research.md#data-sources-and-limits)
+Cada resumo deve ter de 12 a 900 caracteres em uma única linha de texto simples. A quantidade de resumos mantidos fica visível e pode exceder em até 4 o número arredondado de tarefas por grupo. As estatísticas agrupadas podem ocupar até 256 KiB. O servidor valida cada novo envio e o salva usando a compressão gzip. [v2 `briefs` · JSON (UTF-8) ≤ 8 MiB](../research.md#data-sources-and-limits)
 
 `modelcost-summary.local.jsonl` guarda todos os resumos no dispositivo. Não envie esse arquivo. Com menos de 10 registros, não se prepara nenhum envio. Acima de 8 MiB, só as estatísticas são incluídas.
 
@@ -133,9 +133,9 @@ Na prévia, você pode editar, remover ou acrescentar resumos. Depois de revisar
 
 ☐ Revisei todos os resumos que serão enviados e confirmo que não contêm informações confidenciais. → **Confirmar e enviar**
 
-**Remover todos os resumos** · Você também pode enviar só as estatísticas agrupadas. Se remover todos os resumos, nenhum texto será enviado. As estatísticas e os resumos são substituídos ou retirados juntos.
+**Remover todos os resumos** · Você também pode enviar só as estatísticas agrupadas. Se remover todos os resumos, nenhum texto será enviado.
 
-O envio dos seus dados é voluntário. Eles não serão publicados e você pode retirá-los. Sua posição no ranking anual não muda. Este navegador guarda uma chave separada para gerenciar seu envio. Se você limpar os dados do site ou perder o acesso a este navegador, talvez não consiga substituir ou retirar os dados enviados.
+O envio dos seus dados é voluntário. Eles não serão publicados e sua posição no ranking anual não muda. Este navegador salva no dispositivo a impressão digital do JSON enviado e uma chave aleatória. Se você tentar enviar o mesmo conteúdo de novo, a chave será reutilizada. Mantenha os dados do site neste navegador para consultar o comprovante do seu último envio confirmado.
 
 ### Copie este prompt para um assistente de IA
 
@@ -365,7 +365,7 @@ npm run build
 
 Abra `http://127.0.0.1:4326/`. No ambiente de desenvolvimento local, o SQL do Worker é executado em memória com SQLite e os dados são reinicializados a cada reinício. O comando `npm run demo` gera um exemplo fictício fixo. O processo de compilação valida o Cloudflare Build Output e empacota o site público e o Worker sem publicá-los.
 
-Para [hospedar o site por conta própria](../../worker/README.md), defina `reportHost` em `public/site.js` apenas com o nome do host e configure o D1 e o namespace de limitação de requisições em `cloudflare.config.ts`. Os nomes padrão são `modelcost-token-year` para o Worker e `modelcost-year-2026` para o D1. Aplique as migrações de `migrations/0001.sql` a `0008.sql` em ordem, pulando as já aplicadas. Compile e publique com `cf deploy --prebuilt`. Se mudar o nome do host, gere novamente os relatórios e os cartões de compartilhamento. Os arquivos HTML e PNG existentes mantêm o destino anterior.
+Para [hospedar o site por conta própria](../../worker/README.md), defina `reportHost` em `public/site.js` apenas com o nome do host e configure o D1 e o namespace de limitação de requisições em `cloudflare.config.ts`. Os nomes padrão são `modelcost-token-year` para o Worker e `modelcost-year-2026` para o D1. Aplique as migrações de `migrations/0001.sql` a `0009.sql` em ordem, pulando as já aplicadas. Compile e publique com `cf deploy --prebuilt`. Se mudar o nome do host, gere novamente os relatórios e os cartões de compartilhamento. Os arquivos HTML e PNG existentes mantêm o destino anterior.
 
 ## Créditos e licenças
 

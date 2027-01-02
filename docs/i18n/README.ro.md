@@ -125,7 +125,7 @@ Descrie clar obiectivul sarcinii, constrângerile, pașii urmați și rezultatel
 
 **Adaugă un rezultat** · Test de acceptare / Utilizarea rezultatului · Opțiunile tale sunt adăugate în chineză la acest rezumat ca declarație personală. Nu modifică statisticile de cost sau rezultatele verificărilor independente de acceptare.
 
-Fiecare rezumat trebuie să aibă între 12 și 900 de caractere de text simplu, pe un singur rând. Numărul rezumatelor păstrate este vizibil și poate depăși cu cel mult 4 numărul rotunjit al sarcinilor din grup. Limita totală este de 1.000.000 de sarcini și 256 KiB pentru statisticile grupate. [v2 `briefs` · JSON (UTF-8) ≤ 8 MiB](../research.md#data-sources-and-limits)
+Fiecare rezumat trebuie să aibă între 12 și 900 de caractere de text simplu, pe un singur rând. Numărul rezumatelor păstrate este vizibil și poate depăși cu cel mult 4 numărul rotunjit al sarcinilor din grup. Statisticile grupate pot ocupa cel mult 256 KiB. Serverul verifică fiecare trimitere nouă și o comprimă cu gzip înainte de a o salva. [v2 `briefs` · JSON (UTF-8) ≤ 8 MiB](../research.md#data-sources-and-limits)
 
 `modelcost-summary.local.jsonl` păstrează toate rezumatele pe dispozitiv. Nu încărca acest fișier. Sub 10 înregistrări nu se pregătește nicio trimitere. Peste 8 MiB se includ numai statisticile.
 
@@ -133,9 +133,9 @@ Fiecare rezumat trebuie să aibă între 12 și 900 de caractere de text simplu,
 
 ☐ Am verificat toate rezumatele care urmează să fie trimise și confirm că nu conțin informații sensibile. → **Confirmă și trimite**
 
-**Elimină toate rezumatele** · Poți trimite și doar statisticile grupate. Dacă elimini toate rezumatele, nu se va trimite niciun text. Înlocuirea sau retragerea se aplică împreună statisticilor și rezumatelor.
+**Elimină toate rezumatele** · Poți trimite și doar statisticile grupate. Dacă elimini toate rezumatele, nu se va trimite niciun text.
 
-Trimiterea datelor este voluntară. Datele nu sunt publicate și le poți retrage. Poziția ta în clasamentul anual nu se schimbă. Acest browser păstrează o cheie separată pentru gestionarea datelor trimise. Dacă ștergi datele site-ului sau pierzi accesul la acest browser, este posibil să nu mai poți înlocui sau retrage datele trimise.
+Trimiterea datelor este voluntară. Datele nu sunt publicate și poziția ta în clasamentul anual nu se schimbă. Acest browser păstrează pe dispozitiv amprenta digitală a datelor JSON trimise și o cheie aleatorie. Dacă reîncerci să trimiți același conținut, se folosește aceeași cheie. Păstrează datele site-ului în acest browser pentru a vedea ultima confirmare de primire.
 
 ### Copiază aceste instrucțiuni într-un asistent AI
 
@@ -365,7 +365,7 @@ npm run build
 
 Deschide `http://127.0.0.1:4326/`. Mediul local de dezvoltare execută instrucțiunile SQL ale Worker-ului în memorie cu SQLite și se resetează la repornire. `npm run demo` generează un exemplu fictiv fix. Procesul de compilare validează Cloudflare Build Output și împachetează site-ul public și Worker-ul fără a le publica.
 
-Pentru [găzduirea pe infrastructura proprie](../../worker/README.md), setează `reportHost` în `public/site.js` doar la numele gazdei tale și configurează D1 și spațiul de nume pentru limitarea frecvenței cererilor în `cloudflare.config.ts`. Valorile implicite sunt `modelcost-token-year` pentru Worker și `modelcost-year-2026` pentru D1. Aplică în ordine migrările de la `migrations/0001.sql` până la `0008.sql`, omițându-le pe cele deja aplicate. Compilează proiectul, apoi publică-l cu `cf deploy --prebuilt`. Schimbarea numelui gazdei necesită și regenerarea rapoartelor și a cardurilor de partajare. Fișierele HTML și PNG existente păstrează vechea destinație.
+Pentru [găzduirea pe infrastructura proprie](../../worker/README.md), setează `reportHost` în `public/site.js` doar la numele gazdei tale și configurează D1 și spațiul de nume pentru limitarea frecvenței cererilor în `cloudflare.config.ts`. Valorile implicite sunt `modelcost-token-year` pentru Worker și `modelcost-year-2026` pentru D1. Aplică în ordine migrările de la `migrations/0001.sql` până la `0009.sql`, omițându-le pe cele deja aplicate. Compilează proiectul, apoi publică-l cu `cf deploy --prebuilt`. Schimbarea numelui gazdei necesită și regenerarea rapoartelor și a cardurilor de partajare. Fișierele HTML și PNG existente păstrează vechea destinație.
 
 ## Mulțumiri și licențe
 

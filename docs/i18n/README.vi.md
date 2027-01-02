@@ -125,7 +125,7 @@ Hãy nêu rõ mục tiêu, ràng buộc, các bước thực hiện và kết qu
 
 **Bổ sung kết quả** · Nghiệm thu / Sử dụng kết quả · Các lựa chọn của bạn được thêm vào bản tóm tắt bằng tiếng Trung dưới dạng thông tin tự khai. Thống kê chi phí và kết quả nghiệm thu độc lập không thay đổi.
 
-Mỗi bản phải là một dòng văn bản thuần túy dài từ 12 đến 900 ký tự. Người nhận thấy số bản tóm tắt được giữ lại. Số này có thể cao hơn số tác vụ đã làm tròn của mỗi nhóm tối đa 4 đơn vị. Giới hạn tổng là 1.000.000 tác vụ và 256 KiB cho thống kê theo nhóm. [v2 `briefs` · JSON (UTF-8) ≤ 8 MiB](../research.md#data-sources-and-limits)
+Mỗi bản phải là một dòng văn bản thuần túy dài từ 12 đến 900 ký tự. Người nhận thấy số bản tóm tắt được giữ lại. Số này có thể cao hơn số tác vụ đã làm tròn của mỗi nhóm tối đa 4 đơn vị. Giới hạn cho thống kê theo nhóm là 256 KiB. Máy chủ kiểm tra từng lần gửi mới rồi nén dữ liệu bằng gzip trước khi lưu. [v2 `briefs` · JSON (UTF-8) ≤ 8 MiB](../research.md#data-sources-and-limits)
 
 Mọi bản tóm tắt được lưu trên thiết bị trong `modelcost-summary.local.jsonl`. Không tải tệp này lên. Dưới 10 bản ghi thì không tạo tệp gửi. Nếu vượt 8 MiB, tệp gửi chỉ chứa thống kê.
 
@@ -133,9 +133,9 @@ Bạn có thể sửa, xóa hoặc thêm bản tóm tắt trong phần xem trư�
 
 ☐ Tôi đã kiểm tra tất cả bản tóm tắt sắp gửi và xác nhận không có thông tin nhạy cảm. → **Xác nhận và gửi**
 
-**Xóa tất cả bản tóm tắt** · Bạn có thể chỉ gửi số liệu thống kê theo nhóm. Nếu xóa hết các bản tóm tắt, bạn sẽ không gửi kèm văn bản nào. Số liệu thống kê và các bản tóm tắt được thay thế hoặc rút lại cùng nhau.
+**Xóa tất cả bản tóm tắt** · Bạn có thể chỉ gửi số liệu thống kê theo nhóm. Nếu xóa hết các bản tóm tắt, bạn sẽ không gửi kèm văn bản nào.
 
-Bạn tự nguyện cung cấp số liệu và có thể rút lại. Dữ liệu không được công khai. Việc tham gia không ảnh hưởng đến thứ hạng hằng năm của bạn. Trình duyệt này lưu một khóa riêng để bạn quản lý dữ liệu đã gửi. Nếu xóa dữ liệu trang web hoặc mất quyền truy cập vào trình duyệt này, bạn có thể không thay thế hoặc rút lại được dữ liệu đã gửi.
+Bạn tự nguyện cung cấp số liệu. Dữ liệu không được công khai và không ảnh hưởng đến thứ hạng hằng năm của bạn. Trình duyệt này lưu dấu vân tay số của dữ liệu JSON đã gửi và một khóa ngẫu nhiên trên thiết bị. Khi bạn thử gửi lại cùng nội dung, trình duyệt dùng lại khóa đó. Hãy giữ dữ liệu trang web trong trình duyệt này để xem phiếu xác nhận gần nhất.
 
 ### Sao chép lời nhắc này vào trợ lý AI
 
@@ -365,7 +365,7 @@ npm run build
 
 Mở `http://127.0.0.1:4326/`. Khi phát triển cục bộ, các lệnh SQL của Worker chạy bằng SQLite trong bộ nhớ và dữ liệu được đặt lại khi khởi động lại. `npm run demo` tạo một ví dụ hư cấu cố định. Quá trình dựng kiểm tra tính hợp lệ của Cloudflare Build Output và đóng gói trang web công khai cùng Worker mà không triển khai.
 
-Để [tự lưu trữ](../../worker/README.md), đặt `reportHost` trong `public/site.js` thành tên máy chủ của bạn, không kèm thành phần nào khác, rồi cấu hình D1 và không gian tên giới hạn tần suất trong `cloudflare.config.ts`. Tên mặc định là `modelcost-token-year` cho Worker và `modelcost-year-2026` cho D1. Áp dụng lần lượt từ `migrations/0001.sql` đến `0008.sql`, bỏ qua các bản di chuyển đã áp dụng. Dựng xong, hãy phát hành bằng `cf deploy --prebuilt`. Khi đổi tên máy chủ, bạn cũng cần tạo lại báo cáo và thẻ chia sẻ. Các tệp HTML và PNG hiện có vẫn trỏ đến địa chỉ cũ.
+Để [tự lưu trữ](../../worker/README.md), đặt `reportHost` trong `public/site.js` thành tên máy chủ của bạn, không kèm thành phần nào khác, rồi cấu hình D1 và không gian tên giới hạn tần suất trong `cloudflare.config.ts`. Tên mặc định là `modelcost-token-year` cho Worker và `modelcost-year-2026` cho D1. Áp dụng lần lượt từ `migrations/0001.sql` đến `0009.sql`, bỏ qua các bản di chuyển đã áp dụng. Dựng xong, hãy phát hành bằng `cf deploy --prebuilt`. Khi đổi tên máy chủ, bạn cũng cần tạo lại báo cáo và thẻ chia sẻ. Các tệp HTML và PNG hiện có vẫn trỏ đến địa chỉ cũ.
 
 ## Ghi công và giấy phép
 

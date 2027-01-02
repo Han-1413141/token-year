@@ -125,7 +125,7 @@ Describe el objetivo, las restricciones, los pasos y los resultados de la verifi
 
 **Añadir resultado** · Verificación de aceptación / Uso del resultado · Tus selecciones se añaden en chino a este resumen como testimonio personal. No cambian las estadísticas de costes ni las verificaciones de aceptación independientes.
 
-Cada resumen debe tener entre 12 y 900 caracteres en una sola línea de texto sin formato. Se ve el número de resúmenes conservados, que puede superar hasta en 4 el número redondeado de tareas por grupo. El límite total es de 1.000.000 de tareas y 256 KiB de estadísticas agrupadas. [v2 `briefs` · JSON (UTF-8) ≤ 8 MiB](../research.md#data-sources-and-limits)
+Cada resumen debe tener entre 12 y 900 caracteres en una sola línea de texto sin formato. Se ve el número de resúmenes conservados, que puede superar hasta en 4 el número redondeado de tareas por grupo. Las estadísticas agrupadas pueden ocupar hasta 256 KiB. El servidor valida cada nuevo envío y lo guarda comprimido con gzip. [v2 `briefs` · JSON (UTF-8) ≤ 8 MiB](../research.md#data-sources-and-limits)
 
 `modelcost-summary.local.jsonl` conserva todos los resúmenes solo en tu equipo. No subas ese archivo. Con menos de 10 registros no se genera un envío y, si se superan los 8 MiB, solo se incluyen las estadísticas.
 
@@ -133,9 +133,9 @@ Puedes editar, eliminar o añadir resúmenes en la vista previa. Tras revisarlos
 
 ☐ He revisado todos los resúmenes que se van a enviar y confirmo que no contienen información sensible. → **Confirmar y enviar**
 
-**Quitar todos los resúmenes** · También puedes enviar solo las estadísticas agrupadas. Si quitas todos los resúmenes, no se enviará ningún texto. Las estadísticas y los resúmenes se sustituyen o retiran juntos.
+**Quitar todos los resúmenes** · También puedes enviar solo las estadísticas agrupadas. Si quitas todos los resúmenes, no se enviará ningún texto.
 
-Tú decides si envías tus datos. No se publican y puedes retirarlos. Tu posición en la clasificación anual no cambia. Este navegador guarda una clave aparte para gestionar tu envío. Si borras los datos del sitio o pierdes el acceso a este navegador, es posible que no puedas sustituir ni retirar el envío.
+Tú decides si envías tus datos. No se publican y tu posición en la clasificación anual no cambia. Este navegador guarda localmente la huella del JSON enviado y una clave aleatoria. Si reintentas el envío con el mismo contenido, se usa la misma clave. Conserva los datos del sitio en este navegador para consultar el comprobante de tu último envío confirmado.
 
 ### Copia estas instrucciones en un asistente de IA
 
@@ -365,7 +365,7 @@ npm run build
 
 Abre `http://127.0.0.1:4326/`. En desarrollo local, el SQL del Worker se ejecuta en memoria con SQLite y los datos se restablecen al reiniciar. `npm run demo` genera un ejemplo ficticio fijo. La compilación valida Cloudflare Build Output y empaqueta el sitio público y el Worker sin desplegarlos.
 
-Para [alojar el sitio en tu propio servidor](../../worker/README.md), asigna a `reportHost` en `public/site.js` únicamente tu nombre de host y configura D1 y el espacio de nombres del límite de solicitudes en `cloudflare.config.ts`. Los valores predeterminados son `modelcost-token-year` para el Worker y `modelcost-year-2026` para D1. Aplica las migraciones desde `migrations/0001.sql` hasta `0008.sql` en orden y omite las ya aplicadas. Compila y después publica con `cf deploy --prebuilt`. Si cambias el nombre de host, también tendrás que volver a generar los informes y las tarjetas para compartir. Los archivos HTML y PNG existentes conservan el destino anterior.
+Para [alojar el sitio en tu propio servidor](../../worker/README.md), asigna a `reportHost` en `public/site.js` únicamente tu nombre de host y configura D1 y el espacio de nombres del límite de solicitudes en `cloudflare.config.ts`. Los valores predeterminados son `modelcost-token-year` para el Worker y `modelcost-year-2026` para D1. Aplica las migraciones desde `migrations/0001.sql` hasta `0009.sql` en orden y omite las ya aplicadas. Compila y después publica con `cf deploy --prebuilt`. Si cambias el nombre de host, también tendrás que volver a generar los informes y las tarjetas para compartir. Los archivos HTML y PNG existentes conservan el destino anterior.
 
 ## Créditos y licencias
 

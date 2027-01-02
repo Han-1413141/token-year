@@ -125,7 +125,7 @@ Beschreibe Ziel, Einschränkungen, Vorgehen und Prüfergebnisse. Nenne die Reihe
 
 **Ergebnis ergänzen** · Abnahmeprüfung / Nutzung des Ergebnisses · Deine Auswahl wird als persönliche Angabe auf Chinesisch in die Zusammenfassung eingefügt. Kostenstatistiken und unabhängige Abnahmeprüfungen bleiben unverändert.
 
-Verwende je Zusammenfassung 12 bis 900 Zeichen in einer Zeile ohne Formatierung. Die Anzahl der beibehaltenen Texte ist sichtbar und kann pro Gruppe bis zu 4 über der abgerundeten Aufgabenzahl liegen. Insgesamt gelten 1.000.000 Aufgaben und 256 KiB für die gruppierten Statistiken als Obergrenzen. [v2 `briefs` · JSON (UTF-8) ≤ 8 MiB](../research.md#data-sources-and-limits)
+Verwende je Zusammenfassung 12 bis 900 Zeichen in einer Zeile ohne Formatierung. Die Anzahl der beibehaltenen Texte ist sichtbar und kann pro Gruppe bis zu 4 über der abgerundeten Aufgabenzahl liegen. Für die gruppierten Statistiken gilt eine Obergrenze von 256 KiB. Der Server prüft jede neue Einsendung und speichert sie mit gzip komprimiert. [v2 `briefs` · JSON (UTF-8) ≤ 8 MiB](../research.md#data-sources-and-limits)
 
 Alle Texte bleiben zusätzlich in `modelcost-summary.local.jsonl` auf deinem Gerät. Lade diese Datei nicht hoch. Unter 10 Einträgen gibt es keine Einreichung, über 8 MiB enthält sie nur Statistiken.
 
@@ -133,9 +133,9 @@ In der Vorschau kannst du Zusammenfassungen bearbeiten, löschen oder ergänzen.
 
 ☐ Ich habe alle zu übermittelnden Zusammenfassungen geprüft und bestätige, dass sie keine sensiblen Angaben enthalten. → **Bestätigen und senden**
 
-**Alle Zusammenfassungen entfernen** · Du kannst auch nur die gruppierten Statistiken übermitteln. Wenn du alle Zusammenfassungen entfernst, wird kein Text gesendet. Statistiken und Texte kannst du gemeinsam ersetzen oder zurückziehen.
+**Alle Zusammenfassungen entfernen** · Du kannst auch nur die gruppierten Statistiken übermitteln. Wenn du alle Zusammenfassungen entfernst, wird kein Text gesendet.
 
-Deine Angaben sind freiwillig und bleiben vertraulich. Du kannst sie zurückziehen. Dein Platz in der Jahresrangliste bleibt unverändert. Dieser Browser speichert einen separaten Schlüssel zur Verwaltung deiner Einreichung. Wenn du die Websitedaten löschst oder den Zugriff auf diesen Browser verlierst, kannst du die Daten möglicherweise nicht mehr ersetzen oder zurückziehen.
+Deine Angaben sind freiwillig und bleiben vertraulich. Dein Platz in der Jahresrangliste bleibt unverändert. Dieser Browser speichert den digitalen Fingerabdruck der gesendeten JSON-Daten und einen zufälligen Schlüssel lokal. Bei einem erneuten Versuch mit demselben Inhalt wird derselbe Schlüssel verwendet. Bewahre die Daten dieser Website in diesem Browser auf, um den Beleg für deine letzte bestätigte Übermittlung anzusehen.
 
 ### Kopiere diesen Prompt in einen KI-Assistenten
 
@@ -365,7 +365,7 @@ npm run build
 
 Öffne `http://127.0.0.1:4326/`. Bei der lokalen Entwicklung führt SQLite die SQL-Anweisungen des Workers im Arbeitsspeicher aus. Beim Neustart werden die Daten zurückgesetzt. `npm run demo` erzeugt ein fest vorgegebenes fiktives Beispiel. Der Build prüft Cloudflare Build Output und bündelt die öffentliche Website und den Worker ohne Bereitstellung.
 
-Für das [Selbsthosting](../../worker/README.md) trägst du in `public/site.js` unter `reportHost` ausschließlich deinen Hostnamen ein und konfigurierst D1 und den Namespace für die Ratenbegrenzung in `cloudflare.config.ts`. Die Standardnamen sind `modelcost-token-year` für den Worker und `modelcost-year-2026` für D1. Wende `migrations/0001.sql` bis `0008.sql` der Reihe nach an und überspringe bereits ausgeführte Migrationen. Erstelle den Build und veröffentliche ihn dann mit `cf deploy --prebuilt`. Bei einem neuen Hostnamen musst du auch Berichte und Karten zum Teilen neu erzeugen. Vorhandene HTML- und PNG-Dateien behalten das alte Ziel.
+Für das [Selbsthosting](../../worker/README.md) trägst du in `public/site.js` unter `reportHost` ausschließlich deinen Hostnamen ein und konfigurierst D1 und den Namespace für die Ratenbegrenzung in `cloudflare.config.ts`. Die Standardnamen sind `modelcost-token-year` für den Worker und `modelcost-year-2026` für D1. Wende `migrations/0001.sql` bis `0009.sql` der Reihe nach an und überspringe bereits ausgeführte Migrationen. Erstelle den Build und veröffentliche ihn dann mit `cf deploy --prebuilt`. Bei einem neuen Hostnamen musst du auch Berichte und Karten zum Teilen neu erzeugen. Vorhandene HTML- und PNG-Dateien behalten das alte Ziel.
 
 ## Mitwirkende und Lizenzen
 

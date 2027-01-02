@@ -187,19 +187,20 @@ test('residual families are pooled once without corrupting a large exact cohort'
   assert.equal(group.tasks, 15);
 });
 
-test('many cohorts are bounded without dropping the tail or doubling counts', () => {
+test('sparse cohorts keep every model that fits the statistics budget', () => {
   const research = createResearch();
   for (const model_label of schema.models) addMany(research, { ...row, model_label });
   const result = research.finish();
   assert.equal(valid(result), true);
-  assert.ok(result.groups.length <= 12);
-  assert.ok(Buffer.byteLength(JSON.stringify(result)) <= schema.limit);
+  assert.ok(schema.models.length > 12);
+  assert.equal(result.groups.length, schema.models.length);
+  assert.ok(Buffer.byteLength(JSON.stringify(result)) <= schema.baseLimit);
   assert.equal(sum(result.groups.map(g => g.tasks)), 10 * schema.models.length);
 });
 
 for (const version of [1, 2]) {
   const columnsForVersion = version === 1 ? baseFields : fields;
-  test(`v${version} enforces aggregate task and wire limits even for individually valid groups`, () => {
+  test(`v${version} accepts over a million tasks but rejects unsafe totals or oversized statistics`, () => {
     const groups = schema.models.slice(0, 12).map(model => {
       const tasks = 80000;
       const columns = columnsForVersion.map(field => {
@@ -219,7 +220,13 @@ for (const version of [1, 2]) {
       columns: group.columns.map(column => column.map(n => n === 80000 ? 500005 : n)),
     }));
     assert.equal(valid({ ...data, groups: huge.slice(0, 1) }), true);
-    assert.equal(valid({ ...data, groups: huge }), false);
+    assert.equal(valid({ ...data, groups: huge }), true);
+    const unsafe = huge.map(group => ({
+      ...group, tasks: 5000000000000000,
+      columns: group.columns.map(column => column.map(n => n === 500005 ? 5000000000000000 : n)),
+    }));
+    assert.equal(valid({ ...data, groups: unsafe.slice(0, 1) }), true);
+    assert.equal(valid({ ...data, groups: unsafe }), false);
   });
 
   test(`v${version} rejects malformed wire objects, extra keys, duplicates and inconsistent labels`, () => {

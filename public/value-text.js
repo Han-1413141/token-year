@@ -282,8 +282,8 @@ window.YearValueText = {
       "why": "我们正在做一个开源项目 ModelCost。我们希望有一天，无论你每个月的预算是 20 元、200 元还是 2000 元，都能知道这笔钱怎样花，才能获得最好的 AI 体验。",
       "invite": "如果你愿意分享一份脱敏后的使用摘要，就能帮我们了解不同模型的真实表现。你的经验，或许能帮别人少花一笔冤枉钱。下次你选模型时，别人的经验也能帮到你。",
       "together": "一个人很难体验所有的 AI，但我们可以一起。",
-      "control": "原始对话、代码和完整年报留在你的电脑里。分享完全自愿。你可以修改或删除摘要，也可以只分享分组统计，不附文字。确认后才会上传。",
-      "receipt": "提交后可在这个浏览器里查看回执、替换或撤回整份资料。请保留网站数据，以免失去撤回凭据。",
+      "control": "原始对话、代码和完整年报留在你的电脑里。分享完全自愿。你可以在预览时修改或移除摘要，也可以只分享分组统计，不附文字。确认后才会上传。",
+      "receipt": "保留此浏览器的网站数据，即可查看最近一次已确认的回执。",
       "preview": "预览分享内容",
       "guide": "了解如何参与",
       "manual": "在下一页，你可以查看参与方法，或打开本机的 modelcost-summary.json 预览内容。",
@@ -307,7 +307,7 @@ window.YearValueText = {
       "preview": "先在浏览器里核对分组统计和脱敏任务摘要，确认后才会提交。",
       "briefNote": "也可以只提交分组统计。移除全部摘要后，提交内容将不含文字。",
       "briefPrivacy": "不要粘贴对话、代码、密钥、路径、链接或账号。自动检查可能漏掉敏感信息。",
-      "studyScope": "参与完全自愿，不影响年榜。ModelCost 会收到分组统计和你保留的文字，仅用于非公开研究。请核对待发送的 JSON，删去人名、客户名和内部项目名。你可以替换或撤回整份资料。"
+      "studyScope": "参与完全自愿，不影响年榜。ModelCost 会收到分组统计和你保留的文字，仅用于非公开研究。请核对待发送的 JSON，删去人名、客户名和内部项目名。"
     },
     "githubAccount": "GitHub 账号",
     "peersIntro": "想看看自己的使用习惯和别人有什么不同，可以从年报里挑几项数字来比。参加对比不会让你出现在公开年榜上。",
@@ -647,8 +647,8 @@ window.YearValueText = {
       "why": "我們正在做一個開源專案 ModelCost。我們希望有一天，無論每月預算有多少，你都能知道這筆錢怎麼花，才能獲得最好的 AI 體驗。",
       "invite": "如果你願意分享一份去除敏感資訊的使用摘要，就能幫我們了解不同模型的實際表現。你的經驗或許能幫別人少花一筆冤枉錢。下次你選模型時，別人的經驗也能幫到你。",
       "together": "一個人很難體驗所有的 AI，但我們可以一起。",
-      "control": "原始對話、程式碼和完整年報留在你的電腦裡。分享完全自願。你可以修改或刪除摘要，也可以只分享分組統計，不附文字。確認後才會上傳。",
-      "receipt": "提交後可在這個瀏覽器中查看回執、替換或撤回整份資料。請保留網站資料，以免失去撤回憑證。",
+      "control": "原始對話、程式碼和完整年報留在你的電腦裡。分享完全自願。你可以在預覽時修改或移除摘要，也可以只分享分組統計，不附文字。確認後才會上傳。",
+      "receipt": "保留此瀏覽器的網站資料，即可查看最近一次已確認的回執。",
       "preview": "預覽分享內容",
       "guide": "瞭解如何參與",
       "manual": "在下一頁，你可以查看參與方式，或開啟本機的 modelcost-summary.json 預覽內容。",
@@ -672,7 +672,7 @@ window.YearValueText = {
       "preview": "在瀏覽器中預覽分組統計，確認後才會送出。 你在預覽中保留的去識別化任務摘要也會一併送出。",
       "briefNote": "你也可以只送出分組統計。移除所有摘要後，送出的內容將不含文字。",
       "briefPrivacy": "請勿貼上對話、程式碼、金鑰、路徑、連結或帳號。自動檢查可能漏掉敏感資訊。",
-      "studyScope": "由您自願填報，資料不公開，可撤回，不影響年度排名。"
+      "studyScope": "由您自願填報，資料不公開，不影響年度排名。"
     },
     "githubAccount": "GitHub 帳號",
     "monitor": {
@@ -1012,7 +1012,7 @@ window.YearValueText = {
       "invite": "Sharing a redacted summary of your usage helps us see how models perform in real life. You might save someone an unnecessary expense. Next time you choose a model, their experience could help you too.",
       "together": "None of us can try every AI model. Together, we can.",
       "control": "Your original chats, code and full report stay on your device. Sharing is optional. Review, edit or remove your summaries, or share just the statistics. Nothing is submitted until you confirm.",
-      "receipt": "Keep this browser’s site data to view your receipt, replace your submission or withdraw it.",
+      "receipt": "Keep this browser’s site data to view your last confirmed receipt.",
       "preview": "Preview what I’ll share",
       "guide": "How to participate",
       "manual": "The next page explains how to participate or open your local modelcost-summary.json for a preview.",
@@ -1036,7 +1036,7 @@ window.YearValueText = {
       "preview": "Review grouped statistics and any task summaries you keep before confirming.",
       "briefNote": "You can submit just the grouped statistics. Remove all summaries to submit without any text.",
       "briefPrivacy": "Don’t paste conversations, code, secret keys, paths, links or account details. Automated checks can miss sensitive information.",
-      "studyScope": "Voluntary, self-reported and private. You can withdraw. Your annual ranking is unaffected."
+      "studyScope": "Voluntary, self-reported and private. Your annual ranking is unaffected."
     },
     "githubAccount": "GitHub account",
     "monitor": {
@@ -1376,7 +1376,7 @@ window.YearValueText = {
       "invite": "Si compartes un resumen de tu uso sin datos sensibles, nos ayudas a ver cómo rinden los modelos en la práctica. Podrías ahorrarle a alguien un gasto innecesario. La próxima vez que elijas un modelo, la experiencia de los demás también podría ayudarte.",
       "together": "Nadie puede probar todos los modelos de IA por su cuenta. Entre todos, sí.",
       "control": "Las conversaciones y el código se quedan en tu dispositivo. Puedes editar o eliminar los resúmenes o enviar solo los recuentos por grupo. No se envía nada hasta que lo confirmes.",
-      "receipt": "El comprobante indica el número de grupos y el número aproximado de registros. Conserva los datos de este sitio en este navegador para poder sustituir o retirar tu envío.",
+      "receipt": "Conserva los datos del sitio en este navegador para consultar el comprobante de tu último envío confirmado.",
       "preview": "Vista previa antes de compartir",
       "guide": "Cómo participar",
       "manual": "Aquí no se pueden cargar las estadísticas automáticamente. En la página siguiente puedes ver cómo generar modelcost-summary.json o seleccionar el archivo en tu dispositivo.",
@@ -1400,7 +1400,7 @@ window.YearValueText = {
       "preview": "Revisa las estadísticas agrupadas en tu navegador. Solo se enviarán cuando lo confirmes. También se enviarán los resúmenes de tareas sin datos identificativos que conserves en la vista previa.",
       "briefNote": "También puedes enviar solo las estadísticas agrupadas. Si quitas todos los resúmenes, no se enviará ningún texto.",
       "briefPrivacy": "No pegues conversaciones, código, claves secretas, rutas, enlaces ni datos de cuentas. La comprobación automática puede pasar por alto información sensible.",
-      "studyScope": "Tú decides si envías tus datos. No se publican y puedes retirarlos. Tu posición en la clasificación anual no cambia."
+      "studyScope": "Tú decides si envías tus datos. No se publican. Tu posición en la clasificación anual no cambia."
     },
     "githubAccount": "Cuenta de GitHub",
     "monitor": {
@@ -1740,7 +1740,7 @@ window.YearValueText = {
       "invite": "संवेदनशील जानकारी हटाकर अपने इस्तेमाल का सारांश साझा करें तो हमें पता चलेगा कि अलग-अलग मॉडल असल काम में कैसे चलते हैं। आपके अनुभव से शायद किसी का फ़िज़ूल खर्च बच जाए। अगली बार मॉडल चुनते समय उनका अनुभव भी आपके काम आ सकता है।",
       "together": "हममें से कोई भी अकेले हर एआई मॉडल नहीं आज़मा सकता। साथ मिलकर हम ऐसा कर सकते हैं।",
       "control": "चैट और कोड आपके डिवाइस पर ही रहते हैं। सारांश बदलें या हटाएँ, या सिर्फ़ समूहवार गिनती भेजें। आपकी पुष्टि के बाद ही डेटा भेजा जाएगा।",
-      "receipt": "रसीद में समूहों की संख्या और रिकॉर्ड की अनुमानित संख्या दिखती है। भेजा गया डेटा बदलने या वापस लेने के लिए इस ब्राउज़र में इस साइट का डेटा न मिटाएँ।",
+      "receipt": "पिछली पुष्टि की रसीद देखने के लिए इस ब्राउज़र में इस साइट का डेटा बनाए रखें।",
       "preview": "साझा करने से पहले देखें",
       "guide": "भाग कैसे लें",
       "manual": "यहाँ आँकड़े अपने आप लोड नहीं हो सकते। अगले पन्ने पर फ़ाइल बनाने का तरीका देखें या अपने डिवाइस से modelcost-summary.json चुनें।",
@@ -1764,7 +1764,7 @@ window.YearValueText = {
       "preview": "समूहों में बाँटे गए आँकड़ों का पूर्वावलोकन ब्राउज़र में देखें। आपके पुष्टि करने पर ही इन्हें भेजा जाएगा। पूर्वावलोकन में रखे वे कार्य सारांश भी भेजे जाएँगे जिनसे पहचान संबंधी जानकारी हटा दी गई है।",
       "briefNote": "आप सिर्फ़ समूहवार आँकड़े भी भेज सकते हैं। सभी सारांश हटाने पर कोई टेक्स्ट नहीं भेजा जाएगा।",
       "briefPrivacy": "बातचीत, कोड, गुप्त कुंजियाँ, पाथ, लिंक या खाते की जानकारी पेस्ट न करें। स्वचालित जाँच में कुछ संवेदनशील जानकारी छूट सकती है।",
-      "studyScope": "आँकड़े आप अपनी इच्छा से खुद देते हैं। ये सार्वजनिक नहीं होते और आप इन्हें वापस ले सकते हैं। आपकी सालाना रैंकिंग पर कोई असर नहीं पड़ता।"
+      "studyScope": "आँकड़े आप अपनी इच्छा से खुद देते हैं। ये सार्वजनिक नहीं होते। आपकी सालाना रैंकिंग पर कोई असर नहीं पड़ता।"
     },
     "githubAccount": "GitHub खाता",
     "monitor": {
@@ -2104,7 +2104,7 @@ window.YearValueText = {
       "invite": "إذا شاركت ملخصًا لاستخدامك بعد حذف المعلومات الحساسة، فستساعدنا على فهم أداء النماذج في الواقع. قد توفّر على شخص آخر نفقة لا داعي لها. وفي المرة القادمة التي تختار فيها نموذجًا، قد تفيدك تجربته أيضًا.",
       "together": "لا يستطيع أحد منا تجربة كل نماذج الذكاء الاصطناعي بمفرده. معًا نستطيع.",
       "control": "تبقى المحادثات والشفرة على جهازك. يمكنك تعديل الملخصات أو حذفها أو إرسال الأعداد فقط لكل مجموعة. لن يُرسل شيء قبل تأكيدك.",
-      "receipt": "يُظهر الإيصال عدد المجموعات والعدد التقريبي للسجلات. احتفظ ببيانات الموقع في هذا المتصفح لتتمكن من استبدال ما أرسلته أو سحبه.",
+      "receipt": "احتفظ ببيانات الموقع في هذا المتصفح لعرض إيصال آخر إرسال مؤكّد.",
       "preview": "معاينة قبل المشاركة",
       "guide": "كيفية المشاركة",
       "manual": "يتعذر تحميل الإحصاءات تلقائيًا هنا. في الصفحة التالية يمكنك معرفة طريقة إنشاء ملف modelcost-summary.json أو اختياره من جهازك.",
@@ -2128,7 +2128,7 @@ window.YearValueText = {
       "preview": "عاين الإحصاءات المجمّعة في المتصفح. لن تُرسل إلا بعد تأكيدك. ستُرسل أيضًا ملخصات المهام التي أزلت منها البيانات التعريفية وأبقيتها في المعاينة.",
       "briefNote": "يمكنك إرسال الإحصاءات المجمّعة فقط. إذا أزلت جميع الملخصات فلن يُرسل أي نص.",
       "briefPrivacy": "لا تلصق محادثات أو شفرات برمجية أو مفاتيح سرية أو مسارات أو روابط أو بيانات حسابات. قد لا يكتشف الفحص الآلي بعض المعلومات الحساسة.",
-      "studyScope": "تقدّم بياناتك بنفسك طوعًا. لن تُنشر، ويمكنك سحبها دون أي تأثير على ترتيبك السنوي."
+      "studyScope": "تقدّم بياناتك بنفسك طوعًا. لن تُنشر ولن تؤثر مشاركتك على ترتيبك السنوي."
     },
     "githubAccount": "حساب GitHub",
     "monitor": {
@@ -2468,7 +2468,7 @@ window.YearValueText = {
       "invite": "En partageant un résumé de votre utilisation sans données sensibles, vous nous aidez à évaluer les performances des modèles au quotidien. Vous pourriez éviter à quelqu’un une dépense inutile. La prochaine fois que vous choisirez un modèle, l’expérience des autres pourrait vous aider à votre tour.",
       "together": "Personne ne peut essayer tous les modèles d’IA à lui seul. Ensemble, c’est possible.",
       "control": "Vos conversations et votre code restent sur votre appareil. Vous pouvez modifier ou supprimer les résumés ou envoyer uniquement les décomptes par groupe. Rien n’est envoyé sans votre confirmation.",
-      "receipt": "Le reçu indique le nombre de groupes et le nombre approximatif d’enregistrements. Conservez les données de ce site dans ce navigateur pour pouvoir remplacer ou retirer votre envoi.",
+      "receipt": "Conservez les données du site dans ce navigateur pour consulter le reçu de votre dernier envoi confirmé.",
       "preview": "Aperçu avant partage",
       "guide": "Comment participer",
       "manual": "Le chargement automatique des statistiques est impossible ici. À la page suivante, vous pouvez voir comment générer modelcost-summary.json ou le sélectionner sur votre appareil.",
@@ -2492,7 +2492,7 @@ window.YearValueText = {
       "preview": "Prévisualisez les statistiques regroupées dans votre navigateur. Elles ne seront envoyées qu’après votre confirmation. Les résumés de tâches sans données identifiantes que vous conservez dans l’aperçu seront également envoyés.",
       "briefNote": "Vous pouvez aussi envoyer uniquement les statistiques regroupées. Si vous retirez tous les résumés, aucun texte ne sera envoyé.",
       "briefPrivacy": "Ne collez ni conversations, ni code, ni clés secrètes, ni chemins, ni liens, ni données de compte. La vérification automatique peut laisser passer des informations sensibles.",
-      "studyScope": "Vous êtes libre de transmettre vos données et de les retirer. Elles restent confidentielles. Votre classement annuel ne change pas."
+      "studyScope": "Vous êtes libre de transmettre vos données. Elles restent confidentielles. Votre classement annuel ne change pas."
     },
     "githubAccount": "Compte GitHub",
     "monitor": {
@@ -2832,7 +2832,7 @@ window.YearValueText = {
       "invite": "সংবেদনশীল তথ্য বাদ দিয়ে আপনার এআই ব্যবহারের সারাংশ শেয়ার করলে আমরা বুঝতে পারব কোন মডেল বাস্তবে কেমন কাজ করে। আপনার অভিজ্ঞতায় হয়তো কারও অযথা খরচ বাঁচবে। পরের বার মডেল বাছার সময় তাঁর অভিজ্ঞতাও আপনার কাজে লাগতে পারে।",
       "together": "একা আমাদের কারও পক্ষেই সব এআই মডেল পরখ করা সম্ভব নয়। একসঙ্গে আমরা পারি।",
       "control": "চ্যাট আর কোড আপনার ডিভাইসেই থাকে। সারাংশ বদলাতে বা মুছতে পারেন। চাইলে শুধু দলভিত্তিক সংখ্যা পাঠান। আপনি নিশ্চিত করলেই কেবল তথ্য পাঠানো হবে।",
-      "receipt": "রসিদে দলের সংখ্যা আর রেকর্ডের আনুমানিক সংখ্যা দেখানো হয়। জমা দেওয়া তথ্য বদলাতে বা ফিরিয়ে নিতে এই ব্রাউজারে সাইটটির ডেটা মুছবেন না।",
+      "receipt": "সর্বশেষ নিশ্চিত জমার রসিদ দেখতে এই ব্রাউজারে সাইটের ডেটা রেখে দিন।",
       "preview": "শেয়ার করার আগে দেখে নিন",
       "guide": "কীভাবে অংশ নেবেন",
       "manual": "এখানে পরিসংখ্যান স্বয়ংক্রিয়ভাবে লোড করা যায় না। পরের পাতায় ফাইল তৈরির পদ্ধতি দেখুন বা আপনার ডিভাইস থেকে modelcost-summary.json বেছে নিন।",
@@ -2856,7 +2856,7 @@ window.YearValueText = {
       "preview": "ব্রাউজারে গোষ্ঠীভিত্তিক পরিসংখ্যান আগে দেখে নিন। আপনি নিশ্চিত করলেই তা জমা দেওয়া হবে। প্রিভিউতে রাখা পরিচয়সূচক তথ্যবিহীন কাজের সারাংশগুলোও পাঠানো হবে।",
       "briefNote": "শুধু গোষ্ঠীভিত্তিক পরিসংখ্যানও জমা দিতে পারেন। সব সারাংশ সরালে কোনো লেখা জমা দেওয়া হবে না।",
       "briefPrivacy": "কথোপকথন, কোড, গোপন কী, পাথ, লিঙ্ক বা অ্যাকাউন্টের তথ্য পেস্ট করবেন না। স্বয়ংক্রিয় পরীক্ষায় কিছু সংবেদনশীল তথ্য ধরা না-ও পড়তে পারে।",
-      "studyScope": "আপনি স্বেচ্ছায় নিজেই তথ্য দেন। তথ্য প্রকাশ করা হয় না। আপনি তা প্রত্যাহার করতে পারেন। আপনার বার্ষিক র‍্যাঙ্কিং অপরিবর্তিত থাকবে।"
+      "studyScope": "আপনি স্বেচ্ছায় নিজেই তথ্য দেন। তথ্য প্রকাশ করা হয় না। আপনার বার্ষিক র‍্যাঙ্কিং অপরিবর্তিত থাকবে।"
     },
     "githubAccount": "GitHub অ্যাকাউন্ট",
     "monitor": {
@@ -3196,7 +3196,7 @@ window.YearValueText = {
       "invite": "Ao compartilhar um resumo do seu uso sem dados sensíveis, você nos ajuda a entender como os modelos se saem na prática. Você pode poupar alguém de um gasto desnecessário. Na próxima vez que escolher um modelo, a experiência de outras pessoas também pode ajudar você.",
       "together": "Ninguém consegue testar todos os modelos de IA sozinho. Juntos, conseguimos.",
       "control": "As conversas e o código ficam no seu dispositivo. Você pode editar ou excluir os resumos ou enviar só as contagens por grupo. Nada é enviado sem sua confirmação.",
-      "receipt": "O comprovante mostra a quantidade de grupos e o número aproximado de registros. Mantenha os dados deste site neste navegador para poder substituir ou retirar sua contribuição.",
+      "receipt": "Mantenha os dados do site neste navegador para consultar o comprovante do seu último envio confirmado.",
       "preview": "Ver antes de compartilhar",
       "guide": "Como participar",
       "manual": "Não é possível carregar as estatísticas automaticamente aqui. Na próxima página, veja como gerar o arquivo modelcost-summary.json ou selecione-o no seu dispositivo.",
@@ -3220,7 +3220,7 @@ window.YearValueText = {
       "preview": "Confira a prévia das estatísticas agrupadas no navegador. Elas só serão enviadas depois da sua confirmação. Os resumos de tarefas sem dados de identificação que você mantiver na prévia também serão enviados.",
       "briefNote": "Você também pode enviar só as estatísticas agrupadas. Se remover todos os resumos, nenhum texto será enviado.",
       "briefPrivacy": "Não cole conversas, código, chaves secretas, caminhos de arquivos, links ou dados de contas. A verificação automática pode deixar passar informações confidenciais.",
-      "studyScope": "O envio dos seus dados é voluntário. Eles não serão publicados e você pode retirá-los. Sua posição no ranking anual não muda."
+      "studyScope": "O envio dos seus dados é voluntário. Eles não serão publicados. Sua posição no ranking anual não muda."
     },
     "githubAccount": "Conta do GitHub",
     "monitor": {
@@ -3560,7 +3560,7 @@ window.YearValueText = {
       "invite": "Если вы поделитесь сводкой об использовании ИИ без конфиденциальных данных, мы лучше поймём, как модели справляются с реальными задачами. Ваш опыт может уберечь кого-то от лишних трат. А когда вы в следующий раз будете выбирать модель, вам тоже может пригодиться чужой опыт.",
       "together": "В одиночку никому из нас не под силу попробовать все модели ИИ. А вместе мы сможем.",
       "control": "Чаты и код остаются на вашем устройстве. Сводки можно изменить или удалить. Можно отправить только счётчики по группам. Без вашего подтверждения ничего не отправится.",
-      "receipt": "В квитанции указаны число групп и примерное число записей. Сохраните данные сайта в этом браузере, чтобы заменить или отозвать отправленные данные.",
+      "receipt": "Сохраните данные сайта в этом браузере, чтобы просмотреть квитанцию о последней подтверждённой отправке.",
       "preview": "Просмотр перед отправкой",
       "guide": "Как участвовать",
       "manual": "Здесь нельзя загрузить статистику автоматически. На следующей странице можно узнать, как создать файл modelcost-summary.json, или выбрать его на устройстве.",
@@ -3584,7 +3584,7 @@ window.YearValueText = {
       "preview": "Предварительно просмотрите сгруппированную статистику в браузере. Она будет отправлена только после вашего подтверждения. Также будут отправлены обезличенные описания задач, которые вы оставите при предварительном просмотре.",
       "briefNote": "Можно отправить только сгруппированную статистику. Если удалить все описания, текст отправлен не будет.",
       "briefPrivacy": "Не вставляйте переписку, код, секретные ключи, пути к файлам, ссылки и данные учётных записей. Автоматическая проверка может пропустить конфиденциальные сведения.",
-      "studyScope": "Вы предоставляете данные самостоятельно и добровольно. Они не публикуются, и вы можете их отозвать. Участие не влияет на ваше место в годовом рейтинге."
+      "studyScope": "Вы предоставляете данные самостоятельно и добровольно. Они не публикуются. Участие не влияет на ваше место в годовом рейтинге."
     },
     "githubAccount": "Аккаунт GitHub",
     "monitor": {
@@ -3924,7 +3924,7 @@ window.YearValueText = {
       "invite": "Dengan membagikan ringkasan penggunaan yang informasi sensitifnya sudah disamarkan, Anda membantu kami melihat kinerja tiap model dalam penggunaan sehari-hari. Anda mungkin bisa membantu orang lain menghindari pengeluaran yang tak perlu. Saat Anda memilih model lagi, pengalaman mereka pun bisa membantu Anda.",
       "together": "Tak seorang pun bisa mencoba semua model AI sendirian. Bersama-sama, kita bisa.",
       "control": "Percakapan dan kode tetap di perangkat Anda. Anda bisa mengubah atau menghapus ringkasan, atau hanya mengirim jumlah data per grup. Tidak ada yang dikirim sebelum Anda mengonfirmasi.",
-      "receipt": "Bukti penerimaan menampilkan jumlah grup dan perkiraan jumlah catatan. Jangan hapus data situs di peramban ini agar Anda bisa mengganti atau menarik kembali kiriman.",
+      "receipt": "Simpan data situs di peramban ini untuk melihat bukti penerimaan kiriman terakhir Anda yang sudah dikonfirmasi.",
       "preview": "Pratinjau sebelum berbagi",
       "guide": "Cara berpartisipasi",
       "manual": "Statistik tidak dapat dimuat otomatis di sini. Di halaman berikutnya, lihat cara membuat berkas atau pilih modelcost-summary.json dari perangkat Anda.",
@@ -3948,7 +3948,7 @@ window.YearValueText = {
       "preview": "Pratinjau statistik yang dikelompokkan di peramban. Statistik baru dikirim setelah Anda mengonfirmasi. Ringkasan tugas tanpa informasi pengenal yang Anda pertahankan di pratinjau juga akan dikirim.",
       "briefNote": "Anda juga dapat mengirim statistik yang dikelompokkan saja. Jika semua ringkasan dihapus, tidak ada teks yang dikirim.",
       "briefPrivacy": "Jangan tempelkan percakapan, kode, kunci rahasia, jalur berkas, tautan, atau detail akun. Pemeriksaan otomatis bisa melewatkan informasi sensitif.",
-      "studyScope": "Anda melaporkan sendiri data ini secara sukarela. Data tidak dipublikasikan dan dapat ditarik kembali. Peringkat tahunan Anda tidak terpengaruh."
+      "studyScope": "Anda melaporkan sendiri data ini secara sukarela. Data tidak dipublikasikan. Peringkat tahunan Anda tidak terpengaruh."
     },
     "githubAccount": "Akun GitHub",
     "monitor": {
@@ -4288,7 +4288,7 @@ window.YearValueText = {
       "invite": "حساس معلومات ہٹا کر اپنے استعمال کا خلاصہ شیئر کرنے سے ہمیں پتا چلتا ہے کہ مختلف ماڈل عملی طور پر کیسی کارکردگی دکھاتے ہیں۔ آپ کا تجربہ کسی کو غیر ضروری خرچ سے بچا سکتا ہے۔ اگلی بار جب آپ ماڈل چنیں تو شاید اس کا تجربہ بھی آپ کے کام آئے۔",
       "together": "ہم میں سے کوئی بھی اکیلے اے آئی کے سارے ماڈل نہیں آزما سکتا۔ مل کر ہم یہ کر سکتے ہیں۔",
       "control": "گفتگو اور کوڈ آپ کے آلے پر ہی رہتے ہیں۔ آپ خلاصوں میں ترمیم کر سکتے ہیں، انہیں ہٹا سکتے ہیں یا ہر گروپ کے لیے صرف گنتی بھیج سکتے ہیں۔ آپ کی تصدیق تک کچھ بھی نہیں بھیجا جائے گا۔",
-      "receipt": "رسید پر گروپوں کی تعداد اور ریکارڈز کی اندازاً تعداد درج ہوتی ہے۔ بھیجی ہوئی معلومات بدلنے یا واپس لینے کے لیے اس براؤزر میں سائٹ کا ڈیٹا محفوظ رکھیں۔",
+      "receipt": "آخری تصدیق شدہ رسید دیکھنے کے لیے اس براؤزر میں سائٹ کا ڈیٹا محفوظ رکھیں۔",
       "preview": "شیئر کرنے سے پہلے دیکھیں",
       "guide": "حصہ لینے کا طریقہ",
       "manual": "یہاں اعداد و شمار خودکار طور پر لوڈ نہیں ہو سکتے۔ اگلے صفحے پر modelcost-summary.json فائل بنانے کا طریقہ دیکھیں یا اپنے آلے سے یہ فائل منتخب کریں۔",
@@ -4312,7 +4312,7 @@ window.YearValueText = {
       "preview": "گروپوں میں تقسیم شدہ اعداد و شمار کا پیش منظر براؤزر میں دیکھیں۔ یہ آپ کی تصدیق کے بعد ہی بھیجے جائیں گے۔ پیش منظر میں رکھے گئے شناختی تفصیلات سے پاک کام کے خلاصے بھی بھیجے جائیں گے۔",
       "briefNote": "آپ صرف گروپوں میں تقسیم شدہ اعداد و شمار بھی بھیج سکتے ہیں۔ تمام خلاصے ہٹانے پر کوئی متن نہیں بھیجا جائے گا۔",
       "briefPrivacy": "گفتگو، کوڈ، خفیہ کلیدیں، فائل کے راستے، لنکس یا اکاؤنٹ کی تفصیلات پیسٹ نہ کریں۔ خودکار جانچ میں کچھ حساس معلومات نظر انداز ہو سکتی ہیں۔",
-      "studyScope": "آپ اپنی مرضی سے خود اعداد و شمار بھیجتے ہیں۔ یہ عام نہیں کیے جائیں گے اور آپ انہیں واپس لے سکتے ہیں۔ اس سے آپ کی سالانہ درجہ بندی پر کوئی اثر نہیں پڑے گا۔"
+      "studyScope": "آپ اپنی مرضی سے خود اعداد و شمار بھیجتے ہیں۔ یہ عام نہیں کیے جائیں گے۔ اس سے آپ کی سالانہ درجہ بندی پر کوئی اثر نہیں پڑے گا۔"
     },
     "githubAccount": "GitHub اکاؤنٹ",
     "monitor": {
@@ -4652,7 +4652,7 @@ window.YearValueText = {
       "invite": "Wenn du eine Zusammenfassung deiner KI-Nutzung ohne sensible Daten teilst, können wir besser einschätzen, wie sich die Modelle im Alltag bewähren. Vielleicht ersparst du jemandem eine unnötige Ausgabe. Wenn du das nächste Mal ein Modell auswählst, könnten dir die Erfahrungen anderer helfen.",
       "together": "Niemand kann allein alle KI-Modelle ausprobieren. Gemeinsam schaffen wir das.",
       "control": "Deine Gespräche und dein Code bleiben auf deinem Gerät. Du kannst Zusammenfassungen bearbeiten oder löschen. Du kannst auch nur die Zählwerte je Gruppe senden. Ohne deine Bestätigung wird nichts gesendet.",
-      "receipt": "Dein Beleg zeigt die Anzahl der Gruppen und die ungefähre Anzahl der Datensätze. Bewahre die Daten dieser Website in diesem Browser auf, damit du deinen Beitrag ersetzen oder zurückziehen kannst.",
+      "receipt": "Bewahre die Daten dieser Website in diesem Browser auf, um den Beleg für deine letzte bestätigte Übermittlung anzusehen.",
       "preview": "Vorschau vor dem Teilen",
       "guide": "So machst du mit",
       "manual": "Hier lassen sich Statistiken nicht automatisch laden. Auf der nächsten Seite kannst du nachlesen, wie du modelcost-summary.json erstellst, oder die Datei auf deinem Gerät auswählen.",
@@ -4676,7 +4676,7 @@ window.YearValueText = {
       "preview": "Sieh dir die gruppierten Statistiken im Browser an. Sie werden erst nach deiner Bestätigung übermittelt. Auch die Zusammenfassungen ohne identifizierende Angaben, die du in der Vorschau beibehältst, werden übermittelt.",
       "briefNote": "Du kannst auch nur die gruppierten Statistiken übermitteln. Wenn du alle Zusammenfassungen entfernst, wird kein Text gesendet.",
       "briefPrivacy": "Füge keine Chats, keinen Code, keine geheimen Schlüssel, Pfade, Links oder Kontodaten ein. Die automatische Prüfung kann sensible Angaben übersehen.",
-      "studyScope": "Deine Angaben sind freiwillig und bleiben vertraulich. Du kannst sie zurückziehen. Dein Platz in der Jahresrangliste bleibt unverändert."
+      "studyScope": "Deine Angaben sind freiwillig und bleiben vertraulich. Dein Platz in der Jahresrangliste bleibt unverändert."
     },
     "githubAccount": "GitHub-Konto",
     "monitor": {
@@ -5016,7 +5016,7 @@ window.YearValueText = {
       "invite": "機密情報を伏せた利用状況の要約を共有すると、各モデルの実際の使い勝手が見えてきます。誰かの余計な出費を防げるかもしれません。次にあなたがモデルを選ぶときは、その人の経験が役立つかもしれません。",
       "together": "一人ですべてのAIモデルを試すのは無理でも、みんなでならできます。",
       "control": "チャットとコードは端末に残ります。要約は編集や削除ができ、グループごとの件数だけを送ることもできます。確認するまで何も送信されません。",
-      "receipt": "受付票にはグループ数とおおよその記録件数が表示されます。送信内容を差し替えたり撤回したりするには、このブラウザのサイトデータを残しておいてください。",
+      "receipt": "このブラウザのサイトデータを残しておくと、最後に受け付けが確認された送信分の受付票を表示できます。",
       "preview": "共有前にプレビュー",
       "guide": "参加方法",
       "manual": "ここでは統計を自動で読み込めません。次のページで作成方法を確認するか、端末内の modelcost-summary.json を選んでください。",
@@ -5040,7 +5040,7 @@ window.YearValueText = {
       "preview": "グループ別の統計をブラウザーでプレビューできます。送信されるのは確認後のみです。 プレビューに残した、識別情報を除いたタスクの要約も送信されます。",
       "briefNote": "グループ別の統計のみを送信することもできます。要約をすべて削除すると、文章は送信されません。",
       "briefPrivacy": "会話、コード、秘密鍵や API キー、ファイルパス、リンク、アカウント情報は貼り付けないでください。自動チェックでは機密情報を見落とすことがあります。",
-      "studyScope": "ご本人による任意の申告です。データは非公開で、提供後も撤回できます。年間ランキングには影響しません。"
+      "studyScope": "ご本人による任意の申告です。データは非公開です。年間ランキングには影響しません。"
     },
     "githubAccount": "GitHub アカウント",
     "monitor": {
@@ -5380,7 +5380,7 @@ window.YearValueText = {
       "invite": "ਜੇ ਤੁਸੀਂ ਸੰਵੇਦਨਸ਼ੀਲ ਜਾਣਕਾਰੀ ਹਟਾ ਕੇ ਆਪਣੀ ਏਆਈ ਵਰਤੋਂ ਦਾ ਸਾਰ ਸਾਂਝਾ ਕਰੋ ਤਾਂ ਸਾਨੂੰ ਪਤਾ ਲੱਗੇਗਾ ਕਿ ਵੱਖ-ਵੱਖ ਮਾਡਲ ਅਸਲ ਕੰਮ ਵਿੱਚ ਕਿਵੇਂ ਚੱਲਦੇ ਹਨ। ਤੁਹਾਡਾ ਤਜਰਬਾ ਕਿਸੇ ਦਾ ਬੇਲੋੜਾ ਖ਼ਰਚਾ ਬਚਾ ਸਕਦਾ ਹੈ। ਅਗਲੀ ਵਾਰ ਮਾਡਲ ਚੁਣਦਿਆਂ ਉਨ੍ਹਾਂ ਦਾ ਤਜਰਬਾ ਵੀ ਤੁਹਾਡੇ ਕੰਮ ਆ ਸਕਦਾ ਹੈ।",
       "together": "ਸਾਡੇ ਵਿੱਚੋਂ ਕੋਈ ਵੀ ਇਕੱਲਾ ਹਰ ਏਆਈ ਮਾਡਲ ਨਹੀਂ ਅਜ਼ਮਾ ਸਕਦਾ। ਰਲ ਕੇ ਅਸੀਂ ਇਹ ਕਰ ਸਕਦੇ ਹਾਂ।",
       "control": "ਚੈਟ ਤੇ ਕੋਡ ਤੁਹਾਡੇ ਡਿਵਾਈਸ ’ਤੇ ਹੀ ਰਹਿੰਦੇ ਹਨ। ਸਾਰ ਬਦਲੋ ਜਾਂ ਹਟਾਓ, ਜਾਂ ਸਿਰਫ਼ ਹਰ ਸਮੂਹ ਦੀ ਗਿਣਤੀ ਭੇਜੋ। ਤੁਹਾਡੀ ਪੁਸ਼ਟੀ ਤੋਂ ਬਾਅਦ ਹੀ ਡਾਟਾ ਭੇਜਿਆ ਜਾਵੇਗਾ।",
-      "receipt": "ਰਸੀਦ ’ਤੇ ਸਮੂਹਾਂ ਦੀ ਗਿਣਤੀ ਅਤੇ ਰਿਕਾਰਡਾਂ ਦੀ ਅੰਦਾਜ਼ਨ ਗਿਣਤੀ ਦਿਖਾਈ ਜਾਂਦੀ ਹੈ। ਭੇਜਿਆ ਡਾਟਾ ਬਦਲਣ ਜਾਂ ਵਾਪਸ ਲੈਣ ਲਈ ਇਸ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚੋਂ ਇਸ ਸਾਈਟ ਦਾ ਡਾਟਾ ਨਾ ਮਿਟਾਓ।",
+      "receipt": "ਪਿਛਲੀ ਪੁਸ਼ਟੀ ਦੀ ਰਸੀਦ ਦੇਖਣ ਲਈ ਇਸ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਇਸ ਸਾਈਟ ਦਾ ਡਾਟਾ ਸੰਭਾਲ ਕੇ ਰੱਖੋ।",
       "preview": "ਸਾਂਝਾ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਦੇਖੋ",
       "guide": "ਹਿੱਸਾ ਕਿਵੇਂ ਲੈਣਾ ਹੈ",
       "manual": "ਇੱਥੇ ਅੰਕੜੇ ਆਪਣੇ ਆਪ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕਦੇ। ਅਗਲੇ ਪੰਨੇ ’ਤੇ ਫ਼ਾਈਲ ਬਣਾਉਣ ਦਾ ਤਰੀਕਾ ਦੇਖੋ ਜਾਂ ਆਪਣੇ ਡਿਵਾਈਸ ਤੋਂ modelcost-summary.json ਚੁਣੋ।",
@@ -5404,7 +5404,7 @@ window.YearValueText = {
       "preview": "ਸਮੂਹਾਂ ਵਿੱਚ ਵੰਡੇ ਅੰਕੜਿਆਂ ਦੀ ਝਲਕ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਦੇਖੋ। ਤੁਹਾਡੇ ਵੱਲੋਂ ਪੁਸ਼ਟੀ ਕਰਨ ਤੋਂ ਬਾਅਦ ਹੀ ਇਹ ਭੇਜੇ ਜਾਣਗੇ। ਝਲਕ ਵਿੱਚ ਰੱਖੇ ਕੰਮ ਦੇ ਉਹ ਸਾਰ ਵੀ ਭੇਜੇ ਜਾਣਗੇ ਜਿਨ੍ਹਾਂ ਵਿੱਚੋਂ ਪਛਾਣ ਵਾਲੇ ਵੇਰਵੇ ਹਟਾ ਦਿੱਤੇ ਗਏ ਹਨ।",
       "briefNote": "ਤੁਸੀਂ ਸਿਰਫ਼ ਸਮੂਹਾਂ ਵਿੱਚ ਵੰਡੇ ਅੰਕੜੇ ਵੀ ਭੇਜ ਸਕਦੇ ਹੋ। ਸਾਰੇ ਸਾਰ ਹਟਾਉਣ ’ਤੇ ਕੋਈ ਟੈਕਸਟ ਨਹੀਂ ਭੇਜਿਆ ਜਾਵੇਗਾ।",
       "briefPrivacy": "ਗੱਲਬਾਤ, ਕੋਡ, ਗੁਪਤ ਕੁੰਜੀਆਂ, ਫ਼ਾਈਲ ਪਾਥ, ਲਿੰਕ ਜਾਂ ਖਾਤੇ ਦੇ ਵੇਰਵੇ ਪੇਸਟ ਨਾ ਕਰੋ। ਸਵੈਚਲਿਤ ਜਾਂਚ ਵਿੱਚ ਕੁਝ ਸੰਵੇਦਨਸ਼ੀਲ ਜਾਣਕਾਰੀ ਰਹਿ ਸਕਦੀ ਹੈ।",
-      "studyScope": "ਤੁਸੀਂ ਆਪਣੀ ਮਰਜ਼ੀ ਨਾਲ ਖ਼ੁਦ ਅੰਕੜੇ ਦਿੰਦੇ ਹੋ। ਇਹ ਜਨਤਕ ਨਹੀਂ ਕੀਤੇ ਜਾਂਦੇ ਅਤੇ ਤੁਸੀਂ ਇਨ੍ਹਾਂ ਨੂੰ ਵਾਪਸ ਲੈ ਸਕਦੇ ਹੋ। ਤੁਹਾਡੀ ਸਾਲਾਨਾ ਦਰਜਾਬੰਦੀ ’ਤੇ ਕੋਈ ਅਸਰ ਨਹੀਂ ਪਵੇਗਾ।"
+      "studyScope": "ਤੁਸੀਂ ਆਪਣੀ ਮਰਜ਼ੀ ਨਾਲ ਖ਼ੁਦ ਅੰਕੜੇ ਦਿੰਦੇ ਹੋ। ਇਹ ਜਨਤਕ ਨਹੀਂ ਕੀਤੇ ਜਾਂਦੇ। ਤੁਹਾਡੀ ਸਾਲਾਨਾ ਦਰਜਾਬੰਦੀ ’ਤੇ ਕੋਈ ਅਸਰ ਨਹੀਂ ਪਵੇਗਾ।"
     },
     "githubAccount": "GitHub ਖਾਤਾ",
     "monitor": {
@@ -5744,7 +5744,7 @@ window.YearValueText = {
       "invite": "तुमच्या एआय वापराच्या सारांशातून संवेदनशील माहिती काढून तो शेअर केलात तर कोणतं मॉडेल प्रत्यक्षात कसं काम करतं हे आम्हाला समजेल. तुमच्या अनुभवामुळे कुणाचा अनावश्यक खर्च वाचू शकतो. पुढच्या वेळी मॉडेल निवडताना त्यांचाही अनुभव तुम्हाला उपयोगी पडू शकतो.",
       "together": "आपल्यापैकी कुणालाही एकट्याने प्रत्येक एआय मॉडेल वापरून पाहता येणार नाही. एकत्र आलो तर आपल्याला ते जमेल.",
       "control": "चॅट आणि कोड तुमच्या डिव्हाइसवरच राहतात. सारांश बदला किंवा काढून टाका. हवं तर फक्त गटनिहाय संख्या पाठवा. तुम्ही पुष्टी केल्यावरच माहिती पाठवली जाईल.",
-      "receipt": "पावतीवर गटांची संख्या आणि नोंदींची अंदाजे संख्या दिसते. पाठवलेली माहिती बदलण्यासाठी किंवा मागे घेण्यासाठी या ब्राउझरमधील या साइटचा डेटा मिटवू नका.",
+      "receipt": "शेवटची पुष्टी मिळालेल्या नोंदीची पावती पाहण्यासाठी या ब्राउझरमध्ये या साइटचा डेटा जतन करून ठेवा.",
       "preview": "शेअर करण्यापूर्वी पाहा",
       "guide": "सहभागी कसं व्हायचं",
       "manual": "इथे आकडेवारी आपोआप लोड होऊ शकत नाही. पुढच्या पानावर फाइल कशी तयार करायची ते पाहा किंवा तुमच्या डिव्हाइसवरील modelcost-summary.json निवडा.",
@@ -5768,7 +5768,7 @@ window.YearValueText = {
       "preview": "गटांनुसार मांडलेल्या आकडेवारीचे पूर्वावलोकन ब्राउझरमध्ये पाहा. तुम्ही पुष्टी केल्यानंतरच ती पाठवली जाईल. पूर्वावलोकनात ठेवलेले, ओळख पटवणारी माहिती काढलेले कामाचे सारांशही पाठवले जातील.",
       "briefNote": "तुम्ही फक्त गटवार आकडेवारीही पाठवू शकता. सर्व सारांश काढल्यास कोणताही मजकूर पाठवला जाणार नाही.",
       "briefPrivacy": "संवाद, कोड, गुप्त की, फाइलचे मार्ग, दुवे किंवा खात्याचे तपशील पेस्ट करू नका. स्वयंचलित तपासणीत काही संवेदनशील माहिती सुटू शकते.",
-      "studyScope": "तुम्ही स्वतःहून आणि स्वेच्छेने आकडेवारी देता. ती सार्वजनिक केली जात नाही आणि तुम्ही ती मागे घेऊ शकता. तुमच्या वार्षिक क्रमवारीवर परिणाम होणार नाही."
+      "studyScope": "तुम्ही स्वतःहून आणि स्वेच्छेने आकडेवारी देता. ती सार्वजनिक केली जात नाही. तुमच्या वार्षिक क्रमवारीवर परिणाम होणार नाही."
     },
     "githubAccount": "GitHub खाते",
     "monitor": {
@@ -6108,7 +6108,7 @@ window.YearValueText = {
       "invite": "మీరు AIని ఎలా వాడారో తెలిపే సారాంశంలో గోప్య వివరాలు తీసేసి పంచుకుంటే, వాడుకలో వేర్వేరు మోడళ్లు ఎలా పనిచేస్తాయో మాకు అర్థమవుతుంది. మీ అనుభవంతో మరొకరికి అనవసర ఖర్చు తప్పవచ్చు. ఈసారి మీరు మోడల్ ఎంచుకునేటప్పుడు వారి అనుభవం కూడా మీకు ఉపయోగపడవచ్చు.",
       "together": "ఒక్కరం అన్ని AI మోడళ్లనూ ప్రయత్నించి చూడలేం. అందరం కలిస్తే చూడగలం.",
       "control": "చాట్‌లు, కోడ్ మీ పరికరంలోనే ఉంటాయి. సారాంశాలను మార్చవచ్చు లేదా తొలగించవచ్చు. కావాలంటే సమూహాల వారీగా లెక్కలు మాత్రమే పంపవచ్చు. మీరు నిర్ధారించే వరకు ఏదీ పంపరు.",
-      "receipt": "రసీదులో సమూహాల సంఖ్య, సుమారుగా ఎన్ని రికార్డులు ఉన్నాయో కనిపిస్తాయి. పంపిన వివరాలను మార్చాలన్నా వెనక్కి తీసుకోవాలన్నా ఈ బ్రౌజర్‌లో ఈ సైట్ డేటాను తొలగించకండి.",
+      "receipt": "చివరిగా నిర్ధారించిన సమర్పణ రసీదును చూడటానికి ఈ బ్రౌజర్‌లో ఈ సైట్ డేటాను ఉంచండి.",
       "preview": "పంచుకునే ముందు చూడండి",
       "guide": "ఎలా పాల్గొనాలి?",
       "manual": "ఇక్కడ గణాంకాలు వాటంతట అవే లోడ్ కావు. తర్వాతి పేజీలో modelcost-summary.json ఎలా సృష్టించాలో చూడవచ్చు లేదా మీ పరికరం నుంచి ఆ ఫైల్‌ను ఎంచుకోవచ్చు.",
@@ -6132,7 +6132,7 @@ window.YearValueText = {
       "preview": "గ్రూపులుగా విభజించిన గణాంకాల ప్రివ్యూను బ్రౌజర్‌లో చూడండి. మీరు నిర్ధారించిన తర్వాతే అవి పంపబడతాయి. గుర్తింపు వివరాలు తీసివేసి ప్రివ్యూలో ఉంచిన పని సారాంశాలు కూడా పంపబడతాయి.",
       "briefNote": "గ్రూపుల వారీ గణాంకాలను మాత్రమే పంపవచ్చు. అన్ని సారాంశాలను తీసివేస్తే ఎలాంటి టెక్స్ట్ పంపబడదు.",
       "briefPrivacy": "సంభాషణలు, కోడ్, రహస్య కీలు, ఫైల్ పాత్‌లు, లింక్‌లు లేదా ఖాతా వివరాలను పేస్ట్ చేయవద్దు. ఆటోమేటిక్ తనిఖీలో కొంత సున్నితమైన సమాచారం గుర్తించబడకపోవచ్చు.",
-      "studyScope": "మీరు స్వచ్ఛందంగా ఇచ్చే ఈ వివరాలను బహిరంగపరచం. మీరు వాటిని వెనక్కి తీసుకోవచ్చు. మీ వార్షిక ర్యాంకుపై ప్రభావం ఉండదు."
+      "studyScope": "మీరు స్వచ్ఛందంగా ఇచ్చే ఈ వివరాలను బహిరంగపరచం. మీ వార్షిక ర్యాంకుపై ప్రభావం ఉండదు."
     },
     "githubAccount": "GitHub ఖాతా",
     "monitor": {
@@ -6472,7 +6472,7 @@ window.YearValueText = {
       "invite": "Kullanım özetinizi hassas bilgileri çıkardıktan sonra paylaşırsanız modellerin gerçek hayatta nasıl performans gösterdiğini anlamamıza yardımcı olursunuz. Deneyiminiz birini gereksiz bir masraftan kurtarabilir. Bir dahaki sefere model seçerken onun deneyimi de size yardımcı olabilir.",
       "together": "Hiçbirimiz tüm yapay zekâ modellerini tek başımıza deneyemeyiz. Birlikte deneyebiliriz.",
       "control": "Sohbetler ve kod cihazınızda kalır. Özetleri düzenleyebilir, kaldırabilir veya yalnızca gruplara göre sayıları gönderebilirsiniz. Onayınız olmadan hiçbir şey gönderilmez.",
-      "receipt": "Gönderim belgesinde grup sayısı ve yaklaşık kayıt sayısı görünür. Gönderinizi değiştirebilmek veya geri çekebilmek için bu tarayıcıdaki site verilerini saklayın.",
+      "receipt": "Son doğrulanan gönderimine ait belgeyi görmek için bu tarayıcıdaki site verilerini sakla.",
       "preview": "Paylaşmadan önce önizle",
       "guide": "Nasıl katılırım?",
       "manual": "İstatistikler burada otomatik olarak yüklenemiyor. Sonraki sayfada modelcost-summary.json dosyasını nasıl oluşturacağınızı öğrenebilir veya dosyayı cihazınızdan seçebilirsiniz.",
@@ -6496,7 +6496,7 @@ window.YearValueText = {
       "preview": "Gruplandırılmış istatistikleri tarayıcında önizle. Veriler yalnızca sen onayladıktan sonra gönderilir. Önizlemede bıraktığın, kimlik bilgileri çıkarılmış görev özetleri de gönderilir.",
       "briefNote": "Yalnızca gruplandırılmış istatistikleri de gönderebilirsin. Tüm özetleri kaldırırsan hiç metin gönderilmez.",
       "briefPrivacy": "Yazışma, kod, gizli anahtar, dosya yolu, bağlantı veya hesap bilgisi yapıştırma. Otomatik denetim bazı hassas bilgileri gözden kaçırabilir.",
-      "studyScope": "İstatistiklerini kendi beyanınla, gönüllü olarak paylaşırsın. Verilerin yayımlanmaz ve onları geri çekebilirsin. Yıllık sıralaman etkilenmez."
+      "studyScope": "İstatistiklerini kendi beyanınla, gönüllü olarak paylaşırsın. Verilerin yayımlanmaz. Yıllık sıralaman etkilenmez."
     },
     "githubAccount": "GitHub hesabı",
     "monitor": {
@@ -6836,7 +6836,7 @@ window.YearValueText = {
       "invite": "தனிப்பட்ட தகவல்களை நீக்கி உங்கள் பயன்பாட்டுச் சுருக்கத்தைப் பகிர்ந்தால், வெவ்வேறு மாதிரிகள் நடைமுறையில் எப்படிச் செயல்படுகின்றன என்பதைப் புரிந்துகொள்ள முடியும். உங்கள் அனுபவம் இன்னொருவருக்கு வீண் செலவைத் தவிர்க்க உதவலாம். அடுத்த முறை நீங்கள் ஒரு மாதிரியைத் தேர்ந்தெடுக்கும்போது அவர்களின் அனுபவமும் உங்களுக்கு உதவலாம்.",
       "together": "தனியாக நம்மால் எல்லா AI மாதிரிகளையும் முயன்று பார்க்க முடியாது. ஒன்றாகச் சேர்ந்தால் முடியும்.",
       "control": "உரையாடல்களும் நிரல் குறியீடும் உங்கள் சாதனத்திலேயே இருக்கும். சுருக்கங்களைத் திருத்தலாம் அல்லது நீக்கலாம். குழுவாரியான எண்ணிக்கைகளை மட்டும் அனுப்பலாம். நீங்கள் உறுதிப்படுத்தும் வரை எதுவும் அனுப்பப்படாது.",
-      "receipt": "ரசீதில் குழுக்களின் எண்ணிக்கையும் பதிவுகளின் தோராயமான எண்ணிக்கையும் தெரியும். சமர்ப்பித்ததை மாற்றவோ திரும்பப் பெறவோ இந்த உலாவியில் இந்தத் தளத்தின் தரவை அழிக்காமல் வைத்திருங்கள்.",
+      "receipt": "கடைசியாக உறுதிசெய்யப்பட்ட சமர்ப்பிப்பின் ரசீதைப் பார்க்க இந்த உலாவியில் இந்தத் தளத்தின் தரவைச் சேமித்து வையுங்கள்.",
       "preview": "பகிரும் முன் பாருங்கள்",
       "guide": "பங்கேற்பது எப்படி?",
       "manual": "இங்கே புள்ளிவிவரங்களைத் தானாக ஏற்ற முடியாது. அடுத்த பக்கத்தில் modelcost-summary.json கோப்பை உருவாக்கும் முறையைப் பார்க்கலாம் அல்லது உங்கள் சாதனத்திலிருந்து அந்தக் கோப்பைத் தேர்ந்தெடுக்கலாம்.",
@@ -6860,7 +6860,7 @@ window.YearValueText = {
       "preview": "குழுவாகப் பிரித்த புள்ளிவிவரங்களின் முன்னோட்டத்தை உலாவியில் பார்க்கவும். நீங்கள் உறுதிப்படுத்திய பிறகே அவை அனுப்பப்படும். முன்னோட்டத்தில் நீங்கள் வைத்திருக்கும், அடையாளத் தகவல்கள் நீக்கப்பட்ட பணிச் சுருக்கங்களும் அனுப்பப்படும்.",
       "briefNote": "தொகுக்கப்பட்ட புள்ளிவிவரங்களை மட்டும் சமர்ப்பிக்கலாம். எல்லாச் சுருக்கங்களையும் நீக்கினால் உரை எதுவும் அனுப்பப்படாது.",
       "briefPrivacy": "உரையாடல்கள், நிரல்குறி, ரகசிய விசைகள், கோப்புப் பாதைகள், இணைப்புகள் அல்லது கணக்கு விவரங்களை ஒட்ட வேண்டாம். தானியங்கிச் சோதனையில் சில முக்கியத் தகவல்கள் விடுபடலாம்.",
-      "studyScope": "விருப்பத்தின் பேரில் நீங்களே தரும் தகவல்கள் பொதுவில் வெளியிடப்படாது. எப்போது வேண்டுமானாலும் திரும்பப் பெறலாம். ஆண்டு தரவரிசையில் உங்கள் இடம் பாதிக்கப்படாது."
+      "studyScope": "விருப்பத்தின் பேரில் நீங்களே தரும் தகவல்கள் பொதுவில் வெளியிடப்படாது. ஆண்டு தரவரிசையில் உங்கள் இடம் பாதிக்கப்படாது."
     },
     "githubAccount": "GitHub கணக்கு",
     "monitor": {
@@ -7200,7 +7200,7 @@ window.YearValueText = {
       "invite": "Khi bạn chia sẻ bản tóm tắt quá trình sử dụng đã ẩn thông tin nhạy cảm, chúng tôi có thể đánh giá hiệu quả thực tế của từng mô hình. Bạn có thể giúp ai đó tránh một khoản chi không cần thiết. Lần tới khi chọn mô hình, biết đâu kinh nghiệm của họ cũng sẽ giúp bạn.",
       "together": "Không ai có thể tự mình thử hết mọi mô hình AI. Cùng nhau, chúng ta có thể làm được.",
       "control": "Nội dung trò chuyện và mã nguồn vẫn ở trên thiết bị của bạn. Bạn có thể sửa hoặc xóa bản tóm tắt, hoặc chỉ gửi số lượng theo nhóm. Dữ liệu chỉ được gửi khi bạn xác nhận.",
-      "receipt": "Phiếu xác nhận ghi số nhóm và số bản ghi ước tính. Hãy giữ dữ liệu trang web trong trình duyệt này để có thể thay thế hoặc rút lại nội dung đã gửi.",
+      "receipt": "Hãy giữ dữ liệu trang web trong trình duyệt này để xem phiếu xác nhận gần nhất.",
       "preview": "Xem trước khi chia sẻ",
       "guide": "Cách tham gia",
       "manual": "Trang này không thể tự động tải số liệu thống kê. Ở trang tiếp theo, bạn có thể xem cách tạo tệp hoặc chọn modelcost-summary.json trên thiết bị.",
@@ -7224,7 +7224,7 @@ window.YearValueText = {
       "preview": "Xem trước số liệu thống kê theo nhóm trong trình duyệt. Dữ liệu chỉ được gửi sau khi bạn xác nhận. Các bản tóm tắt tác vụ đã loại bỏ thông tin nhận dạng mà bạn giữ lại trong phần xem trước cũng sẽ được gửi.",
       "briefNote": "Bạn có thể chỉ gửi số liệu thống kê theo nhóm. Nếu xóa hết các bản tóm tắt, bạn sẽ không gửi kèm văn bản nào.",
       "briefPrivacy": "Không dán nội dung trò chuyện, mã nguồn, khóa bí mật, đường dẫn, liên kết hoặc thông tin tài khoản. Quy trình kiểm tra tự động có thể bỏ sót thông tin nhạy cảm.",
-      "studyScope": "Bạn tự nguyện cung cấp số liệu và có thể rút lại. Dữ liệu không được công khai. Việc tham gia không ảnh hưởng đến thứ hạng hằng năm của bạn."
+      "studyScope": "Bạn tự nguyện cung cấp số liệu. Dữ liệu không được công khai. Việc tham gia không ảnh hưởng đến thứ hạng hằng năm của bạn."
     },
     "githubAccount": "Tài khoản GitHub",
     "monitor": {
@@ -7564,7 +7564,7 @@ window.YearValueText = {
       "invite": "민감한 정보를 가린 사용 내역 요약을 공유해 주시면 각 모델이 실제로 얼마나 잘 작동하는지 파악할 수 있습니다. 덕분에 누군가는 불필요한 지출을 줄일 수도 있습니다. 다음에 모델을 고를 때는 그 사람의 경험이 여러분에게 도움이 될지도 모릅니다.",
       "together": "혼자서 모든 AI 모델을 써 볼 수는 없습니다. 함께라면 가능합니다.",
       "control": "대화와 코드는 기기에 남습니다. 요약을 수정하거나 삭제할 수 있고, 그룹별 건수만 보낼 수도 있습니다. 직접 확인하기 전에는 아무것도 전송되지 않습니다.",
-      "receipt": "접수증에는 그룹 수와 대략적인 기록 건수가 표시됩니다. 제출한 내용을 교체하거나 철회하려면 이 브라우저의 사이트 데이터를 지우지 마세요.",
+      "receipt": "이 브라우저의 사이트 데이터를 유지하면 마지막으로 확인된 접수증을 볼 수 있습니다.",
       "preview": "공유 전 미리 보기",
       "guide": "참여 방법",
       "manual": "여기서는 통계를 자동으로 불러올 수 없습니다. 다음 페이지에서 생성 방법을 확인하거나 기기에 있는 modelcost-summary.json 파일을 선택하세요.",
@@ -7588,7 +7588,7 @@ window.YearValueText = {
       "preview": "브라우저에서 그룹별 통계를 미리 확인하세요. 직접 확인을 눌러야 제출됩니다. 식별 정보를 제거한 작업 요약 중 미리 보기에 남겨 둔 내용도 전송됩니다.",
       "briefNote": "그룹별 통계만 제출할 수도 있습니다. 요약을 모두 삭제하면 텍스트는 전송되지 않습니다.",
       "briefPrivacy": "대화, 코드, 비밀 키, 경로, 링크, 계정 정보는 붙여넣지 마세요. 자동 검사에서 일부 민감한 정보를 놓칠 수 있습니다.",
-      "studyScope": "본인이 자발적으로 제출하며 데이터는 공개되지 않습니다. 제출 후에도 철회할 수 있고 연간 순위에는 영향을 주지 않습니다."
+      "studyScope": "본인이 자발적으로 제출하며 데이터는 공개되지 않습니다. 연간 순위에는 영향을 주지 않습니다."
     },
     "githubAccount": "GitHub 계정",
     "monitor": {
@@ -7928,7 +7928,7 @@ window.YearValueText = {
       "invite": "Se condividi un riepilogo del tuo utilizzo senza dati sensibili, ci aiuti a capire come si comportano i modelli nella pratica. Potresti risparmiare a qualcuno una spesa inutile. La prossima volta che sceglierai un modello, l’esperienza degli altri potrebbe aiutare anche te.",
       "together": "Nessuno di noi può provare da solo tutti i modelli di IA. Insieme possiamo farlo.",
       "control": "Le conversazioni e il codice restano sul tuo dispositivo. Puoi modificare o eliminare i riepiloghi oppure inviare solo i conteggi per gruppo. Non viene inviato nulla senza la tua conferma.",
-      "receipt": "La ricevuta indica il numero di gruppi e il numero approssimativo di registrazioni. Conserva i dati di questo sito in questo browser per poter sostituire o ritirare il tuo contributo.",
+      "receipt": "Conserva i dati del sito in questo browser per consultare la ricevuta del tuo ultimo invio confermato.",
       "preview": "Controlla prima di condividere",
       "guide": "Come partecipare",
       "manual": "Qui non è possibile caricare le statistiche in automatico. Nella pagina successiva puoi vedere come generare modelcost-summary.json o selezionarlo sul tuo dispositivo.",
@@ -7952,7 +7952,7 @@ window.YearValueText = {
       "preview": "Controlla l’anteprima delle statistiche raggruppate nel browser. Verranno inviate solo dopo la tua conferma. Verranno inviati anche i riepiloghi delle attività senza dati identificativi che conservi nell’anteprima.",
       "briefNote": "Puoi anche inviare solo le statistiche raggruppate. Se rimuovi tutti i riepiloghi, non verrà inviato alcun testo.",
       "briefPrivacy": "Non incollare conversazioni, codice, chiavi segrete, percorsi, link o dati degli account. Il controllo automatico potrebbe non rilevare alcune informazioni sensibili.",
-      "studyScope": "L’invio dei dati è volontario. I dati restano riservati e puoi ritirarli. La tua posizione nella classifica annuale non cambia."
+      "studyScope": "L’invio dei dati è volontario. I dati restano riservati. La tua posizione nella classifica annuale non cambia."
     },
     "githubAccount": "Account GitHub",
     "monitor": {
@@ -8292,7 +8292,7 @@ window.YearValueText = {
       "invite": "اگر خلاصه‌ای از نحوهٔ استفاده‌تان را پس از حذف اطلاعات حساس به اشتراک بگذارید، کمک می‌کنید ببینیم مدل‌ها در عمل چطور کار می‌کنند. شاید تجربهٔ شما جلوی یک خرج اضافی را برای کسی بگیرد. بار بعد که می‌خواهید مدلی انتخاب کنید، شاید تجربهٔ او هم به کارتان بیاید.",
       "together": "هیچ‌کدام از ما به‌تنهایی نمی‌توانیم همهٔ مدل‌های هوش مصنوعی را امتحان کنیم. با هم می‌توانیم.",
       "control": "گفت‌وگوها و کد روی دستگاه شما می‌مانند. می‌توانید خلاصه‌ها را ویرایش یا حذف کنید یا فقط تعداد موارد را به تفکیک گروه بفرستید. تا تأیید نکنید چیزی ارسال نمی‌شود.",
-      "receipt": "در رسید، تعداد گروه‌ها و تعداد تقریبی رکوردها را می‌بینید. برای جایگزینی یا پس گرفتن داده‌های ارسالی، داده‌های این سایت را در همین مرورگر نگه دارید.",
+      "receipt": "برای دیدن رسید آخرین ارسال تأییدشده، داده‌های سایت را در همین مرورگر نگه دارید.",
       "preview": "پیش‌نمایش پیش از اشتراک‌گذاری",
       "guide": "روش مشارکت",
       "manual": "اینجا بارگذاری خودکار آمار امکان‌پذیر نیست. در صفحهٔ بعد می‌توانید روش ساخت فایل modelcost-summary.json را ببینید یا آن را از دستگاهتان انتخاب کنید.",
@@ -8316,7 +8316,7 @@ window.YearValueText = {
       "preview": "پیش‌نمایش آمار گروه‌بندی‌شده را در مرورگر ببینید. آمار تنها پس از تأیید شما ارسال می‌شود. خلاصه‌های بدون اطلاعات شناسایی‌کننده که در پیش‌نمایش نگه می‌دارید نیز ارسال می‌شوند.",
       "briefNote": "می‌توانید فقط آمار گروه‌بندی‌شده را ارسال کنید. اگر همهٔ خلاصه‌ها را حذف کنید، متنی ارسال نمی‌شود.",
       "briefPrivacy": "گفت‌وگو، کد، کلید محرمانه، مسیر، پیوند یا اطلاعات حساب را اینجا جای‌گذاری نکنید. ممکن است بررسی خودکار برخی اطلاعات حساس را تشخیص ندهد.",
-      "studyScope": "آمار را خودتان به‌صورت داوطلبانه ارسال می‌کنید. داده‌ها عمومی نمی‌شوند و می‌توانید آن‌ها را پس بگیرید. مشارکت در رتبهٔ سالانهٔ شما اثری ندارد."
+      "studyScope": "آمار را خودتان به‌صورت داوطلبانه ارسال می‌کنید. داده‌ها عمومی نمی‌شوند. مشارکت در رتبهٔ سالانهٔ شما اثری ندارد."
     },
     "githubAccount": "حساب GitHub",
     "monitor": {
@@ -8656,7 +8656,7 @@ window.YearValueText = {
       "invite": "Ukiondoa taarifa nyeti na kushiriki muhtasari wa matumizi yako, utatusaidia kuona jinsi modeli mbalimbali zinavyofanya kazi katika matumizi ya kila siku. Uzoefu wako unaweza kumsaidia mtu mwingine kuepuka gharama zisizo za lazima. Wakati mwingine utakapochagua modeli, uzoefu wake unaweza kukusaidia pia.",
       "together": "Hakuna anayeweza kujaribu kila modeli ya AI peke yake. Pamoja tunaweza.",
       "control": "Mazungumzo na msimbo hubaki kwenye kifaa chako. Unaweza kuhariri au kufuta mihtasari, au kutuma tu jumla za kila kundi. Hakuna kitakachotumwa mpaka uthibitishe.",
-      "receipt": "Risiti yako inaonyesha idadi ya makundi na makadirio ya idadi ya rekodi. Usifute data ya tovuti hii kwenye kivinjari hiki ili uweze kubadilisha au kuondoa ulichotuma.",
+      "receipt": "Hifadhi data ya tovuti katika kivinjari hiki ili kuona risiti ya mwisho iliyothibitishwa.",
       "preview": "Hakiki kabla ya kushiriki",
       "guide": "Jinsi ya kushiriki",
       "manual": "Takwimu haziwezi kupakiwa kiotomatiki hapa. Kwenye ukurasa unaofuata unaweza kuona jinsi ya kuunda faili la modelcost-summary.json au kulichagua kwenye kifaa chako.",
@@ -8680,7 +8680,7 @@ window.YearValueText = {
       "preview": "Hakiki takwimu zilizopangwa katika makundi kwenye kivinjari chako. Zitatumwa tu baada ya wewe kuthibitisha. Mihtasari ya kazi isiyo na taarifa za utambulisho utakayoacha kwenye onyesho la kukagua itatumwa pia.",
       "briefNote": "Unaweza kutuma takwimu zilizopangwa katika makundi pekee. Ukiondoa mihtasari yote, hakuna maandishi yatakayotumwa.",
       "briefPrivacy": "Usibandike mazungumzo, msimbo, funguo za siri, njia za faili, viungo au taarifa za akaunti. Ukaguzi wa kiotomatiki unaweza kukosa baadhi ya taarifa nyeti.",
-      "studyScope": "Unatoa taarifa mwenyewe kwa hiari. Data haichapishwi na unaweza kuiondoa. Nafasi yako katika orodha ya mwaka haitaathirika."
+      "studyScope": "Unatoa taarifa mwenyewe kwa hiari. Data haichapishwi. Nafasi yako katika orodha ya mwaka haitaathirika."
     },
     "githubAccount": "Akaunti ya GitHub",
     "monitor": {
@@ -9020,7 +9020,7 @@ window.YearValueText = {
       "invite": "તમે સંવેદનશીલ માહિતી કાઢીને એઆઈના તમારા ઉપયોગનો સારાંશ શેર કરો તો અમને સમજાશે કે જુદાં જુદાં મૉડલ વાસ્તવમાં કેવું કામ કરે છે. તમારા અનુભવથી કદાચ કોઈનો બિનજરૂરી ખર્ચ બચી જાય. આગલી વખતે તમે મૉડલ પસંદ કરો ત્યારે એમનો અનુભવ પણ તમને કામ લાગી શકે.",
       "together": "આપણામાંથી કોઈ એકલા હાથે બધાં એઆઈ મૉડલ અજમાવી ન શકે. સાથે મળીને આપણે એ કરી શકીએ.",
       "control": "ચૅટ અને કોડ તમારા ઉપકરણ પર જ રહે છે. સારાંશ બદલો કે કાઢી નાખો અથવા ફક્ત જૂથવાર ગણતરી મોકલો. તમે પુષ્ટિ કરશો પછી જ ડેટા મોકલાશે.",
-      "receipt": "રસીદમાં જૂથોની સંખ્યા અને નોંધોની અંદાજિત સંખ્યા દેખાય છે. મોકલેલો ડેટા બદલવા કે પાછો ખેંચવા આ બ્રાઉઝરમાંથી આ સાઇટનો ડેટા કાઢી નાખશો નહીં.",
+      "receipt": "છેલ્લી પુષ્ટિ થયેલી રજૂઆતની રસીદ જોવા માટે આ બ્રાઉઝરમાં આ સાઇટનો ડેટા સાચવી રાખો.",
       "preview": "શેર કરતાં પહેલાં જુઓ",
       "guide": "ભાગ કેવી રીતે લેવો",
       "manual": "અહીં આંકડા આપમેળે લોડ થઈ શકતા નથી. આગળના પાને ફાઇલ બનાવવાની રીત જુઓ અથવા તમારા ઉપકરણમાંથી modelcost-summary.json પસંદ કરો.",
@@ -9044,7 +9044,7 @@ window.YearValueText = {
       "preview": "જૂથ પ્રમાણે ગોઠવેલા આંકડા બ્રાઉઝરમાં પહેલાં જોઈ લો. તમે પુષ્ટિ કરશો પછી જ તે મોકલાશે. પ્રીવ્યૂમાં રાખેલા, ઓળખની વિગતો કાઢેલા કાર્યસારાંશ પણ મોકલાશે.",
       "briefNote": "તમે ફક્ત જૂથવાર આંકડા પણ મોકલી શકો છો. બધા સારાંશ કાઢી નાખશો તો કોઈ લખાણ મોકલાશે નહીં.",
       "briefPrivacy": "વાતચીત, કોડ, ગુપ્ત કી, પાથ, લિંક કે ખાતાની વિગતો પેસ્ટ કરશો નહીં. આપમેળે થતી તપાસમાં સંવેદનશીલ માહિતી રહી જઈ શકે છે.",
-      "studyScope": "તમે સ્વેચ્છાએ આપેલી માહિતી જાહેર કરવામાં આવતી નથી. તમે તે પાછી ખેંચી શકો છો. તમારા વાર્ષિક ક્રમ પર કોઈ અસર નહીં પડે."
+      "studyScope": "તમે સ્વેચ્છાએ આપેલી માહિતી જાહેર કરવામાં આવતી નથી. તમારા વાર્ષિક ક્રમ પર કોઈ અસર નહીં પડે."
     },
     "githubAccount": "GitHub ખાતું",
     "monitor": {
@@ -9384,7 +9384,7 @@ window.YearValueText = {
       "invite": "เมื่อคุณแชร์สรุปการใช้งานที่ปกปิดข้อมูลอ่อนไหวแล้ว เราจะเห็นว่าแต่ละโมเดลทำงานได้ดีแค่ไหนเมื่อใช้งานจริง คุณอาจช่วยให้ใครบางคนไม่ต้องเสียเงินโดยไม่จำเป็น คราวหน้าที่คุณเลือกโมเดล ประสบการณ์ของเขาก็อาจช่วยคุณได้เหมือนกัน",
       "together": "ไม่มีใครลอง AI ได้ครบทุกโมเดลด้วยตัวคนเดียว แต่ถ้าช่วยกัน เราทำได้",
       "control": "แชตและโค้ดยังคงอยู่ในอุปกรณ์ของคุณ คุณแก้ไขหรือลบสรุปได้ หรือจะส่งเฉพาะจำนวนรายการแยกตามกลุ่มก็ได้ ระบบจะไม่ส่งข้อมูลใด ๆ จนกว่าคุณจะยืนยัน",
-      "receipt": "ใบรับข้อมูลจะแสดงจำนวนกลุ่มและจำนวนรายการโดยประมาณ โปรดเก็บข้อมูลเว็บไซต์ในเบราว์เซอร์นี้ไว้เพื่อให้ส่งข้อมูลใหม่แทนชุดเดิมหรือถอนข้อมูลที่ส่งไปได้",
+      "receipt": "เก็บข้อมูลเว็บไซต์ไว้ในเบราว์เซอร์นี้เพื่อดูใบรับข้อมูลครั้งล่าสุดที่ยืนยันแล้ว",
       "preview": "ดูตัวอย่างก่อนแชร์",
       "guide": "วิธีเข้าร่วม",
       "manual": "หน้านี้โหลดสถิติอัตโนมัติไม่ได้ ดูวิธีสร้างไฟล์หรือเลือก modelcost-summary.json จากอุปกรณ์ของคุณได้ในหน้าถัดไป",
@@ -9408,7 +9408,7 @@ window.YearValueText = {
       "preview": "ดูตัวอย่างสถิติที่จัดกลุ่มไว้ในเบราว์เซอร์ ระบบจะส่งข้อมูลเมื่อคุณยืนยันแล้วเท่านั้น ระบบจะส่งสรุปงานที่ลบข้อมูลระบุตัวตนแล้วซึ่งคุณเก็บไว้ในหน้าตัวอย่างด้วย",
       "briefNote": "คุณเลือกส่งเฉพาะสถิติที่จัดกลุ่มไว้ได้ หากลบสรุปทั้งหมด ระบบจะไม่ส่งข้อความใด ๆ",
       "briefPrivacy": "อย่าวางบทสนทนา โค้ด คีย์ลับ พาธไฟล์ ลิงก์ หรือข้อมูลบัญชี การตรวจสอบอัตโนมัติอาจตรวจไม่พบข้อมูลที่ละเอียดอ่อนบางส่วน",
-      "studyScope": "คุณส่งข้อมูลด้วยตนเองตามความสมัครใจและขอถอนข้อมูลได้ ข้อมูลจะไม่เผยแพร่ต่อสาธารณะ การเข้าร่วมไม่มีผลต่ออันดับประจำปีของคุณ"
+      "studyScope": "คุณส่งข้อมูลด้วยตนเองตามความสมัครใจ ข้อมูลจะไม่เผยแพร่ต่อสาธารณะ การเข้าร่วมไม่มีผลต่ออันดับประจำปีของคุณ"
     },
     "githubAccount": "บัญชี GitHub",
     "monitor": {
@@ -9748,7 +9748,7 @@ window.YearValueText = {
       "invite": "Jeśli udostępnisz podsumowanie korzystania z AI po usunięciu poufnych danych, pomożesz nam ocenić, jak modele sprawdzają się w praktyce. Twoje doświadczenie może komuś oszczędzić zbędnego wydatku. Gdy następnym razem będziesz wybierać model, doświadczenie innych może się przydać także Tobie.",
       "together": "Nikt z nas nie zdoła samodzielnie wypróbować wszystkich modeli AI. Razem damy radę.",
       "control": "Rozmowy i kod zostają na Twoim urządzeniu. Możesz edytować lub usuwać podsumowania albo wysłać same liczby zdarzeń w podziale na grupy. Nic nie zostanie wysłane bez Twojego potwierdzenia.",
-      "receipt": "Potwierdzenie zawiera liczbę grup i przybliżoną liczbę rekordów. Zachowaj dane tej witryny w tej przeglądarce, aby móc zastąpić lub wycofać przesłane dane.",
+      "receipt": "Zachowaj dane tej witryny w tej przeglądarce, aby wyświetlić ostatnie potwierdzenie odbioru.",
       "preview": "Podgląd przed udostępnieniem",
       "guide": "Jak wziąć udział?",
       "manual": "Tutaj nie można automatycznie wczytać statystyk. Na następnej stronie możesz sprawdzić, jak utworzyć plik modelcost-summary.json, lub wybrać go z urządzenia.",
@@ -9772,7 +9772,7 @@ window.YearValueText = {
       "preview": "Sprawdź podgląd pogrupowanych statystyk w przeglądarce. Zostaną wysłane dopiero po potwierdzeniu. Wysłane zostaną również pozostawione w podglądzie podsumowania zadań bez danych identyfikujących.",
       "briefNote": "Możesz też wysłać tylko pogrupowane statystyki. Po usunięciu wszystkich podsumowań żaden tekst nie zostanie wysłany.",
       "briefPrivacy": "Nie wklejaj rozmów, kodu, tajnych kluczy, ścieżek, linków ani danych kont. Automatyczna kontrola może przeoczyć informacje poufne.",
-      "studyScope": "Dane podajesz samodzielnie i dobrowolnie. Pozostają poufne i możesz je wycofać. Udział nie wpływa na Twoje miejsce w rankingu rocznym."
+      "studyScope": "Dane podajesz samodzielnie i dobrowolnie. Pozostają poufne. Udział nie wpływa na Twoje miejsce w rankingu rocznym."
     },
     "githubAccount": "Konto GitHub",
     "monitor": {
@@ -10112,7 +10112,7 @@ window.YearValueText = {
       "invite": "Якщо ви поділитеся зведенням про використання ШІ без конфіденційних даних, ми краще зрозуміємо, як моделі справляються з реальними завданнями. Ваш досвід може вберегти когось від зайвих витрат. А коли ви наступного разу вибиратимете модель, досвід інших може стати в пригоді й вам.",
       "together": "Жоден із нас не зможе самотужки випробувати всі моделі ШІ. А разом ми зможемо.",
       "control": "Чати й код залишаються на вашому пристрої. Можна змінити чи видалити зведення або надіслати лише кількісні показники за групами. Без вашого підтвердження нічого не буде надіслано.",
-      "receipt": "У квитанції вказано кількість груп і приблизну кількість записів. Збережіть дані сайту в цьому браузері, щоб мати змогу замінити або відкликати надіслані дані.",
+      "receipt": "Збережіть дані сайту в цьому браузері, щоб переглянути квитанцію про останнє підтверджене надсилання.",
       "preview": "Перегляд перед надсиланням",
       "guide": "Як долучитися",
       "manual": "Тут неможливо завантажити статистику автоматично. На наступній сторінці можна дізнатися, як створити файл modelcost-summary.json, або вибрати його на своєму пристрої.",
@@ -10136,7 +10136,7 @@ window.YearValueText = {
       "preview": "Перегляньте згруповану статистику в браузері перед надсиланням. Її буде надіслано лише після вашого підтвердження. Також буде надіслано знеособлені описи завдань, які ви залишите під час попереднього перегляду.",
       "briefNote": "Можна надіслати лише згруповану статистику. Якщо видалити всі описи, текст не надсилатиметься.",
       "briefPrivacy": "Не вставляйте листування, код, секретні ключі, шляхи до файлів, посилання чи дані облікових записів. Автоматична перевірка може пропустити конфіденційну інформацію.",
-      "studyScope": "Ви надаєте дані самостійно й добровільно. Їх не публікують, і ви можете їх відкликати. Участь не впливає на ваше місце в річному рейтингу."
+      "studyScope": "Ви надаєте дані самостійно й добровільно. Їх не публікують. Участь не впливає на ваше місце в річному рейтингу."
     },
     "githubAccount": "Обліковий запис GitHub",
     "monitor": {
@@ -10476,7 +10476,7 @@ window.YearValueText = {
       "invite": "Kongsikan ringkasan penggunaan selepas menyembunyikan maklumat sensitif. Ini membantu kami menilai prestasi setiap model dalam penggunaan sebenar. Anda mungkin dapat membantu seseorang mengelakkan perbelanjaan yang tidak perlu. Apabila anda memilih model nanti, pengalaman mereka pula mungkin membantu anda.",
       "together": "Tiada siapa yang mampu mencuba semua model AI seorang diri. Bersama-sama, kita boleh.",
       "control": "Perbualan dan kod kekal pada peranti anda. Anda boleh menyunting atau memadam ringkasan, atau menghantar bilangan rekod mengikut kumpulan sahaja. Tiada apa-apa dihantar sehingga anda mengesahkannya.",
-      "receipt": "Resit memaparkan bilangan kumpulan dan anggaran bilangan rekod. Simpan data laman web dalam pelayar ini supaya anda boleh menggantikan atau menarik balik data yang dihantar.",
+      "receipt": "Simpan data laman dalam pelayar ini untuk melihat resit penghantaran terakhir anda yang telah disahkan.",
       "preview": "Pratonton sebelum berkongsi",
       "guide": "Cara menyertai",
       "manual": "Statistik tidak dapat dimuatkan secara automatik di sini. Pada halaman seterusnya, lihat cara menjana fail atau pilih modelcost-summary.json pada peranti anda.",
@@ -10500,7 +10500,7 @@ window.YearValueText = {
       "preview": "Lihat pratonton statistik mengikut kumpulan dalam pelayar. Statistik hanya akan dihantar selepas anda mengesahkannya. Ringkasan tugasan tanpa maklumat pengenalan yang anda kekalkan dalam pratonton juga akan dihantar.",
       "briefNote": "Anda juga boleh menghantar statistik mengikut kumpulan sahaja. Jika semua ringkasan dibuang, tiada teks akan dihantar.",
       "briefPrivacy": "Jangan tampal perbualan, kod, kunci rahsia, laluan fail, pautan atau butiran akaun. Semakan automatik mungkin terlepas maklumat sensitif.",
-      "studyScope": "Anda melaporkan sendiri data ini secara sukarela. Data tidak didedahkan kepada umum dan boleh ditarik balik. Kedudukan tahunan anda tidak terjejas."
+      "studyScope": "Anda melaporkan sendiri data ini secara sukarela. Data tidak didedahkan kepada umum. Kedudukan tahunan anda tidak terjejas."
     },
     "githubAccount": "Akaun GitHub",
     "monitor": {
@@ -10840,7 +10840,7 @@ window.YearValueText = {
       "invite": "Kapag ibinahagi mo ang buod ng paggamit mo na inalisan na ng sensitibong impormasyon, makikita namin kung gaano kahusay ang bawat modelo sa aktuwal na gamit. Baka matulungan mo ang iba na makaiwas sa di-kailangang gastos. Sa susunod na pipili ka ng modelo, baka karanasan naman nila ang makatulong sa iyo.",
       "together": "Walang makasusubok ng lahat ng modelo ng AI nang mag-isa. Kung sama-sama tayo, kaya natin.",
       "control": "Mananatili sa aparato mo ang mga usapan at kodigo ng programa. Maaari mong baguhin o burahin ang mga buod, o ipadala lang ang bilang ng mga tala sa bawat grupo. Walang ipapadala hangga’t hindi mo kinukumpirma.",
-      "receipt": "Nasa katibayan ng pagtanggap ang bilang ng mga grupo at tinatayang bilang ng mga tala. Huwag burahin ang datos ng site sa browser na ito para mapalitan o mabawi mo ang ipinadala mo.",
+      "receipt": "Panatilihin ang datos ng site sa browser na ito para makita mo ang huling nakumpirmang katibayan ng pagtanggap.",
       "preview": "Tingnan bago ibahagi",
       "guide": "Paano makilahok",
       "manual": "Hindi awtomatikong makukuha rito ang mga estadistika. Sa susunod na pahina, tingnan kung paano gawin ang file o piliin ang modelcost-summary.json sa aparato mo.",
@@ -10864,7 +10864,7 @@ window.YearValueText = {
       "preview": "Silipin ang pinangkat na estadistika sa browser. Ipapadala lang ito kapag kinumpirma mo. Ipapadala rin ang mga buod ng gawain na inalisan ng pagkakakilanlan at pinili mong panatilihin sa preview.",
       "briefNote": "Puwede ring pinangkat na estadistika lang ang isumite. Kapag inalis mo ang lahat ng buod, walang tekstong ipapadala.",
       "briefPrivacy": "Huwag mag-paste ng usapan, code, sikretong key, path, link o detalye ng account. Maaaring may sensitibong impormasyong hindi matukoy ng awtomatikong pagsusuri.",
-      "studyScope": "Kusang-loob mong iuulat ang sarili mong datos. Mananatili itong pribado at maaari mo itong bawiin. Hindi maaapektuhan ang ranggo mo para sa taon."
+      "studyScope": "Kusang-loob mong iuulat ang sarili mong datos. Mananatili itong pribado. Hindi maaapektuhan ang ranggo mo para sa taon."
     },
     "githubAccount": "Account sa GitHub",
     "monitor": {
@@ -11204,7 +11204,7 @@ window.YearValueText = {
       "invite": "Als je een samenvatting van je AI-gebruik zonder gevoelige gegevens deelt, help je ons te zien hoe modellen in de praktijk presteren. Misschien bespaar je iemand een onnodige uitgave. De volgende keer dat je een model kiest, heb jij misschien ook iets aan de ervaringen van anderen.",
       "together": "Niemand kan in zijn eentje alle AI-modellen uitproberen. Samen kunnen we dat wel.",
       "control": "Je gesprekken en code blijven op je apparaat. Je kunt samenvattingen bewerken of verwijderen, of alleen de aantallen per groep sturen. Er wordt pas iets verstuurd als je bevestigt.",
-      "receipt": "Je ontvangstbewijs vermeldt het aantal groepen en een schatting van het aantal gegevensregels. Bewaar de gegevens van deze site in deze browser om je inzending te kunnen vervangen of intrekken.",
+      "receipt": "Bewaar de sitegegevens in deze browser om het ontvangstbewijs van je laatst bevestigde inzending te bekijken.",
       "preview": "Voorbeeld bekijken",
       "guide": "Zo doe je mee",
       "manual": "De statistieken kunnen hier niet automatisch worden geladen. Op de volgende pagina lees je hoe je modelcost-summary.json maakt. Je kunt daar ook het bestand op je apparaat selecteren.",
@@ -11228,7 +11228,7 @@ window.YearValueText = {
       "preview": "Bekijk de gegroepeerde statistieken vooraf in je browser. Ze worden pas verstuurd na je bevestiging. De taaksamenvattingen zonder herleidbare gegevens die je in het voorbeeld laat staan, worden ook verstuurd.",
       "briefNote": "Je kunt ook alleen de gegroepeerde statistieken versturen. Als je alle samenvattingen verwijdert, wordt er geen tekst verstuurd.",
       "briefPrivacy": "Plak geen gesprekken, code, geheime sleutels, bestandspaden, links of accountgegevens. De automatische controle kan gevoelige informatie missen.",
-      "studyScope": "Je verstrekt de gegevens zelf en vrijwillig. Ze blijven privé en je kunt je inzending intrekken. Je plaats op de jaarranglijst blijft gelijk."
+      "studyScope": "Je verstrekt de gegevens zelf en vrijwillig. Ze blijven privé. Je plaats op de jaarranglijst blijft gelijk."
     },
     "githubAccount": "GitHub-account",
     "monitor": {
@@ -11568,7 +11568,7 @@ window.YearValueText = {
       "invite": "שיתוף סיכום השימוש שלך לאחר הסרת פרטים רגישים יעזור לנו להבין איך המודלים מתמודדים עם משימות אמיתיות. הניסיון שלך עשוי לחסוך למישהו הוצאה מיותרת. בפעם הבאה שתהיה לך בחירה בין מודלים, אולי הניסיון שלו יעזור גם לך.",
       "together": "אף אחד מאיתנו לא יכול לנסות לבד את כל מודלי הבינה המלאכותית. יחד נוכל.",
       "control": "השיחות והקוד נשארים במכשיר שלך. אפשר לערוך או למחוק תקצירים, או לשלוח רק ספירות לפי קבוצה. שום דבר לא יישלח בלי אישור שלך.",
-      "receipt": "באישור השליחה מופיעים מספר הקבוצות ומספר הרשומות המשוער. כדי להחליף את הנתונים ששלחת או למשוך אותם, יש לשמור את נתוני האתר בדפדפן הזה.",
+      "receipt": "כדי לצפות באישור הקבלה האחרון, יש לשמור את נתוני האתר בדפדפן הזה.",
       "preview": "תצוגה מקדימה לפני שיתוף",
       "guide": "איך משתתפים?",
       "manual": "כאן אי אפשר לטעון את הנתונים הסטטיסטיים אוטומטית. בעמוד הבא אפשר ללמוד איך ליצור את הקובץ modelcost-summary.json או לבחור אותו מהמכשיר.",
@@ -11592,7 +11592,7 @@ window.YearValueText = {
       "preview": "אפשר לראות תצוגה מקדימה של הנתונים לפי קבוצות בדפדפן. הנתונים יישלחו רק לאחר אישורך. יישלחו גם סיכומי המשימות ללא פרטים מזהים שבחרת להשאיר בתצוגה המקדימה.",
       "briefNote": "אפשר לשלוח רק את הנתונים המקובצים. אם יוסרו כל הסיכומים, לא יישלח טקסט.",
       "briefPrivacy": "אין להדביק שיחות, קוד, מפתחות סודיים, נתיבים, קישורים או פרטי חשבון. הבדיקה האוטומטית עלולה להחמיץ מידע רגיש.",
-      "studyScope": "הדיווח עצמי ובהתנדבות. הנתונים לא יפורסמו ואפשר למשוך אותם. ההשתתפות לא תשפיע על הדירוג השנתי שלך."
+      "studyScope": "הדיווח עצמי ובהתנדבות. הנתונים לא יפורסמו. ההשתתפות לא תשפיע על הדירוג השנתי שלך."
     },
     "githubAccount": "חשבון GitHub",
     "monitor": {
@@ -11932,7 +11932,7 @@ window.YearValueText = {
       "invite": "Idan kuka cire bayanan sirri kuka raba taƙaitaccen bayanin yadda kuke amfani da AI, za ku taimaka mana mu ga yadda samfura daban-daban suke aiki a zahiri. Abin da kuka koya zai iya hana wani kashe kuɗi a banza. Idan za ku sake zaɓar samfuri, abin da shi ma ya koya zai iya taimaka muku.",
       "together": "Babu wanda zai iya gwada duk samfuran AI shi kaɗai. Idan muka haɗa kai, za mu iya.",
       "control": "Hirarraki da lambobin shirye-shirye za su kasance a na’urarku kawai. Za ku iya gyara ko cire taƙaitattun bayanai, ko ku aika adadin kowane rukuni kawai. Ba za a aika da komai ba sai kun tabbatar.",
-      "receipt": "Rasidin ya nuna yawan rukunoni da kiyasin adadin bayanai. Kada ku goge bayanan wannan shafi daga wannan manhajar bincike don ku iya sauya ko janye abin da kuka aika.",
+      "receipt": "Ajiye bayanan shafin a wannan burauzar don duba rasidin ƙarshe da aka tabbatar.",
       "preview": "Duba kafin rabawa",
       "guide": "Yadda ake shiga",
       "manual": "Ba za a iya ɗora ƙididdiga kai tsaye a nan ba. A shafi na gaba za ku iya ganin yadda ake ƙirƙirar fayil ɗin modelcost-summary.json ko ku zaɓe shi daga na’urarku.",
@@ -11956,7 +11956,7 @@ window.YearValueText = {
       "preview": "Duba ƙididdigar da aka rarraba bisa rukuni a burauzarka. Ba za a aika da ita ba sai ka tabbatar. Za a kuma aika taƙaitattun bayanan aiki da aka cire bayanan ganewa waɗanda ka bari a samfotin.",
       "briefNote": "Za ka iya aika ƙididdigar da aka rarraba bisa rukuni kawai. Idan ka cire duk taƙaitattun bayanan, ba za a aika wani rubutu ba.",
       "briefPrivacy": "Kada ka liƙa tattaunawa, lambar shiri, maɓallan sirri, hanyoyin fayiloli, mahaɗai ko bayanan asusu. Binciken atomatik na iya kasa gano wasu bayanai masu muhimmanci da ya kamata a ɓoye.",
-      "studyScope": "Kai da kanka za ka bayar da bayanan bisa son rai. Ba za a bayyana su ga jama'a ba. Za ka iya janye su. Hakan ba zai shafi matsayinka a jerin shekara ba."
+      "studyScope": "Kai da kanka za ka bayar da bayanan bisa son rai. Ba za a bayyana su ga jama'a ba. Hakan ba zai shafi matsayinka a jerin shekara ba."
     },
     "githubAccount": "Asusun GitHub",
     "monitor": {
@@ -12296,7 +12296,7 @@ window.YearValueText = {
       "invite": "ಗೌಪ್ಯ ಮಾಹಿತಿ ತೆಗೆದು ನಿಮ್ಮ ಬಳಕೆಯ ಸಾರಾಂಶವನ್ನು ಹಂಚಿಕೊಂಡರೆ, ಬೇರೆ ಬೇರೆ ಮಾದರಿಗಳು ನೈಜ ಬಳಕೆಯಲ್ಲಿ ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತವೆ ಎಂಬುದು ನಮಗೆ ತಿಳಿಯುತ್ತದೆ. ನಿಮ್ಮ ಅನುಭವ ಬೇರೊಬ್ಬರಿಗೆ ಅನಗತ್ಯ ಖರ್ಚು ತಪ್ಪಿಸಬಹುದು. ಮುಂದಿನ ಬಾರಿ ನೀವು ಮಾದರಿ ಆಯ್ಕೆ ಮಾಡುವಾಗ ಅವರ ಅನುಭವವೂ ನಿಮಗೆ ನೆರವಾಗಬಹುದು.",
       "together": "ನಮ್ಮಲ್ಲಿ ಯಾರೊಬ್ಬರೂ ಎಲ್ಲ AI ಮಾದರಿಗಳನ್ನು ಪ್ರಯತ್ನಿಸಿ ನೋಡಲು ಸಾಧ್ಯವಿಲ್ಲ. ಎಲ್ಲರೂ ಸೇರಿದರೆ ಸಾಧ್ಯ.",
       "control": "ಚಾಟ್‌ಗಳು ಮತ್ತು ಕೋಡ್ ನಿಮ್ಮ ಸಾಧನದಲ್ಲೇ ಇರುತ್ತವೆ. ಸಾರಾಂಶಗಳನ್ನು ತಿದ್ದಬಹುದು ಅಥವಾ ತೆಗೆದುಹಾಕಬಹುದು. ಬೇಕಿದ್ದರೆ ಗುಂಪುವಾರು ಎಣಿಕೆಗಳನ್ನು ಮಾತ್ರ ಕಳುಹಿಸಬಹುದು. ನೀವು ಖಚಿತಪಡಿಸುವವರೆಗೆ ಏನನ್ನೂ ಕಳುಹಿಸುವುದಿಲ್ಲ.",
-      "receipt": "ರಸೀದಿಯಲ್ಲಿ ಗುಂಪುಗಳ ಸಂಖ್ಯೆ ಮತ್ತು ದಾಖಲೆಗಳ ಅಂದಾಜು ಸಂಖ್ಯೆ ಕಾಣುತ್ತವೆ. ಸಲ್ಲಿಸಿದ್ದನ್ನು ಬದಲಿಸಲು ಅಥವಾ ಹಿಂಪಡೆಯಲು ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಈ ತಾಣದ ಡೇಟಾವನ್ನು ಅಳಿಸಬೇಡಿ.",
+      "receipt": "ಕೊನೆಯದಾಗಿ ದೃಢೀಕರಿಸಿದ ಸಲ್ಲಿಕೆಯ ರಸೀದಿಯನ್ನು ನೋಡಲು ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಈ ತಾಣದ ಡೇಟಾವನ್ನು ಉಳಿಸಿಕೊಳ್ಳಿ.",
       "preview": "ಹಂಚಿಕೊಳ್ಳುವ ಮುನ್ನ ನೋಡಿ",
       "guide": "ಭಾಗವಹಿಸುವುದು ಹೇಗೆ?",
       "manual": "ಇಲ್ಲಿ ಅಂಕಿಅಂಶಗಳನ್ನು ತಾನಾಗಿಯೇ ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಿಲ್ಲ. ಮುಂದಿನ ಪುಟದಲ್ಲಿ modelcost-summary.json ರಚಿಸುವ ವಿಧಾನವನ್ನು ನೋಡಬಹುದು ಅಥವಾ ನಿಮ್ಮ ಸಾಧನದಿಂದ ಆ ಫೈಲ್ ಆಯ್ಕೆ ಮಾಡಬಹುದು.",
@@ -12320,7 +12320,7 @@ window.YearValueText = {
       "preview": "ಗುಂಪುಗಳಾಗಿ ವಿಂಗಡಿಸಿದ ಅಂಕಿಅಂಶಗಳ ಮುನ್ನೋಟವನ್ನು ಬ್ರೌಸರ್‌ನಲ್ಲಿ ನೋಡಿ. ನೀವು ದೃಢೀಕರಿಸಿದ ನಂತರವೇ ಅವುಗಳನ್ನು ಸಲ್ಲಿಸಲಾಗುತ್ತದೆ. ಮುನ್ನೋಟದಲ್ಲಿ ನೀವು ಉಳಿಸಿದ, ಗುರುತಿನ ಮಾಹಿತಿ ತೆಗೆದ ಕಾರ್ಯ ಸಾರಾಂಶಗಳನ್ನೂ ಕಳುಹಿಸಲಾಗುತ್ತದೆ.",
       "briefNote": "ಗುಂಪುವಾರು ಅಂಕಿಅಂಶಗಳನ್ನು ಮಾತ್ರವೂ ಸಲ್ಲಿಸಬಹುದು. ಎಲ್ಲ ಸಾರಾಂಶಗಳನ್ನು ತೆಗೆದುಹಾಕಿದರೆ ಯಾವುದೇ ಪಠ್ಯವನ್ನು ಕಳುಹಿಸಲಾಗುವುದಿಲ್ಲ.",
       "briefPrivacy": "ಸಂಭಾಷಣೆಗಳು, ಕೋಡ್, ರಹಸ್ಯ ಕೀಗಳು, ಫೈಲ್ ಮಾರ್ಗಗಳು, ಲಿಂಕ್‌ಗಳು ಅಥವಾ ಖಾತೆಯ ವಿವರಗಳನ್ನು ಅಂಟಿಸಬೇಡಿ. ಸ್ವಯಂಚಾಲಿತ ಪರಿಶೀಲನೆಯಲ್ಲಿ ಕೆಲವು ಸೂಕ್ಷ್ಮ ಮಾಹಿತಿ ಪತ್ತೆಯಾಗದೇ ಇರಬಹುದು.",
-      "studyScope": "ನೀವು ಸ್ವಯಂಪ್ರೇರಣೆಯಿಂದ ನೀಡುವ ಮಾಹಿತಿಯನ್ನು ಸಾರ್ವಜನಿಕವಾಗಿ ಪ್ರಕಟಿಸುವುದಿಲ್ಲ. ಅದನ್ನು ಹಿಂಪಡೆಯಬಹುದು. ನಿಮ್ಮ ವಾರ್ಷಿಕ ಶ್ರೇಯಾಂಕದ ಮೇಲೆ ಪರಿಣಾಮ ಬೀರುವುದಿಲ್ಲ."
+      "studyScope": "ನೀವು ಸ್ವಯಂಪ್ರೇರಣೆಯಿಂದ ನೀಡುವ ಮಾಹಿತಿಯನ್ನು ಸಾರ್ವಜನಿಕವಾಗಿ ಪ್ರಕಟಿಸುವುದಿಲ್ಲ. ನಿಮ್ಮ ವಾರ್ಷಿಕ ಶ್ರೇಯಾಂಕದ ಮೇಲೆ ಪರಿಣಾಮ ಬೀರುವುದಿಲ್ಲ."
     },
     "githubAccount": "GitHub ಖಾತೆ",
     "monitor": {
@@ -12660,7 +12660,7 @@ window.YearValueText = {
       "invite": "സ്വകാര്യ വിവരങ്ങൾ നീക്കി നിങ്ങളുടെ ഉപയോഗത്തിന്റെ സംഗ്രഹം പങ്കിട്ടാൽ, വിവിധ മോഡലുകൾ പ്രായോഗികമായി എങ്ങനെ പ്രവർത്തിക്കുന്നുവെന്ന് ഞങ്ങൾക്ക് മനസ്സിലാകും. നിങ്ങളുടെ അനുഭവം മറ്റൊരാളെ അനാവശ്യച്ചെലവ് ഒഴിവാക്കാൻ സഹായിച്ചേക്കാം. അടുത്ത തവണ നിങ്ങൾ ഒരു മോഡൽ തിരഞ്ഞെടുക്കുമ്പോൾ അവരുടെ അനുഭവവും നിങ്ങൾക്ക് ഉപകാരപ്പെട്ടേക്കാം.",
       "together": "ഒറ്റയ്ക്ക് നമുക്കാർക്കും എല്ലാ AI മോഡലുകളും പരീക്ഷിക്കാനാവില്ല. ഒരുമിച്ചാൽ കഴിയും.",
       "control": "ചാറ്റുകളും കോഡും നിങ്ങളുടെ ഉപകരണത്തിൽത്തന്നെ തുടരും. സംഗ്രഹങ്ങൾ തിരുത്തുകയോ നീക്കുകയോ ചെയ്യാം. വേണമെങ്കിൽ ഓരോ ഗ്രൂപ്പിലെയും കണക്കുകൾ മാത്രം അയയ്ക്കാം. നിങ്ങൾ സ്ഥിരീകരിക്കുന്നതുവരെ ഒന്നും അയയ്ക്കില്ല.",
-      "receipt": "രസീതിൽ ഗ്രൂപ്പുകളുടെ എണ്ണവും റെക്കോർഡുകളുടെ ഏകദേശ എണ്ണവും കാണാം. സമർപ്പിച്ച വിവരങ്ങൾ മാറ്റാനോ പിൻവലിക്കാനോ ഈ ബ്രൗസറിൽ ഈ സൈറ്റിന്റെ ഡാറ്റ മായ്ക്കാതെ സൂക്ഷിക്കൂ.",
+      "receipt": "അവസാനമായി സ്ഥിരീകരിച്ച സമർപ്പണത്തിന്റെ രസീത് കാണാൻ ഈ ബ്രൗസറിൽ ഈ സൈറ്റിന്റെ ഡാറ്റ സൂക്ഷിക്കുക.",
       "preview": "പങ്കിടും മുമ്പ് കാണുക",
       "guide": "എങ്ങനെ പങ്കെടുക്കാം?",
       "manual": "ഇവിടെ കണക്കുകൾ സ്വയം ലോഡ് ചെയ്യാനാകില്ല. അടുത്ത പേജിൽ modelcost-summary.json എങ്ങനെ സൃഷ്ടിക്കാമെന്ന് കാണാം അല്ലെങ്കിൽ നിങ്ങളുടെ ഉപകരണത്തിൽ നിന്ന് ആ ഫയൽ തിരഞ്ഞെടുക്കാം.",
@@ -12684,7 +12684,7 @@ window.YearValueText = {
       "preview": "ഗ്രൂപ്പുകളായി തിരിച്ച കണക്കുകളുടെ പ്രിവ്യൂ ബ്രൗസറിൽ കാണുക. നിങ്ങൾ സ്ഥിരീകരിച്ച ശേഷം മാത്രമേ അവ സമർപ്പിക്കൂ. പ്രിവ്യൂവിൽ നിങ്ങൾ നിലനിർത്തിയ, തിരിച്ചറിയൽ വിവരങ്ങൾ നീക്കിയ ജോലിസംഗ്രഹങ്ങളും അയയ്ക്കും.",
       "briefNote": "ഗ്രൂപ്പുകളായി തിരിച്ച കണക്കുകൾ മാത്രം സമർപ്പിക്കാം. എല്ലാ സംഗ്രഹങ്ങളും നീക്കിയാൽ എഴുത്തൊന്നും അയയ്ക്കില്ല.",
       "briefPrivacy": "സംഭാഷണങ്ങൾ, കോഡ്, രഹസ്യ കീകൾ, ഫയൽ പാതകൾ, ലിങ്കുകൾ, അക്കൗണ്ട് വിവരങ്ങൾ എന്നിവ ഒട്ടിക്കരുത്. സ്വയമേവയുള്ള പരിശോധനയിൽ ചില രഹസ്യ വിവരങ്ങൾ കണ്ടെത്താനാകാതെ വരാം.",
-      "studyScope": "നിങ്ങൾ സ്വമേധയാ നൽകുന്ന വിവരങ്ങൾ പരസ്യപ്പെടുത്തില്ല. ഇവ പിൻവലിക്കാം. വാർഷിക റാങ്കിങ്ങിൽ നിങ്ങളുടെ സ്ഥാനത്തെ ഇത് ബാധിക്കില്ല."
+      "studyScope": "നിങ്ങൾ സ്വമേധയാ നൽകുന്ന വിവരങ്ങൾ പരസ്യപ്പെടുത്തില്ല. വാർഷിക റാങ്കിങ്ങിൽ നിങ്ങളുടെ സ്ഥാനത്തെ ഇത് ബാധിക്കില്ല."
     },
     "githubAccount": "GitHub അക്കൗണ്ട്",
     "monitor": {
@@ -13024,7 +13024,7 @@ window.YearValueText = {
       "invite": "ሚስጥራዊ መረጃዎችን አስወግደው የአጠቃቀምዎን ማጠቃለያ ቢያጋሩ፣ የተለያዩ ሞዴሎች በተግባር እንዴት እንደሚሠሩ ለማወቅ ይረዳናል። ተሞክሮዎ ሌላ ሰውን ካላስፈላጊ ወጪ ሊታደግ ይችላል። በሚቀጥለው ጊዜ ሞዴል ሲመርጡ የሌሎች ተሞክሮም ሊጠቅምዎ ይችላል።",
       "together": "ከእኛ መካከል ማንም ብቻውን ሁሉንም የAI ሞዴሎች መሞከር አይችልም። አብረን ግን እንችላለን።",
       "control": "ውይይቶችና ኮድ በመሣሪያዎ ላይ ይቀራሉ። ማጠቃለያዎችን ማረም ወይም ማስወገድ ይችላሉ። በየቡድኑ ያለውን ብዛት ብቻም መላክ ይችላሉ። እስኪያረጋግጡ ድረስ ምንም አይላክም።",
-      "receipt": "ደረሰኙ የቡድኖቹን ብዛትና ግምታዊውን የመዝገቦች ብዛት ያሳያል። የላኩትን ለመተካት ወይም መልሰው ለማንሳት እንዲችሉ በዚህ አሳሽ ያለውን የጣቢያውን ውሂብ አያጥፉ።",
+      "receipt": "በመጨረሻ የተረጋገጠውን ደረሰኝ ለማየት የጣቢያውን ውሂብ በዚህ አሳሽ ውስጥ ያስቀምጡ።",
       "preview": "ከማጋራትዎ በፊት ይመልከቱ",
       "guide": "እንዴት ልሳተፍ?",
       "manual": "እዚህ ስታቲስቲክስን በራስ ሰር መጫን አይቻልም። በሚቀጥለው ገጽ modelcost-summary.json ፋይልን እንዴት እንደሚፈጥሩ ማየት ወይም ፋይሉን ከመሣሪያዎ መምረጥ ይችላሉ።",
@@ -13048,7 +13048,7 @@ window.YearValueText = {
       "preview": "በቡድን የተጠቃለለውን ስታቲስቲክስ በአሳሹ ውስጥ አስቀድመው ይመልከቱ። የሚላከው እርስዎ ካረጋገጡ በኋላ ብቻ ነው። በቅድመ ዕይታው ያስቀሯቸው መለያ መረጃ የተወገደባቸው የተግባር ማጠቃለያዎችም ይላካሉ።",
       "briefNote": "የተቧደነውን ስታቲስቲክስ ብቻ መላክ ይችላሉ። ሁሉንም ማጠቃለያዎች ካስወገዱ ምንም ጽሑፍ አይላክም።",
       "briefPrivacy": "ውይይቶችን፣ ኮድ፣ ምስጢራዊ ቁልፎችን፣ የፋይል ዱካዎችን፣ አገናኞችን ወይም የመለያ መረጃን አይለጥፉ። ራስ-ሰር ፍተሻው አንዳንድ ስሱ መረጃዎችን ላያገኝ ይችላል።",
-      "studyScope": "መረጃውን ራስዎ በፈቃድዎ ይሰጣሉ። ለሕዝብ አይገለጽም። መልሰው ማስወገድ ይችላሉ። ይህ ዓመታዊ ደረጃዎን አይነካም።"
+      "studyScope": "መረጃውን ራስዎ በፈቃድዎ ይሰጣሉ። ለሕዝብ አይገለጽም። ይህ ዓመታዊ ደረጃዎን አይነካም።"
     },
     "githubAccount": "የGitHub መለያ",
     "monitor": {
@@ -13388,7 +13388,7 @@ window.YearValueText = {
       "invite": "Dacă ne trimiți un rezumat al utilizării fără date sensibile, ne ajuți să vedem cum se descurcă modelele în practică. Ai putea scuti pe cineva de o cheltuială inutilă. Data viitoare când alegi un model, experiența altora te-ar putea ajuta și pe tine.",
       "together": "Niciunul dintre noi nu poate încerca singur toate modelele de IA. Împreună putem.",
       "control": "Conversațiile și codul rămân pe dispozitivul tău. Poți modifica sau șterge rezumatele ori poți trimite doar totalurile pe grupuri. Nu se trimite nimic fără confirmarea ta.",
-      "receipt": "Confirmarea de primire indică numărul de grupuri și numărul aproximativ de înregistrări. Păstrează datele acestui site în browserul curent ca să poți înlocui sau retrage datele trimise.",
+      "receipt": "Păstrează datele site-ului în acest browser pentru a vedea ultima confirmare de primire.",
       "preview": "Previzualizare înainte de trimitere",
       "guide": "Cum poți participa",
       "manual": "Statisticile nu se pot încărca automat aici. Pe pagina următoare poți vedea cum să generezi fișierul modelcost-summary.json sau îl poți selecta de pe dispozitiv.",
@@ -13412,7 +13412,7 @@ window.YearValueText = {
       "preview": "Previzualizează statisticile grupate în browser. Acestea vor fi trimise numai după ce confirmi. Vor fi trimise și rezumatele fără date de identificare pe care le păstrezi în previzualizare.",
       "briefNote": "Poți trimite și doar statisticile grupate. Dacă elimini toate rezumatele, nu se va trimite niciun text.",
       "briefPrivacy": "Nu lipi conversații, cod, chei secrete, căi de fișiere, linkuri sau date de cont. Verificarea automată poate omite informații sensibile.",
-      "studyScope": "Trimiterea datelor este voluntară. Datele nu sunt publicate și le poți retrage. Poziția ta în clasamentul anual nu se schimbă."
+      "studyScope": "Trimiterea datelor este voluntară. Datele nu sunt publicate. Poziția ta în clasamentul anual nu se schimbă."
     },
     "githubAccount": "Cont GitHub",
     "monitor": {
@@ -13752,7 +13752,7 @@ window.YearValueText = {
       "invite": "အရေးကြီးအချက်အလက်တွေကို ဖုံးထားတဲ့ အသုံးပြုမှုအနှစ်ချုပ်ကို မျှဝေပေးရင် မော်ဒယ်တွေ လက်တွေ့မှာ ဘယ်လောက်ကောင်းကောင်း အလုပ်လုပ်လဲ သိနိုင်ပါတယ်။ တစ်ယောက်ယောက် မလိုအပ်ဘဲ ငွေမကုန်အောင် သင်က ကူညီပေးနိုင်ပါတယ်။ နောက်တစ်ခါ သင်မော်ဒယ်ရွေးတဲ့အခါ သူ့အတွေ့အကြုံကလည်း သင့်ကို အထောက်အကူပြုနိုင်ပါတယ်။",
       "together": "တစ်ယောက်တည်းနဲ့ AI မော်ဒယ်အားလုံးကို စမ်းမကြည့်နိုင်ပါဘူး။ အတူတူဆိုရင်တော့ လုပ်နိုင်ပါတယ်။",
       "control": "စကားပြောမှတ်တမ်းနဲ့ ကုဒ်တွေက သင့်စက်ထဲမှာပဲ ရှိနေပါမယ်။ အနှစ်ချုပ်တွေကို ပြင်နိုင်၊ ဖျက်နိုင်သလို အုပ်စုအလိုက် အရေအတွက်တွေကိုပဲ ပို့နိုင်ပါတယ်။ သင်အတည်မပြုမချင်း ဘာမှ မပို့ပါဘူး။",
-      "receipt": "လက်ခံဖြတ်ပိုင်းမှာ အုပ်စုအရေအတွက်နဲ့ ခန့်မှန်းမှတ်တမ်းအရေအတွက်ကို ဖော်ပြပါတယ်။ ပို့ထားတာကို အစားထိုးဖို့ ဒါမှမဟုတ် ပြန်ရုပ်သိမ်းဖို့ ဒီဘရောက်ဇာထဲက ဝဘ်ဆိုက်ဒေတာကို မဖျက်ပါနဲ့။",
+      "receipt": "နောက်ဆုံးအတည်ပြုထားသည့် လက်ခံဖြတ်ပိုင်းကို ကြည့်ရန် ဤဘရောက်ဇာတွင် ဆိုက်ဒေတာကို သိမ်းထားပါ။",
       "preview": "မမျှဝေခင် ကြိုကြည့်မယ်",
       "guide": "ပါဝင်နည်း",
       "manual": "ဒီမှာ စာရင်းအင်းတွေကို အလိုအလျောက် ဖွင့်မရပါဘူး။ နောက်စာမျက်နှာမှာ ဖိုင်ဖန်တီးနည်းကို ကြည့်နိုင်သလို သင့်စက်ထဲက modelcost-summary.json ဖိုင်ကိုလည်း ရွေးနိုင်ပါတယ်။",
@@ -13776,7 +13776,7 @@ window.YearValueText = {
       "preview": "အုပ်စုခွဲထားသော စာရင်းအင်းများကို ဘရောက်ဇာတွင် အစမ်းကြည့်ပါ။ သင်အတည်ပြုပြီးမှသာ ပေးပို့မည်။ အကြိုကြည့်ရှုမှုတွင် ချန်ထားသည့် မည်သူမည်ဝါဖြစ်ကြောင်း ဖော်ထုတ်နိုင်သော အချက်များ ဖယ်ထားပြီးသား လုပ်ငန်းအကျဉ်းချုပ်များကိုလည်း ပေးပို့မည်။",
       "briefNote": "အုပ်စုခွဲထားသော စာရင်းအင်းများကိုသာ ပေးပို့နိုင်သည်။ အကျဉ်းချုပ်အားလုံးကို ဖယ်လိုက်လျှင် စာသားပေးပို့မည် မဟုတ်ပါ။",
       "briefPrivacy": "စကားပြောမှတ်တမ်း၊ ကုဒ်၊ လျှို့ဝှက်ကီး၊ ဖိုင်လမ်းကြောင်း၊ လင့်ခ် သို့မဟုတ် အကောင့်အချက်အလက် မကူးထည့်ပါနှင့်။ အလိုအလျောက် စစ်ဆေးရာတွင် အရေးကြီးသော ကိုယ်ရေးအချက်အလက်အချို့ လွတ်သွားနိုင်သည်။",
-      "studyScope": "မိမိဆန္ဒအလျောက် ကိုယ်တိုင်ပေးပို့နိုင်ပါသည်။ အချက်အလက်များကို အများသို့ မဖော်ပြပါ။ ပြန်လည်ရုပ်သိမ်းနိုင်ပြီး သင့်နှစ်စဉ်အဆင့်ကို မထိခိုက်ပါ။"
+      "studyScope": "မိမိဆန္ဒအလျောက် ကိုယ်တိုင်ပေးပို့နိုင်ပါသည်။ အချက်အလက်များကို အများသို့ မဖော်ပြပါ။ သင့်နှစ်စဉ်အဆင့်ကို မထိခိုက်ပါ။"
     },
     "githubAccount": "GitHub အကောင့်",
     "monitor": {
@@ -14116,7 +14116,7 @@ window.YearValueText = {
       "invite": "संवेदनशील जानकारी हटाएर आफ्नो एआई प्रयोगको सारांश साझा गर्नुभयो भने कुन मोडेलले व्यवहारमा कस्तो काम गर्छ भन्ने बुझ्न हामीलाई सजिलो हुन्छ। तपाईंको अनुभवले कसैको अनावश्यक खर्च जोगाउन सक्छ। अर्को पटक मोडेल छान्दा उहाँको अनुभव पनि तपाईंलाई काम लाग्न सक्छ।",
       "together": "हामी एक्लाएक्लै सबै एआई मोडेल चलाएर हेर्न सक्दैनौँ। मिलेर भने सक्छौँ।",
       "control": "च्याट र कोड तपाईंकै उपकरणमा रहन्छन्। सारांश सच्याउन वा हटाउन सक्नुहुन्छ। चाहेमा समूहअनुसारको गन्ती मात्र पठाउनुहोस्। तपाईंले पुष्टि गरेपछि मात्र डाटा पठाइन्छ।",
-      "receipt": "रसिदमा समूहको सङ्ख्या र रेकर्डको अनुमानित सङ्ख्या देखिन्छ। पठाएको डाटा फेर्न वा फिर्ता लिन यो ब्राउजरबाट यस साइटको डाटा नमेट्नुहोस्।",
+      "receipt": "पछिल्लो पटक पुष्टि भएको रसिद हेर्न यस ब्राउजरमा यस साइटको डाटा सुरक्षित राख्नुहोस्।",
       "preview": "साझा गर्नुअघि हेर्नुहोस्",
       "guide": "कसरी सहभागी हुने",
       "manual": "यहाँ तथ्याङ्क आफैँ लोड हुन सक्दैन। अर्को पृष्ठमा फाइल बनाउने तरिका हेर्नुहोस् वा आफ्नो उपकरणबाट modelcost-summary.json छान्नुहोस्।",
@@ -14140,7 +14140,7 @@ window.YearValueText = {
       "preview": "समूहमा छुट्याइएको तथ्याङ्कको पूर्वावलोकन ब्राउजरमा हेर्नुहोस्। तपाईंले पुष्टि गरेपछि मात्र यो पठाइन्छ। पूर्वावलोकनमा राखिएका पहिचान खुल्ने विवरण हटाइएका कार्य सारांश पनि पठाइनेछन्।",
       "briefNote": "तपाईंले समूहगत तथ्याङ्क मात्र पनि पठाउन सक्नुहुन्छ। सबै सारांश हटाउँदा कुनै पाठ पठाइने छैन।",
       "briefPrivacy": "कुराकानी, कोड, गोप्य कुञ्जी, फाइल पथ, लिङ्क वा खाताको विवरण पेस्ट नगर्नुहोस्। स्वचालित जाँचमा केही संवेदनशील जानकारी छुट्न सक्छ।",
-      "studyScope": "तपाईं स्वेच्छाले आफैँ तथ्याङ्क दिनुहुन्छ। यी तथ्याङ्क सार्वजनिक गरिँदैनन् र तपाईंले फिर्ता लिन सक्नुहुन्छ। तपाईंको वार्षिक वरीयतामा असर पर्दैन।"
+      "studyScope": "तपाईं स्वेच्छाले आफैँ तथ्याङ्क दिनुहुन्छ। यी तथ्याङ्क सार्वजनिक गरिँदैनन्। तपाईंको वार्षिक वरीयतामा असर पर्दैन।"
     },
     "githubAccount": "GitHub खाता",
     "monitor": {

@@ -126,7 +126,7 @@ Opisz cel zadania, ograniczenia, przebieg pracy i wyniki weryfikacji. Podaj kole
 
 **Dodaj wynik** · Test akceptacyjny / Wykorzystanie wyniku · Wybrane odpowiedzi zostaną dodane po chińsku do tego podsumowania jako Twoja relacja. Nie zmienią statystyk kosztów ani wyników niezależnego odbioru.
 
-Każde powinno zawierać od 12 do 900 znaków zwykłego tekstu w jednym wierszu. Odbiorca widzi liczbę pozostawionych podsumowań. Może ona przewyższać zaokrągloną liczbę zadań w grupie o 4. Łączny limit to 1 000 000 zadań i 256 KiB statystyk grupowych. [v2 `briefs` · JSON (UTF-8) ≤ 8 MiB](../research.md#data-sources-and-limits)
+Każde powinno zawierać od 12 do 900 znaków zwykłego tekstu w jednym wierszu. Odbiorca widzi liczbę pozostawionych podsumowań. Może ona przewyższać zaokrągloną liczbę zadań w grupie o 4. Limit statystyk grupowych wynosi 256 KiB. Serwer sprawdza każde nowe zgłoszenie i zapisuje je po skompresowaniu za pomocą gzip. [v2 `briefs` · JSON (UTF-8) ≤ 8 MiB](../research.md#data-sources-and-limits)
 
 Wszystkie opisy są zapisywane lokalnie w `modelcost-summary.local.jsonl`. Nie przesyłaj tego pliku. Poniżej 10 rekordów plik do wysłania nie powstaje. Po przekroczeniu 8 MiB zawiera tylko statystyki.
 
@@ -134,9 +134,9 @@ W podglądzie możesz edytować, usuwać lub dodawać podsumowania. Po sprawdzen
 
 ☐ Po sprawdzeniu wszystkich podsumowań do wysłania potwierdzam, że nie zawierają informacji poufnych. → **Potwierdź i wyślij**
 
-**Usuń wszystkie podsumowania** · Możesz też wysłać tylko pogrupowane statystyki. Po usunięciu wszystkich podsumowań żaden tekst nie zostanie wysłany. Zastąpienie lub wycofanie obejmuje statystyki i opisy łącznie.
+**Usuń wszystkie podsumowania** · Możesz też wysłać tylko pogrupowane statystyki. Po usunięciu wszystkich podsumowań żaden tekst nie zostanie wysłany.
 
-Dane podajesz samodzielnie i dobrowolnie. Pozostają poufne i możesz je wycofać. Udział nie wpływa na Twoje miejsce w rankingu rocznym. Ta przeglądarka przechowuje osobny klucz do zarządzania zgłoszeniem. Po wyczyszczeniu danych witryny lub utracie dostępu do tej przeglądarki zastąpienie lub wycofanie zgłoszenia może być niemożliwe.
+Dane podajesz dobrowolnie. Pozostają poufne, a udział nie wpływa na Twoje miejsce w rankingu rocznym. Przeglądarka zapisuje na urządzeniu cyfrowy odcisk wysłanych danych JSON i losowy klucz. Przy ponownej próbie wysłania tej samej treści używa tego samego klucza. Zachowaj dane tej witryny w tej przeglądarce, aby wyświetlić ostatnie potwierdzenie odbioru.
 
 ### Skopiuj ten prompt do asystenta AI
 
@@ -366,7 +366,7 @@ npm run build
 
 Otwórz `http://127.0.0.1:4326/`. Lokalne środowisko deweloperskie wykonuje kod SQL Workera w bazie SQLite w pamięci i resetuje jej stan przy ponownym uruchomieniu. Polecenie `npm run demo` generuje stały, fikcyjny przykład. Proces kompilacji sprawdza Cloudflare Build Output i pakuje publiczną witrynę oraz Workera bez ich wdrażania.
 
-Aby [uruchomić własną instancję](../../worker/README.md), ustaw `reportHost` w pliku `public/site.js` na samą nazwę hosta i skonfiguruj D1 oraz przestrzeń nazw limitowania żądań w `cloudflare.config.ts`. Domyślne nazwy to `modelcost-token-year` dla Workera i `modelcost-year-2026` dla D1. Zastosuj kolejno migracje od `migrations/0001.sql` do `0008.sql`, pomijając już wykonane. Skompiluj projekt, a następnie opublikuj go poleceniem `cf deploy --prebuilt`. Zmiana nazwy hosta wymaga też ponownego wygenerowania raportów i kart do udostępniania. Istniejące pliki HTML i PNG zachowują poprzedni adres docelowy.
+Aby [uruchomić własną instancję](../../worker/README.md), ustaw `reportHost` w pliku `public/site.js` na samą nazwę hosta i skonfiguruj D1 oraz przestrzeń nazw limitowania żądań w `cloudflare.config.ts`. Domyślne nazwy to `modelcost-token-year` dla Workera i `modelcost-year-2026` dla D1. Zastosuj kolejno migracje od `migrations/0001.sql` do `0009.sql`, pomijając już wykonane. Skompiluj projekt, a następnie opublikuj go poleceniem `cf deploy --prebuilt`. Zmiana nazwy hosta wymaga też ponownego wygenerowania raportów i kart do udostępniania. Istniejące pliki HTML i PNG zachowują poprzedni adres docelowy.
 
 ## Autorzy i licencje
 

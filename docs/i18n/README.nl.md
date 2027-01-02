@@ -125,7 +125,7 @@ Beschrijf het doel, de beperkingen, de werkwijze en de resultaten van de control
 
 **Resultaat toevoegen** · Acceptatietest / Gebruik van het resultaat · Je keuzes worden in het Chinees aan deze samenvatting toegevoegd als je eigen verklaring. De kostenstatistieken en onafhankelijke acceptatietests blijven ongewijzigd.
 
-Gebruik per samenvatting één regel platte tekst van 12 tot 900 tekens. Het aantal bewaarde samenvattingen is zichtbaar en kan per groep tot 4 hoger zijn dan het afgeronde aantal taken. De limieten zijn 1.000.000 taken in totaal en 256 KiB voor de gegroepeerde statistieken. [v2 `briefs` · JSON (UTF-8) ≤ 8 MiB](../research.md#data-sources-and-limits)
+Gebruik per samenvatting één regel platte tekst van 12 tot 900 tekens. Het aantal bewaarde samenvattingen is zichtbaar en kan per groep tot 4 hoger zijn dan het afgeronde aantal taken. De gegroepeerde statistieken mogen maximaal 256 KiB groot zijn. De server controleert elke nieuwe inzending en slaat deze met gzip gecomprimeerd op. [v2 `briefs` · JSON (UTF-8) ≤ 8 MiB](../research.md#data-sources-and-limits)
 
 `modelcost-summary.local.jsonl` bevat alle samenvattingen voor lokaal gebruik. Upload dit bestand niet. Bij minder dan 10 records is er geen inzending. Boven 8 MiB bevat het inzendbestand alleen statistieken.
 
@@ -133,9 +133,9 @@ In het voorbeeld kun je samenvattingen bewerken, verwijderen of toevoegen. Contr
 
 ☐ Ik heb alle te versturen samenvattingen gecontroleerd en bevestig dat ze geen gevoelige informatie bevatten. → **Bevestigen en verzenden**
 
-**Alle samenvattingen verwijderen** · Je kunt ook alleen de gegroepeerde statistieken versturen. Als je alle samenvattingen verwijdert, wordt er geen tekst verstuurd. Je vervangt de statistieken en samenvattingen samen of trekt ze samen in.
+**Alle samenvattingen verwijderen** · Je kunt ook alleen de gegroepeerde statistieken versturen. Als je alle samenvattingen verwijdert, wordt er geen tekst verstuurd.
 
-Je verstrekt de gegevens zelf en vrijwillig. Ze blijven privé en je kunt je inzending intrekken. Je plaats op de jaarranglijst blijft gelijk. Deze browser bewaart een aparte sleutel om je inzending te beheren. Als je de sitegegevens wist of geen toegang meer hebt tot deze browser, kun je je inzending mogelijk niet meer vervangen of intrekken.
+Je verstrekt de gegevens vrijwillig. Ze blijven privé en je plaats op de jaarranglijst blijft gelijk. Deze browser bewaart een digitale vingerafdruk van de verzonden JSON-gegevens en een willekeurige sleutel op je apparaat. Bij een nieuwe poging met dezelfde inhoud gebruikt de browser dezelfde sleutel. Bewaar de sitegegevens in deze browser om het ontvangstbewijs van je laatst bevestigde inzending te bekijken.
 
 ### Kopieer deze prompt naar een AI-assistent
 
@@ -365,7 +365,7 @@ npm run build
 
 Open `http://127.0.0.1:4326/`. Bij lokale ontwikkeling voert SQLite de SQL van de Worker uit in het geheugen. Bij het opnieuw starten wordt de database teruggezet naar de begintoestand. Met `npm run demo` maak je een vast fictief voorbeeld. De build valideert Cloudflare Build Output en bundelt de openbare website en de Worker zonder ze te publiceren.
 
-Wil je [zelf hosten](../../worker/README.md), vul dan bij `reportHost` in `public/site.js` alleen je hostnaam in en configureer D1 en de naamruimte voor verzoeklimieten in `cloudflare.config.ts`. De standaardnamen zijn `modelcost-token-year` voor de Worker en `modelcost-year-2026` voor D1. Pas de migraties van `migrations/0001.sql` tot en met `0008.sql` in volgorde toe en sla de al uitgevoerde migraties over. Maak eerst de build en publiceer die vervolgens met `cf deploy --prebuilt`. Bij een nieuwe hostnaam moet je ook de rapporten en deelkaarten opnieuw genereren. Bestaande HTML- en PNG-bestanden blijven naar de oude bestemming verwijzen.
+Wil je [zelf hosten](../../worker/README.md), vul dan bij `reportHost` in `public/site.js` alleen je hostnaam in en configureer D1 en de naamruimte voor verzoeklimieten in `cloudflare.config.ts`. De standaardnamen zijn `modelcost-token-year` voor de Worker en `modelcost-year-2026` voor D1. Pas de migraties van `migrations/0001.sql` tot en met `0009.sql` in volgorde toe en sla de al uitgevoerde migraties over. Maak eerst de build en publiceer die vervolgens met `cf deploy --prebuilt`. Bij een nieuwe hostnaam moet je ook de rapporten en deelkaarten opnieuw genereren. Bestaande HTML- en PNG-bestanden blijven naar de oude bestemming verwijzen.
 
 ## Bronvermeldingen en licenties
 

@@ -125,7 +125,7 @@ Bayyana manufar aikin, iyakoki, matakan da aka bi da sakamakon tantancewa. Bayya
 
 **Ƙara sakamako** · Gwajin karɓa / Amfani da sakamakon · Za a saka zaɓuɓɓukanka cikin wannan taƙaitaccen bayani da Sinanci a matsayin rahotonka. Ba za su sauya ƙididdigar kuɗi ko sakamakon gwajin karɓa mai zaman kansa ba.
 
-Kowane bayani ya kasance rubutu marar ado a layi ɗaya mai haruffa 12 zuwa 900. Mai karɓa yana ganin adadin bayanan da aka bari. Zai iya zarce adadin ayyukan da aka rage a kowane rukuni da har 4. Iyakar ita ce ayyuka 1,000,000 gaba ɗaya da 256 KiB na ƙididdigar rukunai. [v2 `briefs` · JSON (UTF-8) ≤ 8 MiB](../research.md#data-sources-and-limits)
+Kowane bayani ya kasance rubutu marar ado a layi ɗaya mai haruffa 12 zuwa 900. Mai karɓa yana ganin adadin bayanan da aka bari. Zai iya zarce adadin ayyukan da aka rage a kowane rukuni da har 4. Iyakar ƙididdigar rukunai ita ce 256 KiB. Sabar tana tantance kowane sabon bayani sannan ta matse shi da gzip kafin ta adana shi. [v2 `briefs` · JSON (UTF-8) ≤ 8 MiB](../research.md#data-sources-and-limits)
 
 Dukan taƙaitattun bayanai suna nan a na’urarka cikin `modelcost-summary.local.jsonl`. Kada ka ɗora wannan fayil. Idan bayanan ba su kai 10 ba, ba a ƙirƙiri fayil ɗin aikawa. Idan girman ya zarce 8 MiB, ƙididdiga kawai ake sakawa.
 
@@ -133,9 +133,9 @@ A samfoti za ka iya gyara, cire ko ƙara taƙaitattun bayanai. Bayan ka duba kow
 
 ☐ Na duba duk taƙaitattun bayanan da za a aika kuma na tabbatar babu bayanan sirri a cikinsu. → **Tabbatar ka aika**
 
-**Cire duk taƙaitattun bayanai** · Za ka iya aika ƙididdigar da aka rarraba bisa rukuni kawai. Idan ka cire duk taƙaitattun bayanan, ba za a aika wani rubutu ba. Ana maye gurbin ƙididdiga da taƙaitattun bayanai tare ko a janye su tare.
+**Cire duk taƙaitattun bayanai** · Za ka iya aika ƙididdigar da aka rarraba bisa rukuni kawai. Idan ka cire duk taƙaitattun bayanan, ba za a aika wani rubutu ba.
 
-Kai da kanka za ka bayar da bayanan bisa son rai. Ba za a bayyana su ga jama'a ba. Za ka iya janye su. Hakan ba zai shafi matsayinka a jerin shekara ba. Wannan burauzar tana adana maɓalli na musamman don sarrafa bayanan da ka aika. Idan ka goge bayanan shafin ko ka rasa damar amfani da burauzar, ƙila ba za ka iya maye gurbin bayanan ko janye su ba.
+Kana ba da bayananka bisa son rai. Ba za a bayyana su ga jama'a ba kuma ba za su shafi matsayinka a jerin shekara ba. Wannan burauzar tana adana alamar dijital ta bayanan JSON da aka aika da maɓalli na bazata a wannan na’ura. Idan ka sake ƙoƙarin aika bayanai iri ɗaya, ana amfani da maɓallin nan ɗaya. Ajiye bayanan shafin a wannan burauzar don duba rasidin ƙarshe da aka tabbatar.
 
 ### Kwafi wannan umarni zuwa mataimakin AI
 
@@ -365,7 +365,7 @@ npm run build
 
 Ka buɗe `http://127.0.0.1:4326/`. Yayin haɓaka manhajar a kwamfutarka, ana gudanar da SQL na Worker da SQLite a ƙwaƙwalwar wucin gadi. Ana komawa yadda aka fara duk lokacin da aka sake kunna shirin. `npm run demo` yana samar da ƙagaggen misali iri ɗaya a kowane lokaci. Yayin gina manhajar, ana tantance Cloudflare Build Output sannan a haɗa shafin jama'a da Worker a cikin ƙunshi ba tare da tura su zuwa sabar ba.
 
-Don [ɗaukar nauyin shafin da kanka](../../worker/README.md), ka sa sunan mai masaukin shafinka kaɗai a matsayin `reportHost` a `public/site.js`, sannan ka saita D1 da yankin sunaye na ƙayyade yawan buƙatu a `cloudflare.config.ts`. Sunayen da aka sa tun farko su ne `modelcost-token-year` na Worker da `modelcost-year-2026` na D1. Ka aiwatar da canje-canje daga `migrations/0001.sql` zuwa `0008.sql` a jere, ka tsallake waɗanda aka riga aka yi. Ka gina manhajar sannan ka wallafa ta da `cf deploy --prebuilt`. Idan ka sauya sunan mai masaukin shafin, sai ka sake ƙirƙirar rahotanni da katunan rabawa. Fayilolin HTML da PNG da ake da su za su ci gaba da kai masu amfani tsohon adireshin.
+Don [ɗaukar nauyin shafin da kanka](../../worker/README.md), ka sa sunan mai masaukin shafinka kaɗai a matsayin `reportHost` a `public/site.js`, sannan ka saita D1 da yankin sunaye na ƙayyade yawan buƙatu a `cloudflare.config.ts`. Sunayen da aka sa tun farko su ne `modelcost-token-year` na Worker da `modelcost-year-2026` na D1. Ka aiwatar da canje-canje daga `migrations/0001.sql` zuwa `0009.sql` a jere, ka tsallake waɗanda aka riga aka yi. Ka gina manhajar sannan ka wallafa ta da `cf deploy --prebuilt`. Idan ka sauya sunan mai masaukin shafin, sai ka sake ƙirƙirar rahotanni da katunan rabawa. Fayilolin HTML da PNG da ake da su za su ci gaba da kai masu amfani tsohon adireshin.
 
 ## Godiya da lasisi
 

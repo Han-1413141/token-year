@@ -29,8 +29,6 @@ from modelcost_stats.reprice import BY_CODE
 
 MAX_LINE = 8 << 20
 MAX_SESSION = 256 << 20
-MAX_FILES = 100_000
-MAX_ROWS = 1_000_000
 # Match only public IDs. A custom deployment's prefix is not a model mapping.
 # Mirrors public/entry.js plus dated provider variants and the bundled standard table.
 PUBLIC = {
@@ -162,7 +160,7 @@ def imported(path, mode, year, skipped, source, *, briefs=False):
     seen = set()
     with path.open("rb") as stream:
         for index, line in enumerate(iter(lambda: stream.readline(MAX_LINE + 1), b"")):
-            if len(line) > MAX_LINE or index >= MAX_ROWS:
+            if len(line) > MAX_LINE:
                 raise ValueError
             row = report["parse"](line.removeprefix(b"\xef\xbb\xbf") if not index else line)
             if mode == "features":
@@ -357,11 +355,13 @@ def remember_dispatch(data, stamp, sent):
         prompts.extend(args.get(k) for k in ("message", "prompt", "text", "input"))
     for prompt in prompts:
         if isinstance(prompt, str) and prompt.strip():
-            if len(sent) >= MAX_ROWS:
-                raise ValueError
             at = datetime.fromisoformat(stamp).timestamp()
             key = hashlib.sha256(prompt.strip().encode()).digest()
-            sent[key, at // 600].append(at)
+            bucket = (key, at // 600)
+            # For a ten-minute lookback only the earliest dispatch in the
+            # current bucket and the latest in the previous one can matter.
+            first, last = sent.get(bucket, (at, at))
+            sent[bucket] = min(first, at), max(last, at)
 
 
 def possible_dispatch(text, stamp, sent):
@@ -459,7 +459,6 @@ def sessions(home, codex_home, year, skipped, *, briefs=False, cue_builder=None)
     if not year or not regular(home, directory=True):
         raise ValueError
     index = defaultdict(list)
-    total = 0
     for source, base, subdir in (("codex", codex_home, "sessions"), ("codex", codex_home, "archived_sessions"),
                                  ("claude", home / ".claude", "projects")):
         try:
@@ -473,9 +472,6 @@ def sessions(home, codex_home, year, skipped, *, briefs=False, cue_builder=None)
             continue
         folder = base / subdir
         for path in files(folder, skipped):
-            total += 1
-            if total > MAX_FILES:
-                raise ValueError
             if source == "claude" and ("subagents" in path.relative_to(folder).parts or path.name.startswith("agent-")):
                 skipped["excluded"] += 1
                 continue
@@ -488,7 +484,7 @@ def sessions(home, codex_home, year, skipped, *, briefs=False, cue_builder=None)
             except Exception:
                 skipped["unreadable"] += 1
     # If a second copy marks a relay or differs in length, neither copy is safe.
-    sent = defaultdict(list)
+    sent = {}
     for (source, sid), entries in index.items():
         try:
             path, reason = entries[0]

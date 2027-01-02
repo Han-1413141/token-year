@@ -125,7 +125,7 @@ Nyatakan matlamat tugasan, kekangan, langkah yang diambil dan hasil pengesahan d
 
 **Tambah hasil** · Ujian penerimaan / Penggunaan hasil · Pilihan anda dimasukkan ke dalam ringkasan ini dalam bahasa Cina sebagai laporan anda sendiri. Statistik kos dan keputusan ujian penerimaan bebas tidak berubah.
 
-Gunakan satu baris teks biasa sepanjang 12 hingga 900 aksara bagi setiap ringkasan. Penerima dapat melihat bilangan ringkasan yang dikekalkan. Bilangan ini boleh melebihi bilangan tugasan yang dibundarkan dalam setiap kumpulan sebanyak 4. Had keseluruhan ialah 1,000,000 tugasan dan 256 KiB untuk statistik kumpulan. [v2 `briefs` · JSON (UTF-8) ≤ 8 MiB](../research.md#data-sources-and-limits)
+Gunakan satu baris teks biasa sepanjang 12 hingga 900 aksara bagi setiap ringkasan. Penerima dapat melihat bilangan ringkasan yang dikekalkan. Bilangan ini boleh melebihi bilangan tugasan yang dibundarkan dalam setiap kumpulan sebanyak 4. Had statistik kumpulan ialah 256 KiB. Pelayan menyemak setiap penghantaran baharu dan memampatkannya dengan gzip sebelum menyimpannya. [v2 `briefs` · JSON (UTF-8) ≤ 8 MiB](../research.md#data-sources-and-limits)
 
 Semua ringkasan disimpan pada peranti dalam `modelcost-summary.local.jsonl`. Jangan muat naik fail ini. Jika rekod kurang daripada 10, fail penghantaran tidak dihasilkan. Jika saiz melebihi 8 MiB, fail penghantaran hanya mengandungi statistik.
 
@@ -133,9 +133,9 @@ Anda boleh menyunting, membuang atau menambah ringkasan dalam pratonton. Selepas
 
 ☐ Saya telah menyemak semua ringkasan yang akan dihantar dan mengesahkan bahawa tiada maklumat sensitif di dalamnya. → **Sahkan dan hantar**
 
-**Buang semua ringkasan** · Anda juga boleh menghantar statistik mengikut kumpulan sahaja. Jika semua ringkasan dibuang, tiada teks akan dihantar. Statistik dan ringkasan diganti atau ditarik balik bersama-sama.
+**Buang semua ringkasan** · Anda juga boleh menghantar statistik mengikut kumpulan sahaja. Jika semua ringkasan dibuang, tiada teks akan dihantar.
 
-Anda melaporkan sendiri data ini secara sukarela. Data tidak didedahkan kepada umum dan boleh ditarik balik. Kedudukan tahunan anda tidak terjejas. Pelayar ini menyimpan kunci berasingan untuk mengurus penghantaran anda. Jika anda memadamkan data laman atau kehilangan akses kepada pelayar ini, anda mungkin tidak dapat menggantikan atau menarik balik statistik yang dihantar.
+Penyertaan anda adalah secara sukarela. Data tidak didedahkan kepada umum dan kedudukan tahunan anda tidak terjejas. Pelayar ini menyimpan cap jari digital data JSON yang dihantar dan kunci rawak pada peranti ini. Jika anda cuba menghantar kandungan yang sama sekali lagi, kunci yang sama digunakan. Simpan data laman dalam pelayar ini untuk melihat resit penghantaran terakhir anda yang telah disahkan.
 
 ### Salin arahan ini ke dalam pembantu AI
 
@@ -365,7 +365,7 @@ npm run build
 
 Buka `http://127.0.0.1:4326/`. Dalam persekitaran pembangunan setempat, SQL Worker dijalankan dalam memori menggunakan SQLite. Data ditetapkan semula apabila persekitaran dimulakan semula. Perintah `npm run demo` menjana contoh rekaan yang sama setiap kali. Proses binaan mengesahkan Cloudflare Build Output dan membungkus laman web awam serta Worker tanpa menerbitkannya.
 
-Untuk [pengehosan sendiri](../../worker/README.md), tetapkan `reportHost` dalam `public/site.js` kepada nama hos anda sahaja dan konfigurasikan D1 serta ruang nama had kadar permintaan dalam `cloudflare.config.ts`. Nama lalai ialah `modelcost-token-year` untuk Worker dan `modelcost-year-2026` untuk D1. Jalankan migrasi daripada `migrations/0001.sql` hingga `0008.sql` mengikut urutan dan langkau migrasi yang sudah dijalankan. Bina projek, kemudian terbitkannya dengan `cf deploy --prebuilt`. Jika nama hos berubah, anda juga perlu menjana semula laporan dan kad perkongsian. Fail HTML dan PNG sedia ada masih menghala ke destinasi lama.
+Untuk [pengehosan sendiri](../../worker/README.md), tetapkan `reportHost` dalam `public/site.js` kepada nama hos anda sahaja dan konfigurasikan D1 serta ruang nama had kadar permintaan dalam `cloudflare.config.ts`. Nama lalai ialah `modelcost-token-year` untuk Worker dan `modelcost-year-2026` untuk D1. Jalankan migrasi daripada `migrations/0001.sql` hingga `0009.sql` mengikut urutan dan langkau migrasi yang sudah dijalankan. Bina projek, kemudian terbitkannya dengan `cf deploy --prebuilt`. Jika nama hos berubah, anda juga perlu menjana semula laporan dan kad perkongsian. Fail HTML dan PNG sedia ada masih menghala ke destinasi lama.
 
 ## Penghargaan dan lesen
 

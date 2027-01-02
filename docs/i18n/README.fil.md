@@ -125,7 +125,7 @@ Linawin ang layunin, mga limitasyon, mga hakbang at resulta ng pagsusuri. Isama 
 
 **Magdagdag ng resulta** · Pagsusuri sa pagtanggap / Paggamit ng resulta · Idinaragdag sa buod na ito sa wikang Tsino ang mga pinili mo bilang sarili mong ulat. Hindi nito binabago ang mga istatistika ng gastos o resulta ng hiwalay na pagsusuri sa pagtanggap.
 
-Gumamit ng isang linya ng tekstong walang format na may 12 hanggang 900 karakter sa bawat buod. Makikita ng tatanggap ang bilang ng natirang buod. Puwede itong lumampas nang hanggang 4 sa bilang ng gawain sa bawat grupo matapos i-round down. Hanggang 1,000,000 gawain sa kabuuan at 256 KiB ng nakagrupong estadistika ang pinapayagan. [v2 `briefs` · JSON (UTF-8) ≤ 8 MiB](../research.md#data-sources-and-limits)
+Gumamit ng isang linya ng tekstong walang format na may 12 hanggang 900 karakter sa bawat buod. Makikita ng tatanggap ang bilang ng natirang buod. Puwede itong lumampas nang hanggang 4 sa bilang ng gawain sa bawat grupo matapos i-round down. Hanggang 256 KiB ang pinapayagan para sa nakagrupong estadistika. Sinusuri ng server ang bawat bagong isinumite at sine-save ito nang naka-compress gamit ang gzip. [v2 `briefs` · JSON (UTF-8) ≤ 8 MiB](../research.md#data-sources-and-limits)
 
 Lahat ng buod ay nasa `modelcost-summary.local.jsonl` sa device mo. Huwag i-upload ang file na ito. Kapag wala pang 10 tala, walang gagawing file para ipadala. Kapag lampas 8 MiB, mga estadistika lang ang nasa file na ipapadala.
 
@@ -133,9 +133,9 @@ Puwede kang mag-edit, mag-alis o magdagdag ng mga buod sa preview. Pagkatapos su
 
 ☐ Nasuri ko na ang lahat ng buod na isusumite at kinukumpirma kong walang sensitibong impormasyon sa mga ito. → **Kumpirmahin at ipasa**
 
-**Alisin ang lahat ng buod** · Puwede ring pinangkat na estadistika lang ang isumite. Kapag inalis mo ang lahat ng buod, walang tekstong ipapadala. Sabay na pinapalitan o binabawi ang mga estadistika at buod.
+**Alisin ang lahat ng buod** · Puwede ring pinangkat na estadistika lang ang isumite. Kapag inalis mo ang lahat ng buod, walang tekstong ipapadala.
 
-Kusang-loob mong iuulat ang sarili mong datos. Mananatili itong pribado at maaari mo itong bawiin. Hindi maaapektuhan ang ranggo mo para sa taon. May hiwalay na key na nakaimbak sa browser na ito para mapamahalaan mo ang ipinasa mo. Kung buburahin mo ang datos ng site o mawawalan ka ng access sa browser na ito, baka hindi mo na mapalitan o mabawi ang ipinasa mo.
+Kusang-loob ang pagpapadala ng datos. Mananatili itong pribado at hindi maaapektuhan ang ranggo mo para sa taon. Iniimbak ng browser sa device na ito ang digital fingerprint ng ipinadalang JSON at isang random na key. Kapag sinubukan mong ipadala ulit ang parehong nilalaman, iyon pa rin ang key na gagamitin. Panatilihin ang datos ng site sa browser na ito para makita mo ang huling nakumpirmang katibayan ng pagtanggap.
 
 ### Kopyahin ang prompt na ito sa isang AI assistant
 
@@ -365,7 +365,7 @@ npm run build
 
 Buksan ang `http://127.0.0.1:4326/`. Sa lokal na pagbuo, pinapatakbo ng SQLite sa memorya ang SQL ng Worker at nabubura ang datos sa bawat pag-restart. Gumagawa ang `npm run demo` ng iisang kathang-isip na halimbawa sa bawat pagtakbo. Sinusuri ng build ang bisa ng Cloudflare Build Output at pinapakete ang pampublikong site at Worker nang walang pag-deploy.
 
-Para sa [sariling pagho-host](../../worker/README.md), ilagay lang ang iyong hostname sa `reportHost` sa `public/site.js` at i-configure ang D1 at ang namespace para sa rate limit sa `cloudflare.config.ts`. Ang mga default na pangalan ay `modelcost-token-year` para sa Worker at `modelcost-year-2026` para sa D1. Ilapat nang sunod-sunod ang `migrations/0001.sql` hanggang `0008.sql` at laktawan ang mga nailapat nang migration. Patakbuhin ang build, saka i-publish gamit ang `cf deploy --prebuilt`. Kung magpapalit ng hostname, kailangan ding gumawa ulit ng mga ulat at card na ibabahagi. Sa dating destinasyon pa rin nakaturo ang mga kasalukuyang HTML at PNG file.
+Para sa [sariling pagho-host](../../worker/README.md), ilagay lang ang iyong hostname sa `reportHost` sa `public/site.js` at i-configure ang D1 at ang namespace para sa rate limit sa `cloudflare.config.ts`. Ang mga default na pangalan ay `modelcost-token-year` para sa Worker at `modelcost-year-2026` para sa D1. Ilapat nang sunod-sunod ang `migrations/0001.sql` hanggang `0009.sql` at laktawan ang mga nailapat nang migration. Patakbuhin ang build, saka i-publish gamit ang `cf deploy --prebuilt`. Kung magpapalit ng hostname, kailangan ding gumawa ulit ng mga ulat at card na ibabahagi. Sa dating destinasyon pa rin nakaturo ang mga kasalukuyang HTML at PNG file.
 
 ## Mga pagkilala at lisensiya
 

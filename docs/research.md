@@ -15,6 +15,8 @@ node cli.mjs
 
 需要 Node.js 24+。有 Python 3.11+ 时，年报默认并行整理任务统计。使用 `--no-text` 或 `--extra-only` 会跳过这一步。基础年报支持的工具多于任务统计能读取的来源。统计不会调用模型。
 
+研究统计逐个扫描会话文件，直接导入的任务 JSONL 按行读取。扫描文件总数和导入任务总数没有固定上限。单个会话文件的大小、行数和单行长度仍有检查，遇到超限或损坏的会话会整条跳过。用下方独立命令可以查看纳入和跳过的数量。
+
 | 文件 | 内容与用途 |
 | --- | --- |
 | `modelcost-summary.local.jsonl` | 本机逐条存档。每个纳入的任务或主会话各占一行，相同文字分别保留。仅供本机查看，切勿上传。 |
@@ -145,7 +147,13 @@ v2 每个组可带 `links`，即 `group.links`。每项为 `[pairIndex, binA, bi
 3. 删除人名、客户名、机构和内部项目名，以及能间接识别个人或项目的细节。不要粘贴原文、代码、路径、链接、账号、密钥、精确时间或账单。自动检查可能漏检，即使分组已取整，文字与组别组合起来仍可能暴露身份。拿不准时删除该段。
 4. 展开待发送的完整 JSON。若保留文字，逐段读完后统一勾选一次核对声明，再点「确认提交」。只想分享统计时，先移除所有文字并核对 JSON 中已无 `briefs`。预览中的修改不会改写本机原文件。
 
-统计和保留的文字作为同一份资料提交到年报站的 `/api/research`，与年榜、GitHub 署名和年度对比相互独立。原浏览器可整份替换或撤回。要删掉已提交的文字并保留统计，可移除全部摘要后重新提交。浏览器在请求头里单独发送随机撤回凭据，服务器只保存该凭据的摘要。清除网站数据或失去该浏览器的访问权限可能导致无法管理这份资料。
+确认后，浏览器将分组统计和保留的文字一起提交到年报站（`POST /api/research`）。研究提交与年榜、GitHub 署名和年度对比相互独立。用原浏览器可以查询最近一次已确认的回执（`GET /api/research`）。回执只显示保存状态、组数和任务数。浏览器将待确认的提交与上次成功提交分开记录。如果新提交未保存，仍可找回上次成功的回执。
+
+浏览器按最终发送的紧凑 JSON 计算 SHA-256 指纹，为每份不同的内容生成随机凭据（UUID v4），在本机保存指纹和对应的凭据。内容指纹只留在本机。请求头会携带凭据，服务器保存凭据的哈希值，另用与凭据绑定的校验值核对重试内容。只要保留这个浏览器的网站数据，重试相同内容时就会沿用对应的凭据，避免重复保存。
+
+升级后，首次成功提交前仍可用原浏览器查看旧版回执。旧版未保存内容指纹，升级后首次确认提交会生成新凭据。
+
+服务器先校验请求，再用 gzip 无损压缩每份新提交的完整 JSON。解压后能逐字节还原原始内容。提交大小按压缩前的 JSON 计算。旧数据沿用原来的存储格式。详见[存储与迁移说明](../worker/README.md#private-storage-and-migration)。
 
 ### 统计组与文字如何对应
 
@@ -159,8 +167,8 @@ v2 每个组可带 `links`，即 `group.links`。每项为 `[pairIndex, binA, bi
 - `text` 为单行纯文字，12 至 900 个 Unicode 码点。可选的 `units` 含 1 至 64 项，每项为 `[role, action, text]`，其中短句限一行，4 至 300 个 Unicode 码点。移除所有工作项后省略 `units`，移除所有摘要后省略 `briefs`。
 - `role` 可取 `initial`（首问）、`addition`（追加）、`revision`（修订）、`verification`（核查）、`new_goal`（新目标）。`action` 只用规定的动作代码，见[统计格式](../public/research-schema.js)中的 `actions`。
 - 分组统计指去掉顶层 `briefs` 后的 JSON，含 `links`，上限 256 KiB（262,144 字节）。含所有文字的完整提交上限 8 MiB（8,388,608 字节），均以紧凑 UTF-8 JSON 计。预览中补写后超限时，须缩短文字或移除部分摘要再确认。
-- 每组最多保留 `tasks + 4` 段，因为向下取整可少显示 0 至 4 条。各组取整后的任务数与该组保留的摘要数取较大值，再对各组求和，总数不得超过 100 万。
-- 每组记录类别、事前复杂度、模型族、取整后的条数和分档计数。公开型号和 API 对应预设档位。每组至少 10 条，最多 12 组，按需合并小组。组内条数与各档计数向下取整到 5 的倍数，不足 5 的档隐藏。`columns` 中的空数组可能是缺少证据，也可能是计数太少。不能把两列的边际计数相乘来推断同一批任务的结果。只有明确交叉的档位支持联合统计。
+- 每组最多保留 `tasks + 4` 段，因为向下取整可少显示 0 至 4 条。回执中的任务数是各组取整后任务数之和。
+- 每组记录类别、事前复杂度、模型族、取整后的条数和分档计数。公开型号和 API 对应预设档位。每组至少 10 条，按需合并小组。组数没有固定上限，所有组的统计合计须在 256 KiB 以内。组内条数与各档计数向下取整到 5 的倍数，不足 5 的档隐藏。`columns` 中的空数组可能是缺少证据，也可能是计数太少。不能把两列的边际计数相乘来推断同一批任务的结果。只有明确交叉的档位支持联合统计。
 
 ### 让 Agent 核对上传方式
 
@@ -168,11 +176,12 @@ v2 每个组可带 `links`，即 `group.links`。每项为 `[pairIndex, binA, bi
 
 - 从 `src/prepare-stats.py` 追到 `src/modelcost_stats/` 下的 `research.py`、`context_story.py`、`semantic_context.py`、`work_units.py`、`request_detail.py`、`activity_story.py`、`action_evidence.py`、`trajectory_story.py`、`deliverable_story.py`、`narrative.py` 和 `outcome_story.py`，核对草稿有没有照抄输入、混淆操作结果和独立验收。对照 `scripts/prepare-stats.mjs`、`scripts/research-insights.mjs` 和 `scripts/research-archive.mjs` 检查存档行数、相同文字与小样本处理。
 - 检查 `public/research-aggregate.js`、`public/brief-privacy.js`、`public/research-schema.js` 和 `public/research-bridge.js`，核对组别、数量、敏感信息筛查、UTF-8 大小和浏览器间传递的内容。用缺一项指标、同一组合有 4 条和 8 条的样例验证配对、隐藏和取整。
-- 检查 `public/research/study.js`、`public/research/transport.js` 和 `worker/research.js`，分别测试保留文字、删除分项和移除全部摘要。核对提交前没有发送研究正文，提交的 JSON 与预览一致，大文件分段存储后能保留原有顺序和重复文字，替换和撤回同时作用于统计与文字。
+- 检查 `public/research/study.js`、`public/research/transport.js` 和 `worker/research.js`，分别测试保留文字、删除分项和移除全部摘要。核对提交前没有发送研究正文，提交的 JSON 与预览一致，新提交的 gzip 数据按顺序拼接、解压后与原请求逐字节一致。
+- 用原浏览器查询最近一次已确认的回执，再验证新提交失败后仍能找回上一份回执。模拟响应丢失，用同一凭据重试字节完全相同的紧凑 JSON，应返回 HTTP 200 和原回执，数据库只存一份。用该凭据发送另一份格式有效的内容，应返回 HTTP 409（`CONFLICT`），原记录保持不变。确认浏览器为新内容生成独立凭据。
 
 ## Data sources and limits
 
-The standard report builds a local, optional contribution from eligible Codex and Claude Code root sessions. Each session may contain several goals. For task-level work, supply one task per line using the example above. For paid outcomes, export complete ModelCost settlements from a trusted checkout and import them separately. Keep all raw files on your device.
+The standard report builds a local, optional contribution from eligible Codex and Claude Code root sessions. Each session may contain several goals. For task-level work, supply one task per line using the example above. The extractor has no fixed cap on the number of session files scanned or task rows imported. It skips entire sessions that fail parsing or exceed per-file or per-line limits. For paid outcomes, export complete ModelCost settlements from a trusted checkout and import them separately. Keep all raw files on your device.
 
 The 789 fields have a stable 600-column prefix. Of the full set, 258 describe the request and 531 concern execution or later evidence. The additional fields cover task subtype, code structure, public API calls, process, follow-up and cost versus outcome. Python is parsed statically. JavaScript and TypeScript use approximate lexical rules. Calls in examples and successfully written patches do not prove execution or adoption. Unknown outcomes stay unknown.
 
@@ -190,8 +199,12 @@ An optional `units` array describes 1–64 distinguishable parts of a task as `[
 
 Remove identifying details, including names, clients and private projects. Do not paste chats, code, paths, links, secrets, account details, timestamps or bills. Filters can miss sensitive information. Even a short description combined with a group label can identify someone. Review the outgoing JSON. If you keep text, check the review box once for all summaries before confirming. To share statistics alone, remove every summary first.
 
-Groups contain at least ten records. Counts are rounded down to multiples of five. Legacy v1 files with 600 columns remain valid. A v2 document has 789 columns and can also include `briefs`, for example `{"briefs":[{"group":0,"text":"The first import test failed. A reviewer accepted the fix after a second test."}]}`. This fragment shows only the optional field. The zero-based index points to a group, with no task ID or individual data row. Examples cannot establish rates for the group.
+Groups contain at least ten records. The 256 KiB statistics budget determines how many groups fit in one submission. Counts are rounded down to multiples of five. Legacy v1 files with 600 columns remain valid. A v2 document has 789 columns and can also include `briefs`, for example `{"briefs":[{"group":0,"text":"The first import test failed. A reviewer accepted the fix after a second test."}]}`. This fragment shows only the optional field. The zero-based index points to a group, with no task ID or individual data row. Examples cannot establish rates for the group.
 
-The compact UTF-8 JSON without `briefs`, including any `links`, must fit within 256 KiB (262,144 bytes). The complete submission must fit within 8 MiB (8,388,608 bytes). Each summary is one line of plain text, 12–900 Unicode code points. Omit empty `units` and `briefs` arrays. The recipient can see how many summaries you kept. Each group can have up to four more summaries than its rounded `tasks` count. The sum across groups of the larger of these two counts per group cannot exceed 1,000,000.
+The compact UTF-8 JSON without `briefs`, including any `links`, must fit within 256 KiB (262,144 bytes). The complete submission must fit within 8 MiB (8,388,608 bytes). Each summary is one line of plain text, 12–900 Unicode code points. Omit empty `units` and `briefs` arrays. The recipient can see how many summaries you kept. Each group can have up to four more summaries than its rounded `tasks` count. The task count on the receipt is the sum of the rounded group counts.
 
-The original browser can replace or withdraw the statistics and text together using a separate random credential. A replacement without summaries removes the previous text. Clearing site data can prevent either operation. Research submissions are independent of the leaderboard, GitHub attribution and peer comparison.
+Research submissions are independent of the leaderboard, GitHub attribution and peer comparison. For each distinct submission (`POST /api/research`), the browser saves a random UUID v4 alongside a SHA-256 fingerprint of the final compact JSON on your device. The fingerprint stays in the browser. Keep the site data in that browser to check your last confirmed receipt (`GET /api/research`). Pending submissions are tracked separately so you can recover the previous receipt if the new submission fails. The receipt shows only the save status, group count and task count. When retrying identical content, the browser uses its fingerprint to find the original credential and avoid duplicates.
+
+The server validates the original JSON, then compresses each new submission losslessly with gzip for storage. Size limits apply before compression. Older records retain their original format. See [Private storage and migration](../worker/README.md#private-storage-and-migration).
+
+After upgrading, you can check your old receipt in that browser until your first successful new submission. Older versions did not save content fingerprints, so the first submission after upgrading uses a new credential.

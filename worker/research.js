@@ -2,7 +2,7 @@ import { ResearchSchema } from '../public/research-schema.js';
 import { hasPayload } from './body.js';
 
 const researchCredential = /^Bearer ([0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})$/i;
-const researchWeight = { GET: 3, POST: 60, DELETE: 5 };
+const researchWeight = { GET: 3, POST: 60 };
 const researchEmpty = { saved: false, groups: 0, tasks: 0 };
 
 function researchReply(data, status = 200, headers = {}) {
@@ -71,11 +71,8 @@ async function researchRead(request) {
     // Require the client's compact wire format. Reject duplicate keys, numeric
     // rounding, escape aliases and arbitrary padding before any database access.
     if (JSON.stringify(data) !== text || !ResearchSchema.valid(data, length)) return invalid();
-    const summary = { bytes: length, groups: data.groups.length,
+    return { bytes: length, text, groups: data.groups.length,
       tasks: data.groups.reduce((sum, group) => sum + group.tasks, 0) };
-    if (length <= ResearchSchema.baseLimit) return { ...summary, payload: text, parts: [] };
-    const { briefs, ...base } = data;
-    return { ...summary, payload: JSON.stringify(base), parts: splitBriefs(briefs) };
   } catch {
     reader.cancel().catch(() => {});
     return invalid();
@@ -84,66 +81,99 @@ async function researchRead(request) {
   }
 }
 
-// Release the old charge, apply the same capacity predicate to every write,
-// then charge the document actually present. The counter stays fixed between
-// release and charge, so a rejected replacement also keeps every old part.
-const researchSize = `COALESCE(
-    (SELECT payload_bytes FROM research_brief_parts WHERE digest = r.digest AND part = 0),
-    length(CAST(r.payload AS BLOB)))`;
-const researchFits = 'singleton = 1 AND records < 4096 AND payload_bytes + ? <= 67108864';
-const researchRelease = `
-  UPDATE research_capacity SET records = records - 1,
-    payload_bytes = payload_bytes - ${researchSize}
-  FROM research_contributions AS r WHERE singleton = 1 AND r.digest = ?`;
-const researchUpsert = `
-  INSERT INTO research_contributions (digest, payload, group_count, task_count)
-  SELECT ?, ?, ?, ? FROM research_capacity
-  WHERE ${researchFits}
-  ON CONFLICT(digest) DO UPDATE SET payload = excluded.payload,
-    group_count = excluded.group_count, task_count = excluded.task_count
-  RETURNING group_count, task_count`;
-const researchClearParts = `
-  DELETE FROM research_brief_parts WHERE digest = ?
-  AND EXISTS (SELECT 1 FROM research_capacity WHERE ${researchFits})`;
-const researchInsertPart = `
-  INSERT INTO research_brief_parts (digest, part, briefs, payload_bytes)
-  SELECT ?, ?, ?, ? FROM research_capacity WHERE ${researchFits}`;
-const researchCharge = `
-  UPDATE research_capacity SET records = records + 1,
-    payload_bytes = payload_bytes + ${researchSize}
-  FROM research_contributions AS r WHERE singleton = 1 AND r.digest = ?`;
-
-async function researchStore(db, method, token, summary) {
-  const bytes = new TextEncoder().encode('modelcost:research:v1:' + token.toLowerCase());
-  const hash = await crypto.subtle.digest('SHA-256', bytes);
-  const digest = Array.from(new Uint8Array(hash), (b) => b.toString(16).padStart(2, '0')).join('');
-  const queries = [];
-  if (method !== 'GET') queries.push(db.prepare(researchRelease).bind(digest));
-  if (method === 'POST') {
-    queries.push(
-      db.prepare(researchUpsert).bind(digest, summary.payload, summary.groups, summary.tasks, summary.bytes),
-      db.prepare(researchClearParts).bind(digest, summary.bytes),
-    );
-    for (const [part, briefs] of summary.parts.entries()) {
-      queries.push(db.prepare(researchInsertPart).bind(
-        digest, part, briefs, part === 0 ? summary.bytes : null, summary.bytes,
-      ));
-    }
-    queries.push(db.prepare(researchCharge).bind(digest));
-  } else if (method === 'DELETE') {
-    // The foreign key cascades to all brief parts in the same transaction.
-    queries.push(db.prepare('DELETE FROM research_contributions WHERE digest = ?').bind(digest));
-  } else {
-    queries.push(db.prepare('SELECT group_count, task_count FROM research_contributions WHERE digest = ?').bind(digest));
+// Only legacy rows used separate JSON arrays for the prose. A retry must
+// agree with both the stored statistics and every original part.
+async function researchLegacyRetry(db, digest, summary) {
+  let payload = summary.text, parts = [];
+  if (summary.bytes > ResearchSchema.baseLimit) {
+    const { briefs, ...base } = JSON.parse(payload);
+    payload = JSON.stringify(base);
+    parts = splitBriefs(briefs);
   }
-  const results = await db.batch(queries);
-  if (results.length !== queries.length || results.some((q) => q.success === false)) {
+  const checks = [db.prepare(`SELECT group_count, task_count, payload = ? AS same,
+    (SELECT count(*) FROM research_brief_parts WHERE digest = ?) AS parts
+    FROM research_contributions WHERE digest = ?`).bind(payload, digest, digest)];
+  for (const [part, briefs] of parts.entries()) {
+    checks.push(db.prepare(`SELECT briefs = ? AS same FROM research_brief_parts
+      WHERE digest = ? AND part = ?`).bind(briefs, digest, part));
+  }
+  const results = await db.batch(checks);
+  const row = results[0]?.results?.[0];
+  if (!row || results.length !== checks.length || results.some(q => q.success === false)) {
     return researchReply({ code: 'UNAVAILABLE' }, 503);
   }
-  if (method === 'DELETE') return researchReply(researchEmpty);
-  const row = results[method === 'POST' ? 1 : 0].results[0];
-  if (!row && method === 'POST') return researchReply({ code: 'CAPACITY' }, 503);
-  return researchReply(row ? { saved: true, groups: row.group_count, tasks: row.task_count } : researchEmpty);
+  if (row.parts !== parts.length || results.some(q => q.results?.[0]?.same !== 1)) {
+    return researchReply({ code: 'CONFLICT' }, 409);
+  }
+  return researchReply({ saved: true, groups: row.group_count, tasks: row.task_count });
+}
+
+const researchBlock = 512 * 1024;
+async function researchArchive(digest, summary) {
+  // Bind the integrity check to this credential. Equal texts submitted by
+  // different people don't leave a shared fingerprint in the database.
+  const input = new Uint8Array(digest.length + summary.bytes);
+  const encoder = new TextEncoder();
+  encoder.encodeInto(digest, input);
+  const body = input.subarray(digest.length);
+  encoder.encodeInto(summary.text, body);
+  const proof = new Uint8Array(await crypto.subtle.digest('SHA-256', input));
+  // Compress only the validated, compact wire representation, never an
+  // untrusted compressed request. This also preserves key order exactly.
+  const stream = new Response(body).body.pipeThrough(new CompressionStream('gzip'));
+  const payload = new Uint8Array(await new Response(stream).arrayBuffer());
+  return { proof, payload };
+}
+
+async function researchRetry(db, digest, summary, proof) {
+  const [result] = await db.batch([db.prepare(`SELECT group_count, task_count, proof = ? AS same
+    FROM research_archives WHERE digest = ?`).bind(proof, digest)]);
+  if (!result || result.success === false) return researchReply({ code: 'UNAVAILABLE' }, 503);
+  const row = result.results?.[0];
+  if (!row) return researchLegacyRetry(db, digest, summary);
+  if (row.same !== 1) return researchReply({ code: 'CONFLICT' }, 409);
+  return researchReply({ saved: true, groups: row.group_count, tasks: row.task_count });
+}
+
+async function researchStore(db, method, digest, summary) {
+  if (method === 'GET') {
+    const [result] = await db.batch([db.prepare(`SELECT group_count, task_count FROM research_archives WHERE digest = ?
+      UNION ALL SELECT group_count, task_count FROM research_contributions WHERE digest = ? LIMIT 1`)
+      .bind(digest, digest)]);
+    if (!result || result.success === false) return researchReply({ code: 'UNAVAILABLE' }, 503);
+    const row = result.results?.[0];
+    return researchReply(row ? { saved: true, groups: row.group_count, tasks: row.task_count } : researchEmpty);
+  }
+
+  const { proof, payload } = await researchArchive(digest, summary);
+  // Insert the first block and any overflow in a single D1 transaction.
+  // The primary key arbitrates concurrent requests. Old keys stay reserved.
+  const queries = [db.prepare(`INSERT INTO research_archives
+      (digest, group_count, task_count, payload_bytes, proof, payload)
+    SELECT ?, ?, ?, ?, ?, ? WHERE NOT EXISTS (SELECT 1 FROM research_contributions WHERE digest = ?)
+    RETURNING group_count, task_count`).bind(digest, summary.groups, summary.tasks, summary.bytes,
+    proof, payload.subarray(0, researchBlock), digest)];
+  for (let offset = researchBlock; offset < payload.length; offset += researchBlock) {
+    queries.push(db.prepare('INSERT INTO research_archive_parts (digest, part, payload) VALUES (?, ?, ?)')
+      .bind(digest, offset / researchBlock, payload.subarray(offset, offset + researchBlock)));
+  }
+  let results;
+  try {
+    results = await db.batch(queries);
+  } catch {
+    return researchRetry(db, digest, summary, proof);
+  }
+  const row = results[0]?.results?.[0];
+  if (!row || results.length !== queries.length || results.some(q => q.success === false)) {
+    return researchRetry(db, digest, summary, proof);
+  }
+  return researchReply({ saved: true, groups: row.group_count, tasks: row.task_count });
+}
+
+async function researchDigest(token) {
+  const bytes = new TextEncoder().encode('modelcost:research:v1:' + token.toLowerCase());
+  const hash = await crypto.subtle.digest('SHA-256', bytes);
+  return Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2, '0')).join('');
 }
 
 export async function handleResearch(request, env) {
@@ -151,10 +181,10 @@ export async function handleResearch(request, env) {
     const url = new URL(request.url);
     const { headers, method } = request;
     if (url.pathname !== '/api/research') return researchReply({ code: 'NOT_FOUND' }, 404);
-    if (url.href !== url.origin + url.pathname) return researchReply({ code: 'QUERY' }, 400);
     if (!Object.hasOwn(researchWeight, method)) {
-      return researchReply({ code: 'METHOD' }, 405, { Allow: 'GET, POST, DELETE' });
+      return researchReply({ code: 'METHOD' }, 405, { Allow: 'GET, POST' });
     }
+    if (url.href !== url.origin + url.pathname) return researchReply({ code: 'QUERY' }, 400);
     // Browsers can omit Origin on a same-origin GET. Never use ambient cookies
     // or a ModelCost session as proof of control of a contribution.
     const origin = headers.get('Origin');
@@ -165,8 +195,11 @@ export async function handleResearch(request, env) {
     }
     const token = researchCredential.exec(headers.get('Authorization'))?.[1];
     if (!token) return researchReply({ code: 'CREDENTIAL' }, 401, { 'WWW-Authenticate': 'Bearer' });
+    const digest = await researchDigest(token);
     if (env.LIMITER) {
-      const key = 'research:v1:' + method;
+      // A busy client should not exhaust the admission budget of an entire
+      // Cloudflare location. Neither raw credentials nor IP addresses enter keys.
+      const key = 'research:v2:' + method + ':' + digest;
       const { success } = await env.LIMITER.limit({ key, delta: researchWeight[method] });
       if (!success) return researchReply({ code: 'RATE_LIMIT' }, 429, { 'Retry-After': '60' });
     }
@@ -175,7 +208,7 @@ export async function handleResearch(request, env) {
     }
     const summary = method === 'POST' ? await researchRead(request) : null;
     if (summary instanceof Response) return summary;
-    return await researchStore(env.DB, method, token, summary);
+    return await researchStore(env.DB, method, digest, summary);
   } catch {
     return researchReply({ code: 'UNAVAILABLE' }, 503);
   }

@@ -125,7 +125,7 @@ Descrivi obiettivo, vincoli, passaggi e risultati delle verifiche. Indica l’or
 
 **Aggiungi esito** · Verifica di accettazione / Uso del risultato · Le tue scelte vengono aggiunte in cinese a questo riepilogo come dichiarazione personale. Non modificano le statistiche sui costi né le verifiche di accettazione indipendenti.
 
-Per ciascuno usa una sola riga di testo semplice da 12 a 900 caratteri. Il numero dei riepiloghi conservati è visibile e può superare di 4 il numero arrotondato delle attività di ciascun gruppo. Il limite totale è di 1.000.000 di attività e 256 KiB di statistiche raggruppate. [v2 `briefs` · JSON (UTF-8) ≤ 8 MiB](../research.md#data-sources-and-limits)
+Per ciascuno usa una sola riga di testo semplice da 12 a 900 caratteri. Il numero dei riepiloghi conservati è visibile e può superare di 4 il numero arrotondato delle attività di ciascun gruppo. Le statistiche raggruppate possono occupare fino a 256 KiB. Il server verifica ogni nuovo invio e lo salva in formato compresso con gzip. [v2 `briefs` · JSON (UTF-8) ≤ 8 MiB](../research.md#data-sources-and-limits)
 
 `modelcost-summary.local.jsonl` conserva tutti i riepiloghi sul dispositivo. Non caricare questo file. Con meno di 10 record non si prepara alcun invio. Oltre 8 MiB si includono solo le statistiche.
 
@@ -133,9 +133,9 @@ Nell’anteprima puoi modificare, eliminare o aggiungere riepiloghi. Dopo averli
 
 ☐ Ho controllato tutti i riepiloghi da inviare e confermo che non contengono informazioni sensibili. → **Conferma e invia**
 
-**Rimuovi tutti i riepiloghi** · Puoi anche inviare solo le statistiche raggruppate. Se rimuovi tutti i riepiloghi, non verrà inviato alcun testo. La sostituzione o il ritiro riguarda sia le statistiche sia i riepiloghi.
+**Rimuovi tutti i riepiloghi** · Puoi anche inviare solo le statistiche raggruppate. Se rimuovi tutti i riepiloghi, non verrà inviato alcun testo.
 
-L’invio dei dati è volontario. I dati restano riservati e puoi ritirarli. La tua posizione nella classifica annuale non cambia. Questo browser conserva una chiave separata per gestire l’invio. Se cancelli i dati del sito o perdi l’accesso a questo browser, potresti non riuscire più a sostituire o ritirare i dati inviati.
+L’invio dei dati è volontario. I dati restano riservati e la tua posizione nella classifica annuale non cambia. Il browser salva sul dispositivo l’impronta digitale del JSON inviato e una chiave casuale. Se riprovi a inviare lo stesso contenuto, viene riutilizzata la stessa chiave. Conserva i dati del sito in questo browser per consultare la ricevuta del tuo ultimo invio confermato.
 
 ### Copia questo prompt in un assistente IA
 
@@ -365,7 +365,7 @@ npm run build
 
 Apri `http://127.0.0.1:4326/`. In locale, SQLite esegue in memoria le istruzioni SQL del Worker e i dati vengono azzerati al riavvio. `npm run demo` genera un esempio fittizio sempre uguale. La build verifica Cloudflare Build Output e crea il pacchetto del sito pubblico e del Worker senza pubblicarlo.
 
-Per [ospitare il sito autonomamente](../../worker/README.md), imposta `reportHost` in `public/site.js` con il solo nome host e configura D1 e il namespace per la limitazione delle richieste in `cloudflare.config.ts`. I nomi predefiniti sono `modelcost-token-year` per il Worker e `modelcost-year-2026` per D1. Applica in ordine le migrazioni da `migrations/0001.sql` a `0008.sql`, saltando quelle già applicate. Esegui la build e pubblica con `cf deploy --prebuilt`. Se cambi nome host devi anche rigenerare rapporti e schede da condividere. I file HTML e PNG già creati mantengono la destinazione precedente.
+Per [ospitare il sito autonomamente](../../worker/README.md), imposta `reportHost` in `public/site.js` con il solo nome host e configura D1 e il namespace per la limitazione delle richieste in `cloudflare.config.ts`. I nomi predefiniti sono `modelcost-token-year` per il Worker e `modelcost-year-2026` per D1. Applica in ordine le migrazioni da `migrations/0001.sql` a `0009.sql`, saltando quelle già applicate. Esegui la build e pubblica con `cf deploy --prebuilt`. Se cambi nome host devi anche rigenerare rapporti e schede da condividere. I file HTML e PNG già creati mantengono la destinazione precedente.
 
 ## Riconoscimenti e licenze
 

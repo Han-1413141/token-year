@@ -125,7 +125,7 @@ Eleza wazi lengo, vikwazo, hatua ulizofuata na matokeo ya uhakiki. Eleza mpangil
 
 **Ongeza matokeo** · Ukaguzi wa kukubalika / Matumizi ya matokeo · Chaguo zako zinaongezwa kwa Kichina kwenye muhtasari huu kama taarifa yako binafsi. Hazibadili takwimu za gharama au matokeo ya ukaguzi huru wa kukubalika.
 
-Andika kila muhtasari katika mstari mmoja wa maandishi ya kawaida yenye herufi 12 hadi 900. Mpokeaji anaona idadi ya mihtasari iliyobaki. Inaweza kuzidi idadi ya kazi iliyoshushwa kwa kila kundi kwa hadi 4. Kikomo ni kazi 1,000,000 kwa jumla na 256 KiB za takwimu za makundi. [v2 `briefs` · JSON (UTF-8) ≤ 8 MiB](../research.md#data-sources-and-limits)
+Andika kila muhtasari katika mstari mmoja wa maandishi ya kawaida yenye herufi 12 hadi 900. Mpokeaji anaona idadi ya mihtasari iliyobaki. Inaweza kuzidi idadi ya kazi iliyoshushwa kwa kila kundi kwa hadi 4. Kikomo cha takwimu za makundi ni 256 KiB. Seva hukagua kila taarifa mpya na kuibana kwa gzip kabla ya kuihifadhi. [v2 `briefs` · JSON (UTF-8) ≤ 8 MiB](../research.md#data-sources-and-limits)
 
 Mihtasari yote inahifadhiwa kwenye kifaa katika `modelcost-summary.local.jsonl`. Usipakie faili hili. Chini ya rekodi 10 hakuna faili la kutuma. Ukubwa ukizidi 8 MiB, faili la kutuma huwa na takwimu pekee.
 
@@ -133,9 +133,9 @@ Unaweza kuhariri, kuondoa au kuongeza mihtasari katika onyesho la kukagua. Baada
 
 ☐ Nimekagua mihtasari yote itakayotumwa na ninathibitisha kuwa haina taarifa nyeti. → **Thibitisha na utume**
 
-**Ondoa mihtasari yote** · Unaweza kutuma takwimu zilizopangwa katika makundi pekee. Ukiondoa mihtasari yote, hakuna maandishi yatakayotumwa. Takwimu na mihtasari hubadilishwa au kuondolewa pamoja.
+**Ondoa mihtasari yote** · Unaweza kutuma takwimu zilizopangwa katika makundi pekee. Ukiondoa mihtasari yote, hakuna maandishi yatakayotumwa.
 
-Unatoa taarifa mwenyewe kwa hiari. Data haichapishwi na unaweza kuiondoa. Nafasi yako katika orodha ya mwaka haitaathirika. Kivinjari hiki huhifadhi ufunguo tofauti wa kudhibiti takwimu ulizotuma. Ukifuta data ya tovuti au ukipoteza ufikiaji wa kivinjari hiki, huenda usiweze kubadilisha au kuondoa takwimu hizo.
+Unatoa taarifa kwa hiari. Data haichapishwi na nafasi yako katika orodha ya mwaka haitaathirika. Kivinjari hiki huhifadhi alama ya kidijitali ya data ya JSON iliyotumwa na ufunguo wa nasibu kwenye kifaa hiki. Ukijaribu kutuma maudhui yale yale tena, ufunguo ule ule hutumika. Hifadhi data ya tovuti katika kivinjari hiki ili kuona risiti ya mwisho iliyothibitishwa.
 
 ### Nakili maelekezo haya katika msaidizi wa AI
 
@@ -365,7 +365,7 @@ npm run build
 
 Fungua `http://127.0.0.1:4326/`. Katika mazingira ya uundaji kwenye kifaa, SQLite huendesha SQL ya Worker kwenye kumbukumbu ya muda na data hurudi katika hali ya awali kila unapowasha programu upya. `npm run demo` hutengeneza mfano uleule wa kubuni kila mara. Mchakato wa kujenga programu huhakiki Cloudflare Build Output na kufungasha tovuti ya umma na Worker bila kuvichapisha.
 
-Ili [kuendesha tovuti kwenye seva yako](../../worker/README.md), weka jina la seva yako pekee katika `reportHost` ndani ya `public/site.js` na usanidi D1 na nafasi ya majina ya kudhibiti kasi ya maombi katika `cloudflare.config.ts`. Majina ya chaguo-msingi ni `modelcost-token-year` kwa Worker na `modelcost-year-2026` kwa D1. Tekeleza mabadiliko ya hifadhidata kuanzia `migrations/0001.sql` hadi `0008.sql` kwa mpangilio, ukiruka yale yaliyotekelezwa tayari. Jenga programu, kisha ichapishe kwa `cf deploy --prebuilt`. Ukibadili jina la seva, lazima pia utengeneze upya ripoti na kadi za kushiriki. Faili zilizopo za HTML na PNG bado zitaelekeza kwenye anwani ya zamani.
+Ili [kuendesha tovuti kwenye seva yako](../../worker/README.md), weka jina la seva yako pekee katika `reportHost` ndani ya `public/site.js` na usanidi D1 na nafasi ya majina ya kudhibiti kasi ya maombi katika `cloudflare.config.ts`. Majina ya chaguo-msingi ni `modelcost-token-year` kwa Worker na `modelcost-year-2026` kwa D1. Tekeleza mabadiliko ya hifadhidata kuanzia `migrations/0001.sql` hadi `0009.sql` kwa mpangilio, ukiruka yale yaliyotekelezwa tayari. Jenga programu, kisha ichapishe kwa `cf deploy --prebuilt`. Ukibadili jina la seva, lazima pia utengeneze upya ripoti na kadi za kushiriki. Faili zilizopo za HTML na PNG bado zitaelekeza kwenye anwani ya zamani.
 
 ## Shukrani na leseni
 

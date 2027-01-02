@@ -10,7 +10,7 @@ import { discoveryFiles, publicPage } from './public-site.mjs';
 
 const sqlite = new DatabaseSync(':memory:');
 sqlite.exec(
-  ['0001', '0002', '0003', '0004', '0005', '0006', '0007', '0008']
+  ['0001', '0002', '0003', '0004', '0005', '0006', '0007', '0008', '0009']
     .map((name) => readFileSync(new URL('../migrations/' + name + '.sql', import.meta.url), 'utf8'))
     .join('\n'),
 );

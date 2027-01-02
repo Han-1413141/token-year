@@ -125,7 +125,7 @@ Jelaskan tujuan, batasan, langkah pengerjaan, dan hasil verifikasi. Sebutkan uru
 
 **Tambahkan hasil** · Uji penerimaan / Penggunaan hasil · Pilihan Anda ditambahkan ke ringkasan ini dalam bahasa Mandarin sebagai laporan pribadi. Statistik biaya dan hasil uji penerimaan independen tidak berubah.
 
-Gunakan satu baris teks biasa sepanjang 12 hingga 900 karakter untuk setiap ringkasan. Penerima dapat melihat jumlah ringkasan yang dipertahankan. Jumlah ini bisa melebihi jumlah tugas yang dibulatkan per grup hingga 4. Batas totalnya 1.000.000 tugas dan 256 KiB untuk statistik grup. [v2 `briefs` · JSON (UTF-8) ≤ 8 MiB](../research.md#data-sources-and-limits)
+Gunakan satu baris teks biasa sepanjang 12 hingga 900 karakter untuk setiap ringkasan. Penerima dapat melihat jumlah ringkasan yang dipertahankan. Jumlah ini bisa melebihi jumlah tugas yang dibulatkan per grup hingga 4. Batas statistik grup adalah 256 KiB. Server memvalidasi setiap kiriman baru, lalu mengompresnya dengan gzip sebelum menyimpannya. [v2 `briefs` · JSON (UTF-8) ≤ 8 MiB](../research.md#data-sources-and-limits)
 
 Seluruh ringkasan disimpan di perangkat dalam `modelcost-summary.local.jsonl`. Jangan unggah file ini. Jika ada kurang dari 10 catatan, file kiriman tidak dibuat. Jika ukuran melebihi 8 MiB, file kiriman hanya berisi statistik.
 
@@ -133,9 +133,9 @@ Di pratinjau, Anda dapat mengedit, menghapus, atau menambahkan ringkasan. Periks
 
 ☐ Saya telah memeriksa semua ringkasan yang akan dikirim dan memastikan tidak ada informasi sensitif di dalamnya. → **Konfirmasi dan kirim**
 
-**Hapus semua ringkasan** · Anda juga dapat mengirim statistik yang dikelompokkan saja. Jika semua ringkasan dihapus, tidak ada teks yang dikirim. Statistik dan ringkasan diganti atau ditarik bersama.
+**Hapus semua ringkasan** · Anda juga dapat mengirim statistik yang dikelompokkan saja. Jika semua ringkasan dihapus, tidak ada teks yang dikirim.
 
-Anda melaporkan sendiri data ini secara sukarela. Data tidak dipublikasikan dan dapat ditarik kembali. Peringkat tahunan Anda tidak terpengaruh. Peramban ini menyimpan kunci terpisah untuk mengelola kiriman Anda. Jika Anda menghapus data situs atau kehilangan akses ke peramban ini, Anda mungkin tidak dapat mengganti atau menarik kembali kiriman.
+Anda memberikan data secara sukarela. Data tidak dipublikasikan dan tidak memengaruhi peringkat tahunan Anda. Peramban ini menyimpan sidik digital data JSON yang dikirim dan kunci acak di perangkat Anda. Jika Anda mencoba lagi dengan isi yang sama, kunci yang sama digunakan. Simpan data situs di peramban ini untuk melihat bukti penerimaan kiriman terakhir Anda yang sudah dikonfirmasi.
 
 ### Salin prompt ini ke asisten AI
 
@@ -365,7 +365,7 @@ npm run build
 
 Buka `http://127.0.0.1:4326/`. Lingkungan pengembangan lokal menjalankan SQL Worker di memori dengan SQLite dan diatur ulang setiap kali dimulai ulang. `npm run demo` menghasilkan contoh fiktif yang selalu sama. Proses build memvalidasi Cloudflare Build Output dan mengemas situs publik serta Worker tanpa menerapkannya ke server.
 
-Untuk [menghosting sendiri](../../worker/README.md), isi `reportHost` di `public/site.js` hanya dengan nama host Anda, lalu konfigurasikan D1 dan namespace pembatasan laju permintaan di `cloudflare.config.ts`. Nama default adalah `modelcost-token-year` untuk Worker dan `modelcost-year-2026` untuk D1. Terapkan migrasi dari `migrations/0001.sql` hingga `0008.sql` secara berurutan dengan melewati migrasi yang sudah diterapkan. Jalankan build, lalu publikasikan dengan `cf deploy --prebuilt`. Jika nama host berubah, buat ulang laporan dan kartu berbagi. Berkas HTML dan PNG yang sudah ada tetap mengarah ke tujuan lama.
+Untuk [menghosting sendiri](../../worker/README.md), isi `reportHost` di `public/site.js` hanya dengan nama host Anda, lalu konfigurasikan D1 dan namespace pembatasan laju permintaan di `cloudflare.config.ts`. Nama default adalah `modelcost-token-year` untuk Worker dan `modelcost-year-2026` untuk D1. Terapkan migrasi dari `migrations/0001.sql` hingga `0009.sql` secara berurutan dengan melewati migrasi yang sudah diterapkan. Jalankan build, lalu publikasikan dengan `cf deploy --prebuilt`. Jika nama host berubah, buat ulang laporan dan kartu berbagi. Berkas HTML dan PNG yang sudah ada tetap mengarah ke tujuan lama.
 
 ## Kredit dan lisensi
 

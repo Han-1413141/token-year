@@ -125,7 +125,7 @@ Görevin amacını, kısıtları, izlediğin adımları ve doğrulama sonuçlar�
 
 **Sonuç ekle** · Kabul testi / Sonucun kullanımı · Seçimlerin kendi beyanın olarak bu özete Çince eklenir. Maliyet istatistikleri ve bağımsız kabul testi sonuçları değişmez.
 
-Her özeti 12 ila 900 karakterlik tek satır düz metin olarak yaz. Korunan özet sayısı görünür ve her gruptaki yuvarlanmış görev sayısını en fazla 4 aşabilir. Toplam sınır 1.000.000 görev ve gruplandırılmış istatistikler için 256 KiB’dir. [v2 `briefs` · JSON (UTF-8) ≤ 8 MiB](../research.md#data-sources-and-limits)
+Her özeti 12 ila 900 karakterlik tek satır düz metin olarak yaz. Korunan özet sayısı görünür ve her gruptaki yuvarlanmış görev sayısını en fazla 4 aşabilir. Gruplandırılmış istatistikler en fazla 256 KiB olabilir. Sunucu her yeni gönderimi doğrular ve gzip ile sıkıştırarak kaydeder. [v2 `briefs` · JSON (UTF-8) ≤ 8 MiB](../research.md#data-sources-and-limits)
 
 Tüm özetler cihazında `modelcost-summary.local.jsonl` içinde saklanır. Bu dosyayı yükleme. 10 kayıttan azsa gönderim dosyası oluşturulmaz. 8 MiB aşılırsa yalnızca istatistikler eklenir.
 
@@ -133,9 +133,9 @@ Tüm özetler cihazında `modelcost-summary.local.jsonl` içinde saklanır. Bu d
 
 ☐ Gönderilecek tüm özetleri gözden geçirdim ve hassas bilgi içermediklerini onaylıyorum. → **Onayla ve gönder**
 
-**Tüm özetleri kaldır** · Yalnızca gruplandırılmış istatistikleri de gönderebilirsin. Tüm özetleri kaldırırsan hiç metin gönderilmez. İstatistikleri ve özetleri birlikte değiştirebilir veya geri çekebilirsin.
+**Tüm özetleri kaldır** · Yalnızca gruplandırılmış istatistikleri de gönderebilirsin. Tüm özetleri kaldırırsan hiç metin gönderilmez.
 
-İstatistiklerini kendi beyanınla, gönüllü olarak paylaşırsın. Verilerin yayımlanmaz ve onları geri çekebilirsin. Yıllık sıralaman etkilenmez. Bu tarayıcı, gönderimini yönetmen için ayrı bir anahtar saklar. Site verilerini silersen veya bu tarayıcıya erişimini kaybedersen gönderdiğin istatistikleri değiştiremeyebilir ya da geri çekemeyebilirsin.
+Verilerini gönüllü olarak paylaşırsın. Verilerin yayımlanmaz ve yıllık sıralaman etkilenmez. Bu tarayıcı gönderilen JSON verilerinin dijital parmak izini ve rastgele bir anahtarı cihazında saklar. Aynı içerikle yeniden denediğinde aynı anahtar kullanılır. Son doğrulanan gönderimine ait belgeyi görmek için bu tarayıcıdaki site verilerini sakla.
 
 ### Bu istemi bir yapay zekâ asistanına kopyalayın
 
@@ -365,7 +365,7 @@ npm run build
 
 `http://127.0.0.1:4326/` adresini açın. Yerel geliştirme ortamında Worker’ın SQL sorguları SQLite ile bellekte çalıştırılır. Yeniden başlatıldığında veriler sıfırlanır. `npm run demo` sabit bir kurgusal örnek oluşturur. Derleme işlemi Cloudflare Build Output’u doğrular ve herkese açık site ile Worker’ı dağıtıma göndermeden paketler.
 
-[Kendi sunucunuzda barındırmak](../../worker/README.md) için `public/site.js` dosyasındaki `reportHost` değerine yalnızca ana makine adınızı girin. D1’i ve istek hızı sınırlandırma ad alanını `cloudflare.config.ts` dosyasında yapılandırın. Varsayılan adlar Worker için `modelcost-token-year`, D1 için `modelcost-year-2026` şeklindedir. `migrations/0001.sql` ile `0008.sql` arasındaki geçişleri ilk ve son dosya dahil sırayla uygulayın. Daha önce uygulanmış geçişleri atlayın. Derledikten sonra `cf deploy --prebuilt` ile yayımlayın. Ana makine adını değiştirirseniz raporları ve paylaşım kartlarını yeniden oluşturmanız gerekir. Mevcut HTML ve PNG dosyaları eski adrese yönlendirmeye devam eder.
+[Kendi sunucunuzda barındırmak](../../worker/README.md) için `public/site.js` dosyasındaki `reportHost` değerine yalnızca ana makine adınızı girin. D1’i ve istek hızı sınırlandırma ad alanını `cloudflare.config.ts` dosyasında yapılandırın. Varsayılan adlar Worker için `modelcost-token-year`, D1 için `modelcost-year-2026` şeklindedir. `migrations/0001.sql` ile `0009.sql` arasındaki geçişleri ilk ve son dosya dahil sırayla uygulayın. Daha önce uygulanmış geçişleri atlayın. Derledikten sonra `cf deploy --prebuilt` ile yayımlayın. Ana makine adını değiştirirseniz raporları ve paylaşım kartlarını yeniden oluşturmanız gerekir. Mevcut HTML ve PNG dosyaları eski adrese yönlendirmeye devam eder.
 
 ## Katkıda bulunanlar ve lisanslar
 

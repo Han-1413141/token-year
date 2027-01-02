@@ -843,7 +843,7 @@ export const ResearchSchema = (() => {
   }));
   const baseLimit = 262144;
   const limit = 8 * 1024 * 1024;
-  const maxBriefs = 1000000;
+  const maxBriefs = Number.MAX_SAFE_INTEGER;
   const roles = new Set(['initial', 'addition', 'revision', 'verification', 'new_goal']);
   const actions = new Set(['create', 'revise', 'extract', 'summarize', 'translate', 'search', 'explain',
     'analyze', 'calculate', 'diagnose', 'fix', 'compare', 'test', 'execute', 'review', 'plan',
@@ -858,7 +858,7 @@ export const ResearchSchema = (() => {
       Object.keys(value).length === keys.length && keys.every(k => Object.hasOwn(value, k));
   }
   function count(n) {
-    return Number.isSafeInteger(n) && n >= 0 && n <= 1000000 && n % 5 === 0 && !Object.is(n, -0);
+    return Number.isSafeInteger(n) && n >= 0 && n % 5 === 0 && !Object.is(n, -0);
   }
   const goalCurrencies = new Set(['value_goal_usd', 'value_goal_cny', 'value_goal_eur']);
   // Append only. A pair identifies two existing columns, never an arbitrary join.
@@ -919,7 +919,7 @@ export const ResearchSchema = (() => {
         // Published marginals are lower bounds. There can be at most four
         // additional tasks, so some intersections must survive rounding.
         for (const m of columns[a]) for (const n of columns[b]) {
-          if (m + n >= tasks + 9) required++;
+          if (m - (tasks - n) >= 9) required++;
         }
         // USD, CNY and EUR tasks are disjoint and share one verdict budget.
         if (goalCurrencies.has(fields[a].key)) {
@@ -930,8 +930,8 @@ export const ResearchSchema = (() => {
       if (x >= left.length || y >= right.length || x * right.length + y <= position) return false;
       position = x * right.length + y;
       const [a, b] = pairs[pair];
-      const lowerBound = columns[a][x] + columns[b][y] - (tasks + 4);
-      if (n + 4 < lowerBound) return false;
+      const lowerBound = columns[a][x] - (tasks - columns[b][y]) - 4;
+      if (n < lowerBound - 4) return false;
       if (lowerBound >= 5) required--;
       left[x] -= n;
       right[y] -= n;
@@ -977,16 +977,17 @@ export const ResearchSchema = (() => {
   // combination. Only reject intersections forced by the rounded marginals:
   // each displayed bin is a lower bound, and at most four tasks were hidden.
   function overlapsExact(group, exact) {
-    let matches = 0;
+    let matches = group.tasks;
     let pooled = 0;
     for (const { name, index } of dimensions) {
       if (group[name] === exact[name]) continue;
       if (group[name] !== 'pooled') return false;
       const bin = fields[index].bins.indexOf(exact[name]);
-      matches += group.columns[index][bin] ?? 0;
+      matches -= group.tasks - (group.columns[index][bin] ?? 0);
+      if (matches <= 0) return false;
       pooled++;
     }
-    return pooled > 0 && matches > (pooled - 1) * (group.tasks + 4);
+    return pooled > 0 && matches > (pooled - 1) * 4;
   }
   // Session summaries and independently defined tasks must never share a denominator.
   const bases = new Set(['features', 'tasks', 'tasks-2026', 'sessions', 'sessions-2026', 'settlement']);
@@ -998,14 +999,17 @@ export const ResearchSchema = (() => {
     if (!record(data, properties) || ![1, version].includes(data.version) ||
         (data.version === 1 && data.basis === 'settlement') ||
         !bases.has(data.basis) || !Array.isArray(data.groups) ||
-        data.groups.length < 1 || data.groups.length > 12) return false;
+        data.groups.length < 1) return false;
+    // Even an empty column takes three bytes including its separator.
+    const width = data.version === 1 ? baseCount : fields.length;
+    if (data.groups.length * width * 3 > baseLimit) return false;
     let total = 0;
     const keys = new Set();
     for (const group of data.groups) {
-      if (!validGroup(group, data.version === 1 ? baseCount : fields.length, data.basis)) return false;
+      if (!validGroup(group, width, data.basis)) return false;
       const key = [group.category, group.difficulty, group.model].join('/');
       total += group.tasks;
-      if (keys.has(key) || total > 1000000) return false;
+      if (keys.has(key) || !Number.isSafeInteger(total)) return false;
       keys.add(key);
     }
     for (const exact of data.groups) {
@@ -1018,15 +1022,15 @@ export const ResearchSchema = (() => {
         byteSize({ version: data.version, basis, groups }) > baseLimit) return false;
     // Count records, not distinct prose. The published group size is rounded
     // down by at most four. Never count a work unit as another billed task.
-    const remaining = groups.map(group => group.tasks + 4);
+    const remaining = groups.map(group => group.tasks);
     let lastText, extra = 0;
     for (const brief of briefs) {
       const detailed = brief != null && Object.hasOwn(brief, 'units');
       if (!record(brief, detailed ? ['group', 'text', 'units'] : ['group', 'text'])) return false;
       const { group, text, units } = brief;
       if (!Number.isInteger(group) || Object.is(group, -0) || group < 0 || group >= groups.length ||
-          --remaining[group] < 0 || typeof text !== 'string' || (text !== lastText && !validBrief(text))) return false;
-      if (remaining[group] < 4) extra++;
+          --remaining[group] < -4 || typeof text !== 'string' || (text !== lastText && !validBrief(text))) return false;
+      if (remaining[group] < 0) extra++;
       if (detailed && (!Array.isArray(units) || !units.length || units.length > 64 || !units.every(validUnit))) return false;
       lastText = text;
     }

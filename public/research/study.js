@@ -1,4 +1,4 @@
-import { status, submit, withdraw } from './transport.js';
+import { status, submit } from './transport.js';
 import { ResearchSchema } from '../research-schema.js';
 import { receiveResearchPreview } from '../research-bridge.js';
 import { strings } from './strings.js';
@@ -87,7 +87,7 @@ function translate() {
   document.documentElement.dir = ['ar', 'he', 'fa', 'ur'].includes(lang) ? 'rtl' : 'ltr';
   document.title = t.title + ' · ModelCost';
   el('audit-text').textContent = t.auditPrompt + ' ' + t.brief.forAudit + '\n\n' + `https://github.com/Han-1413141/token-year
-node --test test/research-*.test.mjs test/brief-privacy.test.mjs test/narrative.test.mjs test/*-story.test.mjs test/semantic-context.test.mjs test/action-evidence.test.mjs test/work-units.test.mjs
+node --test test/research-*.test.mjs test/brief-privacy.test.mjs test/narrative.test.mjs test/*-story.test.mjs test/semantic-context.test.mjs test/action-evidence.test.mjs test/work-units.test.mjs test/feedback.test.mjs test/feedback-quote.test.mjs
 scripts/prepare-stats.mjs  scripts/research-archive.mjs  src/prepare-stats.py
 scripts/settlement-tasks.mjs
 src/modelcost_stats/research.py  src/modelcost_stats/code_apis.py
@@ -99,10 +99,11 @@ src/modelcost_stats/deliverable_story.py  src/modelcost_stats/value_evidence.py
 src/modelcost_stats/adapters.py  src/modelcost_stats/native.py
 public/brief-privacy.js
 public/research-aggregate.js  public/research-schema.js
+src/feedback-quote.mjs  public/research/feedback.js
 public/research-bridge.js  public/research/study.js
 public/research/transport.js  worker/research.js
-migrations/0008.sql
-POST / GET / DELETE  ${location.origin}/api/research`;
+migrations/0007.sql  migrations/0008.sql  migrations/0009.sql
+POST / GET  ${location.origin}/api/research`;
   el('endpoint').textContent = 'POST  ' + location.origin + '/api/research';
   document.querySelector('.back').href = 'https://modelcost-ai.com/?lang=' + lang + '#contribute';
   language.setAttribute('aria-label', t.language);
@@ -404,7 +405,7 @@ function drawColumns() {
     const title = node('summary', sectionName(key));
     title.append(node('span', numbers.format(shown.length)));
     panel.append(title);
-    // Keep initial rendering proportional to visible rows, especially for 12 groups.
+    // Keep initial rendering proportional to visible rows.
     function expand() {
       if (!panel.open || panel.childElementCount > 1 || !panel.isConnected) return;
       const rows = document.createElement('ul');
@@ -447,7 +448,9 @@ class BriefEditor {
   constructor(data) {
     this.data = data;
     this.bytes = ResearchSchema.byteSize(data);
-    this.remaining = data.groups.map(group => group.tasks + 4);
+    // Up to four extra records may be hidden by rounding. Count down to -4
+    // to avoid adding four to a potentially large safe integer.
+    this.remaining = data.groups.map(group => group.tasks);
     for (const item of data.briefs || []) {
       this.remaining[item.group]--;
       if (item.units) {
@@ -465,12 +468,13 @@ class BriefEditor {
     else this.invalid.add(item);
   }
   canAdd(group) {
-    if (!(this.remaining[group] > 0)) return false;
-    if (this.remaining[group] > 4) return true;
+    if (!(this.remaining[group] > -4)) return false;
+    if (this.remaining[group] > 0) return true;
     // A summary beyond its rounded group count also uses one of the
     // remaining task slots in the global schema limit.
-    return this.data.groups.reduce((total, g, i) =>
-      total + g.tasks + Math.max(0, 4 - this.remaining[i]), 0) < ResearchSchema.maxBriefs;
+    const count = this.data.groups.reduce((total, g, i) =>
+      total + g.tasks + Math.max(0, -this.remaining[i]), 0);
+    return Number.isSafeInteger(count + 1) && count < ResearchSchema.maxBriefs;
   }
   add(group) {
     const items = this.data.briefs || [];
@@ -792,60 +796,49 @@ function approved() {
 }
 
 function mutating() {
-  return operation === 'sending' || operation === 'deleting';
+  return operation === 'sending';
 }
 function sync() {
   const saved = Boolean(receipt?.saved);
   const busy = Boolean(operation);
   const result = el('result');
-  const current = operation || message || (saved ? 'saved' : 'none');
+  const current = operation || message || (receipt?.previous ? 'previousReceipt' : saved ? 'saved' : 'none');
   result.textContent = t[current] + (!busy && saved ? ' · ' + totals(receipt.groups, receipt.tasks) : '');
-  result.classList.toggle('error', Boolean(message && message !== 'withdrawn'));
+  result.classList.toggle('error', Boolean(message));
   el('reminder').hidden = !saved;
-  el('withdraw').hidden = !saved;
-  el('withdraw').disabled = busy;
   el('refresh').disabled = busy;
   for (const id of ['file', 'choose', 'clear', 'language']) el(id).disabled = mutating();
   el('briefs').disabled = mutating();
-  el('submit').disabled = busy || !receipt || !approved();
-  el('submit').textContent = operation === 'sending' ? t.sending : saved ? t.replace : t.submit;
+  el('submit').disabled = busy || message === 'local' || !approved();
+  el('submit').textContent = operation === 'sending' ? t.sending : t.submit;
   feedback.show(lang, t, saved, mutating());
 }
 function sameReceipt(a, b) {
-  return a.revision === b.revision && a.saved === b.saved && (!a.saved || (a.groups === b.groups && a.tasks === b.tasks));
+  return a.fingerprint === b.fingerprint && a.previous === b.previous &&
+    a.saved === b.saved && a.groups === b.groups && a.tasks === b.tasks;
 }
 async function request(action) {
   if (operation) return;
-  if (action === 'sending' && (!receipt || !approved() || !ResearchSchema.valid(payload))) return;
-  const snapshot = action === 'sending' ? structuredClone(payload) : null;
-  if (action === 'deleting' && !receipt?.saved) return;
-  const current = generation;
+  if (action === 'sending' && (message === 'local' || !approved())) return;
   operation = action;
   message = '';
   sync();
   try {
-    const latest = await status();
-    if (feedback.sent && (!receipt || !sameReceipt(latest, receipt))) feedback.load(null);
     if (action === 'loading') {
+      const latest = await status();
+      if (feedback.sent && (!receipt || !sameReceipt(latest, receipt))) feedback.load(null);
       receipt = latest;
-    } else if (current !== generation || !sameReceipt(latest, receipt)) {
-      // Another tab changed the submission. Require a fresh confirmation.
-      receipt = null;
-      message = 'busy';
-      el('brief-review').checked = false;
     } else {
-      receipt = action === 'sending' ? await submit(snapshot, latest) : await withdraw(latest);
-      if (receipt.saved !== (action === 'sending')) throw new Error();
-      if (!receipt.saved) message = 'withdrawn';
-      resetPreview(receipt.saved);
+      // submit serializes the approved preview synchronously before taking the lock.
+      receipt = await submit(payload);
+      resetPreview(true);
     }
   } catch (error) {
-    // A lost response may mean the write succeeded. Block retries until GET resolves.
     if (feedback.sent) feedback.load(null);
     receipt = null;
     message = ['local', 'limit', 'invalid', 'busy'].includes(error?.code) ? error.code : 'network';
-    // Preserve redactions and edits only in this tab. Re-check both status
-    // and consent before retrying, even if the response went missing.
+    // Keep edits only in this tab and require a new review. The same body
+    // will reuse its credential even when the response went missing.
     el('brief-review').checked = false;
   } finally {
     operation = '';
@@ -856,19 +849,8 @@ async function request(action) {
 }
 el('submit').addEventListener('click', () => request('sending'));
 el('refresh').addEventListener('click', () => request('loading'));
-const dialog = el('confirm');
-el('withdraw').addEventListener('click', () => {
-  if (!operation && receipt?.saved) dialog.showModal();
-});
-el('cancel').addEventListener('click', () => dialog.close());
-el('remove').addEventListener('click', () => {
-  if (!dialog.open) return;
-  dialog.close();
-  request('deleting');
-});
 window.addEventListener('pageshow', event => {
   if (!event.persisted) return;
-  dialog.close();
   resetPreview();
   request('loading');
 });

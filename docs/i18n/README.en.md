@@ -115,11 +115,11 @@ Click [Preview 789 fields](https://year.modelcost-ai.com/research/?lang=en) from
 - **During review**, edit or remove drafts, or select a group and add a summary in your own language. Use **Add an outcome** to record acceptance and use of the result. Your selections appear in Chinese as your own account. They do not add independent evidence or change cost or combination counts.
 - **Before submitting**, remove names, clients, internal projects and other identifying details. Do not paste chats, code, paths, links, keys, account details, precise timestamps, bills or the full report. Automated checks can miss sensitive information. Review the outgoing JSON. If you keep text, check the review box once for all summaries, then click **Confirm and submit**.
 
-Each entry in the optional v2 `briefs` array has one line of plain text, 12–900 Unicode code points. Grouped statistics must fit within 256 KiB and the complete UTF-8 JSON within 8 MiB. The limit is 1,000,000 records, with at least 10 per group. Group sizes and bin counts round down to multiples of 5. Counts below 5 are hidden. `[]` means missing or below threshold. The recipient can see the exact number of summaries you keep. Keeping all of them can reveal up to 4 records beyond a group’s rounded count. Legacy 600-field files still work.
+Each entry in the optional v2 `briefs` array has one line of plain text, 12–900 Unicode code points. Grouped statistics must fit within 256 KiB and the complete UTF-8 JSON within 8 MiB. The server checks each new submission before compressing it with gzip for storage. Each group must contain at least 10 records. Group sizes and bin counts round down to multiples of 5. Counts below 5 are hidden. `[]` means missing or below threshold. The recipient can see the exact number of summaries you keep. Keeping all of them can reveal up to 4 records beyond a group’s rounded count. Legacy 600-field files still work.
 
 `modelcost-summary.local.jsonl` keeps every summary on your device. Do not upload it. Fewer than 10 records produce no submission file. If including all summaries would exceed 8 MiB, `modelcost-summary.json` contains only grouped statistics.
 
-Participation is voluntary and independent of the annual leaderboard. Replace or withdraw the statistics and text together in this browser. Clearing site data or losing access to this browser may prevent either action.
+Participation is voluntary and independent of the annual leaderboard. For each distinct submission, the browser saves a random credential and a fingerprint of the content on your device. Retrying the same content reuses the credential to avoid duplicates. Keep this browser’s site data to view your last confirmed receipt.
 
 ### Copy this prompt into an AI assistant
 
@@ -349,7 +349,7 @@ npm run build
 
 Open `http://127.0.0.1:4326/`. Local development runs the Worker's SQL in memory with SQLite and resets on restart. `npm run demo` generates a fixed fictional example. The build validates Cloudflare Build Output and bundles the public site and Worker without deploying.
 
-For [self-hosting](../../worker/README.md), set `reportHost` in `public/site.js` to your hostname alone and configure D1 and the rate-limit namespace in `cloudflare.config.ts`. Defaults are `modelcost-token-year` for the Worker and `modelcost-year-2026` for D1. Apply `migrations/0001.sql` through `0008.sql` in order, skipping applied migrations. Build, then publish with `cf deploy --prebuilt`. A new hostname also requires regenerating reports and sharing cards. Existing HTML and PNG files retain the old destination.
+For [self-hosting](../../worker/README.md), set `reportHost` in `public/site.js` to your hostname alone and configure D1 and the rate-limit namespace in `cloudflare.config.ts`. Defaults are `modelcost-token-year` for the Worker and `modelcost-year-2026` for D1. Apply `migrations/0001.sql` through `0009.sql` in order, skipping applied migrations. Build, then publish with `cf deploy --prebuilt`. A new hostname also requires regenerating reports and sharing cards. Existing HTML and PNG files retain the old destination.
 
 ## Credits and licenses
 
