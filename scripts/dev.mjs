@@ -6,6 +6,7 @@ import { Readable } from 'node:stream';
 import { readFileSync, readdirSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import worker from '../worker/index.js';
+import { discoveryFiles, publicPage } from './public-site.mjs';
 
 const sqlite = new DatabaseSync(':memory:');
 sqlite.exec(
@@ -39,6 +40,7 @@ const mime = {
   txt: 'text/plain; charset=UTF-8',
 };
 const files = new Map();
+const discovery = new Map(Object.entries(discoveryFiles).map(([name, text]) => ['/' + name, text]));
 for (const model of albums) {
   files.set('/' + portrait(model), new URL(`../classic/portrait-${model.toLowerCase()}.webp`, publicURL));
 }
@@ -79,7 +81,15 @@ const server = createServer(async (req, res) => {
       res.end(JSON.stringify(credits, ModelReel.publishedVariants, 2));
       return;
     }
-    const target = files.get(url.pathname.endsWith('/') ? url.pathname + 'index.html' : url.pathname);
+    if (discovery.has(url.pathname) && ['GET', 'HEAD'].includes(req.method)) {
+      const type = url.pathname.endsWith('.xml') ? 'application/xml; charset=UTF-8' : mime.txt;
+      res.writeHead(200, { 'Content-Type': type, 'Cache-Control': 'no-store' });
+      res.end(discovery.get(url.pathname));
+      return;
+    }
+    const path = url.pathname === '/portraits' ? '/portraits.html' :
+      url.pathname.endsWith('/') ? url.pathname + 'index.html' : url.pathname;
+    const target = files.get(path);
     if (!target || !['GET', 'HEAD'].includes(req.method)) {
       res.writeHead(404);
       res.end();
@@ -89,7 +99,8 @@ const server = createServer(async (req, res) => {
       'Content-Type': mime[target.pathname.split('.').pop()],
       'Cache-Control': 'no-store',
     });
-    res.end(readFileSync(target));
+    res.end(path === '/index.html' || path === '/portraits.html'
+      ? publicPage(path.slice(1), readFileSync(target, 'utf8')) : readFileSync(target));
   } catch {
     res.writeHead(500);
     res.end();

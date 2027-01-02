@@ -84,7 +84,7 @@ function tile(key, name, family, tier) {
   const image = new Image();
   image.loading = 'lazy';
   image.decoding = 'async';
-  image.alt = '';
+  image.alt = caption;
   image.src = ModelReel.siteAsset(key);
   const slot = document.createElement('span');
   slot.className = 'slot';

@@ -15,7 +15,7 @@ import { copyFileSync, mkdirSync, readdirSync, readFileSync, writeFileSync } fro
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import config from '../cloudflare.config.ts';
-import { boardOrigin } from '../public/site.js';
+import { discoveryFiles, publicPage } from './public-site.mjs';
 
 const root = join(import.meta.dirname, '..');
 const worker = InputWorkerSchema.parse(config.worker);
@@ -123,11 +123,12 @@ for (const name of [
   'icons.LICENSE.txt',
   '_headers',
 ]) {
-  if (name === 'index.html') {
+  if (name === 'index.html' || name === 'portraits.html') {
     const html = readFileSync(join(root, 'public', name), 'utf8');
-    writeFileSync(join(assets, name), html.replace('<script src="peers.js"', `<script data-report-origin="${boardOrigin}" src="peers.js"`));
+    writeFileSync(join(assets, name), publicPage(name, html));
   } else copyFileSync(join(root, 'public', name), join(assets, name));
 }
+for (const [name, contents] of Object.entries(discoveryFiles)) writeFileSync(join(assets, name), contents);
 for (const f of readdirSync(join(root, 'public', 'art'), { withFileTypes: true })) {
   if (f.isFile() && /^[a-z0-9_-]+\.webp$/.test(f.name))
     copyFileSync(join(root, 'public', 'art', f.name), join(assets, 'art', f.name));

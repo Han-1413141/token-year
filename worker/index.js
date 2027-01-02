@@ -259,10 +259,13 @@ async function handle(request, env) {
 
 export default {
   async fetch(request, env) {
+    let response;
     try {
-      return await handle(request, env);
+      response = await handle(request, env);
     } catch {
-      return reply({ error: '排行榜暂不可用，请稍后重试。' }, 503);
+      response = reply({ error: '排行榜暂不可用，请稍后重试。' }, 503);
     }
+    response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+    return response;
   },
 };
