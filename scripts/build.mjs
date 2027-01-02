@@ -1,4 +1,5 @@
 // Build both the Worker and the allow-listed website for cf deploy --prebuilt.
+import { albums, portrait } from '../public/awards.js';
 import { inlineResearchSchema } from '../src/research-inline.mjs';
 import { InputWorkerSchema } from '@cloudflare/config';
 import {
@@ -23,6 +24,11 @@ await cleanBuildOutputDir(root);
 mkdirSync(bundle, { recursive: true });
 mkdirSync(join(assets, 'art'), { recursive: true });
 mkdirSync(join(assets, 'research'), { recursive: true });
+// Only the named community illustrations, never local overrides or other classic files.
+mkdirSync(join(assets, 'gallery'), { recursive: true });
+for (const model of albums) {
+  copyFileSync(join(root, 'classic', `portrait-${model.toLowerCase()}.webp`), join(assets, portrait(model)));
+}
 // Keep the entry validator identical to the browser version. A single ESM file also
 // avoids resolving a ../public import against the Workers upload's virtual root.
 const server = readFileSync(join(root, worker.entrypoint), 'utf8');

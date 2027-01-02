@@ -1,4 +1,5 @@
-// Zero-setup local preview, exposing only public/ and an ephemeral SQLite database.
+// Local preview: public assets, the named album portraits and an ephemeral database.
+import { albums, portrait } from '../public/awards.js';
 import { createServer } from 'node:http';
 import { Readable } from 'node:stream';
 import { readFileSync, readdirSync } from 'node:fs';
@@ -37,6 +38,9 @@ const mime = {
   txt: 'text/plain; charset=UTF-8',
 };
 const files = new Map();
+for (const model of albums) {
+  files.set('/' + portrait(model), new URL(`../classic/portrait-${model.toLowerCase()}.webp`, publicURL));
+}
 for (const sub of ['', 'art/', 'research/']) {
   for (const f of readdirSync(new URL(sub, publicURL), { withFileTypes: true })) {
     if (!f.isFile() || !Object.hasOwn(mime, f.name.split('.').pop())) continue;

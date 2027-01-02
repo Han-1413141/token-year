@@ -8,12 +8,13 @@ public/art/friends-0.webp 至 friends-2.webp 为本项目生成的 18 款模型�
 The additional 18 model, tool and train companion stickers were generated for this project.
 public/art/cast-*.webp 为本项目独立生成的模型版本服装与旅途伙伴。主力版本保留基础立绘，其余版本依次分配不同服装和中性旅伴，形象不表示厂商身份或背书。
 The original costume variants and railway crew in cast-*.webp were created for this project. They do not imply a provider identity or endorsement.
-网站版未使用第三方角色参考图。插画使用 ImageGen 生成，转为透明 WebP。
+以上为项目自制插画，使用 ImageGen 生成，转为透明 WebP。换装图从原稿用 Real-ESRGAN x4plus anime 6B 放大四倍。
 These independent AI-generated illustrations are not official provider characters or endorsements.
 The project makes its own artwork available under the project MIT license to the extent it holds rights.
 
-个人离线年报 / Personal offline reports · classic/portrait-*.webp
-下列经典形象仅随个人本地版提供。不要将它们用于商业推广。
+个人离线年报与非商业榜单 / Personal reports and noncommercial leaderboard · classic/portrait-*.webp
+下列经典形象用于个人年报与榜单图鉴、排名头像、车票。网站 gallery/ 原样分发仓库透明版。不要将它们用于商业推广。
+The gallery serves the transparent versions described below without further edits. These are fan works, not official mascots.
 The community art below is for noncommercial use only. Its terms are separate from the code.
 
 以下均为画师或社区发布的拟人形象，非厂商官方角色。各商标归各自权利人所有。

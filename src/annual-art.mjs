@@ -4,7 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 const publicRoot = new URL('../public/', import.meta.url);
 const fanArt = new URL('../classic/', import.meta.url);
 
-// Classic community portraits are confined to the personal offline reports.
+// Personal reports embed the classic set. The leaderboard serves its own allow-list.
 // Public examples, including the downloadable example, use the independent cast.
 // Optional local scene art never enters the input records, JSON exports or site build.
 export function annualArt({ classic = true, includePersonas = false, scenes, models } = {}) {

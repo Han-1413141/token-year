@@ -1,4 +1,4 @@
-import { albums, award } from './awards.js';
+import { albums, award, portrait } from './awards.js';
 
 // The public page consumes the same response as the entry dialog. No second data source.
 export function mount({
@@ -50,13 +50,19 @@ export function mount({
       </div>
       <div class="railList"></div>
       <div class="railBook">
-        <div class="railArt" aria-hidden="true"></div>
-        <div class="railCopy">
-          <div class="railOverline">✦　${t('称号图鉴', 'Title collection', '称号図鑑')}　<i></i>　<span dir="ltr"></span></div>
-          <div class="railSample" aria-live="polite"></div>
+        <div class="railFeature">
+          <div class="railArt" aria-hidden="true"></div>
+          <div class="railCopy">
+            <div class="railOverline">✦　${t('称号图鉴', 'Title collection', '称号図鑑')}　<i></i>　<span dir="ltr"></span></div>
+            <div class="railSample" aria-live="polite"></div>
+          </div>
+          <button class="railEnlarge"><span>＋ ${t('看全身', 'Full portrait', '全身を見る')}</span></button>
+          <div class="railNote"></div>
+        </div>
+        <div class="railPicker">
           <div class="railModels" role="group" aria-label="${topModel}">${albums.map(m => `
             <button data-album="${m}" style="--tint:${scene(m).accent}">${mark(m)}<span>${m}</span></button>`).join('')}</div>
-          <small>${t('点选模型预览称号，不会提交记录。', 'Pick a model to preview a title. Nothing is submitted.', 'モデルを選んで称号をプレビューできます。送信は行いません。')}</small>
+          <small>${t('点选模型只预览，不上榜。称号和趣评由年报创作，画师拟人形象非厂商官方角色。', 'Preview only. Titles and jokes by Token Year. Fan art, not official characters.', '選択しても登録されません。称号と一言は年報オリジナル、イラストは非公式ファンアートです。')}</small>
         </div>
       </div>
       <div class="mvBoard">
@@ -82,18 +88,39 @@ export function mount({
     <p class="fine">${timing} ${t('请用上榜时的浏览器更新或撤回；清除本机存储会丢失管理凭据。', 'Use the same browser to update or remove your entry. Clearing site data loses your credential.', '更新や取り消しは同じブラウザから。サイトデータを消すと認証情報が失われます。')}</p>
     <div class="actions"><button class="primary" data-act="join">${join} ${arrow}</button><button class="textbtn" data-act="generate">${generate}</button></div>`);
 
+  const link = (url, label) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`;
+  function credit(info) {
+    return `<div class="railCredit">${t('画师', 'Art', '絵')} · <bdi>${info.artist}</bdi>　${info.license}　${link('portraits.LICENSE.txt', t('原作与授权', 'Credits & terms', '原作と利用条件'))}</div>`;
+  }
+  function note(info) {
+    if (!info.fact) return '';
+    const post = t('社区原帖', 'Community post', 'コミュニティ');
+    return `<div class="railEvidence"><strong dir="ltr">2026　/　${info.version}</strong>
+      <p>${esc(info.fact)}</p>
+      <div class="railSources">${link(info.source, info.post ? t('厂商资料', 'Provider source', '公式資料') : post)}
+        ${info.post ? link(info.post, post) : ''}</div></div>${credit(info)}`;
+  }
   function illustration(model) {
-    const { actor, backdrop } = scene(model || '');
-    return `<img class="railLandscape" src="art/${backdrop}.webp" alt=""><img class="railActor" src="art/portrait-${actor}.webp" alt="">`;
+    const { backdrop } = scene(model || '');
+    return `<img class="railLandscape" src="art/${backdrop}.webp" alt=""><img class="railActor" src="${portrait(model)}" alt="">`;
   }
   function album(model) {
-    const { title, story } = award({ model }, t);
+    const info = award({ model }, t);
     const { accent, shadow } = scene(model);
     get('.railBook').style.setProperty('--ink', shadow);
     get('.railBook').style.setProperty('--tint', accent);
     get('.railArt').innerHTML = illustration(model);
     get('.railBook .railOverline span').textContent = String(albums.indexOf(model) + 1).padStart(2, '0') + ' / ' + albums.length;
-    get('.railSample').innerHTML = `<h2>${title}</h2><p>${story}</p>`;
+    const provider = info.company === model ? '' : ' · ' + info.company;
+    get('.railSample').innerHTML = `<div class="railBrand">${mark(model)}<bdi>${model}</bdi>${provider}</div>
+      <h2>${esc(info.title)}</h2><p>${esc(info.story)}</p>`;
+    get('.railNote').innerHTML = note(info);
+    get('.railEnlarge').onclick = () => {
+      modal(`${model} · ${esc(info.title)}`, `<button class="railZoom" aria-pressed="false" aria-label="${t('放大或缩小', 'Toggle zoom', '拡大・縮小')}">
+        <img src="${portrait(model)}" alt="${model}"></button>${credit(info)}`, 'portraitDialog');
+      const zoom = document.querySelector('#panel .railZoom');
+      zoom.onclick = () => zoom.setAttribute('aria-pressed', String(zoom.getAttribute('aria-pressed') !== 'true'));
+    };
     for (const btn of node.querySelectorAll('[data-album]')) btn.setAttribute('aria-pressed', String(btn.dataset.album === model));
   }
   get('.railModels').onclick = event => {
@@ -104,7 +131,8 @@ export function mount({
 
   const ticketLabel = t('年度车票', 'Year ticket', '年間乗車券');
   function ticket(entry) {
-    const { title, story } = award(entry, t);
+    const info = award(entry, t);
+    const { title, story } = info;
     const model = entry.model && entryModel(entry);
     const details = [
       model && `${topModel} · ${model}${entry.modelTotal ? ` · ${full(entry.modelTotal)} Token` : ''}`,
@@ -114,8 +142,9 @@ export function mount({
     modal(ticketLabel, `
       <div class="railTicket" style="--ink:${scene(entry.model || '').shadow}">
         <div class="railArt" aria-hidden="true">${illustration(entry.model)}</div>
-        <div><b dir="ltr">2026　/　#${full(entry.rank)}</b><h3>${title}</h3><p>${story}</p></div>
+        <div><b dir="ltr">2026　/　#${full(entry.rank)}</b><h3>${esc(title)}</h3><p>${esc(story)}</p></div>
       </div>
+      ${note(info)}
       <p>${publicAlias(entry)}　<strong dir="ltr">${full(entry.total)} Token</strong></p>
       ${details.map(line => `<p class="fine">${line}</p>`).join('')}
       ${entry.codexMinutes ? `<p class="fine">${timing}</p>` : ''}
@@ -154,10 +183,10 @@ export function mount({
     list.innerHTML = leaders.length ? `
       <div class="railTable">${leaders.map((row, i) => {
         const { title } = award(row, t);
-        const { actor, accent } = scene(row.model || '');
+        const { accent } = scene(row.model || '');
         return `<button class="railRow${row.alias === me?.alias ? ' railSelf' : ''}" data-row="${i}" data-rank="${full(row.rank)}">
           <span class="railNumber" dir="ltr">${String(row.rank).padStart(2, '0')}</span>
-          <span class="railAvatar" style="--tint:${accent}"><img loading="lazy" alt="" src="art/portrait-${actor}.webp"></span>
+          <span class="railAvatar" style="--tint:${accent}"><img loading="lazy" alt="" src="${portrait(row.model)}"></span>
           <span class="railAlias"><bdi>${esc(row.github ? '@' + row.github : row.alias)}</bdi><small>${row.model ? entryModel(row) : row.activeDays ? activeDayText(row.activeDays) : ''}</small></span>
           <span class="railAward">✦ ${title}</span>
           <span class="railTotal" dir="ltr">${fmt(row.total)} <small>Token</small></span>${arrow}

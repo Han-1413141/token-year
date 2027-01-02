@@ -33,16 +33,21 @@
     const block = el('div', null, 'yearInvite' + (end ? ' farewell' : ''));
     block.append(el('strong', end ? title : hello));
     if (end) block.append(el('span', ask));
-    const actions = el('div');
+    const info = window.YearValueText[lang].mission;
+    const actions = el('div', null, 'yearProjects');
     const hub = 'https://github.com/Han-1413141/';
     const primary = link('☆ ' + (end ? star : 'Token Year · GitHub'), hub + 'token-year');
     primary.setAttribute('aria-label', star + ' · GitHub');
-    actions.append(primary, link(site, origin + '/?lang=' + encodeURIComponent(lang)));
-    for (const project of ['ModelCost', 'AgentRates']) {
+    const year = el('div');
+    year.append(primary, link(site, origin + '/?lang=' + encodeURIComponent(lang)), el('span', info.year));
+    actions.append(year);
+    for (const [project, detail] of [['ModelCost', info.model], ['AgentRates', info.rates]]) {
+      const item = el('div');
       const repo = link(project, hub + project);
       repo.title = project + ' · GitHub';
       repo.setAttribute('aria-label', repo.title);
-      actions.append(repo);
+      item.append(repo, el('span', detail));
+      actions.append(item);
     }
     block.append(actions);
     return block;

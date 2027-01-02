@@ -259,28 +259,36 @@ details.mvPurpose { margin-block-start: 16px; padding-block-start: 10px; border-
 .mvOpen + .mvAbout { margin: 0 auto 22px; max-width: 78ch }
 #generateReport .mvAbout { margin: 0 0 18px }
 
-.yearInvite { display:flex; flex-wrap:wrap; align-items:center; gap:8px 24px; color:#c9dced; font:14px/1.65 system-ui,sans-serif; margin-block:18px; text-align:start; overflow-wrap:anywhere; }
+.yearInvite { display:flex; flex-direction:column; align-items:start; gap:8px; color:#c9dced; font:14px/1.6 system-ui,sans-serif; margin-block:18px; text-align:start; overflow-wrap:anywhere; }
 .yearInvite > strong { font-weight:500; color:#e2ebf8; }
-.yearInvite > div { display:flex; gap:4px 18px; align-items:center; flex-wrap:wrap; }
-.yearInvite a.mvLink { color:#ccdeef; text-decoration:none; padding-block:5px; white-space:normal; font-size:14px; }
-.yearInvite a.mvLink:first-child { color:#ffdf9b; font-weight:650; }
+.yearProjects { display:grid; width:100%; gap:12px; grid-template-columns:1.12fr 1fr 1fr; }
+.yearProjects > div { display:flex; flex-wrap:wrap; align-items:center; align-content:start; gap:0 14px; }
+.yearProjects span { flex-basis:100%; font-size:13px; color:#c1d2e6; text-wrap:pretty; }
+.yearInvite a.mvLink { color:#ccdeef; text-decoration:none; padding-block:4px; white-space:normal; font-size:14px; }
+.yearProjects > div > a:first-child { color:#ffdf9b; font-weight:650; }
 .yearInvite a.mvLink:hover { color:#fff; text-decoration:underline; text-underline-offset:4px; }
 .yearInvite a.mvLink:focus-visible { outline:2px solid #ffdc96; outline-offset:3px; }
-.yearInvite.farewell { flex-direction:column; align-items:start; padding:20px 22px; background:linear-gradient(110deg,#16334ce0,#091a3385); border:1px solid #efce932e; border-radius:17px; }
+.yearInvite.farewell { padding:20px 22px; background:linear-gradient(110deg,#16334ce0,#091a3385); border:1px solid #efce932e; border-radius:17px; }
 .yearInvite.farewell > strong { font:550 22px/1.5 Georgia,"KaiTi",serif; color:#ffebc7; }
-.yearInvite.farewell a:first-child { background:#ffe0a4; color:#0c2039; padding:8px 16px; border-radius:2em; }
-.yearInvite.farewell a:first-child:hover { background:#fff2cf; }
-.sheet .yearInvite { max-width:640px; flex-direction:column; align-items:start; gap:4px; text-shadow:0 1px 5px #041529; }
+.yearInvite.farewell .yearProjects > div:first-child > a:first-child { background:#ffe0a4; color:#0c2039; padding:6px 14px; border-radius:2em; text-shadow:none; }
+.yearInvite.farewell .yearProjects > div:first-child > a:first-child:hover { background:#fff2cf; }
+.sheet .yearInvite { max-width:670px; gap:4px; text-shadow:0 1px 5px #041529; }
 .sheet .yearInvite.farewell { order:6; }
-.sheet .yearInvite.farewell a:first-child { text-shadow:none; }
-main.wrap > .yearInvite:not(.farewell) { margin:0 0 14px; padding-inline:6px; justify-content:space-between; }
+main.wrap > .yearInvite:not(.farewell) { margin:0 0 14px; padding-inline:6px; gap:0; }
 main.wrap > .yearInvite.farewell { align-items:center; text-align:center; padding:30px 20px; }
-main.wrap > .yearInvite.farewell > div { margin-top:10px; justify-content:center; }
-@media(max-width:680px) {
-  .yearInvite > div { gap:4px 13px; }
-  .yearInvite, .yearInvite a.mvLink { font-size:13px; }
+main.wrap > .yearInvite.farewell .yearProjects { margin-top:10px; }
+main.wrap > .yearInvite.farewell .yearProjects > div { justify-content:center; }
+.yearInvite.farewell .yearProjects span { margin-top:4px; }
+@media(max-width:860px) {
+  .yearInvite,.yearInvite a.mvLink { font-size:13px; }
   .yearInvite.farewell { padding:16px; }
-  main.wrap > .yearInvite:not(.farewell) { gap:1px; }
+  .yearProjects { grid-template-columns:1fr; gap:3px; }
+  .yearProjects > div { column-gap:10px; }
+  .yearProjects span { flex:1 1 155px; }
+  .yearInvite.farewell .yearProjects { text-align:start; }
+  .yearInvite.farewell .yearProjects span { margin-top:0; }
+  main.wrap > .yearInvite.farewell .yearProjects > div { justify-content:start; }
+  .yearProjects > div:first-child span { flex-basis:100%; }
 }
 
 /* Local snapshots never imply that a balance is live. */

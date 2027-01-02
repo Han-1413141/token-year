@@ -38,9 +38,13 @@ test('both invitations are plain external links with no private fields or automa
     tag, children: [], append(...nodes) { this.children.push(...nodes); }, setAttribute() {},
   }) };
   runInNewContext(readFileSync(new URL('../public/value.js', import.meta.url), 'utf8'), { window, document });
+  runInNewContext(readFileSync(new URL('../public/value-text.js', import.meta.url), 'utf8'), { window });
   for (const end of [false, true]) {
     const node = window.YearValue.invitation('https://example.test', end);
-    const links = node.children.at(-1).children;
+    const projects = node.children.at(-1).children;
+    assert.equal(projects.length, 3);
+    assert.ok(projects.every(p => p.children.at(-1).tag === 'span' && p.children.at(-1).textContent));
+    const links = projects.flatMap(p => p.children.filter(el => el.tag === 'a'));
     const base = 'https://github.com/Han-1413141/';
     assert.deepEqual(links.map(a => a.href), [base + 'token-year', 'https://example.test/?lang=zh-CN', base + 'ModelCost', base + 'AgentRates']);
     for (const a of links) {
