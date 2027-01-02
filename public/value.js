@@ -52,10 +52,25 @@
     block.append(actions);
     return block;
   }
+  // Only visibly disclosed links can pass the separate price projection.
+  function pricingDisclosure() {
+    return location.protocol === 'file:' && window.top === window &&
+      document.getElementById('research-bridge')?.hasAttribute?.('data-has-quote')
+      ? window.YearValueText[document.documentElement.lang].pricingHelp.transfer : '';
+  }
+  function addResearchLink(container, copy, lang) {
+    const anchor = link(copy.research, window.YearPeers.destination + '/research/?lang=' + lang);
+    container.append(anchor);
+    const note = pricingDisclosure();
+    if (note) {
+      anchor.setAttribute('data-price-preview', '');
+      container.append(el('span', note, 'mvPricingNote'));
+    }
+  }
   // Reuse the existing preview bridge. Opening the link never submits the report.
   function researchInvitation(origin) {
     const lang = document.documentElement.lang;
-    const { study, mission } = window.YearValueText[lang];
+    const { study, mission, pricingHelp: feedback } = window.YearValueText[lang];
     const ready = location.protocol === 'file:' && window.top === window && document.getElementById('research-bridge');
     const card = el('aside', null, 'mvStudy');
     const title = el('h3', study.title);
@@ -71,7 +86,14 @@
     const privacy = el('details');
     privacy.append(el('summary', study.details), el('p', mission.studyScope),
       el('p', mission.briefPrivacy), el('p', study.receipt));
-    card.append(brand, head, el('p', study.opening), el('p', study.why), el('p', study.invite),
+    const benefits = el('div', null, 'mvStudyBenefits');
+    for (const label of [feedback.model, feedback.plan, feedback.choice]) benefits.append(el('span', label));
+    card.append(brand, head, benefits);
+    if (pricingDisclosure()) {
+      cta.setAttribute('data-price-preview', '');
+      card.append(el('p', feedback.transfer, 'mvStudyTransfer'));
+    }
+    card.append(el('p', study.opening), el('p', study.why), el('p', study.invite),
       el('strong', study.together, 'mvStudyClosing'), el('p', study.control, 'mvStudyControl'));
     if (!ready) privacy.append(el('p', study.manual));
     card.append(privacy);
@@ -85,8 +107,9 @@
     brand.setAttribute('aria-label', copy.title);
     note.append(brand, el('span', copy.story));
     if (document.getElementById('research-bridge')) {
-      note.append(document.createElement('br'), link(copy.research, window.YearPeers.destination + '/research/?lang=' + lang),
-        el('span', copy.preview));
+      note.append(document.createElement('br'));
+      addResearchLink(note, copy, lang);
+      note.append(el('span', copy.preview));
     }
     return note;
   }
@@ -123,7 +146,7 @@
       const visit = link('GitHub', href);
       visit.setAttribute('aria-label', name + ' · ' + copy.source + ' · GitHub');
       item.append(visit);
-      if (name === 'ModelCost') item.append(link(copy.research, window.YearPeers.destination + '/research/?lang=' + lang));
+      if (name === 'ModelCost') addResearchLink(item, copy, lang);
       if (name === 'AgentRates') {
         const calculator = link(copy.calculator, main + 'rates/?lang=' + lang + '#prices');
         calculator.setAttribute('aria-label', name + ' · ' + copy.calculator);
@@ -946,5 +969,5 @@
     show(Object.hasOwn(buttons, tab) ? tab : Object.keys(buttons)[0]);
     exit.focus();
   }
-  window.YearValue = Object.freeze({ open, overview, purpose, caption, invitation, researchInvitation });
+  window.YearValue = Object.freeze({ open, overview, purpose, caption, invitation, researchInvitation, pricingDisclosure });
 })();

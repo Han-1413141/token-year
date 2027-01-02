@@ -17,7 +17,7 @@ function installedVariants() {
 }
 
 // Personal reports embed the classic set. The leaderboard serves its own allow-list.
-// The downloadable demo uses the independent cast. The live sample is in app.js.
+// The downloadable demo keeps the independent cast outside its share cards.
 // Optional local scene art never enters the input records, JSON exports or site build.
 export function annualArt({ classic = true, includePersonas = false, scenes, models } = {}) {
   const art = new URL('art/', publicRoot);
@@ -26,12 +26,22 @@ export function annualArt({ classic = true, includePersonas = false, scenes, mod
   // this film will use. Reuse the exact same selection as the browser.
   const names = new Set(readdirSync(art).filter(name => name.endsWith('.webp')));
   const originals = new Set();
-  if (classic && existsSync(fanArt)) {
+  if (classic || includePersonas) {
+    // Only the Token report has a card maker. Index verified originals separately
+    // so a missing file can never turn an art/ fallback into a credited portrait.
+    if (includePersonas) assets.sharePortraits = {};
     for (const key of ModelReel.classicKeys) {
       const name = key + '.webp';
-      if (existsSync(new URL(name, fanArt))) {
+      const file = new URL(name, fanArt);
+      if (!existsSync(file)) continue;
+      if (classic) {
         originals.add(name);
         names.add(name);
+      }
+      if (includePersonas) {
+        const shareKey = classic ? key : 'share-' + key;
+        assets.sharePortraits[key] = shareKey;
+        if (!classic) assets[shareKey] = 'data:image/webp;base64,' + readFileSync(file, 'base64');
       }
     }
   }

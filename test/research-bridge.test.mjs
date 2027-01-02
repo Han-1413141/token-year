@@ -205,3 +205,41 @@ test('receiver revalidates compact JSON, including size, duplicate fields and ta
     site.idle();
   }
 });
+
+test('pricing is a separate, strictly shaped message only on the disclosed report button', async () => {
+  const { annualCost } = await import('../src/annual-cost.mjs');
+  const { economy } = annualCost({ asOf: '2026-12-31', daily: [
+    ['2026-12-31', 'dsh', 'gpt-6.3-astra', 1000000, { tokens: { input: 1000000 } }],
+  ] });
+  const js = inline(researchPreviewScript(research, economy));
+  let envelope;
+  for (const marked of [false, true]) {
+    const local = page(file), site = page(landing);
+    local.window.target = site.window;
+    site.window.opener = local.window;
+    local.load(js);
+    local.click(link, { target: { closest: () => ({
+      getAttribute: () => link, hasAttribute: key => marked && key === 'data-price-preview',
+    }) } });
+    site.receive();
+    local.emit(site.window, origin, local.sent[0][0]);
+    const [message, to] = site.sent[0];
+    assert.equal(to, origin);
+    assert.equal(message.text, text);
+    assert.equal(Boolean(message.quote), marked);
+    if (marked) envelope = message;
+    else assert.deepEqual(message, { type: 'token-year/research/preview', text });
+  }
+  const q = envelope.quote;
+  assert.equal(q.model, 'gpt-6.3-astra');
+  for (const quote of [q, null, { ...q, paid: 33 }, { ...q, coverage: 101 }, { ...q, rank: 0 },
+    { ...q, api: NaN }, { ...q, model: '/private/key' }, { ...q, alternative: { ...q.alternative, extra: true } }]) {
+    const site = page(landing), opener = page(file).window;
+    site.window.opener = opener;
+    site.context.onPreview = (value, info) => site.previews.push([value, info]);
+    site.receive();
+    site.emit(opener, 'null', { ...envelope, quote });
+    assert.deepEqual(site.previews, quote === q ? [[text, q]] : []);
+    site.idle();
+  }
+});

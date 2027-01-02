@@ -3,11 +3,12 @@ import { ResearchSchema } from '../public/research-schema.js';
 import { readFileSync } from 'node:fs';
 import { inlineResearchSchema } from './research-inline.mjs';
 import { annualArt } from './annual-art.mjs';
+import { feedbackQuote } from './feedback-quote.mjs';
 const root = new URL('../public/', import.meta.url);
 const read = (file, enc = 'utf8') => readFileSync(new URL(file, root), enc);
 
 // Keep the aggregate out of both report payloads and their existing export paths.
-export function researchPreviewScript(research) {
+export function researchPreviewScript(research, economy) {
   if (!research) return '';
   let text;
   try {
@@ -23,10 +24,12 @@ export function researchPreviewScript(research) {
     .replace("import { ResearchSchema } from './research-schema.js';", inlineResearchSchema)
     .replace(/^export /gm, '');
   const literal = JSON.stringify(text).replaceAll('<', '\\u003c');
+  const quote = feedbackQuote(economy);
+  const priceArg = quote ? ', ' + JSON.stringify(quote).replaceAll('<', '\\u003c') : '';
   return `<script id="research-bridge">(() => {
     'use strict';
     ${bridge}
-    bindResearchPreview(${literal});
+    bindResearchPreview(${literal}${priceArg});
   })();</script>`;
 }
 
@@ -50,7 +53,7 @@ export function offline(report, { preview = false, scenes, research, monitor } =
     .replace('<!--policy-->', `<meta http-equiv="Content-Security-Policy" content="${policy}">`)
     .replace(/<link rel="stylesheet" href="(style|history|value)\.css">/g, (_, name) => '<style>' + read(name + '.css') + '</style>')
     .replace('<!--payload-->', () => '<script id="payload" type="application/json">' + payload + '</script>' +
-      (classic && !preview && !report.preview ? researchPreviewScript(research) : ''))
+      (classic && !preview && !report.preview ? researchPreviewScript(research, report.economy) : ''))
     .replace(/<script src="([\w-]+\.js)"><\/script>/g, (_, name) =>
       (name === 'peers.js' ? `<script data-report-origin="${boardOrigin}">` : '<script>') + read(name) + '</script>')
     .replace('<script type="module" src="app.js"></script>', () => {

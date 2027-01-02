@@ -15,8 +15,14 @@ window.yearChapters = ({ $, get, intro, full, fmt, pct, esc, safeModel, arrow, m
   };
   const open = (hash, text) =>
     `<a class="portal" href="${siteURL(hash)}" target="_blank" rel="noopener noreferrer">${text} ↗</a>`;
-  const researchLink = () => open((window.YearPeers?.destination || 'https://year.modelcost-ai.com') + '/research/',
-    esc(window.YearValueText[window.YearLocale.code].mission.research));
+  const researchLink = () => {
+    const url = siteURL((window.YearPeers?.destination || 'https://year.modelcost-ai.com') + '/research/');
+    const name = esc(window.YearValueText[window.YearLocale.code].mission.research);
+    const note = window.YearValue?.pricingDisclosure?.();
+    if (!note) return open(url, name);
+    return `<a class="portal" data-price-preview href="${url}" target="_blank" rel="noopener noreferrer">${name} ↗</a>
+      <span class="fine mvPricingNote">${esc(note)}</span>`;
+  };
   const action = (name, label) => `<button class="minor" data-act="${name}">${label} ${arrow}</button>`;
   const costLink = () => costText
     ? `<a class="portal" href="./cost-year-2026.html?lang=${window.YearLocale.code}">${esc(costText.title)} →</a>`

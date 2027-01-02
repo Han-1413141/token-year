@@ -8,6 +8,7 @@
   <meta name="theme-color" content="#fafaf7">
   <title>Contribute AI task statistics · ModelCost</title>
   <link rel="stylesheet" href="./study.css">
+  <script defer src="../value-text.js"></script>
   <script type="module" src="./study.js"></script>
 </head>
 <body>
@@ -26,9 +27,46 @@
   </header>
   <main class="wrap">
     <noscript>请启用 JavaScript 以在本机预览统计。 Enable JavaScript to preview your statistics locally.</noscript>
+    <section id="insights" aria-labelledby="advice-title">
+      <div class="advice-head">
+        <div>
+          <p id="advice-context"></p>
+          <h1 id="advice-title" tabindex="-1"></h1>
+          <p id="advice-subtitle"></p>
+        </div>
+        <button id="advice-action" type="button" class="primary"></button>
+      </div>
+      <div class="advice-cards">
+        <article class="model-card">
+          <h2 id="model-label"></h2>
+          <div id="model-value"></div>
+        </article>
+        <article class="plan-card">
+          <div class="plan-summary">
+            <h2 id="plan-label"></h2>
+            <div id="plan-value"></div>
+          </div>
+          <div id="calculator" hidden>
+            <div class="amounts">
+              <label><span id="api-label"></span><input id="api-amount" inputmode="decimal" maxlength="15" dir="ltr" autocomplete="off" placeholder="0.00" aria-describedby="plan-scope"></label>
+              <label><span id="paid-label"></span><input id="paid-amount" inputmode="decimal" maxlength="15" dir="ltr" autocomplete="off" placeholder="0.00" aria-describedby="plan-scope"></label>
+            </div>
+            <output for="api-amount paid-amount" id="plan-result"></output>
+            <p id="plan-scope"></p>
+          </div>
+        </article>
+        <article class="choice-card">
+          <h2 id="choice-label"></h2>
+          <div id="choice-value"></div>
+        </article>
+      </div>
+      <p id="advice-note"></p>
+    </section>
+    <details id="privacy-info">
+    <summary id="privacy-label"></summary>
     <section class="intro">
       <div>
-        <h1 data-text="title">Contribute AI task statistics</h1>
+        <h2 data-text="title">Contribute AI task statistics</h2>
         <p class="lead" data-text="purpose"></p>
         <div class="privacy">
           <svg width="20" height="22" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
@@ -65,6 +103,7 @@
         <button type="button" data-text="copy"></button>
       </div>
       <p role="status"></p>
+    </details>
     </details>
     <div id="flow">
       <div id="instructions" class="steps">

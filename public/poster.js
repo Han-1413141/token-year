@@ -49,12 +49,12 @@
     if (id === 'mimo') return art + '  甶丶    /    CC BY-NC';
     const design = id === 'deepseek' ? L('原型', 'Design', '原案') + '  上善无形    ' : '';
     const license = ['deepseek', 'gpt', 'claude', 'grok'].includes(id)
-      ? 'CC BY-NC-SA 4.0'
+      ? L('透明版', 'Cutout', '透過版') + '  JAdpp    /    CC BY-NC-SA 4.0'
       : L('非商业分享', 'Noncommercial sharing', '非営利での共有のみ');
     return design + art + '  ZipZipPipe    /    ' + license;
   }
 
-  function render(c, { scene, portrait, portraitId, classic, qr, host, fmt, stats, showModel, modelIcon, night, heat }) {
+  function render(c, { scene, portrait, portraitId, qr, host, fmt, stats, showModel, modelIcon, night, heat }) {
     c.save();
     // Artwork uses absolute left edges. Keep the text direction for shaping and
     // punctuation, but don't let "start" move Arabic and Hebrew off the canvas.
@@ -241,7 +241,7 @@
         if (modelIcon) c.drawImage(modelIcon, 75, y - 32, 38, 38);
         text(model, modelIcon ? 124 : 74, y, 'bold 38px ' + sans, white, modelIcon ? 416 : 466);
       }
-      text(classic ? credit(portraitId) : 'ModelCost   ·   AI illustration', 75, heat ? 1138 : 1236, '23px ' + sans, '#c4d1e0', 1030);
+      text(credit(portraitId), 75, heat ? 1138 : 1236, '23px ' + sans, '#c4d1e0', 1030);
     } else {
       background(1024, 0.87);
       fade(0, 466, 0, 915, [
@@ -292,7 +292,7 @@
     boardOrigin,
     unpublished,
     initialPortrait,
-    classic,
+    sharePortrait,
     characterCard,
     stats,
   }) {
@@ -356,9 +356,10 @@
     let revision = 0,
       illustrated = characterCard;
     function load(key, src) {
+      if (!src) return Promise.reject(new Error('Missing artwork: ' + key));
       if (!images.has(key)) {
         const i = new Image();
-        i.src = src || asset(key);
+        i.src = src;
         images.set(
           key,
           i
@@ -413,13 +414,16 @@
       try {
         const svg = settings.showModel && stats.modelFamily && window.ModelReel?.mark(stats.modelFamily);
         const image = svg && svg.replaceAll('currentColor', gold).replaceAll('1em', '64');
+        const backdrop = illustrated ? sceneId : 'cover';
+        const key = 'portrait-' + portraitId;
+        const source = illustrated && sharePortrait(key);
         const [scene, portrait, modelIcon] = await Promise.all([
-          load(illustrated ? sceneId : 'cover'),
-          illustrated ? load('portrait-' + portraitId) : null,
+          load(backdrop, asset(backdrop)),
+          illustrated ? load(key, source) : null,
           image ? load('model-icon', 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(image)).catch(() => null) : null,
         ]);
         if (!current()) return;
-        render(ctx, { ...settings, scene, portrait, modelIcon, classic });
+        render(ctx, { ...settings, scene, portrait, modelIcon });
         const subject = portrait ? label : L('月夜列车', 'Moonlit train', '月夜の列車');
         canvas.setAttribute('aria-label', subject + ' · ' + L('微信分享卡', 'WeChat card', 'WeChat用カード'));
         const png = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));

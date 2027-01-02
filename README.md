@@ -66,7 +66,11 @@ The annual report prepares 789 fields locally by default. No extra command is ne
 
 **When you confirm, ModelCost receives the 789 grouped statistics and any redacted task summaries you keep in the preview for private research.** Generating or previewing the report does not submit data. To share statistics alone, click **Remove all summaries** first.
 
-Click [Preview 789 fields](https://year.modelcost-ai.com/research/?lang=en) from either report. If it is empty, choose `modelcost-summary.json` from the report folder. Expand **Ask an agent to audit the upload** to copy the audit prompt.
+Open the [sharing preview](https://year.modelcost-ai.com/research/?lang=en) at the end of either report. The three feedback cards appear before confirmation and again after a successful submission. Expand the privacy details for the audit prompt.
+
+When pricing is available, this link passes public model names, estimates, coverage and price rank to a new tab in the same browser. Prices use the annual input, cache and output mix. Outcome counts describe model families. Compare plan payments with the API cost for the same usage and period. The calculation and amounts you enter stay out of the submission. Reopen the report to see the figures again without resubmitting.
+
+If the preview is empty, select `modelcost-summary.json` from the report folder. A standalone file only supports grouped findings and manual cost comparison.
 
 - **Grouped statistics** cover the input source, task category and subtype, estimated complexity, model family, code structure, tool calls, retries, usage, cost and acceptance. They include counts for recognized public model versions and API names.
 - **Counts for the same task** are optional in v2 (`group.links`). The 789 columns stay the same. Your device checks 16 predefined pairs of cost, process and outcome measures. One pair counts tasks that passed initial acceptance and were later used after edits. Both values must come from the same record. Within each group, counts below 5 are hidden and the rest are rounded down to multiples of 5. They contain no itemized charges or task IDs and cannot be matched to individual summaries. Older files still work.

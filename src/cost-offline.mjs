@@ -29,7 +29,7 @@ export function costOffline(cost, { scenes, preview = false, research, monitor }
     .replace(
       '<!--app-->',
       () =>
-        (!cost.demo && !preview && !cost.preview ? researchPreviewScript(research) : '') +
+        (!cost.demo && !preview && !cost.preview ? researchPreviewScript(research, cost.economy) : '') +
         ['../public/icons.js', '../public/reel.js', '../public/history.js', '../public/value-text.js', '../public/peers.js', '../public/value.js', './cost/sky.js', './cost/app.js']
           .map((name) => (name === '../public/peers.js' ? `<script data-report-origin="${boardOrigin}">` : '<script>') +
             (name === '../public/reel.js' || name === './cost/sky.js' ? load(name).replace(/^export /gm, '') : load(name)) + '</script>').join('\n'),

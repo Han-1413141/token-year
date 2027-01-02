@@ -294,6 +294,7 @@ details.mvPurpose { margin-block-start: 16px; padding-block-start: 10px; border-
 }
 .mvStudy a.mvLink {
   display: inline-block;
+  min-height: 44px;
   max-width: 100%;
   padding: 14px 22px;
   border-radius: 32px;
@@ -421,3 +422,41 @@ main.wrap > .yearInvite.farewell .yearProjects > div { justify-content:center; }
 #mcValue .mvQuotaTime { display: flex; justify-content: space-between; gap: 0 10px; flex-wrap: wrap; color: var(--soft); font-size: 14px }
 #mcValue .mvExpired { display: inline-block; color: var(--soft); margin-top: 8px; font-size: 13px }
 #mcValue .mvCommand { display: inline-block; margin-bottom: 14px; color: var(--warm); direction: ltr; unicode-bidi: isolate }
+
+.mvStudyBenefits { display: flex; flex-wrap: wrap; gap: 7px; counter-reset: benefit; }
+.mvStudyBenefits span {
+  flex: 1 1 8.2rem;
+  color: #dbf6f3;
+  background: #37657554;
+  border: 1px solid #a9ded732;
+  border-radius: 10px;
+  padding: 9px 10px;
+  font-size: 14px;
+  line-height: 1.45;
+  font-weight: 600;
+}
+.mvStudyBenefits span::before { counter-increment: benefit; content: counter(benefit,decimal-leading-zero) " "; color: #ffda95; font: 12px/1.5 monospace; }
+.mvStudy p.mvStudyTransfer { font-size: 13px; color: #b7dcd8; }
+.mvPricingNote { display: block; flex-basis: 100%; margin-block: 4px; line-height: 1.5; }
+@media (min-width: 1050px) {
+  #journey .sheet.p10 {
+    width: 100%; max-width: 1350px; margin-inline: auto;
+    display: grid; grid-template-columns: minmax(0, 43fr) minmax(0, 57fr);
+    column-gap: clamp(24px, 4vw, 70px); grid-template-rows: repeat(5,auto) 1fr;
+    align-items: start;
+  }
+  .p10 > * { grid-column: 1; min-width: 0; }
+  #journey .p10 .mvStudy { grid-column: 2; grid-row: 1 / 7; margin: 0; padding: clamp(16px,1.55vw,24px); }
+  #journey .p10 h2 { font-size: clamp(32px,3.15vw,53px); }
+  .p10 .ticket { max-width: 100%; }
+  .p10 .ticket .travelFriend { width: 80px; height: 80px; inset-inline-end: -50px; }
+  #journey .p10 .outbound { gap: 10px 18px; }
+  .p10 .mvStudyHead { margin: 6px 0 12px; }
+  .p10 .mvStudy a.mvLink { padding: 12px 16px; font-size: 15px; }
+}
+@container (max-width: 460px) {
+  .mvStudyBenefits { gap: 4px; }
+  .mvStudyBenefits span { flex-basis: 100%; padding: 4px 10px; font-size: 13px; }
+  .mvStudyHead { gap: 8px; margin-block: 5px 9px; }
+  .mvStudyHead a.mvLink { padding-block: 10px; }
+}

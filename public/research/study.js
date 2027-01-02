@@ -2,6 +2,7 @@ import { status, submit, withdraw } from './transport.js';
 import { ResearchSchema } from '../research-schema.js';
 import { receiveResearchPreview } from '../research-bridge.js';
 import { strings } from './strings.js';
+import { feedbackPanel } from './feedback.js';
 
 const el = id => document.getElementById(id);
 const language = el('language');
@@ -70,6 +71,7 @@ let operation = '';
 let message = '';
 let fileMessage = '';
 let generation = 0;
+const feedback = feedbackPanel();
 
 for (const [code, name] of Object.entries(names)) {
   if (!Object.hasOwn(strings, code)) continue;
@@ -156,9 +158,11 @@ function summary(text) {
     })) } : {}),
   };
 }
-function resetPreview() {
+function resetPreview(confirmed = false) {
   generation++;
   payload = null;
+  if (confirmed) feedback.confirm();
+  else feedback.load(null);
   clearEditor();
   showScope();
   fileMessage = '';
@@ -186,16 +190,18 @@ async function selectFiles(files) {
     const bytes = await file.arrayBuffer();
     if (generation !== current) return;
     payload = summary(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
+    feedback.load(payload);
     fileMessage = '';
     el('file-status').textContent = '';
     drawPreview();
     sync();
-    el('preview-heading').focus();
+    feedback.focus();
   } catch {
     if (generation !== current) return;
     resetPreview();
     fileMessage = 'invalid';
     el('file-status').textContent = t.invalid;
+    el('choose').focus();
   }
 }
 el('choose').addEventListener('click', () => el('file').click());
@@ -803,6 +809,7 @@ function sync() {
   el('briefs').disabled = mutating();
   el('submit').disabled = busy || !receipt || !approved();
   el('submit').textContent = operation === 'sending' ? t.sending : saved ? t.replace : t.submit;
+  feedback.show(lang, t, saved, mutating());
 }
 function sameReceipt(a, b) {
   return a.revision === b.revision && a.saved === b.saved && (!a.saved || (a.groups === b.groups && a.tasks === b.tasks));
@@ -818,6 +825,7 @@ async function request(action) {
   sync();
   try {
     const latest = await status();
+    if (feedback.sent && (!receipt || !sameReceipt(latest, receipt))) feedback.load(null);
     if (action === 'loading') {
       receipt = latest;
     } else if (current !== generation || !sameReceipt(latest, receipt)) {
@@ -829,10 +837,11 @@ async function request(action) {
       receipt = action === 'sending' ? await submit(snapshot, latest) : await withdraw(latest);
       if (receipt.saved !== (action === 'sending')) throw new Error();
       if (!receipt.saved) message = 'withdrawn';
-      resetPreview();
+      resetPreview(receipt.saved);
     }
   } catch (error) {
     // A lost response may mean the write succeeded. Block retries until GET resolves.
+    if (feedback.sent) feedback.load(null);
     receipt = null;
     message = ['local', 'limit', 'invalid', 'busy'].includes(error?.code) ? error.code : 'network';
     // Preserve redactions and edits only in this tab. Re-check both status
@@ -841,7 +850,8 @@ async function request(action) {
   } finally {
     operation = '';
     sync();
-    if (action !== 'loading') el('receipt-heading').focus();
+    if (feedback.sent && action === 'sending') feedback.focus();
+    else if (action !== 'loading') el('receipt-heading').focus();
   }
 }
 el('submit').addEventListener('click', () => request('sending'));
@@ -864,12 +874,14 @@ window.addEventListener('pageshow', event => {
 });
 translate();
 request('loading');
-receiveResearchPreview(text => {
+receiveResearchPreview((text, quote) => {
   if (mutating() || generation !== 0 || payload) return;
   try {
     payload = summary(text);
+    feedback.load(payload, quote);
     drawPreview();
     sync();
+    feedback.focus();
   } catch {
     resetPreview();
     fileMessage = 'invalid';

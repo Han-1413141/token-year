@@ -90,6 +90,31 @@ function hitRate({ input, cacheRead, cacheWrite }) {
   return allInput ? cacheRead / allInput : null;
 }
 
+// Reprice the full partition before scaling. Rounding to a million tokens
+// first could erase a small bucket that the candidate cannot actually price.
+export function benchmarkPrice(name, usage) {
+  const route = routes.get(name.toLowerCase());
+  if (!route || route.model !== name) return null;
+  const { quote } = auditor.calculateRecord({
+    ...route,
+    usage,
+    timestamp: database.publishedAt,
+    serviceTier: 'standard',
+  });
+  if (!quote.priced || quote.incomplete || quote.simulated || !quote.sourceUrl || !quote.checkedAt) return null;
+  if (usage.cacheRead && quote.cacheReadSource !== 'published') return null;
+  // A published default short write tariff is usable even when the original
+  // TTL was not logged. Never borrow another rate or a reference estimate.
+  const card = database.providers[route.provider].models[name];
+  const reference = card.cacheWriteReference || card.cny?.cacheWriteReference;
+  if (usage.cacheWrite && (quote.rates.cacheWrite == null || reference)) return null;
+  return {
+    provider: route.provider,
+    cny: convert(quote.currency, quote.total),
+    cacheWriteTTL: usage.cacheWrite ? quote.cacheWriteTTL ?? null : null,
+  };
+}
+
 function economy({ priced, models, total, covered, cny }) {
   if (!covered) return null;
   // A model may appear under several casings. Count its catalogue ID only once.
@@ -106,23 +131,9 @@ function economy({ priced, models, total, covered, cny }) {
   const ranking = [];
   let cheapest = null;
   for (const [name, item] of priced) {
-    // Reprice the full partition before scaling. Rounding to a million tokens
-    // first could erase a small bucket that the candidate cannot actually price.
-    const route = routes.get(name.toLowerCase());
-    const { quote } = auditor.calculateRecord({
-      ...route,
-      usage,
-      timestamp: database.publishedAt,
-      serviceTier: 'standard',
-    });
-    if (!quote.priced || quote.incomplete || quote.simulated || !quote.sourceUrl || !quote.checkedAt) continue;
-    if (usage.cacheRead && quote.cacheReadSource !== 'published') continue;
-    // A published default short write tariff is usable even when the original
-    // TTL was not logged. Never borrow another rate or a reference estimate.
-    const card = database.providers[route.provider].models[name];
-    const reference = card.cacheWriteReference || card.cny?.cacheWriteReference;
-    if (usage.cacheWrite && (quote.rates.cacheWrite == null || reference)) continue;
-    const amount = convert(quote.currency, quote.total);
+    const price = benchmarkPrice(name, usage);
+    if (!price) continue;
+    const amount = price.cny;
     if (cheapest === null || amount < cheapest) cheapest = amount;
     ranking.push({
       name,
@@ -132,7 +143,7 @@ function economy({ priced, models, total, covered, cny }) {
       cnyPerMillion: (amount * 1e6) / covered,
       ownCnyPerMillion: (item.cny * 1e6) / item.covered,
       cacheHitRate: hitRate(item.usage),
-      cacheWriteTTL: usage.cacheWrite ? quote.cacheWriteTTL ?? null : null,
+      cacheWriteTTL: price.cacheWriteTTL,
     });
   }
   ranking.sort((a, b) => a.cnyPerMillion - b.cnyPerMillion || a.name.localeCompare(b.name, 'en'));

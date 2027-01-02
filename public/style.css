@@ -1365,6 +1365,16 @@ dialog.share {
 .shareSetup {
   min-width: 0;
 }
+@media (max-width: 800px) {
+  dialog.share { padding: 16px; overflow-y: auto; }
+  .share #panel h2 { font-size: 22px; padding-inline-end: 34px; }
+  .shareGrid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  #poster { width: min(100%, 34dvh); }
+  #panel .shareGrid .shareCast:not([hidden]) { grid-template-columns: 40px minmax(0, 1fr) 40px; }
+  #panel .shareGrid .shareCast select { width: 100%; min-width: 0; padding-inline: 6px; }
+  #panel .shareGrid .actions { flex-wrap: wrap; gap: 10px 16px; }
+  .shareSetup { overflow-wrap: anywhere; }
+}
 .shareTabs {
   display: grid;
   grid-template-columns: 1fr 1fr;

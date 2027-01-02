@@ -217,7 +217,7 @@ import { boardOrigin } from './site.js';
       <div class="castControls"><button class="minor" data-figure="${pictureIndex - 1}">← ${L('上一张', 'Previous', '前へ')}</button>
       <button class="textbtn" data-act="gallery">${L('全部立绘', 'Gallery', '一覧')}　${two(pictureIndex + 1)} / ${galleryItems.length}</button>
       <button class="minor" data-figure="${pictureIndex + 1}">${L('下一张', 'Next', '次へ')} →</button></div>
-      ${data ? `<button class="castShare textbtn" data-act="shareCharacter">${L('用她制作微信分享卡', 'Make a WeChat card with this portrait', 'このイラストで WeChat 用カードを作る')} ↗</button>` : ''}`,
+      ${data ? `<button class="castShare textbtn" data-act="shareCharacter">${L('微信分享', 'Share on WeChat', 'WeChat で共有')} · ${L('经典版', 'Classic edition', 'クラシック版')} ↗</button>` : ''}`,
       'castDetail',
     );
     setPortrait(panel.querySelector('.figureStage'), pictureIndex);
@@ -1222,6 +1222,12 @@ import { boardOrigin } from './site.js';
     // A file: opener has an opaque origin. Only this constant ready signal is broadcast.
     opener.postMessage('token-year/ready', '*');
   }
+  function sharePortrait(key) {
+    if (!window.ModelReel.classicKeys.includes(key)) return;
+    if (!offline) return window.ModelReel.siteAsset(key);
+    const embedded = boot?.assets?.sharePortraits?.[key];
+    return embedded && boot.assets[embedded];
+  }
   function share(chosen = null) {
     if (!data) return;
     const top = data.models[0];
@@ -1236,7 +1242,7 @@ import { boardOrigin } from './site.js';
       boardOrigin,
       unpublished,
       initialPortrait: chosen ?? Math.max(0, defaultPortrait),
-      classic,
+      sharePortrait,
       characterCard: chosen !== null,
       stats: {
         total: data.total,

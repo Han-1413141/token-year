@@ -90,6 +90,7 @@ for (const name of [
   'research/index.html',
   'research/strings.js',
   'research/study.js',
+  'research/feedback.js',
   'research/study.css',
   'research/transport.js',
   'history.css',
