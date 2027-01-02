@@ -3,7 +3,10 @@ from __future__ import annotations
 
 import re
 
+from . import request_detail as detail
+from .context_signals import _FILE, _RELATIVE_FILE
 from .features import _FIRST_CHARS, _MAX_MESSAGES, _read
+from .redaction import _URL
 from .semantic_context import (
     ANALYSIS_PHRASES, CHECK_RULES, COMBINED_CHECKS, DELIVERY_RULES, EDIT_RULES, GOAL_RULES,
     analysis_phrases, condense, rule as _rule,
@@ -288,6 +291,10 @@ _INJECTED = re.compile(
     r"\s*#\s*agents\.md\b)", re.I | re.M)
 _PAYLOAD = re.compile(
     r"(?:^|[。！？;!?\n，,])\s*(?:[-*]\s*)?(?:"
+    r"(?:这是|下面是|以下是|仅是|例如)(?:一个|一些|一段|我的)?(?:测试)?(?:示例|样例|例子|实例|范例)(?:[,，:\n]|$)|"
+    r"(?:请|请你|请帮我)?(?:查看|检查|核对|审阅|审查|分析|评估)(?:一下)?(?:以下|如下|下面|这些|这段|下列|这份).{0,12}[:\n]|"
+    r"(?:用户输入|用户原文|用户请求|转发内容|终端输出|错误日志|工具返回|助手回复|原始消息|聊天记录|"
+    r"user (?:input|message|request)|tool (?:output|result)|assistant (?:response|reply))(?:如下|是|为)?\s*[:\n]|"
     r"(?:请|请你|请帮我)?(?:不要|禁止|无需|不需要|请勿|不用|不得|不必)(?:做|执行|实现|包括|涉及)?"
     r"(?:以下|下列|这些|事项|操作|内容|范围)[^。;,\n:]{0,18}[:\n]|"
     r"(?:输入|示例|例子|样例|引用|参考材料|原话|客户原话|邮件内容|聊天内容|代码示例|代码片段|样例代码|"
@@ -316,15 +323,18 @@ _NEGATIVE_ACTION = (
 )
 _DENIAL = re.compile(
     _NEGATIVE_ACTION + r"|"
+    r"不(?:发版|上线|推送|更改|替换|变更|查找|处理|合并|打开|安装|下载|清理|删除|写入|改动)|"
     r"不用|无需|不需要|不必|不要求|不打算|先不|暂不|禁止|取消|不再|不要|不得|不用再|"
-    r"不(?:做|用|必|要|想|准|允许|保留|兼容|提供|进行|支持|执行|迁移|提交|导出|联调|上传|是)|"
+    r"不(?:做|用|必|要|想|准|允许|保留|兼容|提供|进行|支持|执行|迁移|提交|导出|联调|上传)|(?<!是)不是|"
     r"(?:^|请|先|也|还|就)别|请勿|没要求|并非|假如|如果|假设|比如|例如|尚未|还没|并未|"
     r"\b(?:not|never|avoid|without|no need|don't|cannot|can't|cancel|skip|suppose|imagine|if)\b")
 # “比较甲而非乙”保留甲。排除项截至本分句，既不参与指标合并，也不遮掉下一项明确要求。
 _SENTENCE = re.compile(
     r"(?:而非|而不是|\b(?:instead +of|rather +than)\b)[^，,;；。.!?！？\n]*|"
     r"但是|但(?=[不只需应要请仍改])|而是|(?<![a-z])but(?![a-z])|[;；。！？!?\n]+|\.(?:\s|$)")
-_CLAUSE = re.compile(r"[,，]+|(?=" + _NEGATIVE_ACTION + r")")
+_CLAUSE = re.compile(
+    r"[,，]+|(?=" + _NEGATIVE_ACTION + r")|(?:并且|然后|并|再)(?=(?:检查|验证|核对|确认|查看).{0,12}(?:是否|能否|有没有))|"
+    r"\band (?=(?:check|verify|confirm) (?:if|whether)\b)")
 _META = re.compile(r"^(?:#|//|/\*|(?:样例|示例|原话|引用|脚本|代码|客户|客服|参考材料|原文|记录|例子|"
                    r"example|sample|quoted text|source text|customer|system|developer|shell|code)\s*[:：])")
 _MENTION = re.compile(
@@ -336,11 +346,66 @@ _ONLY_MENTION = re.compile(
     r"只(?:需要|要|需|用|是|想)?(?:解释|讲解|说明|告诉我|问|知道|了解)|怎么|如何|为什么|例如|示例|样例|举例|假设|教程|"
     r"(?:审查|检查|核查|审核|评审).{0,32}(?:脚本|代码|需求).{0,12}(?:是否|正确性|合理性)|"
     r"已(?:经|完成)|曾经|此前|\b(?:explain|why|how to|how can|example|tutorial|already|previously|should we)\b")
-_RESUME = re.compile(r"^(?:只需|只要|请|仍要|改为|改成|需要|要保留|保留|保持|并保留|另请|please\b|keep\b|preserve\b)")
+_RESUME = re.compile(r"^(?:只需|只要|你|帮我|告诉我|说明|请教|麻烦|请|仍要|改为|改成|需要|要保留|保留|保持|并保留|另请|please\b|keep\b|preserve\b)")
+_ENVELOPE = re.compile(r"^# (?:files (?:mentioned by the user|in [^:\n]{1,40})|context from my ide(?: setup)?):")
+_ATTACHMENT = re.compile(r"(?:^|(?<=[。，,;\n]))\s*(?:附件|文件名|文件路径|文件列表|attachments?|file ?names?)\s*:[^。，,;\n]*")
+_EXAMPLE = re.compile(r"(?:实例|样本|范例|举个例子|举例说明|案例|示例|样例|例子)(?:说明|内容|输入|如下)?\s*[:\n]|"
+                      r"\b(?:sample|example|illustration)(?: text| input)?\s*:")
+_BODY = re.compile(r"^## my request(?: for codex)?:[ \t]*", re.M)
+_LINK_ACTION = re.compile(r"(?:(?:请|你|帮我|先|麻烦|直接|请你){0,4}(?:打开|查看|看一下|看看|看下|下载|安装|阅读|读一下|检查|浏览|总结|归纳|概括)|"
+                          r"(?:please )?(?:open|read|review|check|inspect|install|download|summari[sz]e))\s*:?", re.I)
+_ONE_LINK = re.compile(_LINK_ACTION.pattern + r"\s*(?:" + _URL.pattern + r")[。.]?", re.I)
+_SELF = re.compile(
+    r"(?<!帮)(?:我|我们|本人)(?:会|要|将|可以|想)?(?:来(?!自|说|看|请教|问|找)|自己|自行|亲自|负责|正在|刚刚)|"
+    r"(?<!帮)(?:我|我们|本人)(?:会|将|刚|已|之前|刚才|曾经)(?:安装|运行|提交|发布|部署|下载|上传|调整|更新|执行|修改|修复|写|测试|合并|推送|处理|打开|备份)|"
+    r"\b(?:i|we)(?:[']ll| will| am going to| are going to| have just| already| just| plan to)\b|\b(?:myself|ourselves)\b")
 
 
-def _positive(text):
-    """按用户消息切开否定和转述范围，改写对象只交给文稿规则处理。"""
+def request_text(message):
+    """取得可归属的请求正文。保留在内存里做判断，不能记录或导出。"""
+    text = _first({"messages": [message]})
+    # 链接在净化器中整体移除。仅在“短动词 + 唯一链接”占满消息时保留载体。
+    if _LINK_ACTION.fullmatch(text):
+        original, _, cut = _read(message.get("content"), _FIRST_CHARS)
+        if not cut and _ONE_LINK.fullmatch(original.strip()):
+            text += " 指定链接"
+    # 附件标题和编辑器上下文经常含有类似指令的文件名。只接收唯一的标准正文标记。
+    if _ENVELOPE.match(text):
+        parts = _BODY.split(text)
+        if len(parts) != 2 or _PAYLOAD.search(parts[0]):
+            return ""
+        text = parts[1]
+    text = _ATTACHMENT.sub("", text)
+    if "." in text:
+        # 仅当后接明确转换指令时保留文档类型，永不保留文件名或当中的动词。
+        def mask_file(m):
+            if m[1].lower() in ("doc", "docx", "odt", "rtf") and re.match(r"\s*(?:转成|转为|转换为|导出为)\s*pdf", m.string[m.end():]):
+                return " 文档 "
+            return " "
+        text = _FILE.sub(mask_file, _RELATIVE_FILE.sub(mask_file, text))
+    return _EXAMPLE.split(_PAYLOAD.split(text, maxsplit=1)[0], maxsplit=1)[0].strip()
+
+
+def first_request(raw):
+    """与分项使用同一首问边界。无文本来源返回 None；有首问但被屏蔽则为空串。"""
+    if type(raw) is not dict or "settlement" in raw or type(raw.get("messages")) is not list:
+        return None
+    if _forwarded(raw):
+        return ""
+    for message in raw["messages"][:_MAX_MESSAGES]:
+        if type(message) is not dict or message.get("role") != "user":
+            continue
+        if _forwarded(message) or message.get("_answer") or message.get("isMeta") or message.get("isCompactSummary"):
+            return ""
+        text, _, cut = _read(message.get("content"), _FIRST_CHARS)
+        if cut or _PRIVATE.search(text) or _INJECTED.search(text):
+            return ""
+        return _CHANGE.split(request_text(message), maxsplit=1)[0].strip()
+    return None
+
+
+def _positive(text, *, discussions=None):
+    """分离肯定动作与咨询。分组位置只在本机用于插回询问，不输出原句。"""
     groups, edits = [], []
     for sentence in _SENTENCE.split(re.sub(r"\bvs\.(?=\s)", "versus", text)):
         current = []
@@ -349,8 +414,16 @@ def _positive(text):
             part = part.strip()
             if not part or (blocked and not _RESUME.match(part)):
                 continue
-            blocked = bool(_DENIAL.search(part) or _META.match(part) or _ONLY_MENTION.search(part))
-            if not blocked:
+            denied = _DENIAL.search(part)
+            # “check if”中的 if 是核查内容，不是“如果满足条件就执行”。
+            if denied and denied[0] == "if" and detail.check(part):
+                denied = _DENIAL.search(part, denied.end())
+            blocked = bool(denied or _META.match(part) or _SELF.search(part))
+            if not blocked and detail.discussion(part):
+                if discussions is not None:
+                    discussions.append((len(groups) + bool(current), part))
+                blocked = bool(_ONLY_MENTION.search(part))
+            elif not (blocked or _ONLY_MENTION.search(part) or detail.background(part)):
                 _, actions = _segments(part)
                 if actions:
                     edits.append(actions)
@@ -358,6 +431,8 @@ def _positive(text):
                     current.append(actions)
                     continue
                 blocked = not any(pattern.search(actions) for _, pattern in EDIT_RULES)
+            else:
+                blocked = True
             if current:
                 groups.append("，".join(current))
                 current = []
@@ -376,22 +451,22 @@ def _instructions(raw):
     requests = []
     remaining = 32_768
     for message in messages[:_MAX_MESSAGES]:
-        if type(message) is not dict or message.get("role") != "user" or message.get("_answer"):
+        if type(message) is not dict or message.get("role") != "user":
             continue
-        if _forwarded(message) or message.get("isMeta") or message.get("isCompactSummary"):
-            continue
+        if message.get("_answer") or _forwarded(message) or message.get("isMeta") or message.get("isCompactSummary"):
+            break
         if len(requests) >= 12 or remaining <= 0:
             break
         original, _, cut = _read(message.get("content"), min(_FIRST_CHARS, remaining))
         if cut or _PRIVATE.search(original) or _INJECTED.search(original):
             break
         remaining -= len(original)
-        text = _first({"messages": [message]})
-        text = _PAYLOAD.split(text, maxsplit=1)[0].strip()
+        text = request_text(message)
         change = _CHANGE.search(text)
         if change:
             text = text[:change.start()].strip()
-        if _REVOKED.search(text) or (requests and _DENIAL.match(re.sub(r"^(?:请|现在|这次|please )", "", text))):
+        if (_REVOKED.search(text) and not (detail.question(text) or detail.background(text) or _SELF.search(text))) or (
+                requests and _DENIAL.match(re.sub(r"^(?:请|现在|这次|please )", "", text))):
             return []  # 后文可能撤销原要求，无法稳妥确定生效部分。
         if not text or (requests and not _EXTRA.match(text)):
             break

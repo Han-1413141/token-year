@@ -146,8 +146,12 @@ def prepared(raw, base, briefs):
     # Keep local observation records separate from the statistical row. Only
     # closed-vocabulary prose may accompany the row across the Python/JS pipe.
     from modelcost_stats.narrative import brief_with_units
-    story, units = brief_with_units(raw, fields)
-    return {"fields": fields, "brief": story, **({"units": units} if units else {})}
+    from modelcost_stats.work_units import gap_reason
+    changes = set()
+    story, units = brief_with_units(raw, fields, changes=changes)
+    # gap is a closed local diagnostic, never a field of a brief or a sharing group.
+    detail = {"units": units} if units else {"gap": gap_reason(changes, fields)}
+    return {"fields": fields, "brief": story, **detail}
 
 
 def imported(path, mode, year, skipped, source, *, briefs=False):
@@ -415,7 +419,7 @@ def examine(row, source, year, sent):
     return None
 
 
-def session(path, source, sid, year, skipped, sent, *, briefs=False):
+def session(path, source, sid, year, skipped, sent, *, briefs=False, cue_builder=None):
     # iter_sessions deliberately hides parsing failures. Keep the skip reason
     # separate and never emit a partial session if we encounter a boundary.
     reason = None
@@ -445,10 +449,13 @@ def session(path, source, sid, year, skipped, sent, *, briefs=False):
     task["mode"] = "agent"
     row = features(task)
     row["independent_review"] = row["tool_cost_usd"] = None
-    yield prepared(task, row, briefs)
+    result = prepared(task, row, briefs)
+    if briefs and cue_builder is not None:
+        result["cue"] = cue_builder(task)
+    yield result
 
 
-def sessions(home, codex_home, year, skipped, *, briefs=False):
+def sessions(home, codex_home, year, skipped, *, briefs=False, cue_builder=None):
     if not year or not regular(home, directory=True):
         raise ValueError
     index = defaultdict(list)
@@ -494,7 +501,7 @@ def sessions(home, codex_home, year, skipped, *, briefs=False):
             if reason:
                 skipped[reason] += 1
                 continue
-            yield from session(path, source, sid, year, skipped, sent, briefs=briefs)
+            yield from session(path, source, sid, year, skipped, sent, briefs=briefs, cue_builder=cue_builder)
         except Exception:
             skipped["unreadable"] += 1
 

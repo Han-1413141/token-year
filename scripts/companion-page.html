@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'sha256-__HASH__'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>任务手册 · 程序与模型对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ee;color:#152f33;font:16px/1.72 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere}main{margin:auto;width:min(1120px,93%);padding:44px 0 68px}header{border-top:3px solid #153e40;padding-top:14px}small,label,.muted{color:#496168;font-size:14px}small{letter-spacing:.14em;font-weight:650}h1{font-size:clamp(28px,4vw,44px);line-height:1.25;margin:17px 0 12px}p{margin:5px 0 10px}h2{font-size:20px;line-height:1.5;margin:0 0 7px}h3{font-size:14px;letter-spacing:.05em;margin:0 0 6px;color:#396568}ul{padding-left:1.3em;margin:5px 0 0}li::marker{color:#198579}button,input,select{border-radius:9px;font:inherit;border:1px solid #c7d3cf;padding:8px 13px;color:inherit;background:white;min-width:0}button{cursor:pointer}button:hover{border-color:#116962}button:disabled{opacity:.48;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d58a36}button[aria-pressed=true]{background:#164d4b;color:#fff;border-color:#164d4b}#tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin:22px 0 10px}#tabs button{text-align:left;font-size:14px;padding:10px 15px}#tabs b{display:block;font:650 27px/1.25 system-ui;font-variant-numeric:tabular-nums}.filters{display:flex;align-items:end;gap:10px;margin:12px 0}.filters label:first-child{flex:1}.filters input,select{display:block;width:100%;font-size:16px;margin-top:3px}.bar,nav,.cap{display:flex;flex-wrap:wrap;align-items:center;gap:7px}.bar{justify-content:space-between;margin:17px 0 10px}nav button{padding:5px 11px;font-size:14px}nav{justify-content:center}article{border:1px solid #dce2da;background:white;margin-bottom:16px;border-radius:14px;overflow:hidden}.cap{padding:15px 21px 0}.num{font:700 16px monospace;margin-right:5px}.tag{background:#e8f1ed;padding:2px 8px;border-radius:5px;font-size:13px}.new{background:#fff0d7;color:#703a00}.cols{display:grid;grid-template-columns:1fr 1fr}.cols section{padding:13px 21px 20px}.cols section+section{margin:12px 0 18px;padding:0 21px;border-left:1px solid #dce2da}.story{color:#41565a;font-size:15px}.items{border-top:1px dotted #c7d3cf;margin-top:12px;padding-top:10px;font-size:15px}footer{margin-top:24px;padding-top:15px;border-top:1px solid #c7d3cf}
+@media(max-width:720px){main{padding-top:20px}.cols{display:block}.cols section+section{margin:0;padding:16px;border-left:0;border-top:1px solid #dce2da;background:#fcfcf9}.cols section,.cap{padding-left:16px;padding-right:16px}#tabs{grid-template-columns:1fr 1fr;gap:6px}#tabs button{display:flex;align-items:center;justify-content:space-between;padding:8px 10px}#tabs button:first-child,.filters label:first-child{grid-column:1/-1}#tabs b{font-size:21px}.filters{display:grid;grid-template-columns:1fr auto}.bar{justify-content:center}nav{font-size:14px;gap:5px}nav button{padding:6px 8px}}
+</style></head><body><main>
+<header><small>年度任务手册　/　仅本机</small><h1>同一条会话，两份摘要</h1><p id="totals"></p><p class="muted">按有无分项筛选。仅模型候选是程序没拆出、编辑认为可能成立的请求，需要复核。两版分项可能重叠，不可相加。</p></header>
+<div id="tabs" aria-label="分项覆盖"></div>
+<div class="filters"><label>搜索两版文字或输入编号<input type="search" id="search" placeholder="如：表格、核查、025" autocomplete="off"></label><label>模型主类<select id="type"><option value="">全部类别</option></select></label><button id="reset">清除筛选</button></div>
+<div class="bar"><span id="count" aria-live="polite"></span><nav aria-label="上方翻页"></nav></div><div id="cards"></div><nav aria-label="下方翻页"></nav>
+<footer class="muted">按原预览顺序保留编号，相同摘要不合并。“两版有项”不表示具体事项一致。模型稿只根据可见证据归纳，未见结果不表示失败。操作成功或助手自述不代表用户验收。此页不联网，脱敏后仍请勿公开分享。</footer>
+</main><script type="application/json" id="data">__DATA__</script><script>
+'use strict';
+const $ = id => document.getElementById(id);
+const {records, roles} = JSON.parse($('data').textContent);
+function el(tag, value, cls) {
+  const x = document.createElement(tag);
+  if (value != null) x.textContent = value;
+  if (cls) x.className = cls;
+  return x;
+}
+function button(label, fn, disabled = false) {
+  const b = el('button',label); b.disabled = disabled; b.onclick = fn; return b;
+}
+function totals(label, get) {
+  const sets = records.map(get);
+  return label + ' ' + sets.filter(l => l.length).length + ' 条有分项，共 ' + sets.reduce((sum,l) => sum+l.length,0) + ' 项';
+}
+$('totals').textContent = totals('程序版', r => r.program.units) + '。' + totals('模型版', r => r.assistant.items) + '。';
+const pendingCount = records.filter(r => r.pending).length;
+$('totals').textContent += ' 模型已整理 ' + (records.length - pendingCount) + ' / ' + records.length + ' 条。' + (pendingCount ? '其余仅保留程序稿。' : '');
+for (const t of new Set(records.map(r => r.assistant.kind))) $('type').add(new Option(t,t));
+let group = '全部会话', page = 1;
+const tabs = new Map();
+for (const key of [group,'两版有项','仅模型候选','仅程序有项','均未拆项']) {
+  const tab = button(key, () => { group = key; render(); });
+  tab.append(el('b',key === group ? records.length : records.filter(r => r.status === key).length));
+  $('tabs').append(tab); tabs.set(key,tab);
+}
+function column(label,title,text,items) {
+  const section = el('section'); section.append(el('h3',label));
+  if (title) section.append(el('h2',title));
+  section.append(el('p',text,title ? '' : 'story'));
+  const block = el('div', items.length ? '分项 · ' + items.length : '未单列分项','items muted');
+  if (items.length) { const ul = el('ul'); for (const x of items) ul.append(el('li',x)); block.append(ul); }
+  section.append(block); return section;
+}
+function card({id, status, assistant:a, program:p, pending, reviewed}) {
+  const outer = el('article'), cap = el('div',null,'cap'), cols = el('div',null,'cols');
+  cap.append(el('span','#'+id,'num'),el('span',a.kind,'tag'),el('span',status,status === '仅模型候选' ? 'tag new' : 'tag'));
+  cols.append(column(pending ? '本轮未处理' : reviewed ? '模型补充复核 · 待核' : '模型归纳 · 待核',a.title,a.summary,a.items),
+    column('程序提取 · 原版',null,p.text,p.units.map(([role,,phrase]) => roles[role]+' · '+phrase)));
+  outer.append(cap,cols); return outer;
+}
+function render(n = 1) {
+  const q = $('search').value.trim().toLowerCase(), type = $('type').value;
+  const hits = records.filter(({id,status,program:p,assistant:a}) => (group === '全部会话' || status === group) &&
+    (!type || type === a.kind) && (!q || (/^#?[0-9]+$/.test(q) ? Number(q.replace('#','')) === Number(id) :
+    [a.title,a.kind,a.summary,...a.items,p.text,...p.units.map(u => u[2])].some(t => t.toLowerCase().includes(q)))));
+  for (const [key,tab] of tabs) tab.setAttribute('aria-pressed',String(key === group));
+  page = n; const last = Math.max(1, Math.ceil(hits.length/8));
+  function go(k) { render(k); $('count').scrollIntoView({block:'start'}); }
+  for (const bar of document.querySelectorAll('nav')) bar.replaceChildren(
+    button('首页',()=>go(1),page===1),button('上一页',()=>go(page-1),page===1),page+' / '+last,
+    button('下一页',()=>go(page+1),page===last),button('末页',()=>go(last),page===last));
+  $('count').textContent = '选中 ' + hits.length + ' / ' + records.length + ' 条';
+  $('cards').replaceChildren(...hits.slice(8*(page-1),8*page).map(card));
+  if (!hits.length) $('cards').append(el('p','没有匹配的会话，请调整筛选条件。'));
+}
+$('search').oninput = $('type').onchange = () => render();
+$('reset').onclick = () => { group = '全部会话'; $('search').value = $('type').value = ''; render(); };
+render();
+</script></body></html>

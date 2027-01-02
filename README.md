@@ -79,6 +79,10 @@ Each entry in the optional v2 `briefs` array has one line of plain text, 12–90
 
 Participation is voluntary and independent of the annual leaderboard. Replace or withdraw the statistics and text together in this browser. Clearing site data or losing access to this browser may prevent either action.
 
+### Optional local summary companion
+
+The [year-task-editor skill](skills/year-task-editor/SKILL.md) is for an authorized project editor, not a hosted inference service. It keeps the automated draft and the editor’s summary side by side on the device. Unchanged work is reused; the default batch is at most 32 records. Generating a report does not call your model, request an API key or upload this companion. Without a designated editor, only the rule-based summaries are generated.
+
 ### Copy this prompt into an AI assistant
 
 > Use https://github.com/Han-1413141/token-year to create my 2026 token and cost reports. Follow the README to set up Node.js 24 and optional Python 3.11+. Run node cli.mjs to combine and deduplicate sessions and archives across all available AI tools. Save both HTML reports, the statistics JSON and token-year-2026.entry.json. Recap my total usage, model timeline, recorded subscription plans, the main task and model on my busiest day, yesterday’s peak, and the date, time and task when I personally messaged AI latest at night. List assistant handoffs and scheduled tasks separately. Use the conversation context, --memories and a new output folder to add brief task notes. Include favorite phrases, opening prompt patterns, reasoning effort and VBTI. Estimate the cost in CNY using published AgentRates prices. Open both reports and give me local links to token-year-2026.html and cost-year-2026.html. Leave the decision to join the leaderboard to me.

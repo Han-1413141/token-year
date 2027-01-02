@@ -24,4 +24,9 @@ modelcost-summary*.json
 features.jsonl
 *.local.jsonl
 *.local.*.jsonl
+*.insights.local.md
+*.insights.local.csv
+*.local/
+*.local.html
+*.local.txt
 .modelcost-*.tmp

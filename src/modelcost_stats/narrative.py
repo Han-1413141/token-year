@@ -1,11 +1,16 @@
 """把已提取的一行证据写成中文。只选固定语句，不接收或恢复任务正文。"""
 from __future__ import annotations
 
+import re
+
 from .code_apis import FIELDS as API_FIELDS
 from .semantic_context import rule
 from .task_kind import _KINDS
 
 
+_DELIVERY = re.compile(r"提供|输出|交付|生成|导出|另存|保存为|返回|发给我|以.{0,14}形式给出|\b(?:provide|deliver|export|save as|return|output)\b")
+_KEEP_LAYOUT = re.compile(r"(?:不要|不能|请勿|别|禁止|不得)(?:再|随意)?(?:修改|改动|更改|变更|改变|改).{0,8}(?:格式|排版|版式)|"
+                          r"\b(?:do not|don't|never) (?:modify|change).{0,16}(?:layout|formatting)\b")
 _WORK = {
     "feature": "开发新功能", "bugfix": "修复软件问题", "refactor": "重构代码",
     "test": "编写测试用例", "docs": "编写或更新技术文档", "tooling": "配置开发工具",
@@ -168,8 +173,10 @@ def _scope(row, *, concise=False):
         "brief_watch": "持续跟进进展", "workflow_fallback": "安排失败时的替代方案",
     })
     requirements = _items(row, {
+        "no_release": "暂不发布版本", "no_push": "暂不推送代码", "offline_only": "仅在本机处理",
         "forbid_execution": "按要求避免实际执行", "forbid_disclosure": "限制对外披露",
         "require_approval": "在指定环节先取得确认", "forbid_external": "限制外部访问",
+        "keep_layout": "保留原有格式",
         "forbid_changes": "限制对原件的改动", "require_preservation": "保留指定内容",
         "require_compatibility": "保持兼容", "require_template": "按指定模板组织内容",
         "brief_editable_output": "保留可编辑版本", "brief_official_check": "核对官方材料",
@@ -181,11 +188,15 @@ def _scope(row, *, concise=False):
         "context_end_to_end": "验证完整流程", "require_stages": "分阶段交付",
         "require_reproducibility": "保证过程可复现", "workflow_scope_fence": "限定处理范围",
     })
+    if row.get("keep_layout") is True:
+        requirements = [p for p in requirements if p not in ("限制对原件的改动", "保留指定内容")]
     outputs = _items(row, _OUTPUTS, "output_")
     if row.get("task_kind_test") is True and "测试用例" in outputs:
         outputs.remove("测试用例")
     if row.get("task_kind_data_visualization") is True and "图表" in outputs:
         outputs.remove("图表")
+    if row.get("web_file") is True:
+        outputs = ["网页文件"]
     if outputs and not items:
         items.append("提供" + _join(outputs[:2]))
     if not requirements:
@@ -292,6 +303,7 @@ def _intent(row, context, concise=False):
     focused = type(context) is str and bool(context)
     request = "" if focused and context.startswith("目标是") else _request(row, focused=focused, concise=concise)
     limits = any(row.get(key) is True for key in (
+        "no_release", "no_push", "offline_only", "keep_layout",
         "forbid_execution", "forbid_changes", "forbid_external", "forbid_disclosure", "require_approval",
     ))
     scope = ""
@@ -348,6 +360,84 @@ def _materials(fields, requests, context):
     return source
 
 
+def _request_evidence(first, fields, requests, advisory):
+    """对有原始指令的任务，叙述只采信清理后的首问；不更改统计行。"""
+    from . import brief_signals, context_signals, intent, requirements
+    from .features import _FEATURE_RULES
+    from .task_kind import _rules
+    if first is None:  # 纯特征或登记记录没有更细的指令来源。
+        return fields
+    proof = {"task_kind_declared": fields.get("task_kind_declared")}
+    if fields.get("category_origin") == "declared":
+        proof.update(category=fields.get("category"), category_origin="declared")
+    for key in ("first_image", "first_document", "first_audio", "first_video"):
+        proof[key] = fields.get(key)
+    if not first:
+        return proof
+    # 引用不等于交付；只保留材料类型，不依据名称或 IDE 标题推断动作。
+    for key in ("context_ref_file", "context_ref_path", "context_ref_document", "context_ref_web",
+                "context_ref_sheet", "context_ref_code"):
+        proof[key] = fields.get(key)
+    messages = [{"role": "user", "content": first}]
+    for key, value in intent.extract(messages).items():
+        if key.startswith("forbid_"):
+            proof[key] = value
+    for key, value in context_signals.extract(messages).items():
+        if key.startswith("context_symptom"):
+            proof[key] = value
+    proof["keep_layout"] = bool(_KEEP_LAYOUT.search(first))
+    proof["no_release"] = bool(re.search(r"(?:不要|先不|暂不|不准|禁止|不用|无需|别|请勿|不)(?:再|给我|直接|自行|自动)?(?:发版|上线|发布新?版本)|\b(?:do not|never|don't) (?:publish|release)\b", first))
+    proof["no_push"] = bool(re.search(r"(?:不要|暂不|禁止|别|请勿|不)(?:再|自行|直接)?推送|\b(?:do not|never|don't) push\b", first))
+    proof["offline_only"] = bool(re.search(r"(?:只|仅)(?:能|允许|可|需要)?在(?:本地|本机)(?:进行|操作|处理|运行|完成)|\blocal only\b", first))
+    if not requests:
+        return proof
+    normal, edits = requests[0]
+    if not edits:
+        return proof
+    actions = [{"role": "user", "content": edits}]
+    proof["task_kind_count"] = 0
+    proof.update({key: bool(pattern.search(normal)) for key, pattern in _rules["topic"].items()})
+    # 提到“开发文件上传功能”等并不表示要交付文件。
+    outputs = not advisory and bool(_DELIVERY.search(normal))
+    proof["web_file"] = outputs and bool(re.search(r"html\s*文件|网页文件|\bhtml file\b", normal))
+    for key, value in intent.extract(actions).items():
+        if not key.startswith("forbid_") and (outputs or not key.startswith("output_")):
+            proof[key] = value
+    proof.update(brief_signals.extract(actions))
+    proof.update(requirements.extract(actions))
+    for key in ("has_format", "has_source_request", "has_verification_request"):
+        proof[key] = bool(_FEATURE_RULES[key].search(normal))
+    return proof
+
+
+def _context_clues(proof):
+    refs = _items(proof, {"document": "文稿", "sheet": "表格", "code": "程序材料", "web": "网页",
+                          "file": "文件", "path": "路径"}, "context_ref_")
+    if "文件" in refs and any(ref in refs for ref in ("文稿", "表格", "程序材料")):
+        refs.remove("文件")
+    clues = "首问含" + _join(refs[:2]) + "引用。" if refs else ""
+    if proof.get("context_symptom") is True:
+        conditions = _items(proof, {"trigger": "触发条件", "expected": "期望表现", "attempt": "尝试过的办法"},
+                            "context_symptom_")
+        clues += "用户描述了异常现象" + ("和" + _join(conditions) if conditions else "") + "。"
+    return clues
+
+
+def _followup(units, known):
+    labels = {"addition": "后续追加", "revision": "后续修订", "verification": "后续要求核查", "new_goal": "另一个目标"}
+    notes = []
+    for role, _, text in units:
+        if role not in labels or text.split("，", 1)[0].rstrip("。") in known:
+            continue
+        note = labels[role] + "：" + text
+        if len(note) <= 84:
+            notes.append(note)
+            known += note
+        if len(notes) == 2:
+            break
+    return "".join(notes)
+
+
 def _changes(row, observed):
     """Only report changes supported by the sequence of user-led turns."""
     notes = []
@@ -361,6 +451,15 @@ def _changes(row, observed):
         notes.append("用户还要求核查答复。")
     elif _count(row, "pattern_mid_material") and "补充了材料" not in observed:
         notes.append("处理过程中，用户补充了材料。")
+    if row.get("pattern_scan_limited") is False:
+        added = []
+        for key, label in (("constraint", "限定条件"), ("format", "输出形式"),
+                           ("verification", "核验要求"), ("acceptance", "验收标准")):
+            k = "pattern_late_" + key
+            if 0 < _count(row, k) <= _count(row, k + "_n"):
+                added.append(label)
+        if added:
+            notes.append("有回合在中途追加时才提到" + _join(added) + "。")
     return "".join(notes)
 
 
@@ -374,28 +473,37 @@ def _interaction(fields):
         notes.append("用户在收到答复后又发了消息。")
     elif _count(fields, "dialogue_replies"):
         notes.append("记录中可以看到用户请求和助手回复。")
+    return "".join(notes)
+
+
+def _last_format(fields):
+    if fields.get("dialogue_scan_limited") is not False or not _count(fields, "dialogue_assistant_messages"):
+        return ""
     shape = _label({"json": "结构化数据", "code": "代码块", "table": "表格",
                     "list": "列表", "heading": "分节标题", "media": "媒体内容"},
                    fields.get("dialogue_output_shape"))
-    if shape:
-        notes.append("记录中最后一条助手消息含有" + shape + "。")
-    return "".join(notes)
+    return "记录中最后一条助手消息含有" + shape + "。" if shape else ""
+
+
 
 
 def task_brief(raw, fields):
     return brief_with_units(raw, fields)[0]
 
 
-def brief_with_units(raw, fields):
+def brief_with_units(raw, fields, *, changes=None):
     from .work_units import describe_units
-    changes = set()
+    if changes is None:
+        changes = set()
     units = describe_units(raw, changes=changes)
     return _compose_task(raw, fields, units, "cancelled" in changes), units
 
 
 def _compose_task(raw, fields, units, cancelled):
     """只从本机证据生成封闭词表中的完整句子，不插入来源中的任何自由文本。"""
-    from .context_story import _instructions, context_from_requests, valid_context
+    from .activity_story import activity_sections, turn_note
+    from .context_story import _instructions, context_from_requests, first_request, valid_context
+    from .request_detail import intent_clue
     from .outcome_story import outcome_sections
     from .trajectory_story import describe_flow
     raw = raw if type(raw) is dict else {}
@@ -403,30 +511,32 @@ def _compose_task(raw, fields, units, cancelled):
     context = context_from_requests(requests)
     if context and not valid_context(context):
         context = ""
-    materials = _materials(fields, requests, context)
     initial = [text for role, _, text in units if role == "initial"]
-    advisory = initial and all(action in ("review", "plan", "explain") for role, action, _ in units if role == "initial")
-    # 核查状态和制定方案时，软件只是讨论对象，不能据此宣称需要交付软件。
-    intent = {**fields, "output_application": False} if advisory else fields
-    request, scope = _intent(intent, context or materials)
-    if materials and request.startswith("首问涉及"):
-        request = ""
+    advisory = initial and all(action in ("review", "plan", "explain", "recommend", "search", "diagnose", "analyze")
+                               for role, action, _ in units if role == "initial")
+    first = first_request(raw)
+    proof = _request_evidence(first, fields, requests, advisory)
+    materials = _materials(proof, requests, context)
+    request, scope = _intent(proof, context or materials)
     opening, _, later = context.partition("后续要求")
-    # 把有明确对象的要求写进总述。只选本机生成的首问短语，不向后续目标借用对象。
-    if not opening:
-        detail = "".join(initial[:3])
-        if detail and len(detail) <= 150 and detail not in materials + request:
-            opening = detail
-            if advisory or not (fields.get("intent_explain") or fields.get("demand_inquiry")):
-                request = ""
+    if not opening.startswith("目标是") and initial:
+        # 只有交付约束时也保留主动作，避免用广义意图重新解释咨询或核查。
+        detail = "".join(text.split("，", 1)[0].rstrip("。") + "。" if opening else text for text in initial[:3])
+        if len(detail) <= 150:
+            opening = detail + opening
+            request = ""
+    if not initial and first and not request and not opening.startswith("目标是"):
+        request = intent_clue(first, requests[0][0] if requests else "")
     goal = materials + request + opening.removeprefix("目标是") + scope + ("后续要求" + later if later else "")
+    goal += _followup(units, goal)
+    if len(goal) < 380:
+        goal += _context_clues(proof)
     if cancelled:
         goal = "用户撤销了先前的要求。" + ("其余要求见工作项。" if units else "")
     # The detailed actions are separate, reviewable items. A new goal in a
     # session does not inherit the status or cost of the previous one.
     multiple = any(unit[0] == "new_goal" for unit in units) or _count(fields, "after_new_goal_n")
     if multiple:
-        goal = "首项请求中，" + goal if goal and not goal.startswith("首问") else goal
         goal += "会话中还出现了新的目标，以下过程和投入按整段会话记录。"
     flow = describe_flow(raw)
     # Timed feedback takes precedence over the same evidence in the counts.
@@ -436,7 +546,7 @@ def _compose_task(raw, fields, units, cancelled):
     if not process:
         process = _interaction(fields)
     outcome, cost = outcome_sections(fields, raw, changed_goal=multiple or cancelled)
-    changes = _changes(fields, process + outcome)
+    changes = _changes(fields, process + outcome) + _last_format(fields) + turn_note(fields, process)
     if len(goal + process + changes + outcome + cost) < 828:
         process += changes
     code = _code(fields, selective=True, concise=len(goal + process + outcome + cost) > 690)
@@ -444,6 +554,12 @@ def _compose_task(raw, fields, units, cancelled):
     # implementation detail. Leave space for an editable user annotation.
     if len(goal + process + code + outcome + cost) <= 828:
         process += code
+    if goal or process or outcome or cost:
+        # 不用活动档位替换证据不足提示；先保留验收与结算，再按整句添加。
+        activity, usage = activity_sections(fields)
+        if len(goal + process + outcome + cost + activity + usage) <= 868:
+            process += activity
+            cost += usage
     parts = (("目标", goal), ("过程", process), ("结果", outcome), ("投入", cost))
     story = "".join("【" + label + "】" + text for label, text in parts if text)
     if len(story) > 900 and scope:

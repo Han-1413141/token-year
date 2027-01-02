@@ -29,6 +29,21 @@ node cli.mjs
 | 已有 600 项的 `features.jsonl` | 一行一条离线特征 | 保留可推导的交叉统计。原文件没有逐回合顺序、代码或随访的，无法补回 |
 | 由 ModelCost 完整结算导出的 JSONL | 一个已结束的根目标 | 分币种、费用范围比较重试、归属净支出、验收和随访。保留记录方声明的任务类别，绝不反填到事前信息 |
 
+### 额外生成本机统计（可选）
+
+```sh
+node scripts/prepare-stats.mjs --year 2026 --insights --out groups.json
+```
+
+独立命令的三种输入都可加 `--insights`，额外写出 `groups.insights.local.md` 和 `groups.insights.local.csv`。前者是阅读版，后者是 UTF-8 长表。使用新的输出名，报表同名时拒绝覆盖。它们按实际纳入的记录统计，含小组的精确计数，**仅限本机，不要上传**。开关不改变候选 JSON、逐条存档、统计字段或年报。至少有 1 条有效记录就能生成本机报表；不足 10 条时仍不会生成可分享文件。
+
+1. 先查“工作项覆盖”和“零项线索”。未识别不等于没有工作。仅在本机汇总每条零项记录最先命中的线索：缺少可分析用户轮次、明确撤销、未获得正文（另区分屏蔽或截断）、仅互动、询问或方案、请求或动作词、首问材料、其他。分项在分享前的文字检查中全部被滤除另列。它们是诊断线索，不是意图真值。
+2. 查看“工作项来源”区分只在首问、只在后续、二者都有。角色、动作、角色×动作及动作共现允许多选，各组内同一条只计一次。动作共现无方向；同一动作出现多次不重复计数。首问类别和复杂度不随追加改变。
+3. 比较样本构成。对互斥分层（包括未知）算所有组的占比绝对差之和的一半，比较“有项”“首问有项”“可比投入”等子样本与全部记录。单位为百分点；0 表示在该分层下构成相同，不是准确率。不要把不同口径、不同年份的样本直接混为一组。
+4. 查清分母。长表每行是一个组的一项指标，用“分层、组别、交叉组别、指标”定位。组内记录数、可读反馈条数在多行重复，不能求和。分母为零时分子和比例留空；分母小于 10 时隐藏比例。净用量与标准积分的“可比总量份额”是该组总量占全体相应可比总量的比值，只在组内外各至少 10 条可比且总量为正时列。
+5. 净用量为已记录的输入减去缓存读取再加输出，保留缓存写入。要求输入、缓存读取、输出齐全且未报告用量缺口；有原生回合时另核覆盖与合计。标准积分要求已记录调用都有标准价。两者均排除已知开放回合和用量断点，不含子代理；不代表实付或完整成本。不要把某类工作所在会话的用量全部归到这类工作。
+6. 对有工具调用的记录，见到失败是下界，再加状态不完整且未见失败者为上界。不是置信区间，也不是任务失败率。中止、未见结束、恢复、上下文压缩各自取证。后补条件只比较同一主回合内开场未提、追加可读的情形；相邻重复只比较相邻可读纯文本开场，不代表重复计费。独立验收、助手自报、用户反馈与采用互不替代。
+
 ### 任务、费用与后续反馈
 
 ```sh
@@ -104,6 +119,10 @@ v2 每个组可带 `links`，即 `group.links`。每项为 `[pairIndex, binA, bi
 
 每条纳入统计的记录都有自己的整体摘要。只有结构化数据、缺少可读指令或证据不足时，草稿只写能核实的部分，必要时提示信息不足。自动生成的正文和工作项只用固定的中文词句，不复制对话、命令、路径、标识、报告或日志原文。
 
+首问和后续分别取证。程序会跳过转发、回填、样例和私密载荷，移除编辑器标题、文件名等，仅在有独立指令时保留材料类型。例如，“这个脚本为什么失败”是咨询，“修复下载失败”是排障，“开发下载按钮”是开发，不是代为下载。只有附图没有请求，不据此猜测图片内容。正文可以保留材料、约束或问题形式，即使这些线索不足以单列一项。
+
+过程和投入按固定档位描述，不按本批数据排名。主回合数（没有原生回合时参考用户消息数）以 3、8 为界；工具调用量以 8、50 为界；可核净用量以 2 万、10 万 Token 为界；缓存读取占输入比例以 25%、75% 为界，边界值归入较低的一档。末次回复样式只是消息的结构线索；未见结束标记不代表失败。
+
 同一条指令可以包含几件分别可核验的事。程序从用户指令中识别动作、对象和条件，尽量分开说明。后续追加、修订、要求核查或明确换题也可单列。下面的虚构任务先要求按月汇总订单，后来又要求比较新老用户的复购率。两个工作项分别保留汇总周期和比较指标。
 
 ```json
@@ -145,9 +164,9 @@ v2 每个组可带 `links`，即 `group.links`。每项为 `[pairIndex, binA, bi
 
 ### 让 Agent 核对上传方式
 
-只用合成数据和本地服务。运行 `node --test test/research-*.test.mjs test/brief-privacy.test.mjs test/narrative.test.mjs test/*-story.test.mjs test/semantic-context.test.mjs test/action-evidence.test.mjs test/work-units.test.mjs`，检查以下环节。
+只用合成数据和本地服务。运行 `node --test test/research-*.test.mjs test/brief-privacy.test.mjs test/narrative.test.mjs test/*-story.test.mjs test/semantic-context.test.mjs test/action-evidence.test.mjs test/work-units.test.mjs test/request-detail.test.mjs`，检查以下环节。
 
-- 从 `src/prepare-stats.py` 追到 `src/modelcost_stats/` 下的 `research.py`、`context_story.py`、`semantic_context.py`、`work_units.py`、`action_evidence.py`、`trajectory_story.py`、`deliverable_story.py`、`narrative.py` 和 `outcome_story.py`，核对草稿有没有照抄输入、混淆操作结果和独立验收。对照 `scripts/prepare-stats.mjs` 和 `scripts/research-archive.mjs` 检查存档行数、相同文字与小样本处理。
+- 从 `src/prepare-stats.py` 追到 `src/modelcost_stats/` 下的 `research.py`、`context_story.py`、`semantic_context.py`、`work_units.py`、`request_detail.py`、`activity_story.py`、`action_evidence.py`、`trajectory_story.py`、`deliverable_story.py`、`narrative.py` 和 `outcome_story.py`，核对草稿有没有照抄输入、混淆操作结果和独立验收。对照 `scripts/prepare-stats.mjs`、`scripts/research-insights.mjs` 和 `scripts/research-archive.mjs` 检查存档行数、相同文字与小样本处理。
 - 检查 `public/research-aggregate.js`、`public/brief-privacy.js`、`public/research-schema.js` 和 `public/research-bridge.js`，核对组别、数量、敏感信息筛查、UTF-8 大小和浏览器间传递的内容。用缺一项指标、同一组合有 4 条和 8 条的样例验证配对、隐藏和取整。
 - 检查 `public/research/study.js`、`public/research/transport.js` 和 `worker/research.js`，分别测试保留文字、删除分项和移除全部摘要。核对提交前没有发送研究正文，提交的 JSON 与预览一致，大文件分段存储后能保留原有顺序和重复文字，替换和撤回同时作用于统计与文字。
 
@@ -162,6 +181,8 @@ The 789 fields have a stable 600-column prefix. Of the full set, 258 describe th
 The optional v2 field `group.links` contains counts for [16 predefined pairs](#同一任务中哪些情况一起出现) of cost, process and outcome measures. Each entry is `[pairIndex, binA, binB, count]`. The first three values index the pair and its two bins, starting at zero. The generator counts a combination locally only when both values occur in the same record. Within each group, it omits combinations seen fewer than five times and rounds the rest down to multiples of five. For example, eight tasks that passed initial acceptance and were used after edits yield `[6, 0, 1, 5]`. Missing adoption data stays unknown. A combination cannot be matched to a specific summary. No itemized bills or task IDs are sent. Older v2 files without `links` still work.
 
 Every included task or main session gets a summary, even if the text matches another summary. The local archive `modelcost-summary.local.jsonl` keeps one entry per line, with `category`, `difficulty`, `model`, `text` and optional `units`. The standalone command with `--out groups.json` uses `groups.local.jsonl`. Never upload these archives. Fewer than ten records produce no submission file. If a complete submission would exceed 8 MiB, the generated submission file contains just the statistics.
+
+The standalone command accepts `--insights` with any of these sources. It adds a local Markdown report and a CSV with exact counts, eligibility denominators, co-occurring actions, zero-item signals and comparable usage shares. Never upload these files. The option changes neither the sharing format nor the archive. A gap in task extraction does not imply zero effort. Distribution distances compare the composition of selected records with that of all records, not the accuracy of extraction.
 
 Local drafts use fixed Chinese phrases. They do not copy messages, commands, paths, identifiers, reports or log excerpts. Check the goal, constraints, later requests, order of tool use, failures, corrections and resources used against your records. The last operation’s outcome, delivery, independent acceptance and adoption are distinct. You can edit, remove or add summaries in your own language. Selections under **Add an outcome** appear in Chinese as your own account. They do not add independent evidence or change cost or combination counts.
 

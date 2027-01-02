@@ -765,6 +765,7 @@ npm start</textarea>
           <button class="textbtn" data-act="invite">${esc(valueText.inviteCopy)}</button>
           ${valueLink()}
           <button class="textbtn" data-act="sample">${L('先看示例', 'View sample', 'サンプルを見る')}</button>
+          <a class="textbtn" href="https://github.com/Han-1413141/token-year/blob/main/skills/year-task-editor/SKILL.md" target="_blank" rel="noopener noreferrer">${L('双版摘要技能', 'Dual-summary skill', '要約比較スキル')} ↗</a>
           <details><summary>${L('私人手记', 'Private notes', '非公開メモ')}</summary><p>${L('你的发言和 AI 的工作分开记录。有足够的上下文时，电脑会自动整理任务手记和时间线。完整报告留在本机，分享卡和榜单不含手记。', 'The report separates your messages from the AI’s work. When there’s enough context, your computer builds task notes and a timeline. The full report stays on your device. Share cards and the leaderboard exclude your notes.', '本人の発言と AI の作業を分けて記録します。情報が十分にあれば、端末内でタスクのメモとタイムラインを自動作成します。完全版レポートは端末内に残り、シェアカードやランキングにメモは含まれません。')}</p></details>
         </div>
       </div>

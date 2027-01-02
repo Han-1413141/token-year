@@ -6,9 +6,10 @@ from dataclasses import dataclass, field
 import re
 
 from . import context_story as context
+from . import request_detail as detail
 from . import semantic_context as semantics
 from .features import _FIRST_CHARS, _MAX_MESSAGES, _read
-from .task_kind import _first, _forwarded
+from .task_kind import _forwarded
 
 
 _LIMIT = 64
@@ -36,14 +37,12 @@ _REPLACE = re.compile(_REPLACE_ZH.pattern + r"|\b(?:with|to)\b")
 _EN_REPLACE = re.compile(r"\b(?:change|replace|switch)\b")
 # 拆开显式并列工作，保留“新用户和老用户”“输入和返回值”等共同对象。
 _JOIN = re.compile(
-    r"[，\n]|(?:然后|并且|接着|并|再|以及|和)(?=按.{0,8}(?:汇总|统计)|比较|对比|修复|检查|测试|核对|提取|计算|绘制|画|生成|导出|编写|优化|调整|改进|更新|安装|配置)|"
-    r"\b(?:and|then) (?=compare|aggregate|summari[sz]e|plot|draw|fix|verify|test|calculate|extract|export|write|adjust|improve)\b")
+    r"[，\n]|(?:然后|并且|接着|并|再|以及|和)(?=按.{0,8}(?:汇总|统计)|比较|对比|修复|检查|测试|核对|提取|计算|绘制|画|生成|导出|编写|优化|调整|改进|更新|安装|配置|运行|启动|提交|推送|下载|上传|读取|打开|审查)|"
+    r"\b(?:and|then) (?=compare|aggregate|summari[sz]e|plot|draw|fix|verify|test|calculate|extract|export|write|adjust|improve|run|download|upload|install|push|commit)\b")
 _PIECES = re.compile("(" + _JOIN.pattern + ")")
 _COUNT = re.compile(r"统计|计算|算出|测算|\b(?:compute|calculate|estimate|count)\b")
 _CHECK_CUE = re.compile(r"核对|验证|检查|验收|核查|对照|确认|实测|覆盖|测试|确保|要求|应当|必须|\b(?:test|check|verify|confirm|ensure|validate|cover)\b")
-_CHAT = re.compile(r"^(?:谢谢|好的?|行|继续|继续吧|进度如何|进度怎么样|好了吗|怎么样了|还在吗|完成了吗|ok|thanks|continue|go on|any updates?)[。!?.\s]*$")
-_EXAMPLE = re.compile(r"(?:实例|样本|范例|举个例子|举例说明|案例|示例|样例|例子)(?:说明|内容|输入|如下)?\s*[:\n]|"
-                      r"\b(?:sample|example|illustration)(?: text| input)?\s*:")
+_CHAT = re.compile(r"^(?:你好呀?|嗨|hello|hi|在吗|谢谢|好的?|行|继续|继续吧|进度如何|进度怎么样|好了吗|怎么样了|还在吗|完成了吗|ok|thanks|continue|go on|any updates?)[。!?.\s]*$")
 
 
 # 这些短语补足仅有动作类别时无法识别的对象。更具体的任务关系优先。
@@ -98,6 +97,8 @@ _SIMPLE = (
     _item("recommend", "根据比较结果推荐方案", r"(?:比较|对比).{0,15}方案.{0,16}(?:推荐|首选|优先选择)", r"compare.{0,12}options.{0,22}recommend"),
 )
 _ADVICE = (
+    _item("plan", "制定磁盘空间清理方案", r"(?:给|生成|设计|写|列|制定|做).{0,14}清理.{0,8}(?:磁盘|硬盘|[a-z]盘).{0,6}方案",
+          r"(?:create|give|design).{0,16}disk cleanup plan"),
     _item("plan", "制定数据迁移方案", r"(?:制定|设计|编写|给出).{0,10}(?:数据|历史记录|数据库)?迁移方案", r"(?:design|create|write|draft).{0,15}migration plan"),
     _item("plan", "拟定实验方案", r"(?:制定|设计|撰写|拟定).{0,10}(?:实验方案|实验计划)", r"(?:design|plan).{0,12}(?:experiment|study)"),
     _item("explain", "解释数据迁移方法", r"(?:讲解|解释|说明|如何|怎么).{0,15}迁移.{0,8}(?:数据|历史记录|数据库)", r"(?:explain|how to).{0,18}migrat.{0,15}(?:data|history|records)"),
@@ -106,11 +107,36 @@ _ADVICE = (
 )
 # 优先选择明确对象。只有局部没有可直接识别的关系，才用动作和材料补足。
 _OBJECTS = (
+    semantics.rule("文稿", r"文稿|稿子", r"manuscripts?|drafts?"),
+    semantics.rule("简历", r"简历", r"resumes?|cv"),
+    semantics.rule("研究选题", r"研究选题|科研选题|研究方向", r"research topics?"),
+    semantics.rule("动画效果", r"动画效果|动画|动效", r"animations?"),
+    semantics.rule("网页表单", r"网页表单|申请表单", r"web forms?"),
+    semantics.rule("智能助手", r"智能助手|智能体", r"assistants?|agents?"),
+    semantics.rule("操作日志", r"运行日志|操作日志|访问日志", r"(?:access|activity|runtime) logs?"),
+    semantics.rule("应用配置", r"配置文件|软件配置|运行配置", r"config(?:uration)? files?"),
+    semantics.rule("模型额度", r"用量额度|可用额度|剩余额度|额度限制|配额", r"quota|usage limits?"),
+    semantics.rule("提示词", r"提示词|系统提示语", r"prompts?"),
+    semantics.rule("会话记录", r"历史会话|聊天记录|会话记录|对话记录", r"(?:chat|session|conversation) history"),
+    semantics.rule("实验报告", r"实验报告|实验记录表", r"(?:lab|experiment) report"),
+    semantics.rule("项目材料", r"项目材料|提交材料|申报材料", r"project materials?"),
+    semantics.rule("音频", r"音频|录音", r"recordings?|audio"),
+    semantics.rule("截图", r"截图|截屏", r"screenshots?"),
+    semantics.rule("邮件", r"邮件|电子邮件", r"e-?mails?"),
+    semantics.rule("网页", r"网页(?!布局|交互|按钮)", r"web pages?"),
+    semantics.rule("应用界面", r"侧边栏|交互界面|工具栏|菜单栏|选项卡", r"sidebars?|toolbars?|menu bars?"),
+    semantics.rule("压缩包", r"压缩包|压缩文件", r"zip (?:archives?|files?)"),
+    semantics.rule("模型", r"模型(?!训练|推理|费用|用量|评测|额度|比较|价格)", r"models?"),
+    semantics.rule("文件", r"文件(?!夹|名|格式|类型|系统|路径|包|大小)", r"files?"),
+    semantics.rule("项目", r"项目(?!材料|申报|说明|名称|计划|介绍|管理|设置|目录|数据|文件|仓库)", r"projects?"),
+    semantics.rule("助手技能", r"智能体技能|助手技能|(?<![a-z])skills?(?![a-z])", r"skills?"),
+    semantics.rule("技术方案", r"技术方案|实施方案|解决方案", r"technical (?:proposal|solution)"),
+    semantics.rule("作业要求", r"作业要求|任务要求|题目要求", r"assignment requirements?"),
     semantics.rule("文档排版", r"(?:文档|报告|稿件|文章|论文)?(?:的)?(?:排版|版式|页眉|页脚)", r"(?:document|page) (?:layout|formatting)"),
     semantics.rule("页面交互", r"(?:页面|网页|界面)(?:的)?(?:交互|操作|按钮)|交互流程", r"(?:page|interface|ui) (?:interaction|controls?)"),
     semantics.rule("页面布局", r"(?:页面|网页|界面)(?:的)?布局", r"(?:page|interface|ui) layout"),
     semantics.rule("应用设置", r"应用设置|系统设置|软件设置|偏好设置", r"(?:app|system|software) settings"),
-    semantics.rule("模型训练", r"模型训练|训练模型|训练流程|训练进度", r"model training|training (?:process|loop|progress)"),
+    semantics.rule("模型训练", r"模型训练(?!数据|记录|日志|材料)|训练模型|训练流程|训练进度", r"model training|training (?:process|loop|progress)"),
     semantics.rule("模型推理", r"模型推理|推理速度|推理性能", r"(?:model )?inference"),
     semantics.rule("模型评测", r"模型评测|评测模型|性能评测|基准测试", r"(?:model )?benchmarks?|model evaluation"),
     semantics.rule("学习计划", r"学习计划|复习计划|备考计划", r"study (?:plan|schedule)"),
@@ -181,6 +207,15 @@ _VERBS = (
     _item("execute", "运行", r"运行|启动|执行", r"run|launch|execute"),
     _item("execute", "整理", r"整理|归档", r"organi[sz]e|archive"),
     _item("convert", "导出", r"导出", r"export"),
+    _item("search", "查找", r"查查|找找|搜搜|查下|找下|查一查|搜一搜|搜下|寻找|找到|帮我找|查询|搜索一下", r"look up|look for|search for|retrieve"),
+    _item("review", "评阅", r"点评|评价|批改|打分|审稿|评分", r"critique|grade|rate"),
+    _item("execute", "下载", r"下载(?!中|量|链接|地址|文件夹|速度|失败|错误|完成|的)", r"download"),
+    _item("execute", "上传", r"上传(?!中|速度|失败|错误|完成|的)", r"upload"),
+    _item("execute", "打开", r"打开(?!速度|时间|失败|的)", r"open"),
+    _item("execute", "读取", r"读取|查阅", r"read"),
+    _item("execute", "升级", r"升级(?!方案|指南|计划|后|的)", r"upgrade"),
+    _item("execute", "同步", r"同步(?!到|中|时|的)", r"sync|synchroni[sz]e"),
+    _item("convert", "转换", r"转换|转成|转为", r"convert"),
 )
 _TRANSFORM = (
     _item("explain", "讲解", r"^(?:请|帮我|请你|只|仅|需要|需){0,4}(?:解释|讲解|说明)", r"^(?:(?:please|just|only) ){0,3}(?:explain|describe)"),
@@ -189,29 +224,55 @@ _TRANSFORM = (
 )
 
 
+# 宽泛的材料标签可供叙述，不能接在任意动词后面（例如“安装文档”）。
+_TECH = {"软件", "插件", "浏览器插件", "助手技能", "软件依赖", "命令行工具", "项目"}
+_MEDIA = {"图片", "图标", "截图", "视频", "音频", "压缩包", "数据集", "文件", "网页", "报告", "文档", "论文", "演示文稿", "表格", "电子表格"}
+_COMPATIBLE = {
+    "安装": _TECH, "升级": _TECH, "部署": _TECH | {"网站", "网页", "接口", "模型", "数据库"},
+    "开发": _TECH | {"网站", "网页", "脚本", "接口", "应用界面", "页面交互", "数据库", "模型"},
+    "配置": _TECH | {"接口", "数据库", "网络连接", "代理设置", "应用设置", "模型"},
+    "运行": _TECH | {"脚本", "测试用例", "程序代码", "模型", "模型训练", "模型推理", "模型评测"},
+    "测试": _TECH | {"脚本", "接口", "网络连接", "数据库", "模型", "应用界面", "网站", "页面交互", "网页"},
+    "排查": _TECH | {"脚本", "接口", "网络连接", "数据库", "程序代码", "故障日志", "应用界面", "网站", "网页"},
+    "修复": _TECH | {"脚本", "接口", "网络连接", "数据库", "程序代码", "应用界面", "页面布局", "页面交互", "网站", "网页"},
+    "编写": {"文稿", "脚本", "测试用例", "技术文档", "程序代码", "报告", "文档", "课程笔记", "课程材料", "文字内容", "论文",
+           "文章", "邮件", "提示词", "实验报告", "学习计划", "实验方案", "技术方案", "项目计划书", "插件", "助手技能"},
+    "下载": _TECH | _MEDIA, "上传": _MEDIA | {"程序代码", "脚本", "项目材料", "实验数据"},
+    "打开": _TECH | _MEDIA | {"网站", "文件夹", "应用界面"},
+    "读取": _MEDIA | {"会话记录", "故障日志", "实验数据", "应用配置", "程序代码", "邮件"},
+    "转换": _MEDIA, "同步": {"文件夹", "文件", "应用设置", "应用配置", "代码仓库", "会话记录", "数据集"},
+    "推荐": _TECH | {"学习计划", "课程材料", "技术方案", "模型", "研究选题", "论文", "文章", "网站", "脚本"},
+    "清理": {"磁盘空间", "文件夹", "桌面文件", "文件", "数据集", "会话记录", "代码仓库", "项目", "压缩包"},
+    "评阅": {"文稿", "论文", "文章", "文档", "报告", "课程材料", "实验报告", "演示文稿", "程序代码", "课程习题"},
+}
+
+
 def _fallback(part, rules=_VERBS):
     # 只允许一个近邻对象。动词必须独立于对象，不把“安装包”“配置文件”当成要求。
-    from .narrative import _SUBJECTS
     for action, verb, trigger in rules:
         found = trigger.search(part)
         if not found:
             continue
-        for choices in (_OBJECTS, _SUBJECTS):
-            options = []
-            for label, pattern in choices:
-                hit = pattern.search(part)
-                if not hit:
-                    continue
-                if hit.start() >= found.end():
-                    distance = hit.start() - found.end()
-                elif hit.end() <= found.start() and re.search(r"把|将|对|给|为", part[:hit.start()]):
-                    distance = found.start() - hit.end()
-                else:
-                    continue
-                if distance <= (36 if found.group().isascii() else 12):
-                    options.append((distance, -len(hit.group()), label))
-            if options:
-                return action, verb + min(options)[2]
+        options = []
+        for label, pattern in _OBJECTS:
+            if verb in _COMPATIBLE and label not in _COMPATIBLE[verb]:
+                continue
+            hit = pattern.search(part)
+            if not hit:
+                continue
+            if hit.start() >= found.end():
+                distance = hit.start() - found.end()
+            elif hit.end() <= found.start() and re.search(r"把|将|对|给|为", part[:hit.start()]):
+                distance = found.start() - hit.end()
+            else:
+                continue
+            bridge = part[min(found.end(), hit.end()):max(found.start(), hit.start())]
+            if re.search(r"(?:为了|之前|而非|提到|涉及|示例|例如|关于|引用|已经|找到的|的说明|的记录|以前|而不|只是|用来|用于|需要|\b(?:instead|before|using|for|from|about|mentioning)\b)", bridge):
+                continue
+            if distance <= (36 if found.group().isascii() else 12):
+                options.append((distance, -len(hit.group()), label))
+        if options:
+            return action, verb + min(options)[2]
     return None
 
 
@@ -274,48 +335,80 @@ _DIRECT = re.compile(
     r"add|build|deploy|adjust|check|update|test|summarize|review|search|compare|verify|clean|run|develop|prepare)\b")
 
 
-_STATUS = re.compile(
-    r"是否|有没有|能否|现状|进度|状态|情况如何|怎么样了|(?:完成|成功|上线|部署|训练|发布|结束|处理)(?:了|好)?(?:吗|没|了没)$|"
-    r"^(?:is|are|has|have|was|were|did) |(?:check|verify|confirm) (?:if|whether) |status of ")
-_PLAN = re.compile(r"方案|计划|步骤|指南|方法|如何|怎么|(?:plan|steps|guide|how to)\b")
-_SITE = re.compile(r"(?:网站|站点|网页|官网|website|site|web app)")
-_DEPLOY = re.compile(r"上线|部署|\bdeploy(?:ed|ment)?\b|\blive\b")
-_TRAIN = re.compile(r"(?:模型|网络).{0,5}训练|训练.{0,5}模型|model training|training (?:the |a )?model")
+_FIND = tuple(rule for rule in _VERBS if rule[0] in ("search", "recommend"))
 
 
-def _inquiry(part):
-    if context._DENIAL.search(part) or context._META.match(part):
-        return None
-    if _STATUS.search(part):
-        if _DEPLOY.search(part):
-            return "review", "核查网站部署状态" if _SITE.search(part) else "核查部署状态"
-        if _TRAIN.search(part):
-            return "review", "核查模型训练进度"
-    if _PLAN.search(part) and _DEPLOY.search(part):
-        return "plan", "了解网站部署方案" if _SITE.search(part) else "了解部署方案"
-    return None
+def _discussion(part, image):
+    # 先判查找/推荐等用户明确指定的操作，不能把“查查有没有论文”写成解答论文问题。
+    if not detail.background(part) and detail.finding(part):
+        found = detail.specific(part)
+        if found and found[0] in ("search", "review", "recommend"):
+            return found
+        if not detail.check(part):
+            return _fallback(part, _FIND)
+    return detail.inquiry(part) or detail.reference(part, image)
 
 
 def _general_work(part):
     # 最后才退到已有分类。单独的主题名、示例、咨询和验收条件都不能产生操作。
-    if not part or context._MENTION.search(part) or context._ONLY_MENTION.search(part) or _STATUS.search(part):
+    if not part or context._MENTION.search(part) or context._ONLY_MENTION.search(part) or detail.question(part):
+        return None
+    if re.search(r"(?:用于|为了|用来|引用|提到|写着|名称|文件名|部署在|训练日志|训练数据|训练材料|训练过程|训练结果|部署文档)|\b(?:named|mentions?|for training|training logs?)\b", part):
+        return None
+    if re.search(r"已(?:上线|合并|发布|发版|推送|部署|安装|迁移|训练)|发版(?:说明|时间|计划|记录|日期)|发布说明", part):
+        return None
+    if re.search(r"(?:安装|部署|发布|运行|合并|训练|上传|下载).{0,12}(?:的|后|时|了|之前|成功|失败|状态|异常|错误|进度|过程|说明|结果|文档|教程|指南|记录|日志)", part):
         return None
     from .narrative import _GOALS, _WORK
     from .task_kind import _rules
     for kind, labels in (("kind", _WORK), ("goal", _GOALS)):
         for key, label in labels.items():
+            if key == "train" and not re.search(r"(?:^|请|帮我|继续|开始|使用|进行|启动|用来|重新|来)(?:训练|微调|蒸馏)|\b(?:train|fine.tune|retrain)\b", part):
+                continue
+            if key == "migrate" and not re.search(r"迁移到|^(?:请|把|将|帮我|现在|继续|先){0,4}(?:迁移|移植|适配)|\b(?:migrate|upgrade|port)\b", part):
+                continue
             if _rules[kind]["task_" + kind + "_" + key].search(part):
                 return _GENERAL_ACTIONS[key], label
     return None
 
 
-def _matches(text):
+def _locate(part, general, image):
+    """优先选择明确关系。背景、咨询、执行、查验不能因共用一个动词而串类。"""
+    if not part or context._META.match(part) or context._SELF.search(part):
+        return []
+    if detail.background(part):
+        return []
+    target = detail.outer(part)
+    if target:
+        return [target]
+    if detail.question(part) and "清理" in part and "方案" in part and not detail.check(part):
+        planned = detail.specific(part)
+        if planned and planned[0] == "plan":
+            return [planned]
+    if detail.question(part) and not detail.check(part):
+        return [(a, s) for a, s, p in _SIMPLE if a == "plan" and p.search(part)]
+    if detail.check(part):
+        enquiry = detail.inquiry(part)
+        if enquiry:
+            return [enquiry]
+    changes = list(detail.repository(part))
+    if changes:
+        return changes
+    target = detail.specific(part) or detail.reference(part, image)
+    if target:
+        return [target]
+    for action, phrase, pattern in _SIMPLE:
+        if pattern.search(part):
+            return [(action, phrase)]
+    target = _fallback(part) or (general and _general_work(part))
+    return [target] if target else []
+
+
+def _matches(text, image=False):
     """按证据在句中的位置返回关系。短语来自固定词表，不拼接正则捕获。"""
-    normal, edits = context._positive(text)
-    inquiry = _inquiry(normal)
-    if inquiry and not _JOIN.search(normal):
-        return [(0, "work", *inquiry)]
-    hits = []
+    discussions = []
+    normal, edits = context._positive(text, discussions=discussions)
+    hits, covered = [], []
     for phrase, pattern in semantics.EDIT_RULES:
         if pattern.search(edits):
             visible = pattern.search(normal)
@@ -327,6 +420,8 @@ def _matches(text):
                 boundary = normal.rfind("，", match.start(), match.end())
                 if boundary >= 0:
                     match = pattern.search(normal, boundary + 1, match.end()) or match
+                if group == "work":
+                    covered.append((match.start(), match.end()))
                 if phrase == "检索相关研究并撰写文献综述":
                     hits.append((match.start(), "work", "search", "检索相关研究文献"))
                     hits.append((match.end() - 1, "work", "create", "撰写文献综述"))
@@ -334,12 +429,16 @@ def _matches(text):
                     hits.append((match.start(), group, _action(phrase) if group == "work" else "", phrase))
     starts = sorted(at for at, kind, _, _ in hits if kind == "work")
     details = sorted(at for at, kind, _, _ in hits if kind != "work")
+    covered.sort(reverse=True)
+    span_end = 0
     offset = 0
     for index, part in enumerate(_PIECES.split(normal)):
         end = offset + len(part)
         if part and index % 2 == 0:
             first = bisect_left(starts, offset)
-            known = first < len(starts) and starts[first] < end
+            while covered and covered[-1][0] <= offset:
+                span_end = max(span_end, covered.pop()[1])
+            known = (first < len(starts) and starts[first] < end) or offset < span_end
             for phrase in semantics.analysis_phrases(part):
                 action = _action(phrase) if phrase in _COMPARE_KEYS or phrase in _TOTAL_KEYS else "analyze"
                 if action == "analyze" and _COUNT.search(part):
@@ -351,24 +450,21 @@ def _matches(text):
                 extra = bisect_left(details, offset)
                 if extra < len(details):
                     part = part[:details[extra] - offset]
-                request = _inquiry(part)
-                if request:
-                    hits.append((offset, "work", *request))
-                    offset = end
-                    continue
-                for action, phrase, pattern in _SIMPLE:
-                    if pattern.search(part):
-                        hits.append((offset, "work", action, phrase))
-                        break
-                else:
-                    target = _fallback(part)
-                    if not target and not starts and not details:
-                        target = _general_work(part)
-                    if target:
-                        hits.append((offset, "work", *target))
+                for action, phrase in _locate(part, not starts and not details, image):
+                    hits.append((offset, "work", action, phrase))
         offset = end
+    if discussions:
+        # 被分离的询问按原位置插回；不接收前后动作的交付条件。
+        offsets = [0] + [m.end() for m in re.finditer("\n", normal)] + [len(normal) + 1]
+        queries = []
+        for index, part in discussions:
+            target = _discussion(part, image)
+            if target:
+                queries.append((offsets[index], "work", *target))
+        hits = queries + hits
     if not any(group == "work" for _, group, _, _ in hits) and not (
-            context._DENIAL.search(text) or context._META.match(text)
+            detail.background(text) or
+            context._DENIAL.search(text) or context._META.match(text) or context._SELF.search(text)
             or re.search(r"样例|示例|举例|例子|案例|此前|曾经|已经|\b(?:sample|example|previously|already)\b", text)):
         for action, phrase, pattern in _ADVICE:
             if pattern.search(text):
@@ -381,9 +477,9 @@ def _matches(text):
     return sorted(hits, key=lambda hit: hit[0])
 
 
-def _work(text, role, change=None):
+def _work(text, role, change=None, *, image=False):
     units = [change] if change else []
-    for _, group, action, phrase in _matches(text):
+    for _, group, action, phrase in _matches(text, image):
         if group == "work":
             units.append(_Unit(role, action, phrase))
         elif units:
@@ -405,7 +501,8 @@ def _replacement(text, history):
     """只对当前任务内可唯一定位的旧指标或分组做替换，绝不跨换题边界。"""
     if not _REVISE.search(text) and not _REPLACE_ZH.search(text):
         return None
-    if context._ONLY_MENTION.search(text) or context._META.match(text):
+    if (context._ONLY_MENTION.search(text) or context._META.match(text) or context._SELF.search(text)
+            or detail.background(text) or detail.question(text) or detail.check(text)):
         return None
     if context._DENIAL.search(text) and not re.search(r"不是.+而是", text):
         return None
@@ -489,6 +586,27 @@ def _select(items):
     return [row for row in map(_Unit.row, kept) if 4 <= len(row[2]) <= 300]
 
 
+def gap_reason(signals, fields):
+    """仅作本机分层。按可观测线索而非猜测的用户意图给每条零项记录分一组。"""
+    if "user" not in signals:
+        return "no_input"
+    if "cancelled" in signals:
+        return "cancelled"
+    if "text" not in signals:
+        return "screened" if "screened" in signals else "no_text"
+    if "content" not in signals:
+        return "interaction"
+    if "inquiry" in signals:
+        return "inquiry"
+    if "action" in signals:
+        return "unlinked"
+    if any(fields.get(key) is True for key in ("first_image", "first_document", "first_audio", "first_video",
+                                              "context_ref_file", "context_ref_path", "context_ref_web",
+                                              "context_ref_sheet", "context_ref_code", "context_ref_document")):
+        return "material"
+    return "other"
+
+
 def describe_units(raw, *, changes=None) -> list[list[str]]:
     """每项仅含来源类别、动作类别和受控文字。费用和结果只属于上层任务。"""
     if type(raw) is not dict or "settlement" in raw or _forwarded(raw):
@@ -504,20 +622,37 @@ def describe_units(raw, *, changes=None) -> list[list[str]]:
     for message in messages[:_MAX_MESSAGES]:
         if type(message) is not dict or message.get("role") != "user":
             continue
+        if changes is not None:
+            changes.add("user")
         if message.get("_answer") or _forwarded(message) or message.get("isMeta") or message.get("isCompactSummary"):
-            if _forwarded(message):
-                interrupted = True
-            if first:
-                first, trusted = False, False
+            if changes is not None:
+                changes.add("screened")
+            # 不让后续省略的对象越过无归属消息，独立成义的新要求仍可进入。
+            first, trusted, interrupted = False, False, True
+            history.clear()
+            chart_requested = False
             continue
         original, _, cut = _read(message.get("content"), min(remaining, _FIRST_CHARS))
         remaining -= len(original)
         if cut or context._PRIVATE.search(original) or context._INJECTED.search(original):
-            first, trusted = False, False
+            if changes is not None:
+                changes.add("screened")
+            first, trusted, interrupted = False, False, True
+            history.clear()
+            chart_requested = False
             continue
-        text = context._PAYLOAD.split(_first({"messages": [message]}), maxsplit=1)[0].strip()
-        text = _EXAMPLE.split(text, maxsplit=1)[0].strip()
-        if first and (not text or _CHAT.fullmatch(text)):
+        text = context.request_text(message)
+        parts = message.get("content")
+        image = isinstance(parts, list) and any(type(p) is dict and p.get("type") in
+                                               ("image", "input_image", "image_url") for p in parts[:128])
+        if not text:
+            history.clear()
+            chart_requested = False
+            first, trusted, interrupted = False, False, True
+            continue
+        if changes is not None:
+            changes.add("text")
+        if first and _CHAT.fullmatch(text):
             trusted = False
         for new, region in _regions(text):
             region = region.strip(" \n,:，")
@@ -528,9 +663,16 @@ def describe_units(raw, *, changes=None) -> list[list[str]]:
                 trusted, interrupted = True, False
             if not region or _CHAT.fullmatch(region):
                 continue
+            if changes is not None:
+                changes.add("content")
+                if detail.question(region):
+                    changes.add("inquiry")
+                if _DIRECT.match(region) or detail.direct(region) or any(p.search(region) for _, _, p in _VERBS):
+                    changes.add("action")
             cancelled = context._REVOKED.search(region)
             if cancelled:
-                if context._DENIAL.search(region[:cancelled.start()]):
+                if (context._DENIAL.search(region[:cancelled.start()]) or context._SELF.search(region)
+                        or detail.question(region) or detail.background(region) or detail.check(region)):
                     continue
                 del items[start:]
                 if changes is not None:
@@ -543,12 +685,14 @@ def describe_units(raw, *, changes=None) -> list[list[str]]:
             if new:
                 role = "new_goal"
             elif not trusted:
-                if interrupted or not _DIRECT.match(region):
+                if interrupted and (context._EXTRA.match(region) or _REVISE.match(region)):
+                    continue
+                if not (_DIRECT.match(region) or detail.direct(region)):
                     continue
                 # 中间有无法归属的消息。仅接受自身可解释的要求，不向前补齐省略的宾语。
                 history.clear()
                 chart_requested = False
-                trusted = True
+                trusted, interrupted = True, False
             elif not first and _NO_CHART.match(region):
                 if chart_requested:
                     items.append(_Unit("revision", "revise", "取消先前要求的图表", segment=segment))
@@ -561,12 +705,13 @@ def describe_units(raw, *, changes=None) -> list[list[str]]:
             elif not first and not context._EXTRA.match(region) and not _REPLACE_ZH.search(region):
                 history.clear()
                 chart_requested = False
-                if interrupted or not _DIRECT.match(region):
+                if not (_DIRECT.match(region) or detail.direct(region)):
                     trusted = False
                     continue
             # 只有明确替换的场合保留“不是甲而是乙”两侧，用于标记更正。
             if role == "revision":
                 region = re.sub(r"不是([^，,。;\n]{1,24})[，,]?\s*而是", r"\1改为", region)
+            propose = detail.plan_before_action(region)
             for sentence in context._SENTENCE.split(re.sub(r"\bvs\.(?=\s)", "versus", region)):
                 sentence = sentence.strip()
                 if not sentence:
@@ -583,9 +728,13 @@ def describe_units(raw, *, changes=None) -> list[list[str]]:
                     rest = tail[0].strip() if tail else ""
                     work = _work(rest, "verification" if _VERIFY.match(rest) else "addition", change)
                 else:
-                    work = _work(sentence, role)
+                    work = _work(sentence, role, image=image)
                 for unit in work:
                     unit.segment = segment
+                    if propose and unit.phrase in ("清理磁盘空间", "清理存储空间"):
+                        unit.action, unit.phrase = "plan", "制定磁盘空间清理方案"
+                    if unit.role == "verification" and unit.action not in ("review", "test", "diagnose"):
+                        unit.role = "addition"
                 if work and _NO_CHART.search(sentence):
                     work[-1].attach("无需绘制图表")
                     chart_requested = False

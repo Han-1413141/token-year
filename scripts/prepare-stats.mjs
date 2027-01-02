@@ -17,6 +17,7 @@ node scripts/prepare-stats.mjs --year 2026 [--home 用户目录] --out modelcost
 node scripts/prepare-stats.mjs --features features.jsonl --out modelcost-summary.json
 node scripts/prepare-stats.mjs --source tasks --input tasks.jsonl [--year 2026] --out modelcost-summary.json
 三种输入任选一种。仅第一种读取本机 Codex 和 Claude Code 会话。
+加 --insights 可生成本机分层对照表（同名 .insights.local.md 和 .insights.local.csv），不随分享文件发送。
 特征文件须为完整的 ModelCost task-features/1.3，缺少日期和标识，请事先选好时段并去重。
 任务文件按行读取。指定年份时按本机时区筛选，缺少开始时间的记录会跳过。
 从第 1 条起，同目录的 .local.jsonl 存档逐条保留脱敏摘要和可识别的工作项。请勿上传此存档。
@@ -29,13 +30,14 @@ function options() {
   let v;
   try {
     const specification = Object.fromEntries(names.map(name => [name, { type: 'string' }]));
+    specification.insights = { type: 'boolean' };
     const { values, tokens } = parseArgs({ options: specification, tokens: true });
     if (tokens.length !== Object.keys(values).length) throw new Error();
     v = values;
   } catch {
     throw new Notice(guide);
   }
-  if (!v.out?.toLowerCase().endsWith('.json') || Object.values(v).some(x => !x.trim()) ||
+  if (!v.out?.toLowerCase().endsWith('.json') || names.some(name => v[name] !== undefined && !v[name].trim()) ||
       (v.year && !/^\d{4}$/.test(v.year)) || Number(v.year) < 1970 ||
       (v.features && (v.home || v.source || v.input || v.year)) ||
       (!v.features && (v.input || v.source) && (v.source !== 'tasks' || !v.input || v.home)) ||
@@ -45,7 +47,8 @@ function options() {
   const out = resolve(v.out);
   const codexHome = mode === 'sessions' ? resolve((!v.home && process.env.CODEX_HOME) || join(path, '.codex')) : '';
   localPaths(path, out, codexHome);
-  return { mode, path, year: v.year || '', out, codexHome };
+  const reports = v.insights ? ['md', 'csv'].map(ext => out.slice(0, -5) + '.insights.local.' + ext) : [];
+  return { mode, path, year: v.year || '', out, codexHome, reports };
 }
 
 function localPaths(...paths) {
@@ -64,7 +67,7 @@ const reasons = {
   compressed: '未处理的 zstd 压缩日志',
 };
 
-async function collect({ mode, path, year, codexHome, signal }, stats, archive, log) {
+async function collect({ mode, path, year, codexHome, signal }, stats, archive, log, insights) {
   const child = spawn(process.platform === 'win32' ? 'python' : 'python3',
     ['-B', '-I', '-S', '-X', 'utf8', join(import.meta.dirname, '../src/prepare-stats.py'), mode, path, year, codexHome],
     { signal, windowsHide: true, stdio: ['ignore', 'pipe', 'ignore'] });
@@ -81,6 +84,7 @@ async function collect({ mode, path, year, codexHome, signal }, stats, archive, 
       else {
         const record = stats.add(row.fields, row.brief, row.units);
         if (!record) throw new Error();
+        insights?.add(row.fields, record, row.units?.length ? 'filtered' : row.gap);
         archive.append(record);
         if (record.units?.length) {
           detailed++;
@@ -119,10 +123,11 @@ async function prepare(opts, log) {
     log('仅处理指定任务文件。相同任务标识只计首条，无标识的任务请事先去重。验收和账单取自输入声明。');
   }
   const stats = createResearch(opts.mode + (opts.year === '2026' ? '-2026' : ''));
+  const insights = opts.reports?.length ? (await import('./research-insights.mjs')).createResearchInsights() : null;
   const archive = createResearchArchive(opts.out, log, opts.annual);
   let counts;
   try {
-    counts = await collect(opts, stats, archive, log);
+    counts = await collect(opts, stats, archive, log, insights);
     opts.signal?.throwIfAborted();
     // Keep complete local records even when the sharing threshold, size or
     // grouping rules prevent the creation of a shareable summary.
@@ -132,6 +137,12 @@ async function prepare(opts, log) {
     archive.discard();
   }
   const { total, detailed, units, settlement } = counts;
+  if (insights && total) {
+    const exclusive = { flag: 'wx', mode: 0o600 };
+    await writeFile(opts.reports[0], insights.markdown(), exclusive);
+    await writeFile(opts.reports[1], insights.csv(), exclusive);
+    log('已生成本机分层统计和交叉表（.insights.local.md、.insights.local.csv），请勿上传。');
+  }
   if (total < 10) throw new Notice('有效样本不足 10 条，未生成可分享的研究摘要。');
   const data = stats.finish(settlement ? 'settlement' : undefined);
   let sharedDetailed = 0, sharedUnits = 0;
@@ -167,9 +178,11 @@ export async function annualResearch({ home, codexHome, year, out, signal, log }
 async function main() {
   if (process.argv.length === 3 && process.argv[2] === '--help') return console.log(guide);
   const opts = options();
-  if (await lstat(opts.out).catch(error => {
-    if (error.code !== 'ENOENT') throw error;
-  })) throw new Notice('输出文件已存在，请换一个新文件名。');
+  for (const file of [opts.out, ...opts.reports]) {
+    if (await lstat(file).catch(error => {
+      if (error.code !== 'ENOENT') throw error;
+    })) throw new Notice('输出文件已存在，请换一个新文件名。');
+  }
 
   const data = await prepare(opts, console.log);
   await writeFile(opts.out, JSON.stringify(data), { flag: 'wx', mode: 0o600 });
