@@ -98,9 +98,16 @@ test('the final invitation distinguishes a local preview from setup and links on
       assert.equal(links[0].textContent, (ready ? study.preview : study.guide) + ' ↗');
       const texts = nodes.map(node => node.textContent);
       assert.equal(texts.includes(study.manual), !ready, code);
-      for (const line of [study.title, study.why, study.see, study.control, study.receipt, study.details,
-        mission.studyScope, mission.briefNote, mission.briefPrivacy]) {
+      for (const line of [study.title, study.subtitle, study.opening, study.why, study.invite, study.together,
+        study.control, study.receipt, study.details, mission.studyScope, mission.briefPrivacy]) {
         assert.ok(line?.trim() && texts.includes(line), code);
+      }
+      const disclosure = nodes.find(node => node.tag === 'details');
+      assert.ok(flatten(disclosure).some(node => node.textContent === study.receipt), code);
+      if (code === 'zh-CN') {
+        assert.equal(nodes.find(node => node.tag === 'h3').textContent, '让智能的性价比，普惠每一个人');
+        assert.equal(study.subtitle, '让每个人都能找到最具性价比的 AI');
+        assert.equal(study.together, '一个人很难体验所有的 AI，但我们可以一起。');
       }
     }
   }

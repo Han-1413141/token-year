@@ -65,15 +65,16 @@
     brand.dir = 'ltr';
     const cta = link(ready ? study.preview : study.guide, origin + '/research/?lang=' + encodeURIComponent(lang));
     const head = el('div', null, 'mvStudyHead');
-    head.append(title, cta);
+    const heading = el('div', null, 'mvStudyHeading');
+    heading.append(title, el('p', study.subtitle));
+    head.append(heading, cta);
     const privacy = el('details');
     privacy.append(el('summary', study.details), el('p', mission.studyScope),
-      el('p', mission.briefNote), el('p', mission.briefPrivacy));
-    card.append(brand, head, el('p', study.why));
-    if (!ready) card.append(el('p', study.manual, 'mvStudyManual'));
-    const notes = el('div', null, 'mvStudyNotes');
-    notes.append(el('strong', study.see), el('p', study.receipt), el('p', study.control));
-    card.append(notes, privacy);
+      el('p', mission.briefPrivacy), el('p', study.receipt));
+    card.append(brand, head, el('p', study.opening), el('p', study.why), el('p', study.invite),
+      el('strong', study.together, 'mvStudyClosing'), el('p', study.control, 'mvStudyControl'));
+    if (!ready) privacy.append(el('p', study.manual));
+    card.append(privacy);
     return card;
   }
   function caption() {

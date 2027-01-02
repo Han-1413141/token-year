@@ -283,9 +283,9 @@ details.mvPurpose { margin-block-start: 16px; padding-block-start: 10px; border-
 }
 .mvStudyBrand::before { content: "✦"; font-size: 18px; }
 .mvStudyBrand::after { content: ""; flex: 1; border-top: 1px dashed #ffda954a; }
-.mvStudyHead { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin: 8px 0 12px; }
+.mvStudyHead { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin: 10px 0 16px; }
+.mvStudyHeading { flex: 1 1 20rem; min-width: 0; }
 .mvStudy h3 {
-  flex: 1 1 18rem;
   margin: 0;
   color: #ffedca;
   font: 650 clamp(21px, 4cqi, 28px)/1.4 system-ui, sans-serif;
@@ -306,17 +306,17 @@ details.mvPurpose { margin-block-start: 16px; padding-block-start: 10px; border-
 }
 .mvStudy a.mvLink:hover { background: #ffebc4; color: #0b2039; }
 .mvStudy :is(a, summary):focus-visible { outline: 3px solid #fff3d6; outline-offset: 4px; }
-.mvStudy p { margin: 5px 0 0; color: inherit; font: inherit; }
-.mvStudy .mvStudyManual { color: #ffdfa6; }
-.mvStudyNotes {
-  margin-block-start: 15px;
-  padding: 12px 16px;
-  border-radius: 12px;
-  color: #d0e2f4;
-  background: #0414288c;
-  font-size: 14px;
+.mvStudy p { margin: 9px 0 0; color: inherit; font: inherit; text-wrap: pretty; }
+.mvStudyHeading p { margin-top: 4px; color: #ffdc9f; font-weight: 550; }
+.mvStudyClosing {
+  display: block;
+  margin-block: 14px;
+  color: #9ee9dd;
+  font-size: clamp(16px, 4.8cqi, 17px);
+  font-weight: 600;
+  text-wrap: balance;
 }
-.mvStudyNotes strong { color: #9ee9dd; font-size: 15px; font-weight: 600; }
+.mvStudy p.mvStudyControl { border-top: 1px solid #c5dcf02b; padding-top: 12px; color: #d0e2f4; font-size: 14px; }
 .mvStudy details { margin: 10px 0 0; font-size: 14px; }
 .mvStudy summary { padding-block: 5px; color: #ffdfa6; font-weight: 600; cursor: pointer; }
 /* Leave room for the preview link below the ticket on shorter screens. */
@@ -364,11 +364,6 @@ details.mvPurpose { margin-block-start: 16px; padding-block-start: 10px; border-
 }
 @container (max-width: 530px) {
   .mvStudy a.mvLink { width: 100%; }
-  .mvStudyNotes { padding: 12px; }
-}
-@container (min-width: 830px) {
-  .mvStudyNotes { display: grid; grid-template-columns: 1fr 1fr; column-gap: 26px; padding: 16px 20px; }
-  .mvStudyNotes strong { grid-column: 1 / -1; }
 }
 
 .yearInvite { display:flex; flex-direction:column; align-items:start; gap:8px; color:#c9dced; font:14px/1.6 system-ui,sans-serif; margin-block:18px; text-align:start; overflow-wrap:anywhere; }
