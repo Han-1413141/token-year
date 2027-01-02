@@ -75,6 +75,8 @@
   $('#valueLink').textContent = 'ModelCost   /   ' + window.YearValueText[lang].lab + '   ↗';
   $('#valueLink').onclick = () => window.YearValue.open(cost, { origin: boardOrigin });
   $('#valueLink').after(window.YearValue.caption());
+  $('main.wrap').prepend(window.YearValue.invitation(boardOrigin));
+  $('main.wrap').append(window.YearValue.invitation(boardOrigin, true));
   if (cost.monitor) {
     const monitor = element('button', '◷  ' + window.YearValueText[lang].monitor.link + '   ↗', 'mvOpen');
     monitor.type = 'button';
@@ -88,7 +90,7 @@
   if (cost.scan) {
     const { errors, mixedSnapshots, mismatchDays } = cost.scan;
     const scan = $('#scan');
-    scan.hidden = false;
+    scan.hidden = !(errors || mixedSnapshots || mismatchDays);
     if (errors) scan.append(element('p', errors === 1 ? t.oneError : t.errors.replace('{n}', errors)));
     if (mixedSnapshots) scan.append(element('p', t.mixed));
     if (mismatchDays)
@@ -151,6 +153,7 @@
   let index, positions, ordered;
   const peak = highest(cost.days);
   const lead = highest(cost.models);
+  const book = createAlmanac({ cost, lang, assets, element, t, date, fmt, compact, percent, money, modelName, watchHistory });
 
   function overview() {
     const amount = $('#amount');
@@ -380,6 +383,7 @@
         );
       };
       btn.onclick = () => {
+        $('#ledger').open = true;
         $('#detailType').value = group;
         expanded = true;
         table();
@@ -540,6 +544,7 @@
   };
   function render() {
     overview();
+    book();
     table();
     if (usageOnly) return;
     trace();

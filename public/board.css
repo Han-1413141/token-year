@@ -1,0 +1,167 @@
+.readingBoard #journey { visibility: hidden }
+#annualBoard {
+  position: fixed; inset: 0; z-index: 2; overflow: auto; overscroll-behavior: contain;
+  background: radial-gradient(ellipse at 75% 45%, #0d2548, transparent 60%), #05142b;
+  color: #f6f6ee; --line: #aacff137; --gold: #ffdc99; --muted: #b9cee5; overflow-wrap: anywhere;
+}
+.railInner { width: min(1120px, 88%); margin: auto }
+.railHero {
+  background: linear-gradient(0deg, #071832, transparent 25%), linear-gradient(180deg,#020b1fa6,transparent 30%),
+    linear-gradient(90deg,#041329c9, transparent 70%), url('art/cover.webp') 65% 20% / cover;
+}
+.railNav, .railButtons, .railBar, .railTrack, .railBack, .railJoin, .railEmpty, .railMine, .railEmpty button, .railRefresh {
+  display: flex; align-items: center; gap: 16px;
+}
+.railNav { min-height: 76px; font-size: 15px; gap: 22px; border-bottom: 1px solid #d2e6fb24 }
+.railNav span { font: 600 21px Georgia; letter-spacing: .02em; border-inline-start: 1px solid var(--line); padding-inline-start: 22px }
+.railNav b, .railNav button:hover, .railEmpty button:hover, .railMine button:hover { color: var(--gold) }
+.railRules { margin-inline-start: auto; text-shadow: 0 1px 4px #06132a }
+.railBack { gap: 9px; min-height: 42px }
+.railBack svg, [dir='rtl'] .railJoin svg { transform: rotate(180deg) }
+[dir='rtl'] .railBack svg { transform: none }
+#railLanguage, .railGenerate, .railRefresh { color: inherit; border-radius: 32px; background: #091e37aa; border: 1px solid #cae2fe68 }
+#railLanguage { cursor: pointer; font: inherit; field-sizing: content; max-width: 142px; padding: 6px 10px; min-height: 37px }
+#railLanguage option { background: #081b35 }
+.railHeading { padding: clamp(40px,4vw,78px) 0 clamp(44px,4vw,82px); width: 56%; text-shadow: 0 2px 14px #09132d }
+.railOverline { color: var(--gold); font: 600 13px/1.6 var(--sans); letter-spacing: .19em }
+.railOverline i { width: 37px; height: 1px; background: currentColor; display: inline-block; vertical-align: middle; opacity: .65 }
+#boardTitle { margin: 12px 0; font: 500 clamp(52px,5.6vw,88px)/1.16 var(--serif); letter-spacing: .06em; outline: none; text-wrap: balance }
+html[data-typography='wide'] #boardTitle { font-size: clamp(38px,4vw,64px); letter-spacing: -.015em }
+.railHeading p { font-size: clamp(15px,1.15vw,19px); max-width: 52ch; color: #e1eeff; text-wrap: pretty }
+.railButtons { margin-top: 25px; flex-wrap: wrap }
+.railHeading small { display: block; margin-top: 10px }
+.railJoin, .railGenerate { min-height: 48px; padding: 10px 24px; border-radius: 40px; font-weight: 600; font-size: 16px }
+.railJoin { background: linear-gradient(110deg,#ffedbf,#ffcd77); color: #17233b; box-shadow: 0 4px 26px #ffaa3924 }
+.railJoin:hover { background: #ffedc7 }
+#annualBoard button:disabled { cursor: wait; opacity: .64 }
+.railGenerate:hover, .railRefresh:hover { border-color: #ffe2b2; color: var(--gold) }
+.railBody { padding-bottom: 68px }
+.railTrack { gap: 10px; color: var(--gold); margin-top: -14px }
+.railTrack i { flex: 1; height: 1px; background: linear-gradient(90deg,transparent,#b7c9e4ab) }
+.railTrack i:last-of-type { transform: scaleX(-1) }
+.railBar { padding: 20px 0 15px; gap: 14px }
+.railBar h2 { font: 500 clamp(25px,2.3vw,36px)/1.3 var(--serif); flex: none }
+.railStatus, #annualBoard small, .railIdentity { color: var(--muted); font-size: 14px }
+.railRefresh { padding: 9px; margin-inline-start: auto }
+.railEmpty, .railMine { border-radius: 14px; padding: 20px 28px; gap: 28px; border: 1px solid var(--line); background: linear-gradient(108deg,#213857bb,#11274890) }
+.railEmpty > span { font: italic 31px Georgia; color: var(--gold); padding-inline-end: 28px; border-inline-end: 1px dashed #ffcf805e; line-height: 1.6; white-space: nowrap }
+.railEmpty b { font-size: 18px; font-weight: 600 }
+.railEmpty p { margin-top: 3px; font-size: 14px; color: var(--muted) }
+.railEmpty button { margin-inline-start: auto; flex: none; max-width: 32%; gap: 8px; color: var(--gold); font-size: 15px }
+.railMine { margin: 18px 0 10px; border-color: #ffd89085; background: linear-gradient(120deg,#77543859,#10284b99); color: #e4efff; flex-wrap: wrap }
+.railMine > div:last-child { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; margin-inline-start: auto; font-size: 14px }
+.railMine .railGenerate { font-size: 15px; padding: 6px 16px; min-height: 40px }
+.railMine b { display: block; font: 34px Georgia; color: var(--gold) }
+.railMine .num { white-space: normal }
+.railTable { overflow: hidden; border-radius: 15px; border: 1px solid var(--line); margin-bottom: 10px }
+.railRow {
+  width: 100%; text-align: start; padding: 14px 22px; display: grid; align-items: center; gap: 16px;
+  grid-template-columns: 44px 54px minmax(0,1.45fr) minmax(0,1fr) minmax(0,1fr) 20px; background: #0a1e3aab;
+}
+.railRow + .railRow { border-top: 1px solid var(--line) }
+.railRow[data-rank='1'] { --medal: #ffdb93; background: linear-gradient(100deg,#83552363, #14365b66) }
+.railRow[data-rank='2'] { --medal: #c6e3ff; background: linear-gradient(100deg,#47618569, #14365b66) }
+.railRow[data-rank='3'] { --medal: #ffb290; background: linear-gradient(100deg,#78453b6b, #14365b66) }
+.railRow.railSelf { box-shadow: inset 4px 0 #ffe0a0; background-color: #1d405e }
+.railRow:hover, .railRow:focus-visible { background-color: #224971; outline-offset: -4px }
+.railNumber { font: italic 24px Georgia; text-align: center; color: var(--medal, var(--muted)) }
+.railAvatar { width: 50px; height: 50px; border-radius: 50%; border: 1px solid var(--medal, var(--line)); background: linear-gradient(135deg, #071934, var(--tint)); overflow: hidden }
+.railAvatar img { width: 125%; margin-inline-start: -12%; display: block }
+.railAlias bdi { font-size: 17px; font-weight: 600 }
+.railAlias small { display: block }
+.railAward { color: var(--medal, #ffdfa9); font-size: 15px }
+.railTotal { text-align: right; font-size: 20px; font-variant-numeric: tabular-nums }
+.railRow > svg { width: 16px; color: var(--muted) }
+.railBook, .railTicket { position: relative; isolation: isolate; overflow: hidden; background: var(--ink); border-radius: 18px; border: 1px solid #b7d4ed50 }
+.railBook { margin: 28px 0 35px; transition: background .45s }
+.railArt { position: absolute; inset: 0; z-index: -1; overflow: hidden }
+.railArt img { position: absolute; top: 0; inset-inline-end: 0; display: block }
+.railLandscape { width: 78%; height: 100%; object-fit: cover; mask-image: linear-gradient(90deg,transparent 7%,#0002 40%,black) }
+[dir='rtl'] .railLandscape { transform: scaleX(-1) }
+.railActor { width: 38%; top: 14px !important; mask-image: linear-gradient(black 45%,transparent 94%); animation: enter .4s both }
+.railCopy { padding: clamp(24px,3vw,42px); width: 66% }
+.railCopy .railOverline { color: var(--tint); letter-spacing: .13em }
+.railSample h2 { font: 500 clamp(32px,3.4vw,56px)/1.3 var(--serif); margin: 10px 0 8px; letter-spacing: .04em; text-wrap: balance }
+.railSample p { color: #e6f2ff; font-size: 16px; max-width: 54ch; margin-top: 0; text-wrap: pretty }
+.railModels { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 8px; margin: 24px 0 10px; direction: ltr }
+.railModels button { color: #d5e4f8; background: #061933bd; border: 1px solid var(--line); border-radius: 10px; padding: 10px 2px 7px; font-size: 12px; overflow-wrap: normal }
+.railModels button[aria-pressed='true'], .railModels button:hover { border-color: var(--tint); color: var(--tint); background: #16456699 }
+.railModels button .modelMark { margin: 0 auto 6px; display: block; font-size: 22px }
+#annualBoard .railCopy small { font-size: 13px }
+#annualBoard .mvBoard { font-size: 14px; padding-top: 22px }
+.railIdentity .actions { margin: 6px 0 14px }
+#annualBoard .mvBoard .textbtn { font-size: 15px }
+.railTicket > div:last-child { width: 66%; padding: 26px 12px 28px 22px }
+.railTicket b { font: 15px Georgia; color: var(--accent) }
+#panel .railTicket h3 { margin: 8px 0; font: 30px/1.3 var(--serif) }
+#panel .railTicket p { font-size: 15px; margin: 0; color: #dfedff }
+.railTicket .railActor { width: 36% }
+@media (max-width: 1040px) {
+  .railInner { width: 91% }
+  .railHeading { width: 61% }
+  .railCopy { width: 70% }
+  .railModels { gap: 5px }
+  .railModels button { font-size: 11px; padding-inline: 0 }
+  .railRow { padding: 13px; gap: 10px }
+  .railButtons { gap: 9px }
+}
+@media (max-width: 820px) {
+  .railModels { grid-template-columns: repeat(5,minmax(0,1fr)); gap: 8px }
+  .railCopy { width: 65%; padding: 24px }
+  .railEmpty { padding: 18px; gap: 16px }
+  .railEmpty > span { padding-inline-end: 16px; font-size: 24px }
+  .railJoin, .railGenerate { padding: 10px 16px; font-size: 15px }
+  .railNav { gap: 14px }
+  .railNav span { font-size: 18px; padding-inline-start: 14px }
+}
+@media (max-width: 680px) {
+  .railInner { width: calc(100% - 36px) }
+  .railHero { background: linear-gradient(0deg, #071832 16%, #0718325c 55%, transparent 72%,#020b1fac), url('art/cover.webp') 81% 5% / auto 91% no-repeat }
+  .railHeading { padding: 132px 0 28px; width: 100% }
+  .railNav { min-height: 60px; font-size: 13px; gap: 10px }
+  .railNav span { display: none }
+  #railLanguage { font-size: 13px; max-width: 101px; padding: 6px }
+  .railBack { gap: 5px }
+  .railBack svg, .railJoin svg { flex: none; width: 16px }
+  .railOverline { font-size: 12px }
+  #boardTitle { margin: 6px 0 10px; font-size: clamp(36px,11vw,50px) }
+  .railHeading p { font-size: 14px }
+  .railButtons { margin-top: 17px }
+  .railJoin, .railGenerate { padding: 9px 15px; font-size: 14px; min-height: 44px; gap: 6px }
+  .railBar { padding: 12px 0; gap: 10px }
+  .railRefresh { padding: 8px; font-size: 15px }
+  .railStatus { font-size: 13px }
+  .railEmpty { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; padding: 15px }
+  .railEmpty > span { grid-row: span 2; padding-inline-end: 14px; font-size: 22px; line-height: 2.8 }
+  .railEmpty b { font-size: 16px }
+  .railEmpty p { font-size: 13px }
+  .railEmpty button { max-width: none; margin: 0; font-size: 14px; padding: 4px 0 }
+  .railMine { padding: 14px; gap: 12px; font-size: 14px }
+  .railMine > div:last-child { margin-inline-start: 0 }
+  .railRow { grid-template-columns: 24px 35px minmax(0,1fr) minmax(0,.67fr); padding: 12px 9px; gap: 4px 8px }
+  .railNumber { font-size: 18px }
+  .railAvatar { width: 35px; height: 35px }
+  .railAlias bdi, .railTotal { font-size: 14px }
+  .railTotal { grid-column: 4; grid-row: 1 / 3 }
+  .railAward { grid-column: 3; font-size: 13px }
+  .railNumber, .railAvatar { grid-row: span 2 }
+  #annualBoard .railRow small { display: block; font-size: 12px }
+  .railRow > svg { display: none }
+  .railBook { margin-top: 18px }
+  .railCopy { width: 100%; padding: 18px 14px }
+  .railSample { width: 61%; min-height: 135px; margin-top: 12px }
+  .railSample h2 { font-size: clamp(24px,6.4vw,32px); margin: 0 0 8px }
+  .railSample p, #panel .railTicket p { font-size: 14px }
+  .railActor { width: 44% }
+  .railModels { margin-top: 8px; gap: 5px; grid-template-columns: repeat(4,minmax(0,1fr)) }
+  .railModels button { background: #071a35e8; padding: 8px 0; font-size: 11px }
+  .railModels button[aria-pressed='true'] { background: #143956 }
+  .railModels button .modelMark { font-size: 17px; margin-bottom: 4px }
+  .railTicket > div:last-child { padding: 15px 8px 16px 14px }
+  #panel .railTicket h3 { font-size: 23px }
+  .railTicket .railActor { width: 41% }
+}
+@media (prefers-reduced-motion: reduce) {
+  .railActor { animation: none }
+  .railBook { transition: none }
+}

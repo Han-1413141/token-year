@@ -401,6 +401,9 @@ import { boardOrigin } from './site.js';
     motion.show(art, page === 4 ? models[modelIndex].name : '');
     pages.innerHTML = `<section class="sheet p${page}" aria-label="${title[page]}">${html}</section>`;
     pages.scrollTop = 0;
+    if ((offline || data) && (page === 0 || page === 10)) {
+      pages.firstElementChild.append(window.YearValue.invitation(boardOrigin, page === 10));
+    }
     if (page === 0 || page === 10) pages.firstElementChild.append(window.YearValue.caption());
     if (page === 2) setupHeat();
     if (page === 4) showPet(activeBrand.name);
@@ -712,6 +715,10 @@ import { boardOrigin } from './site.js';
   let beforeGeneration = null;
   function generate() {
     if (document.body.classList.contains('watchingHistory') || (data && !data.demo)) return;
+    if (boardPage) {
+      if (beforeGeneration) return backFromBoard();
+      leaveBoard();
+    }
     if (box.open) box.close();
     if (beforeGeneration) {
       $('#generateTitle').focus();
@@ -756,6 +763,7 @@ import { boardOrigin } from './site.js';
         <div class="makePaper"><textarea id="prompt" readonly rows="12" spellcheck="false">${esc(localPrompt)}</textarea></div>
       </div>
       <div class="makeLinks">
+        <button class="textbtn" data-act="board">${L('年度榜单', 'Leaderboard', 'ランキング')}</button>
         <button class="textbtn" data-act="invite">${esc(valueText.inviteCopy)}</button>
         ${valueLink()}
         <button class="textbtn" data-act="sample">${L('先看示例', 'View sample', 'サンプルを見る')}</button>
@@ -873,41 +881,70 @@ import { boardOrigin } from './site.js';
   const entryUnit = L(' Token', ' tokens', ' トークン');
   const modelText = (x) => (x.modelName ? pretty(x.modelName) : x.model);
   const entryModel = (x) => window.ModelReel.mark(x.modelName || x.model) + esc(modelText(x));
-  function details(x) {
-    return [
-      x.model && entryModel(x) + (x.modelTotal ? ' · ' + fmt(x.modelTotal) + entryUnit : ''),
-      x.activeDays && activeDayText(x.activeDays),
-      x.codexMinutes && runtimeText(x.codexMinutes),
-    ]
-      .filter(Boolean)
-      .join('　');
-  }
   function publicAlias(entry) {
     if (!entry.github) return esc(entry.alias);
     return `<a dir="ltr" target="_blank" rel="noopener noreferrer" href="https://github.com/${encodeURIComponent(entry.github)}">@${esc(entry.github)}</a>`;
   }
-  function standings({ count, leaders, me }) {
-    const top = leaders[0],
-      boardUnit = unitFor(top?.total || 0);
-    modal(
-      L('2026 用量榜', '2026 usage leaderboard', '2026年の使用量ランキング'),
-      `
-      <div class="eyebrow">${local ? L('开发环境 · 不计入公开排名', 'Development mode · Excluded from public rankings', '開発環境 · 公開ランキングの対象外') : L('匿名自报 · 仅统计参与记录', 'Anonymous, self-reported entries only', '匿名の自己申告 · 参加者のみ')}</div>
-      ${
-        me
-          ? `<div class="myRank"><strong>${L('第 ', '#', '')}${full(me.rank)}${L(' 名', '', '位')}</strong> / ${full(count)}${L(' 条', '', '件')}　${me.percentile == null ? L('目前只有你上榜', 'You’re the first to join', '今のところ参加者はあなただけです') : L('超过 ', 'Ahead of ', 'ほかの記録の ') + me.percentile.toFixed(1) + L('% 的其他记录', '% of other entries', '% を上回っています')}
-      <div>${publicAlias(me)}　${quantity(me.total, boardUnit)}${entryUnit}</div><div>${details(me)}</div></div>`
-          : top
-            ? `<p>${L('排在第一位的是 ', 'The leader is ', '1位は ')}<strong>${publicAlias(top)}</strong>${L('，共 ', ' with ', '、')}${fmt(top.total)}${entryUnit}${L('。', '.', 'です。')}</p>`
-            : `<p>${L('今年还没有人上榜。', 'Be the first to claim this year’s ticket.', '今年最初の切符を受け取りませんか。')}</p>`
-      }
-      <div class="leaders">${leaders.map((r) => `<div class="leader ${me?.alias === r.alias ? 'mine' : ''}"><em>${two(r.rank)}</em><span>${publicAlias(r)}${details(r) ? `<small>${details(r)}</small>` : ''}</span><b>${quantity(r.total, boardUnit)}</b></div>`).join('')}</div>
-      <p class="fine">${count}${L(' 条记录 · 按全年 Token 排名前 50，同分并列。数据由用户自报。', (count === 1 ? window.YearLocale.msg(' entry') : window.YearLocale.msg(' entries')) + window.YearLocale.msg(' · Top 50 by annual tokens. Ties share a rank. All totals are self-reported.'), '件 · 自己申告による年間トークン数の上位50位までを表示します。同数は同順位です。')}${leaders.some((x) => x.codexMinutes) || me?.codexMinutes ? L(' Codex 时长按已完成的主回合累加，并行任务会重叠。', ' Codex runtime adds up completed main-thread turns. Parallel work may overlap.', ' Codex の実行時間は完了したメインスレッドのターンを合算し、並行作業の時間は重複します。') : ''}</p>
-      <div class="actions"><button class="primary" data-act="join">${me ? L('更新我的记录', 'Update my entry', '登録を更新') : L('直接上榜', 'Join leaderboard', 'ランキングに参加')} ${arrow}</button>
-      ${me ? `<button class="textbtn" data-act="remove">${L('撤回记录', 'Remove entry', '登録を取り消す')}</button>` : `<button class="textbtn" data-act="dismiss">${L('关闭', 'Close', '閉じる')}</button>`}</div>`,
-      'board',
-    );
+  // The public page is lazy-loaded: a local report never resolves site modules or styles.
+  let boardPage = null, boardStyle = null, boardRead = null;
+  function loadBoardStyle() {
+    if (!boardStyle) boardStyle = new Promise((resolve, reject) => {
+      const sheet = document.createElement('link');
+      sheet.rel = 'stylesheet';
+      sheet.href = 'board.css';
+      sheet.onload = resolve;
+      sheet.onerror = () => { sheet.remove(); boardStyle = null; reject(); };
+      document.head.append(sheet);
+    });
+    return boardStyle;
   }
+  function leaveBoard() {
+    if (!boardPage) return;
+    boardRead?.abort();
+    if (box.open) box.close();
+    const { node, title, focus } = boardPage;
+    boardPage = null;
+    node.remove();
+    $('#journey').inert = false;
+    document.body.classList.remove('readingBoard');
+    document.title = title;
+    motion.resume();
+    (focus?.isConnected && focus !== document.body ? focus : $('#ranking')).focus({ preventScroll: true });
+  }
+  function backFromBoard() {
+    if (history.state?.leaderboard) return history.back();
+    const previous = beforeGeneration ? (data?.demo ? '#generate-sample-' + page : '#generate') : '';
+    history.replaceState(null, '', location.pathname + location.search + previous);
+    leaveBoard();
+  }
+  async function enterBoard() {
+    if (boardPage) return boardPage;
+    if (box.open) box.close();
+    if (location.hash !== '#board') history.pushState({ leaderboard: true }, '', '#board');
+    try {
+      const [{ mount }] = await Promise.all([import('./board.js'), loadBoardStyle()]);
+      if (location.hash !== '#board' || boardPage) return boardPage;
+      const focus = document.activeElement, title = document.title;
+      const view = mount({
+        esc, full, fmt, quantity, local, publicAlias, entryModel, activeDayText, runtimeText, modal,
+        arrow, valueText, key, refresh: () => board(), back: backFromBoard, fromGenerate: !!beforeGeneration,
+      });
+      boardPage = { ...view, title, focus };
+      $('#journey').inert = true;
+      document.body.classList.add('readingBoard');
+      document.body.append(view.node);
+      document.title = view.name + ' | ModelCost';
+      view.node.querySelector('h1').focus({ preventScroll: true });
+      return boardPage;
+    } catch {
+      if (location.hash === '#board') {
+        backFromBoard();
+        toast(L('榜单页面未能加载，请刷新重试。', 'Could not load the leaderboard. Please reload.', 'ランキングを読み込めません。更新してください。'));
+      }
+      return null;
+    }
+  }
+
   // Keep the API responses unchanged and translate only known messages.
   function boardError(message) {
     const translations = {
@@ -948,11 +985,22 @@ import { boardOrigin } from './site.js';
       if (method === 'GET') window.open(boardOrigin + '/?lang=' + window.YearLocale.code + '#board', '_blank', 'noopener,noreferrer');
       return;
     }
-    busy = true;
-    const action = $('#panel [data-act=submit]');
+    const read = method === 'GET';
+    const view = read ? await enterBoard() : boardPage;
+    if (read && (!view || busy)) return;
+    boardRead?.abort();
+    boardRead = null;
+    const controller = new AbortController();
+    if (read) {
+      boardRead = controller;
+      view.loading();
+    } else busy = true;
+    const timeout = setTimeout(() => controller.abort(), 10000);
+    const action = $('#panel [data-act=submit], #panel [data-act=withdraw]');
     if (action) action.disabled = true;
     try {
-      let credential = localStorage.getItem(key);
+      let credential;
+      try { credential = localStorage.getItem(key); } catch (error) { if (!read) throw error; }
       const headers = {};
       let body;
       if (method === 'POST') {
@@ -971,7 +1019,7 @@ import { boardOrigin } from './site.js';
         credentials: 'omit',
         redirect: 'error',
         referrerPolicy: 'strict-origin',
-        signal: AbortSignal.timeout(10000),
+        signal: controller.signal,
       });
       const result = await response.json();
       if (!response.ok) throw Error(result.error);
@@ -979,33 +1027,28 @@ import { boardOrigin } from './site.js';
         localStorage.removeItem(key);
         imported = null;
       }
+      if (read && boardRead !== controller) return;
       rememberSharing(result.me);
-      standings(result);
-      const options = document.createElement('div');
-      options.className = 'mvBoard';
-      panel.append(options);
-      const identity = document.createElement('div');
-      options.append(identity);
-      window.YearGithub.init(identity, {
-        me: result.me, boardKey: key, messages: valueText, lang: window.YearLocale.code,
-        refresh: () => board(), close: () => box.close(),
-      });
-      const openComparison = document.createElement('button');
-      openComparison.className = 'textbtn';
-      openComparison.dataset.act = 'peers';
-      openComparison.textContent = 'ModelCost · ' + valueText.peers + ' ↗';
-      options.append(openComparison, window.YearValue.purpose('entry'));
+      if (!read && action?.isConnected && box.open) {
+        box.close();
+        if (!view) await enterBoard();
+      }
+      boardPage?.render(result, !read);
       if (method === 'DELETE') toast(L('已撤回你的上榜记录', 'Your entry was removed.', 'ランキングから登録を削除しました。'));
     } catch (e) {
-      toast(
-        e.name === 'SecurityError'
+      if (read && (boardRead !== controller || view !== boardPage)) return;
+      const message = e?.name === 'SecurityError'
           ? L('请允许本机存储以管理匿名记录。', 'Allow local storage to manage your anonymous entry.', '匿名の登録を管理するには、ローカルストレージを許可してください。')
           : e.name === 'Error'
             ? boardError(e.message)
-            : L('榜单暂时连不上，请稍后重新打开查看。', 'Can’t reach the leaderboard. Try opening it again later.', 'ランキングに接続できません。しばらくしてから開き直してください。'),
-      );
+            : L('榜单暂时连不上，请稍后重新打开查看。', 'Can’t reach the leaderboard. Try opening it again later.', 'ランキングに接続できません。しばらくしてから開き直してください。');
+      if (read) view.error(message);
+      else toast(message);
     } finally {
-      busy = false;
+      clearTimeout(timeout);
+      if (read) {
+        if (boardRead === controller) boardRead = null;
+      } else busy = false;
       if (action) action.disabled = false;
     }
   }
@@ -1143,10 +1186,6 @@ import { boardOrigin } from './site.js';
   }
   function acceptReport() {
     if (offline) return;
-    if (location.hash === '#board') {
-      board();
-      return;
-    }
     if (location.hash !== '#from-report') return;
     history.replaceState(null, '', location.pathname + location.search);
     const opener = window.opener;
@@ -1321,6 +1360,13 @@ import { boardOrigin } from './site.js';
   });
   document.addEventListener('keydown', (e) => {
     if (document.body.classList.contains('watchingHistory')) return;
+    if (boardPage && !box.open) {
+      if (e.key === 'Escape' && !e.defaultPrevented && !e.target.closest?.('select, input, textarea, dialog')) {
+        e.preventDefault();
+        backFromBoard();
+      }
+      return;
+    }
     if (beforeGeneration && !box.open) {
       if (e.key === 'Escape' && !e.defaultPrevented && !e.target.closest?.('select')) {
         e.preventDefault();
@@ -1353,6 +1399,8 @@ import { boardOrigin } from './site.js';
     try { history.replaceState(null, '', location.href.split('#')[0]); } catch {}
   }
   function syncGeneration() {
+    if (!offline && location.hash === '#board') return board();
+    leaveBoard();
     const match = generateHash.exec(location.hash);
     if (!match) return backFromGenerate();
     if (beforeGeneration || document.body.classList.contains('watchingHistory')) return;

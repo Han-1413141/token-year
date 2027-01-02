@@ -20,6 +20,33 @@
     a.rel = 'noopener noreferrer';
     return a;
   }
+  // Static outbound links only. Visiting GitHub never stars a repository on the reader’s behalf.
+  function invitation(origin, end = false) {
+    const lang = document.documentElement.lang;
+    const text = {
+      'zh-CN': ['年报留在本机，星星送给开源。', '哪一页让你想起了当时的自己？', '如果你喜欢这份年报，欢迎到 GitHub 给 Token Year 点一颗 Star，让更多人也能找到自己的这一年。', '年报官网', '给 Token Year 点 Star'],
+      'zh-TW': ['年報留在本機，星星送給開源。', '哪一頁讓你想起了當時的自己？', '如果你喜歡這份年報，歡迎到 GitHub 給 Token Year 一顆 Star，讓更多人也能找到自己的這一年。', '年報官網', '給 Token Year 一顆 Star'],
+      ja: ['レポートは手元に、星はオープンソースに。', 'あの日を思い出したページはありましたか？', '気に入ったら GitHub で Token Year にスターを。次の誰かが自分の一年に出会うきっかけになります。', '年報サイト', 'Token Year にスターを'],
+      en: ['Keep your report local. Give open source a star.', 'Which page took you back?', 'If this report brought a moment back to life, star Token Year on GitHub so someone else can find their year, too.', 'Year website', 'Star Token Year'],
+    };
+    const [hello, title, ask, site, star] = text[lang] || text.en;
+    const block = el('div', null, 'yearInvite' + (end ? ' farewell' : ''));
+    block.append(el('strong', end ? title : hello));
+    if (end) block.append(el('span', ask));
+    const actions = el('div');
+    const hub = 'https://github.com/Han-1413141/';
+    const primary = link('☆ ' + (end ? star : 'Token Year · GitHub'), hub + 'token-year');
+    primary.setAttribute('aria-label', star + ' · GitHub');
+    actions.append(primary, link(site, origin + '/?lang=' + encodeURIComponent(lang)));
+    for (const project of ['ModelCost', 'AgentRates']) {
+      const repo = link(project, hub + project);
+      repo.title = project + ' · GitHub';
+      repo.setAttribute('aria-label', repo.title);
+      actions.append(repo);
+    }
+    block.append(actions);
+    return block;
+  }
   function caption() {
     const lang = document.documentElement.lang;
     const copy = window.YearValueText[lang].mission;
@@ -889,5 +916,5 @@
     show(Object.hasOwn(buttons, tab) ? tab : Object.keys(buttons)[0]);
     exit.focus();
   }
-  window.YearValue = Object.freeze({ open, overview, purpose, caption });
+  window.YearValue = Object.freeze({ open, overview, purpose, caption, invitation });
 })();

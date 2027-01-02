@@ -28,9 +28,9 @@ export function costOffline(cost, { scenes, preview = false, research, monitor }
       '<!--app-->',
       () =>
         (!cost.demo && !preview && !cost.preview ? researchPreviewScript(research) : '') +
-        ['../public/icons.js', '../public/reel.js', '../public/history.js', '../public/value-text.js', '../public/peers.js', '../public/value.js', './cost/app.js']
+        ['../public/icons.js', '../public/reel.js', '../public/history.js', '../public/value-text.js', '../public/peers.js', '../public/value.js', './cost/sky.js', './cost/app.js']
           .map((name) => (name === '../public/peers.js' ? `<script data-report-origin="${boardOrigin}">` : '<script>') +
-            (name === '../public/reel.js' ? load(name).replace(/^export /m, '') : load(name)) + '</script>').join('\n'),
+            (name === '../public/reel.js' || name === './cost/sky.js' ? load(name).replace(/^export /gm, '') : load(name)) + '</script>').join('\n'),
     )
     .replace('<!--payload-->', () => payload);
 }

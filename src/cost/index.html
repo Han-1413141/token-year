@@ -26,10 +26,6 @@
       <a id="usage"><span data-text="usage"></span> <span aria-hidden="true">↗</span></a>
       <select id="language" data-label="language"></select>
       <select id="currency" data-label="currency" dir="ltr"><option> CNY </option><option> USD </option></select>
-      <button id="export" class="action">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
-        <span data-text="export"></span>
-      </button>
     </div>
   </div>
 </header>
@@ -50,7 +46,26 @@
     </div>
     <div id="stats"></div>
   </article>
-  <button id="valueLink" type="button" class="mvOpen"></button>
+  <div class="almanac" hidden>
+    <section class="skyCard">
+      <div class="stamp" id="skyTitle"></div>
+      <h2 id="badge"></h2>
+      <p id="verdict"></p>
+      <div class="compass" id="compass"></div>
+      <p id="axisNote" aria-live="polite"></p>
+    </section>
+    <section class="partner">
+      <div class="partnerArt" aria-hidden="true"><img alt=""><img alt=""></div>
+      <div class="stamp" id="crewTitle"></div>
+      <div id="switchCrew" class="switch" role="group"></div>
+      <div id="cardBody" aria-live="polite"></div>
+      <button id="playFilm" type="button"></button>
+    </section>
+  </div>
+  <section id="billStory" hidden>
+    <img alt="" loading="lazy">
+    <div><h2></h2><p></p></div>
+  </section>
   <div class="panels">
     <section class="trace">
       <div class="section-top">
@@ -73,38 +88,46 @@
       <div id="mapNote" aria-live="polite"></div>
     </section>
     <section id="subscription" hidden></section>
-    <section class="details" id="details">
-      <div class="section-top">
-        <h2 data-text="details"></h2>
-        <select id="detailType" data-label="group">
-          <option value="models" data-text="models"></option><option value="clients" data-text="tools"></option>
-          <option value="months" data-text="month"></option><option value="days" data-text="day"></option>
-        </select>
-      </div>
-      <div class="scroll">
-        <table>
-          <thead><tr><th id="col"></th><th data-text="total"></th><th data-text="coverage"></th><th id="feeCol"></th><th data-text="share"></th></tr></thead>
-          <tbody></tbody>
-          <tfoot></tfoot>
-        </table>
-      </div>
-      <button id="more"></button>
-    </section>
-    <div class="side">
-      <section>
-        <h2 data-text="items"></h2>
-        <div id="composition"></div>
-      </section>
-      <section>
-        <h2 data-text="coverage"></h2>
-        <div id="scope"></div>
-      </section>
-    </div>
   </div>
-  <section class="method">
-    <details id="scan" hidden><summary data-text="check"></summary></details>
+  <details class="ledger" id="ledger">
+    <summary data-text="details"></summary>
+    <div class="panels">
+      <section class="details" id="details">
+        <div class="section-top">
+          <button id="export" class="action">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+            <span data-text="export"></span>
+          </button>
+          <select id="detailType" data-label="group">
+            <option value="models" data-text="models"></option><option value="clients" data-text="tools"></option>
+            <option value="months" data-text="month"></option><option value="days" data-text="day"></option>
+          </select>
+        </div>
+        <div class="scroll">
+          <table>
+            <thead><tr><th id="col"></th><th data-text="total"></th><th data-text="coverage"></th><th id="feeCol"></th><th data-text="share"></th></tr></thead>
+            <tbody></tbody>
+            <tfoot></tfoot>
+          </table>
+        </div>
+        <button id="more"></button>
+      </section>
+      <div class="side">
+        <section>
+          <h2 data-text="items"></h2>
+          <div id="composition"></div>
+        </section>
+        <section>
+          <h2 data-text="coverage"></h2>
+          <div id="scope"></div>
+        </section>
+      </div>
+    </div>
+  </details>
+  <details id="scan" hidden><summary data-text="check"></summary></details>
+  <details class="method">
+    <summary data-text="method"></summary>
     <div class="section-top">
-      <h2 data-text="method"></h2>
       <a target="_blank" rel="noreferrer noopener" href="https://rates.modelcost-ai.com/">AgentRates · <span data-text="catalog"></span> ↗</a>
     </div>
     <p data-text="basis"></p>
@@ -114,7 +137,8 @@
       <span><span data-text="version"></span> <b id="source" dir="ltr"></b></span>
       <span><span data-text="exchange"></span> <b id="fx" dir="ltr"></b></span>
     </div>
-  </section>
+  </details>
+  <button id="valueLink" type="button" class="mvOpen"></button>
 </main>
 <footer class="wrap" dir="ltr">✧　ModelCost　 /　 AgentRates　 ·　 2026　✧</footer>
 <script id="cost-payload" type="application/json"><!--payload--></script>

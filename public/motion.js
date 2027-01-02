@@ -157,7 +157,7 @@ window.railScene = (lookup, button) => {
     ctx.globalCompositeOperation = 'source-over';
   }
   function tick(now) {
-    if (document.body.classList.contains('watchingHistory')) return;
+    if (document.body.matches('.watchingHistory, .readingBoard')) return;
     if (now - previous > 32) {
       phase += Math.min(80, now - previous) / 1000;
       draw(phase);
