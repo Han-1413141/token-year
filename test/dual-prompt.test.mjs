@@ -47,7 +47,12 @@ test('each website language requests both local reports in the copied prompt', (
   for (const code of languages) {
     const text = code === 'en' ? english : prompt(code);
     unique.add(text);
-    assert.ok(text.indexOf('https://github.com/') < 100, code + ' should start with the task');
+    const [privacy, task] = text.split('\n\n');
+    assert.ok(privacy.trim() && task, code + ' should start with a privacy paragraph');
+    assert.ok(task.indexOf('https://github.com/') >= 0 && task.indexOf('https://github.com/') < 100,
+      code + ' should identify the project at the start of the task');
+    const guide = readFileSync(new URL(`../docs/i18n/README.${code}.md`, import.meta.url), 'utf8');
+    assert.ok(guide.replaceAll('\r\n', '\n').includes(`> ${privacy}\n>\n> ${task}`), code + ' guide and clipboard should agree');
     for (const term of [
       'node cli.mjs',
       'token-year-2026.html',
@@ -60,6 +65,9 @@ test('each website language requests both local reports in the copied prompt', (
     ])
       assert.ok(text.includes(term), code + ' missing ' + term);
     if (code === 'zh-CN') {
+      assert.match(privacy, /^【隐私优先】.*本机生成年报.*可以下载公开代码和依赖.*不上传、不贴进聊天/);
+      assert.match(privacy, /可选上传请跳过.*继续本地生成.*不要执行该步骤.*告诉我原因/);
+      assert.match(privacy, /已经外传.*立即停止.*数据类型和已知去向/);
       assert.match(text, /打开两份年报.*本地链接/);
       assert.match(text, /首问特征.*思考强度/);
       assert.match(text, /是否上榜由我自己决定/);

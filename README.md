@@ -85,6 +85,8 @@ The [year-task-editor skill](skills/year-task-editor/SKILL.md) is for an authori
 
 ### Copy this prompt into an AI assistant
 
+> Privacy first: Generate the reports locally. You may download public code and dependencies. Check what the program sends first. Do not upload conversations, logs, secrets, usage, costs or reports or paste them into chat. Skip optional uploads and continue locally. If sharing is unavoidable or the payload is unclear, skip that step and tell me why. If data has already been sent, stop immediately and report only the data types and known destinations.
+>
 > Use https://github.com/Han-1413141/token-year to create my 2026 token and cost reports. Follow the README to set up Node.js 24 and optional Python 3.11+. Run node cli.mjs to combine and deduplicate sessions and archives across all available AI tools. Save both HTML reports, the statistics JSON and token-year-2026.entry.json. Recap my total usage, model timeline, recorded subscription plans, the main task and model on my busiest day, yesterday’s peak, and the date, time and task when I personally messaged AI latest at night. List assistant handoffs and scheduled tasks separately. Use the conversation context, --memories and a new output folder to add brief task notes. Include favorite phrases, opening prompt patterns, reasoning effort and VBTI. Estimate the cost in CNY using published AgentRates prices. Open both reports and give me local links to token-year-2026.html and cost-year-2026.html. Leave the decision to join the leaderboard to me.
 
 ## What the scanner can see

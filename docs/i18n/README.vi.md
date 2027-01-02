@@ -139,6 +139,8 @@ Bạn tự nguyện cung cấp số liệu và có thể rút lại. Dữ liệu
 
 ### Sao chép lời nhắc này vào trợ lý AI
 
+> Ưu tiên quyền riêng tư: Tạo báo cáo trên thiết bị này. Có thể tải mã công khai và các gói phụ thuộc. Kiểm tra trước chương trình gửi gì. Không tải lên hay dán hội thoại, nhật ký, khóa bí mật, mức sử dụng, chi phí hoặc báo cáo vào trò chuyện. Bỏ qua việc tải lên không bắt buộc và tiếp tục tại máy. Nếu bắt buộc phải gửi hoặc chưa rõ nội dung, không thực hiện bước đó và giải thích lý do. Nếu đã gửi, dừng ngay và chỉ nêu loại dữ liệu và nơi nhận đã biết.
+>
 > Hãy dùng https://github.com/Han-1413141/token-year để tạo báo cáo năm 2026 về lượng Token tôi đã dùng và chi phí. Theo hướng dẫn trong README, hãy chuẩn bị Node.js 24 và nếu cần thì thêm Python 3.11+. Chạy node cli.mjs để tổng hợp các phiên và bản lưu trữ từ mọi công cụ AI có sẵn, loại bỏ bản trùng rồi lưu hai tệp HTML, tệp JSON thống kê và token-year-2026.entry.json. Hãy tổng kết lượng sử dụng, các mô hình tôi đã dùng theo thời gian, các gói dịch vụ được ghi nhận, những việc đã làm và mô hình chủ lực trong ngày bận nhất, cùng giờ cao điểm hôm qua. Cho tôi biết ngày và giờ tôi đích thân gửi tin nhắn muộn nhất trong đêm và lúc đó tôi đang làm gì. Liệt kê riêng những lượt chuyển giao của trợ lý và các tác vụ đã lên lịch. Dựa vào ngữ cảnh, dùng --memories và một thư mục mới để thêm ghi chú ngắn về công việc. Xem thêm những cách diễn đạt tôi hay dùng, đặc điểm của câu hỏi mở đầu, mức độ suy luận và VBTI. Ước tính chi phí bằng nhân dân tệ theo giá công khai của AgentRates. Mở cả hai báo cáo và gửi tôi liên kết trên máy đến token-year-2026.html và cost-year-2026.html. Tôi sẽ tự quyết định có tham gia bảng xếp hạng hay không.
 
 ## Trình quét có thể đọc những gì?
