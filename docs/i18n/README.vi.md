@@ -83,6 +83,7 @@ Mở `my-year/token-year-2026.html` trong Chrome hoặc Edge. Dùng các phím m
 | `token-year-2026.json` | Số liệu thống kê đầy đủ và ghi chú riêng tư |
 | `token-year-2026.entry.json` | Chỉ gồm số liệu tổng hợp theo năm, mô hình và hoạt động đủ điều kiện tham gia bảng xếp hạng tự nguyện |
 | `modelcost-summary.json` | 789 trường thuộc 31 mục · Tóm tắt tác vụ đã loại bỏ thông tin nhận dạng · Python 3.11+ |
+| `modelcost-summary.local.jsonl` | Mọi bản tóm tắt và phần việc · Chỉ dùng trên thiết bị, không tải lên |
 
 **Lịch sử sử dụng mô hình** · Báo cáo Token năm + Báo cáo chi phí năm
 
@@ -103,7 +104,7 @@ Theo mặc định, trình quét dùng thư mục cá nhân của bạn và tuâ
 
 [600 trường cơ bản + 189 trường mở rộng.](../../docs/research-fields.csv)
 
-Theo mặc định, báo cáo năm tổng hợp 789 trường trên máy. Bạn không cần chạy thêm lệnh nào. Mỗi phiên chính đủ điều kiện trong nhật ký Codex và Claude Code trên máy được tính một lần. Để tạo bản tổng hợp, bạn cần Python 3.11 trở lên và ít nhất 10 phiên đủ điều kiện. Tùy chọn `--no-text` hoặc `--extra-only` sẽ bỏ qua bước này.
+Theo mặc định, báo cáo năm tổng hợp 789 trường trên máy. Bạn không cần chạy thêm lệnh nào. Mỗi phiên chính đủ điều kiện trong nhật ký Codex và Claude Code trên máy được tính một lần. Để tạo `modelcost-summary.json`, bạn cần Python 3.11 trở lên và ít nhất 10 phiên đủ điều kiện. Tùy chọn `--no-text` hoặc `--extra-only` sẽ bỏ qua bước này.
 
 Trong một trong hai báo cáo, nhấn “[Xem trước 789 trường](https://year.modelcost-ai.com/research/?lang=vi)”. Nếu phần xem trước trống, hãy chọn `modelcost-summary.json` trong thư mục báo cáo. Mở mục “Nhờ tác nhân AI kiểm tra cách gửi dữ liệu” để sao chép hướng dẫn kiểm tra. Hãy kiểm tra nội dung JSON.
 
@@ -112,11 +113,21 @@ Trong một trong hai báo cáo, nhấn “[Xem trước 789 trường](https://
 
 Mỗi nhóm cần ít nhất 10 bản ghi. Các giá trị được chia theo khoảng. Số bản ghi trong từng nhóm và từng khoảng được làm tròn xuống đến bội số của 5. Số đếm dưới 5 sẽ bị ẩn. `[]` nghĩa là thiếu dữ liệu hoặc chưa đạt ngưỡng.
 
-**Tóm tắt tác vụ đã loại bỏ thông tin nhận dạng** · token-year tạo bản nháp trên thiết bị của bạn bằng các cụm từ tiếng Trung có sẵn, không trích nguyên văn. Mỗi lần gửi có thể gồm bản tóm tắt của tối đa 24 tác vụ tiêu biểu. Bản tóm tắt chỉ liên kết với nhóm thống kê, không liên kết với tài khoản người dùng, mã tác vụ hay dữ liệu của từng tác vụ. Bạn có thể viết lại bằng ngôn ngữ của mình.
+Phiên bản v2 giữ nguyên 789 cột. Trường tùy chọn `group.links` chứa số lần xuất hiện của từng tổ hợp trong 16 cặp chỉ số định sẵn về chi phí, quá trình và kết quả. Thiết bị chỉ đếm khi cả hai giá trị được ghi nhận cho cùng một tác vụ. Trong mỗi nhóm, các tổ hợp có từ 5 lần trở lên được giữ lại và số lần được làm tròn xuống bội số của 5. Không gửi từng khoản phí hay mã tác vụ và không gắn số liệu với từng bản tóm tắt. Tệp cũ vẫn dùng được.
+
+**Tóm tắt tác vụ đã loại bỏ thông tin nhận dạng** · token-year tạo bản nháp trên thiết bị của bạn bằng các cụm từ tiếng Trung có sẵn, không trích nguyên văn. Mỗi tác vụ hoặc phiên chính được tính đều có một bản tóm tắt riêng, kể cả khi nội dung trùng nhau. Bản tóm tắt chỉ liên kết với nhóm thống kê, không liên kết với tài khoản người dùng, mã tác vụ hay dữ liệu của từng tác vụ. Bạn có thể viết lại bằng ngôn ngữ của mình.
+
+Bản nháp nêu mục tiêu cụ thể, yêu cầu bổ sung và những thay đổi quan trọng. Kết quả thao tác cuối, việc bàn giao và nghiệm thu độc lập được trình bày riêng. Bản nháp không sao chép lệnh, đường dẫn, mã định danh hay trích đoạn báo cáo hoặc nhật ký.
+
+Các phần việc nhận biết được có tóm tắt riêng và có thể xóa (`units`, 1–64 mục, mỗi mục 4–300 ký tự). Lần gọi công cụ không tạo tác vụ mới. Chi phí và kết quả nghiệm thu chung chỉ được tính một lần cho tác vụ chính.
 
 Hãy nêu rõ mục tiêu, ràng buộc, các bước thực hiện và kết quả kiểm chứng. Nêu thứ tự dùng các công cụ, bước nào thất bại, cách khắc phục, kết quả nghiệm thu và diễn biến sau đó. Đọc lại từng bản và xóa tên người, khách hàng, dự án nội bộ cùng mọi chi tiết có thể dùng để nhận dạng.
 
-Mỗi bản phải là một dòng văn bản thuần túy dài từ 12 đến 900 ký tự. Số bản tóm tắt trong mỗi nhóm không được vượt quá số tác vụ của nhóm sau khi làm tròn xuống. [v2 `briefs` · JSON (UTF-8) ≤ 256 KiB](../research.md#data-sources-and-limits)
+**Bổ sung kết quả** · Nghiệm thu / Sử dụng kết quả · Các lựa chọn của bạn được thêm vào bản tóm tắt bằng tiếng Trung dưới dạng thông tin tự khai. Thống kê chi phí và kết quả nghiệm thu độc lập không thay đổi.
+
+Mỗi bản phải là một dòng văn bản thuần túy dài từ 12 đến 900 ký tự. Người nhận thấy số bản tóm tắt được giữ lại. Số này có thể cao hơn số tác vụ đã làm tròn của mỗi nhóm tối đa 4 đơn vị. Giới hạn tổng là 1.000.000 tác vụ và 256 KiB cho thống kê theo nhóm. [v2 `briefs` · JSON (UTF-8) ≤ 8 MiB](../research.md#data-sources-and-limits)
+
+Mọi bản tóm tắt được lưu trên thiết bị trong `modelcost-summary.local.jsonl`. Không tải tệp này lên. Dưới 10 bản ghi thì không tạo tệp gửi. Nếu vượt 8 MiB, tệp gửi chỉ chứa thống kê.
 
 Bạn có thể sửa, xóa hoặc thêm bản tóm tắt trong phần xem trước. Sau khi kiểm tra từng bản, bạn chỉ cần xác nhận một lần để gửi số liệu thống kê theo nhóm cùng phần văn bản đã giữ lại cho ModelCost phục vụ nghiên cứu không công khai.
 
@@ -352,7 +363,7 @@ npm run build
 
 Mở `http://127.0.0.1:4326/`. Khi phát triển cục bộ, các lệnh SQL của Worker chạy bằng SQLite trong bộ nhớ và dữ liệu được đặt lại khi khởi động lại. `npm run demo` tạo một ví dụ hư cấu cố định. Quá trình dựng kiểm tra tính hợp lệ của Cloudflare Build Output và đóng gói trang web công khai cùng Worker mà không triển khai.
 
-Để [tự lưu trữ](../../worker/README.md), đặt `reportHost` trong `public/site.js` thành tên máy chủ của bạn, không kèm thành phần nào khác, rồi cấu hình D1 và không gian tên giới hạn tần suất trong `cloudflare.config.ts`. Tên mặc định là `modelcost-token-year` cho Worker và `modelcost-year-2026` cho D1. Áp dụng lần lượt từ `migrations/0001.sql` đến `0007.sql`, bỏ qua các bản di chuyển đã áp dụng. Dựng xong, hãy phát hành bằng `cf deploy --prebuilt`. Khi đổi tên máy chủ, bạn cũng cần tạo lại báo cáo và thẻ chia sẻ. Các tệp HTML và PNG hiện có vẫn trỏ đến địa chỉ cũ.
+Để [tự lưu trữ](../../worker/README.md), đặt `reportHost` trong `public/site.js` thành tên máy chủ của bạn, không kèm thành phần nào khác, rồi cấu hình D1 và không gian tên giới hạn tần suất trong `cloudflare.config.ts`. Tên mặc định là `modelcost-token-year` cho Worker và `modelcost-year-2026` cho D1. Áp dụng lần lượt từ `migrations/0001.sql` đến `0008.sql`, bỏ qua các bản di chuyển đã áp dụng. Dựng xong, hãy phát hành bằng `cf deploy --prebuilt`. Khi đổi tên máy chủ, bạn cũng cần tạo lại báo cáo và thẻ chia sẻ. Các tệp HTML và PNG hiện có vẫn trỏ đến địa chỉ cũ.
 
 ## Ghi công và giấy phép
 

@@ -137,11 +137,29 @@ dl { display: flex; flex-wrap: wrap; gap: 8px; }
 dl > div { padding: 4px 9px; border-radius: 5px; background: var(--soft); font-family: var(--mono); }
 dt { font-size: .78rem; color: var(--muted); }
 dd { font-size: .92rem; font-weight: 650; }
+#links { margin-top: 12px; border: 1px solid var(--line); border-radius: 9px; background: white; }
+#links summary { font-size: 1rem; font-weight: 650; padding: 13px 18px; }
+#links[open] summary { background: var(--soft); border-radius: 9px 9px 0 0; }
+#link-count { margin-inline-start: 8px; font: .91rem var(--mono); color: var(--muted); }
+#links p { padding: 12px 18px; }
+#link-list { max-height: min(48vh, 430px); overflow: auto; }
+#link-list li { grid-template-columns: 1fr 1fr minmax(5rem, 16%); }
+#link-list bdi { display: inline-block; margin-top: 5px; padding: 3px 9px; border-radius: 5px;
+  font: .91rem var(--mono); background: var(--soft); max-width: 100%; }
+#link-list li > div:last-child { text-align: end; }
+#link-list span { margin-inline-start: 9px; font-size: .91rem; }
 #briefs { border: 0; min-width: 0; margin: 32px 0 24px; padding: 0; }
 #briefs legend { padding: 0; font-size: 1.38rem; font-weight: 670; }
 #brief-count { margin-inline-start: 8px; font: .93rem var(--mono); color: var(--muted); }
 #briefs p { margin-block: 6px; }
 #brief-privacy { color: var(--ink); font-weight: 580; }
+#briefs #brief-coverage { margin-top: 16px; font-size: .92rem; font-weight: 560; color: var(--ink); }
+#brief-pages, #brief-pages label { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+#brief-pages { margin-top: 16px; font-size: .92rem; }
+#brief-range, #brief-page-total { font: .91rem var(--mono); color: var(--muted); }
+#brief-range { margin-inline-end: auto; }
+#brief-pages button, #brief-page, #brief-fix { padding: 6px 12px; min-height: 38px; }
+#brief-page { width: 7em; }
 #brief-list { background: white; max-height: min(60vh, 610px); overflow-y: auto;
   border: 1px solid var(--line); border-radius: 10px; margin-block: 18px; }
 #brief-list:empty { display: none; }
@@ -157,6 +175,19 @@ dd { font-size: .92rem; font-weight: 650; }
 #brief-list small { display: block; text-align: end; font: .8rem var(--mono); color: var(--muted); }
 #brief-list [aria-invalid=true] { border-color: #a42f22; background: #fff9f8; }
 #brief-list [aria-invalid=true] + small, #briefs .error { color: #9b2419; }
+.outcome summary { width: fit-content; padding: 6px 0; }
+.outcome[open] summary { font-weight: 650; }
+#briefs .outcome p { font-size: .88rem; margin: 2px 0 10px; }
+.outcome > div, .outcome label { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.outcome > div { gap: 12px 22px; }
+.outcome label { font-size: .9rem; font-weight: 580; max-width: 100%; }
+.outcome select { font-weight: 400; min-height: 38px; padding: 6px 9px; }
+.brief-units { margin-top: 8px; background: var(--soft); border-radius: 7px; padding-inline: 14px; }
+.brief-units summary { font-weight: 620; }
+#briefs .brief-units p { margin: 0 0 10px; font-size: .87rem; }
+.brief-units ol { margin: 0; padding: 0; }
+.brief-units li { grid-template-columns: 1fr auto; padding: 10px 0; gap: 12px; }
+.brief-units button { background: white; }
 .brief-actions { margin-block: 16px 12px; font-size: .94rem; }
 .brief-actions label { min-width: 0; width: fit-content; max-width: 100%; }
 #brief-clear { margin-inline-start: auto; }
@@ -201,6 +232,13 @@ dialog .buttons { justify-content: flex-end; margin-top: 26px; }
   .filters { gap: 10px; }
   .filters select, input[type=search] { padding-inline: 6px; }
   #fields { max-height: 57vh; }
+  #brief-range { flex-basis: 100%; }
+  #link-list li { grid-template-columns: minmax(0, 1fr); }
+  #link-list li > div:last-child { display: flex; gap: 8px; align-items: baseline; }
+  .outcome > div { display: grid; }
+  .outcome label { display: grid; gap: 4px; }
+  .outcome select { width: 100%; }
+  .brief-units li { grid-template-columns: 1fr; justify-items: start; }
 }
 
 .scopeNotes { display: grid; grid-template-columns: 1fr 1fr; gap: 4%; border-top: 1px solid var(--line); padding-top: 20px; }

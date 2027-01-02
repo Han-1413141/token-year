@@ -4,7 +4,7 @@
 
 ModelCost 想回答的是，同样一件事，哪种模型更容易做成，算上失败和重试又要花多少钱。先看工作类型和复杂度，再看执行中花了什么，最后核对交付与验收。没有后续消息的任务，不能直接算作一次通过。
 
-**确认提交后，ModelCost 会收到 789 项分组统计和你在预览中保留的脱敏任务摘要，用于非公开研究。** 文字可选。移除所有摘要后，提交内容就只剩分组统计。生成和预览均不会自动提交。
+**确认提交后，ModelCost 会收到 789 项分组统计和你在预览中保留的脱敏任务摘要，用于非公开研究。** 分组统计可包含同一任务中两项指标的组合计数。移除所有摘要后，只提交统计。生成和预览均不会自动提交。
 
 ## 先在本机生成
 
@@ -13,7 +13,14 @@ npm ci
 node cli.mjs
 ```
 
-需要 Node.js 24+。有 Python 3.11+ 时，年报默认并行整理任务统计。至少有 10 条合格记录才会生成 `modelcost-summary.json`。使用 `--no-text` 或 `--extra-only` 会跳过这一步。基础年报支持的工具多于任务统计能读取的来源。统计不会调用模型。
+需要 Node.js 24+。有 Python 3.11+ 时，年报默认并行整理任务统计。使用 `--no-text` 或 `--extra-only` 会跳过这一步。基础年报支持的工具多于任务统计能读取的来源。统计不会调用模型。
+
+| 文件 | 内容与用途 |
+| --- | --- |
+| `modelcost-summary.local.jsonl` | 本机逐条存档。每个纳入的任务或主会话各占一行，相同文字分别保留。仅供本机查看，切勿上传。 |
+| `modelcost-summary.json` | 供预览和自愿提交。至少 10 条合格记录且能形成有效统计组时才生成。通常含全部摘要和工作项。若整份文件将超过 8 MiB，则只含分组统计，全部文字仍留在本机存档中。 |
+
+两份文件都要妥善保管。接收方能看到保留的摘要条数。例如，一组有 13 条任务，分组统计只显示 10 条，保留所有摘要会让接收方看到这组有 13 段文字。只想提供取整后的统计，可在预览中移除所有摘要。
 
 | 数据来源 | 统计单元 | 可以说明什么 |
 | --- | --- | --- |
@@ -29,7 +36,9 @@ node scripts/prepare-stats.mjs --source tasks --input tasks.jsonl --out groups.j
 node scripts/prepare-stats.mjs --features features.jsonl --out legacy-groups.json
 ```
 
-每次使用新输出路径。任务输入的格式见 [单条样例](followup-example.json)，写入 JSONL 时每条压成一行。重复的任务标识只取第一次，无标识的输入须先去重。不要把同一批会话、导出的特征和账单当作三批独立样本。
+每次使用新输出路径。独立命令的 `--out groups.json` 对应本机存档 `groups.local.jsonl`，若存档已存在，会另存为 `groups.local.2.jsonl` 等文件。存档每行包含 `category`、`difficulty`、`model`、`text` 和可选的 `units`。标签来自预设词表，无法识别或已合并的值可显示为 `unknown` 或 `pooled`。如终端提示存档失败，请核对写入权限、可用空间和文件系统的硬链接支持。
+
+任务输入的格式见 [单条样例](followup-example.json)，写入 JSONL 时每条压成一行。重复的任务标识只取第一次，无标识的输入须先去重。两个不同任务即使生成了相同的摘要也分别保留。不要把同一批会话、导出的特征和账单当作三批独立样本。
 
 将 `taskKind` 设为已有的 ModelCost 类型，如 `bugfix`。有代码时，可在 `code` 放入带 `language` 和 `text` 的样本数组。不要填入密钥。也能直接读取消息中的代码块和有明确成功回执的写入片段。结构化的 `observations` 可描述验证、历史和随访，`delivery` 可描述首份交付、采用情况、交付后人工返工、修复、回滚和接手。没有观察的项留空。观察 3 天不能当作完成了 7 天随访。
 
@@ -58,10 +67,62 @@ node scripts/prepare-stats.mjs --source tasks --input ../ModelCost/.local/goals.
 
 **代码分析只在本机发生。** Python 使用语法树，JavaScript 和 TypeScript 使用保守的词法规则。分析器不会执行代码。只分析有依据的片段，最多 32 段。未支持的语言或未能解析的代码不能解释为零复杂度。公开 API 表含 190 个名字，例如 `asyncio.gather`、`JSON.parse` 和 `Promise.all`。按代码中出现的调用位置计数，不能推断运行次数。示例、工具写入和结果被采用是三件不同的事。静态分析可能漏计或误认同名符号。
 
+### 同一任务中哪些情况一起出现
+
+某组有 10 项任务首次验收通过，另有 10 项成果修改后采用，单看两列无法知道有多少任务同时符合这两个条件。程序在本机逐条核对，只在同一条记录中两项指标都有值时，才为对应的组合计数。每条记录仍按原有方式分组。默认日志的一条记录是一个主会话，其中可能包含多个目标。
+
+v2 每个组可带 `links`，即 `group.links`。每项为 `[pairIndex, binA, binB, count]`。前三项依次是下表的配对编号、左侧指标的档位下标、右侧指标的档位下标，均从 0 开始。档位顺序与该组 `columns` 中对应列一致，见[字段表](research-fields.csv)和[统计格式](../public/research-schema.js)。组合计数不增加列，原有 789 列的顺序不变。
+
+| 编号 | 左侧指标 | 右侧指标 | 对照内容 |
+| ---: | --- | --- | --- |
+| 0 | `value_billed_review` | `after_adoption` | 美元账单和独立验收结果与实际采用情况 |
+| 1 | `value_standard_review` | `after_first_acceptance` | 标准积分和独立验收结果与首次交付的验收结果 |
+| 2 | `value_goal_usd` | `value_goal_assessment` | 美元结算的净支出、重试、验收结果及评定依据 |
+| 3 | `value_goal_cny` | `value_goal_assessment` | 人民币结算的净支出、重试、验收结果及评定依据 |
+| 4 | `value_goal_eur` | `value_goal_assessment` | 欧元结算的净支出、重试、验收结果及评定依据 |
+| 5 | `value_goal_assessment` | `value_goal_followup` | 验收依据与完整随访期内的重开、延迟缺陷记录 |
+| 6 | `after_first_acceptance` | `after_adoption` | 首次交付的验收结果与实际采用情况 |
+| 7 | `after_first_acceptance` | `after_manual_takeover_count` | 首次交付的验收结果与任务中人工接管次数 |
+| 8 | `after_adoption` | `after_post_delivery_rollback_count` | 采用情况与交付后回滚次数 |
+| 9 | `after_adoption` | `after_delayed_defect_count` | 采用情况与完整随访中发现的延迟缺陷数 |
+| 10 | `value_tool_failure_review` | `after_adoption` | 工具失败和独立验收结果与实际采用情况 |
+| 11 | `value_correction_standard` | `turns_user_led` | 后续纠错和标准积分与有用户输入的回合数 |
+| 12 | `value_tool_failure_standard` | `process_failed_tool_same_kind_later_n` | 工具失败和标准积分与失败后另有同类工具成功的次数 |
+| 13 | `value_tool_followup_load` | `after_correction_only_n` | 失败后的工具成功记录和净用量与只纠错未加项的回合数 |
+| 14 | `task_kind_text` | `value_correction_standard` | 首问识别的任务类型与后续纠错、标准积分 |
+| 15 | `after_correction_only_n` | `turns_user_led` | 只纠错未加项的回合数与有用户输入的回合数 |
+
+例如，若同组有 8 条记录同时满足首次验收通过（`accepted`）和修改后采用（`edited`），对应项为 `[6, 0, 1, 5]`。每个组合至少出现 5 次才保留，计数向下取整到 5 的倍数。只有 4 条时省略该项。缺少采用记录时不参与这项配对，也不算作未采用。编号 2 至 5 只适用于真实完整结算。编号 5 还要求目标已通过验收，完成 7 天或 30 天随访，且重开和延迟缺陷的次数均已知，可以为零。
+
+同一组内按配对编号、左档、右档的顺序排列，不重复列出相同组合。分组统计的 256 KiB 空间不足时，程序会跳过该组放不下的整张配对表。没有 `links` 或缺少某项时，不能据此断定计数为零。
+
+组合计数只说明有多少条记录同时落在两个档位，不能确定因果关系。每个组合单独取整，合计可能低于单列计数。同一条记录可参与多种配对，不能跨配对相加求任务数。只发送组内计数，不发送逐笔账单、任务标识，也不能把某段摘要对应到组合中的某一条记录。
+
+### 每条记录怎样生成整体摘要和工作项
+
+草稿按有据可查的内容分段，缺少依据的部分可省略。**【目标】**写首问、约束与后续要求。**【过程】**写操作顺序、失败与修正等关键转折，以及最后一次操作的结果。**【结果】**区分助手在答复中提到的交付物、独立验收、采用和随访。**【投入】**写有记录的费用或用量档位。一次测试返回成功，不能据此认定交付物已通过独立验收。记录不全时，草稿可能漏掉条件或误判结果。
+
+每条纳入统计的记录都有自己的整体摘要。只有结构化数据、缺少可读指令或证据不足时，草稿只写能核实的部分，必要时提示信息不足。自动生成的正文和工作项只用固定的中文词句，不复制对话、命令、路径、标识、报告或日志原文。
+
+同一条指令可以包含几件分别可核验的事。程序从用户指令中识别动作、对象和条件，尽量分开说明。后续追加、修订、要求核查或明确换题也可单列。下面的虚构任务先要求按月汇总订单，后来又要求比较新老用户的复购率。两个工作项分别保留汇总周期和比较指标。
+
+```json
+{
+  "group": 0,
+  "text": "【目标】按月汇总订单。后续要求比较新用户和老用户的复购率。",
+  "units": [
+    ["initial", "summarize", "按月汇总订单。"],
+    ["addition", "compare", "比较新用户和老用户的复购率。"]
+  ]
+}
+```
+
+工作项描述要求做什么。列出「执行回归测试」不代表测试已经运行或通过。工具调用不单算新任务，分项也不增加统计条数。费用、用量和整体验收只在原任务或会话上统计一次。即使中途换题，也不能把整段会话的结果或支出分摊给每个目标。没有足够信息分辨工作项时，保留整体摘要，省略 `units`。词表覆盖有限，接近的任务仍可能出现相同文字。
+
 ## 提交前核对
 
 1. 在用量或费用年报里打开[研究预览](https://year.modelcost-ai.com/research/?lang=zh-CN)。年报把候选内容传到新开的浏览器页面供你核对。页面为空时，选择同目录的 `modelcost-summary.json`。可按字段、类型或公开 API 名称搜索。
-2. 逐段核对文字和对应的统计组。程序在本机根据可识别的证据选用固定中文词句起草，不摘录对话原文。草稿可能漏掉条件或误判结果。可以用自己的语言修改、删除或补写，说明任务目标、约束、工具使用顺序、失败后怎样修正、由谁按什么标准验收，以及后来是否返工或重开。只写能核实的情况。
+2. 按页核对每段正文、工作项和统计组。可用自己的语言修改、删除或补写正文，单独移除有误的工作项，或删除整段及其分项。展开「补充结果」选择验收与采用情况。所选内容以「【用户补充】」开头，用中文作为本人说明写入摘要，占用同一段的字数。它不会新增独立验收证据，也不会改变费用或组合计数。
 3. 删除人名、客户名、机构和内部项目名，以及能间接识别个人或项目的细节。不要粘贴原文、代码、路径、链接、账号、密钥、精确时间或账单。自动检查可能漏检，即使分组已取整，文字与组别组合起来仍可能暴露身份。拿不准时删除该段。
 4. 展开待发送的完整 JSON。若保留文字，逐段读完后统一勾选一次核对声明，再点「确认提交」。只想分享统计时，先移除所有文字并核对 JSON 中已无 `briefs`。预览中的修改不会改写本机原文件。
 
@@ -69,23 +130,26 @@ node scripts/prepare-stats.mjs --source tasks --input ../ModelCost/.local/goals.
 
 ### 统计组与文字如何对应
 
-请求体含版本 `version`、来源 `basis` 和统计组 `groups`。旧版 600 列的 v1 文件仍可预览和提交。v2 保留原有 789 列，另有可选的顶层数组 `briefs`。下面是手工编写的虚构示例，仅展示这一部分。
+请求体含版本 `version`、来源 `basis` 和统计组 `groups`。旧版 600 列的 v1 文件和不含 `links` 的 v2 文件仍可预览和提交。v2 除组内可选的 `links` 外，还可带顶层数组 `briefs`。下面是手工编写的虚构示例，仅展示文字部分。
 
 ```json
 {"briefs":[{"group":0,"text":"任务要求修复重复导入且保持表格格式。先用测试工具复现问题，再修改去重规则。首次复测遗漏空行，补上检查后由他人验收通过。后续是否重开尚无记录。"}]}
 ```
 
-- `group` 是 `groups` 中从 0 开始的下标。示例对应第一组。每段只有组别和文字，没有任务标识，也没有与某条任务对应的指标行、逐次用量或账单。例子有选择偏差，不能据此估算整组的失败率或验收率。
-- 整份 JSON 按 UTF-8 编码后最多 256 KiB（262,144 字节）。一份资料最多 24 段互不重复的代表性任务摘要，每组的段数不得超过该组取整后的 `tasks`。每段限单行纯文字，12 至 900 个 Unicode 码点。没有文字时省略 `briefs`。字符数合规也可能超过整份文件的字节上限。
+- `group` 是 `groups` 中从 0 开始的下标。示例对应第一组。每段含组别、正文和可选工作项，没有任务标识、逐条指标、逐次用量或账单。摘要可能经过删改，不能用文字条数推算失败率或验收率。
+- `text` 为单行纯文字，12 至 900 个 Unicode 码点。可选的 `units` 含 1 至 64 项，每项为 `[role, action, text]`，其中短句限一行，4 至 300 个 Unicode 码点。移除所有工作项后省略 `units`，移除所有摘要后省略 `briefs`。
+- `role` 可取 `initial`（首问）、`addition`（追加）、`revision`（修订）、`verification`（核查）、`new_goal`（新目标）。`action` 只用规定的动作代码，见[统计格式](../public/research-schema.js)中的 `actions`。
+- 分组统计指去掉顶层 `briefs` 后的 JSON，含 `links`，上限 256 KiB（262,144 字节）。含所有文字的完整提交上限 8 MiB（8,388,608 字节），均以紧凑 UTF-8 JSON 计。预览中补写后超限时，须缩短文字或移除部分摘要再确认。
+- 每组最多保留 `tasks + 4` 段，因为向下取整可少显示 0 至 4 条。各组取整后的任务数与该组保留的摘要数取较大值，再对各组求和，总数不得超过 100 万。
 - 每组记录类别、事前复杂度、模型族、取整后的条数和分档计数。公开型号和 API 对应预设档位。每组至少 10 条，最多 12 组，按需合并小组。组内条数与各档计数向下取整到 5 的倍数，不足 5 的档隐藏。`columns` 中的空数组可能是缺少证据，也可能是计数太少。不能把两列的边际计数相乘来推断同一批任务的结果。只有明确交叉的档位支持联合统计。
 
 ### 让 Agent 核对上传方式
 
-只用合成数据和本地服务。运行 `node --test test/research-*.test.mjs test/brief-privacy.test.mjs test/narrative.test.mjs test/*-story.test.mjs`，检查以下环节。
+只用合成数据和本地服务。运行 `node --test test/research-*.test.mjs test/brief-privacy.test.mjs test/narrative.test.mjs test/*-story.test.mjs test/semantic-context.test.mjs test/action-evidence.test.mjs test/work-units.test.mjs`，检查以下环节。
 
-- 从 `src/prepare-stats.py` 追到 `src/modelcost_stats/` 下的 `research.py`、`context_story.py`、`trajectory_story.py`、`narrative.py` 和 `outcome_story.py`，核对草稿有没有照抄输入。
-- 检查 `public/research-aggregate.js`、`public/brief-privacy.js`、`public/research-schema.js` 和 `public/research-bridge.js`，核对组别、数量、敏感信息筛查、UTF-8 大小和浏览器间传递的内容。
-- 检查 `public/research/study.js`、`public/research/transport.js` 和 `worker/research.js`，分别测试保留文字和全部移除。确认提交前没有发送研究正文，提交的 JSON 与预览一致，替换和撤回同时作用于统计与文字。
+- 从 `src/prepare-stats.py` 追到 `src/modelcost_stats/` 下的 `research.py`、`context_story.py`、`semantic_context.py`、`work_units.py`、`action_evidence.py`、`trajectory_story.py`、`deliverable_story.py`、`narrative.py` 和 `outcome_story.py`，核对草稿有没有照抄输入、混淆操作结果和独立验收。对照 `scripts/prepare-stats.mjs` 和 `scripts/research-archive.mjs` 检查存档行数、相同文字与小样本处理。
+- 检查 `public/research-aggregate.js`、`public/brief-privacy.js`、`public/research-schema.js` 和 `public/research-bridge.js`，核对组别、数量、敏感信息筛查、UTF-8 大小和浏览器间传递的内容。用缺一项指标、同一组合有 4 条和 8 条的样例验证配对、隐藏和取整。
+- 检查 `public/research/study.js`、`public/research/transport.js` 和 `worker/research.js`，分别测试保留文字、删除分项和移除全部摘要。核对提交前没有发送研究正文，提交的 JSON 与预览一致，大文件分段存储后能保留原有顺序和重复文字，替换和撤回同时作用于统计与文字。
 
 ## Data sources and limits
 
@@ -93,12 +157,20 @@ The standard report builds a local, optional contribution from eligible Codex an
 
 The 789 fields have a stable 600-column prefix. Of the full set, 258 describe the request and 531 concern execution or later evidence. The additional fields cover task subtype, code structure, public API calls, process, follow-up and cost versus outcome. Python is parsed statically. JavaScript and TypeScript use approximate lexical rules. Calls in examples and successfully written patches do not prove execution or adoption. Unknown outcomes stay unknown.
 
-**ModelCost receives the grouped statistics and any redacted task summaries you keep in the preview for private research.** Generating a report or opening the preview does not submit a contribution. Local drafts use fixed Chinese phrases without quoting your messages. You can edit, remove or add examples in your own language. Check the goal, constraints, order of tool use, failures and corrections, acceptance and follow-up against your records.
+**ModelCost receives the grouped statistics and any redacted task summaries you keep in the preview for private research.** Generating a report or opening the preview does not submit a contribution.
+
+The optional v2 field `group.links` contains counts for [16 predefined pairs](#同一任务中哪些情况一起出现) of cost, process and outcome measures. Each entry is `[pairIndex, binA, binB, count]`. The first three values index the pair and its two bins, starting at zero. The generator counts a combination locally only when both values occur in the same record. Within each group, it omits combinations seen fewer than five times and rounds the rest down to multiples of five. For example, eight tasks that passed initial acceptance and were used after edits yield `[6, 0, 1, 5]`. Missing adoption data stays unknown. A combination cannot be matched to a specific summary. No itemized bills or task IDs are sent. Older v2 files without `links` still work.
+
+Every included task or main session gets a summary, even if the text matches another summary. The local archive `modelcost-summary.local.jsonl` keeps one entry per line, with `category`, `difficulty`, `model`, `text` and optional `units`. The standalone command with `--out groups.json` uses `groups.local.jsonl`. Never upload these archives. Fewer than ten records produce no submission file. If a complete submission would exceed 8 MiB, the generated submission file contains just the statistics.
+
+Local drafts use fixed Chinese phrases. They do not copy messages, commands, paths, identifiers, reports or log excerpts. Check the goal, constraints, later requests, order of tool use, failures, corrections and resources used against your records. The last operation’s outcome, delivery, independent acceptance and adoption are distinct. You can edit, remove or add summaries in your own language. Selections under **Add an outcome** appear in Chinese as your own account. They do not add independent evidence or change cost or combination counts.
+
+An optional `units` array describes 1–64 distinguishable parts of a task as `[role, action, text]`. Each short description contains 4–300 Unicode code points. A role identifies the initial request, an addition, a revision, a verification request or a new goal. An action describes the requested work, for example comparing two groups. A request to run tests does not establish that they passed. You can remove individual items. Tool calls do not create new tasks. Costs and overall acceptance count once for the parent task.
 
 Remove identifying details, including names, clients and private projects. Do not paste chats, code, paths, links, secrets, account details, timestamps or bills. Filters can miss sensitive information. Even a short description combined with a group label can identify someone. Review the outgoing JSON. If you keep text, check the review box once for all summaries before confirming. To share statistics alone, remove every summary first.
 
 Groups contain at least ten records. Counts are rounded down to multiples of five. Legacy v1 files with 600 columns remain valid. A v2 document has 789 columns and can also include `briefs`, for example `{"briefs":[{"group":0,"text":"The first import test failed. A reviewer accepted the fix after a second test."}]}`. This fragment shows only the optional field. The zero-based index points to a group, with no task ID or individual data row. Examples cannot establish rates for the group.
 
-The entire UTF-8 JSON document must fit within 256 KiB (262,144 bytes). Include at most 24 distinct examples in all and no more than the rounded `tasks` count of each group. Each summary is one line of plain text, 12–900 Unicode code points. Omit `briefs` when empty.
+The compact UTF-8 JSON without `briefs`, including any `links`, must fit within 256 KiB (262,144 bytes). The complete submission must fit within 8 MiB (8,388,608 bytes). Each summary is one line of plain text, 12–900 Unicode code points. Omit empty `units` and `briefs` arrays. The recipient can see how many summaries you kept. Each group can have up to four more summaries than its rounded `tasks` count. The sum across groups of the larger of these two counts per group cannot exceed 1,000,000.
 
 The original browser can replace or withdraw the statistics and text together using a separate random credential. A replacement without summaries removes the previous text. Clearing site data can prevent either operation. Research submissions are independent of the leaderboard, GitHub attribution and peer comparison.

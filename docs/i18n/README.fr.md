@@ -83,6 +83,7 @@ Ouvrez `my-year/token-year-2026.html` dans Chrome ou Edge. Passez d’un chapitr
 | `token-year-2026.json` | Statistiques complètes et notes privées |
 | `token-year-2026.entry.json` | Uniquement les totaux annuels, par modèle et d’activité admissibles au classement facultatif |
 | `modelcost-summary.json` | 789 champs répartis en 31 rubriques · Résumés de tâches sans données identifiantes · Python 3.11+ |
+| `modelcost-summary.local.jsonl` | Tous les résumés et leurs sous-tâches · Usage local uniquement, ne pas envoyer |
 
 **Historique d’utilisation des modèles** · Bilan annuel des Tokens + Rapport annuel des coûts
 
@@ -103,7 +104,7 @@ Par défaut, l’analyseur utilise votre répertoire personnel et tient compte d
 
 [600 champs de base + 189 champs supplémentaires.](../../docs/research-fields.csv)
 
-Par défaut, le bilan annuel prépare un récapitulatif de 789 champs sur votre appareil. Aucune commande supplémentaire n’est nécessaire. Chaque session principale admissible dans les journaux locaux de Codex et de Claude Code compte une seule fois. Le récapitulatif nécessite Python 3.11 ou une version ultérieure et au moins 10 sessions admissibles. Les options `--no-text` et `--extra-only` désactivent chacune sa création.
+Par défaut, le bilan annuel prépare un récapitulatif de 789 champs sur votre appareil. Aucune commande supplémentaire n’est nécessaire. Chaque session principale admissible dans les journaux locaux de Codex et de Claude Code compte une seule fois. La création de `modelcost-summary.json` nécessite Python 3.11 ou une version ultérieure et au moins 10 sessions admissibles. Les options `--no-text` et `--extra-only` désactivent chacune sa création.
 
 Dans l’un ou l’autre des rapports, cliquez sur « [Aperçu des 789 champs](https://year.modelcost-ai.com/research/?lang=fr) ». Si l’aperçu est vide, sélectionnez `modelcost-summary.json` dans le dossier du rapport. Dépliez « Demander à un agent d’auditer l’envoi » pour copier les consignes d’audit. Vérifiez le JSON.
 
@@ -112,11 +113,21 @@ Dans l’un ou l’autre des rapports, cliquez sur « [Aperçu des 789 champs](h
 
 Chaque groupe contient au moins 10 enregistrements. Les valeurs sont réparties par tranches. Les effectifs par groupe et par tranche sont arrondis au multiple de 5 inférieur. Les effectifs inférieurs à 5 sont masqués. `[]` indique des données manquantes ou un seuil non atteint.
 
-**Résumés de tâches sans données identifiantes** · token-year prépare les brouillons sur votre appareil à partir de formulations prédéfinies en chinois, sans reprendre d’extraits du texte original. Chaque envoi peut contenir les résumés de 24 tâches représentatives au maximum. Les résumés sont uniquement rattachés aux groupes statistiques, sans lien avec les comptes des utilisateurs, les identifiants des tâches ou les données individuelles de chaque tâche. Vous pouvez reformuler les résumés dans votre langue.
+En v2, le champ facultatif `group.links` ajoute aux 789 colonnes inchangées des décomptes pour 16 paires prédéfinies d’indicateurs de coût, de déroulement et de résultat. Votre appareil ne compte une combinaison que si les deux valeurs sont renseignées pour la même tâche. Dans chaque groupe, seules celles qui atteignent 5 cas sont retenues, avec un effectif arrondi au multiple de 5 inférieur. Ces chiffres ne contiennent ni détail de facturation ni identifiant de tâche et ne renvoient à aucun résumé précis. Les anciens fichiers restent lisibles.
+
+**Résumés de tâches sans données identifiantes** · token-year prépare les brouillons sur votre appareil à partir de formulations prédéfinies en chinois, sans reprendre d’extraits du texte original. Chaque tâche ou session principale retenue a son propre résumé, même si deux textes sont identiques. Les résumés sont uniquement rattachés aux groupes statistiques, sans lien avec les comptes des utilisateurs, les identifiants des tâches ou les données individuelles de chaque tâche. Vous pouvez reformuler les résumés dans votre langue.
+
+Les brouillons décrivent l’objectif précis, les demandes ultérieures et les étapes décisives. Ils distinguent le résultat de la dernière opération, la livraison et la validation indépendante. Ils ne reprennent ni commandes, ni chemins, ni identifiants, ni extraits de rapports ou de journaux.
+
+Les travaux distincts repérables dans les données sont résumés séparément et peuvent être retirés (`units`, de 1 à 64 entrées de 4 à 300 caractères). Les appels d’outils ne créent pas de tâches. Le coût et la validation globale ne comptent qu’une fois pour la tâche principale.
 
 Décrivez l’objectif, les contraintes, les étapes et les résultats des vérifications. Précisez dans quel ordre les outils ont été utilisés, ce qui a échoué, les corrections apportées, l’acceptation du résultat et les retours ultérieurs. Relisez chaque résumé et supprimez les noms des personnes, des clients et des projets internes, ainsi que tout détail permettant de les identifier.
 
-Chaque résumé doit tenir sur une seule ligne de texte brut de 12 à 900 caractères. Dans chaque groupe, le nombre de résumés ne peut dépasser le nombre de tâches arrondi à la baisse. [v2 `briefs` · JSON (UTF-8) ≤ 256 KiB](../research.md#data-sources-and-limits)
+**Ajouter un résultat** · Contrôle de conformité / Utilisation du résultat · Vos choix sont ajoutés en chinois à ce résumé comme déclaration personnelle. Ils ne modifient ni les statistiques de coûts ni les vérifications indépendantes de conformité.
+
+Chaque résumé doit tenir sur une seule ligne de texte brut de 12 à 900 caractères. Le nombre de résumés conservés est visible. Il peut dépasser de 4 le nombre arrondi de tâches par groupe. Limites globales de 1 000 000 de tâches et de 256 KiB pour les statistiques groupées. [v2 `briefs` · JSON (UTF-8) ≤ 8 MiB](../research.md#data-sources-and-limits)
+
+`modelcost-summary.local.jsonl` conserve tous les résumés sur votre appareil. Ne transmettez pas ce fichier. En dessous de 10 enregistrements, aucun envoi n’est préparé. Au-delà de 8 MiB, seules les statistiques sont incluses.
 
 Vous pouvez modifier, supprimer ou ajouter des résumés dans l’aperçu. Après les avoir relus un par un, confirmez en une seule fois l’envoi des statistiques groupées et des textes conservés à ModelCost pour des travaux de recherche non publics.
 
@@ -352,7 +363,7 @@ npm run build
 
 Ouvrez `http://127.0.0.1:4326/`. En développement local, SQLite exécute le SQL du Worker en mémoire et la base est réinitialisée à chaque redémarrage. La commande `npm run demo` génère un exemple fictif fixe. La compilation valide Cloudflare Build Output et regroupe le site public et le Worker sans les déployer.
 
-Pour l’[auto-hébergement](../../worker/README.md), indiquez uniquement votre nom d’hôte dans `reportHost` dans `public/site.js`, puis configurez D1 et l’espace de noms de limitation du débit dans `cloudflare.config.ts`. Les noms par défaut sont `modelcost-token-year` pour le Worker et `modelcost-year-2026` pour D1. Appliquez les migrations de `migrations/0001.sql` à `0007.sql` dans l’ordre en ignorant celles déjà appliquées. Compilez, puis publiez avec `cf deploy --prebuilt`. Si le nom d’hôte change, régénérez aussi les bilans et les cartes de partage. Les fichiers HTML et PNG existants conservent l’ancienne destination.
+Pour l’[auto-hébergement](../../worker/README.md), indiquez uniquement votre nom d’hôte dans `reportHost` dans `public/site.js`, puis configurez D1 et l’espace de noms de limitation du débit dans `cloudflare.config.ts`. Les noms par défaut sont `modelcost-token-year` pour le Worker et `modelcost-year-2026` pour D1. Appliquez les migrations de `migrations/0001.sql` à `0008.sql` dans l’ordre en ignorant celles déjà appliquées. Compilez, puis publiez avec `cf deploy --prebuilt`. Si le nom d’hôte change, régénérez aussi les bilans et les cartes de partage. Les fichiers HTML et PNG existants conservent l’ancienne destination.
 
 ## Crédits et licences
 

@@ -115,11 +115,27 @@
         <p data-text="pooled" id="pooled"></p>
         <p id="matches" role="status"></p>
         <div id="fields"></div>
+        <details id="links" hidden>
+          <summary><span id="links-title" data-text="links"></span> <b id="link-count"></b></summary>
+          <p data-text="linkInfo"></p>
+          <ul id="link-list" tabindex="0" aria-labelledby="links-title"></ul>
+        </details>
         <fieldset id="briefs" hidden>
           <legend><span data-brief="title"></span> <b id="brief-count" dir="ltr"></b></legend>
           <p data-brief="sample"></p>
           <p data-brief="info"></p>
           <p data-brief="privacy" id="brief-privacy"></p>
+          <p id="brief-coverage" hidden></p>
+          <div id="brief-pages" hidden>
+            <span id="brief-range" dir="ltr" role="status"></span>
+            <button type="button" id="brief-prev" data-brief="previous" aria-controls="brief-list"></button>
+            <button type="button" id="brief-next" data-brief="next" aria-controls="brief-list"></button>
+            <label><span data-brief="page"></span>
+              <input id="brief-page" type="number" min="1" step="1" required autocomplete="off" dir="ltr" aria-describedby="brief-page-total">
+              <span id="brief-page-total" dir="ltr"></span>
+            </label>
+            <button type="button" id="brief-jump" data-brief="jump" aria-controls="brief-list"></button>
+          </div>
           <div id="brief-list"></div>
           <div class="brief-actions">
             <label><span data-brief="group"></span> <select id="brief-group" dir="ltr"></select></label>
@@ -127,6 +143,7 @@
             <button type="button" id="brief-clear" data-brief="removeAll"></button>
           </div>
           <p id="brief-problem" role="status" class="error"></p>
+          <button id="brief-fix" type="button" data-brief="fix" aria-controls="brief-list" hidden></button>
           <p data-brief="note"></p>
           <label id="brief-consent" hidden>
             <input type="checkbox" id="brief-review" autocomplete="off">

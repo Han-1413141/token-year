@@ -69,9 +69,11 @@ async function main() {
   };
   if (v.help) {
     console.log('一次本地扫描，生成用量和费用两份 HTML 年报。');
-    console.log(
-      'Token Year · 2026\nnode cli.mjs [--out 输出目录] [--home 用户目录] [--no-text] [--extra 补充记录.json] [--extra-only] [--memories 本地回忆.json] [--outcomes 验收汇总.json] [--delivery-boards 同类任务.json] [--timings]\n默认离线生成任务手记，并在合格根会话达到 10 条时准备 789 项指标的分组摘要 modelcost-summary.json，不自动上传。--extra-only 和 --no-text 均不准备摘要。--extra-only 仅使用补充文件，--no-text 跳过字频、常用短句与基于输入的分析。--memories 可补充已核对的本地手记。',
-    );
+    console.log(`Token Year · 2026
+node cli.mjs [--out 输出目录] [--home 用户目录] [--no-text] [--extra 补充记录.json] [--extra-only] [--memories 本地回忆.json] [--outcomes 验收汇总.json] [--delivery-boards 同类任务.json] [--timings]
+默认离线生成任务手记。每条合格根会话的脱敏摘要及可识别的工作项保存在 modelcost-summary.local.jsonl，请勿上传此存档。
+至少 10 条合格记录且能形成有效分组时，另备 789 项指标的研究摘要 modelcost-summary.json，不自动上传。若整份文件会超过 8 MiB，分享文件只含分组统计。
+--extra-only 和 --no-text 均不准备研究摘要或存档。--extra-only 仅使用补充文件，--no-text 跳过字频、常用短句与基于输入的分析。--memories 可补充已核对的本地手记。`);
     return;
   }
   const dir = resolve(v.out || 'my-year');
@@ -123,7 +125,7 @@ async function main() {
     const codexHome = resolve((!v.home && process.env.CODEX_HOME) || join(home, '.codex'));
     if (withResearch) {
       const start = performance.now();
-      researchJob = annualResearch({ home, codexHome, year: YEAR, signal: pending.signal, log })
+      researchJob = annualResearch({ home, codexHome, year: YEAR, out: summaryFile, signal: pending.signal, log })
         .finally(() => {
           if (v.timings) log('[time] ModelCost fields (concurrent) · ' + ((performance.now() - start) / 1000).toFixed(3) + ' s');
         });
@@ -176,7 +178,7 @@ async function main() {
   ]);
   mark('Report files');
   if (research) log('已在本机准备 789 项指标的分组摘要 modelcost-summary.json，未上传。请在年报中核对后自行决定是否提交。');
-  else log('本次未生成研究摘要，未上传数据。');
+  else log('本次未生成可分享的研究摘要，未上传数据。');
   log(
     `合计 ${report.total.toLocaleString('en-US')} tokens · ${report.clients.length} 个工具。${report.warnings.join(' ')}`,
   );

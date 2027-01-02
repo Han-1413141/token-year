@@ -85,15 +85,21 @@ function translate() {
   document.documentElement.dir = ['ar', 'he', 'fa', 'ur'].includes(lang) ? 'rtl' : 'ltr';
   document.title = t.title + ' · ModelCost';
   el('audit-text').textContent = t.auditPrompt + ' ' + t.brief.forAudit + '\n\n' + `https://github.com/Han-1413141/token-year
-node --test test/research-*.test.mjs test/brief-privacy.test.mjs test/narrative.test.mjs test/*-story.test.mjs
-scripts/prepare-stats.mjs  src/prepare-stats.py  scripts/settlement-tasks.mjs
+node --test test/research-*.test.mjs test/brief-privacy.test.mjs test/narrative.test.mjs test/*-story.test.mjs test/semantic-context.test.mjs test/action-evidence.test.mjs test/work-units.test.mjs
+scripts/prepare-stats.mjs  scripts/research-archive.mjs  src/prepare-stats.py
+scripts/settlement-tasks.mjs
 src/modelcost_stats/research.py  src/modelcost_stats/code_apis.py
 src/modelcost_stats/context_story.py  src/modelcost_stats/trajectory_story.py
+src/modelcost_stats/action_evidence.py  src/modelcost_stats/semantic_context.py
+src/modelcost_stats/work_units.py
 src/modelcost_stats/narrative.py  src/modelcost_stats/outcome_story.py
+src/modelcost_stats/deliverable_story.py  src/modelcost_stats/value_evidence.py
+src/modelcost_stats/adapters.py  src/modelcost_stats/native.py
 public/brief-privacy.js
 public/research-aggregate.js  public/research-schema.js
 public/research-bridge.js  public/research/study.js
 public/research/transport.js  worker/research.js
+migrations/0008.sql
 POST / GET / DELETE  ${location.origin}/api/research`;
   el('endpoint').textContent = 'POST  ' + location.origin + '/api/research';
   document.querySelector('.back').href = 'https://modelcost-ai.com/?lang=' + lang + '#contribute';
@@ -131,7 +137,7 @@ for (const button of document.querySelectorAll('.command button')) {
   });
 }
 
-// Copy only validated group statistics and the two permitted properties per example.
+// Copy validated group statistics, summaries and their optional work items.
 function summary(text) {
   const data = JSON.parse(text);
   if (!ResearchSchema.valid(data)) throw new Error();
@@ -141,10 +147,13 @@ function summary(text) {
   return {
     version: data.version,
     basis: data.basis,
-    groups: data.groups.map(({ category, difficulty, model, tasks, columns }) => ({
+    groups: data.groups.map(({ category, difficulty, model, tasks, columns, links }) => ({
       category, difficulty, model, tasks, columns: columns.map(column => [...column]),
+      ...(links ? { links: links.map(link => [...link]) } : {}),
     })),
-    ...(data.briefs ? { briefs: data.briefs.map(({ group, text }) => ({ group, text })) } : {}),
+    ...(data.briefs ? { briefs: data.briefs.map(({ group, text, units }) => ({
+      group, text, ...(units ? { units: units.map(([role, action, note]) => [role, action, note]) } : {}),
+    })) } : {}),
   };
 }
 function resetPreview() {
@@ -159,6 +168,7 @@ function resetPreview() {
   el('instructions').hidden = false;
   el('json').open = false;
   el('json').querySelector('pre').textContent = '';
+  drawLinks();
   el('search').value = '';
   for (const id of ['group', 'fields', 'section', 'matches', 'totals']) el(id).replaceChildren();
   sync();
@@ -271,8 +281,7 @@ function node(tag, text) {
   item.textContent = text;
   return item;
 }
-function fieldRow(field, values) {
-  const row = document.createElement('li');
+function fieldName(field) {
   const head = document.createElement('div');
   const chinese = lang === 'zh-CN';
   if (chinese) head.append(node('strong', field.label));
@@ -280,7 +289,47 @@ function fieldRow(field, values) {
   key.dir = 'ltr';
   const unit = chinese && field.kind === 'number' ? field.unit : units[field.unit];
   head.append(key, node('small', [field.atRequest ? t.before : t.after, unit].filter(Boolean).join(' · ')));
-  row.append(head);
+  return head;
+}
+function binName(field, index) {
+  return lang !== 'zh-CN' && field.kind === 'boolean' ? String(Boolean(index)) : field.bins[index];
+}
+const enumNames = {
+  as_is: '原样采用', edited: '修改后采用', partial: '部分通过', unused: '未采用',
+  accepted: '验收通过', failed: '验收未通过', pending: '待验收',
+  feature: '开发功能', bugfix: '修复缺陷', refactor: '重构代码', test: '测试', docs: '撰写文档',
+  tooling: '开发工具', writing_draft: '起草文稿', writing_edit: '修改文稿', translation: '翻译',
+  research_search: '检索资料', research_synthesis: '综合研究资料', fact_check: '核实事实',
+  data_cleaning: '清洗数据', data_analysis: '分析数据', data_visualization: '数据可视化',
+  visual_design: '视觉设计', media_editing: '编辑媒体', product_design: '产品设计',
+  office_document: '办公文档', office_workflow: '办公流程', content_operation: '内容运营',
+  support_case: '支持服务', project_planning: '项目规划', learning_material: '学习资料',
+  learning_support: '学习辅导', mixed: '混合任务',
+};
+const binParts = {
+  pass: '验收通过', nonpass: '验收未通过', zero: '零', le1: '(0, 1]', le5: '(1, 5]', gt5: '大于 5',
+  clear: '未记录工具失败', failure: '有工具失败', unmarked: '未见纠错措辞', correction: '有纠错措辞',
+  model: '仅模型费用', full: '全部执行费用', once: '一次尝试', retry: '多次尝试',
+  accepted: '验收通过', other: '未获验收', independent: '独立评定', reported: '其他登记结果',
+  unrated: '未评定', d7: '随访 7 天', d30: '随访 30 天', neither: '无重开或延迟缺陷',
+  reopen: '仅重开', defect: '仅有延迟缺陷', both: '重开且有延迟缺陷',
+  none: '失败回合均无后续成功', some: '部分失败回合后续有成功', all: '所有失败回合后续均有成功',
+  le50: '后续净用量占比 (0, 50%]', gt50: '后续净用量占比超过 50%',
+};
+function explainBin(field, value) {
+  if (field.kind !== 'enum') return '';
+  if (field.key === 'after_adoption' && value === 'partial') return '部分采用';
+  if (enumNames[value]) return enumNames[value];
+  const parts = value.split('_').map(part => {
+    if (part === 'le5' && field.key.startsWith('value_goal_')) return '(0, 5]';
+    if (part === 'zero' && field.key === 'value_tool_followup_load') return '后续净用量占比为零';
+    return binParts[part];
+  });
+  return parts.every(Boolean) ? parts.join('，') : '';
+}
+function fieldRow(field, values) {
+  const row = document.createElement('li');
+  row.append(fieldName(field));
   if (!values.length) {
     row.append(node('code', '[]'));
     return row;
@@ -289,14 +338,50 @@ function fieldRow(field, values) {
   bins.dir = 'ltr';
   values.forEach((count, index) => {
     const bin = document.createElement('div');
-    const label = !chinese && field.kind === 'boolean' ? String(Boolean(index)) : field.bins[index];
-    bin.append(node('dt', label), node('dd', numbers.format(count)));
+    bin.append(node('dt', binName(field, index)), node('dd', numbers.format(count)));
     bins.append(bin);
   });
   row.append(bins);
   return row;
 }
+function drawLinks(links = []) {
+  const panel = el('links');
+  panel.hidden = !links.length;
+  if (!links.length) panel.open = false;
+  el('link-count').textContent = links.length ? numbers.format(links.length) : '';
+  const list = el('link-list');
+  list.replaceChildren();
+  list.scrollTop = 0;
+  if (!panel.open) return;
+  const rows = document.createDocumentFragment();
+  for (const [pair, left, right, count] of links) {
+    const row = document.createElement('li');
+    const [a, b] = ResearchSchema.pairs[pair];
+    for (const [field, index] of [[ResearchSchema.fields[a], left], [ResearchSchema.fields[b], right]]) {
+      const axis = fieldName(field);
+      const value = node('bdi', binName(field, index));
+      value.dir = 'ltr';
+      axis.append(value);
+      const meaning = lang === 'zh-CN' && explainBin(field, field.bins[index]);
+      if (meaning) axis.append(node('span', meaning));
+      row.append(axis);
+    }
+    const total = document.createElement('div');
+    total.append(node('small', t.linkTasks), node('strong', numbers.format(count)));
+    row.append(total);
+    rows.append(row);
+  }
+  list.append(rows);
+}
 function drawFields() {
+  if (!payload) return;
+  drawColumns();
+  drawLinks(payload.groups[Number(el('group').value)].links);
+}
+el('links').addEventListener('toggle', () => {
+  if (payload) drawLinks(payload.groups[Number(el('group').value)].links);
+});
+function drawColumns() {
   if (!payload) return;
   const filter = el('section').value;
   const query = el('search').value.trim().toLowerCase();
@@ -334,59 +419,305 @@ el('group').addEventListener('change', () => {
   if (Array.from(el('brief-group').options).some(option => option.value === el('group').value))
     el('brief-group').value = el('group').value;
 });
-el('section').addEventListener('change', drawFields);
-el('search').addEventListener('input', drawFields);
-el('json').addEventListener('toggle', () => {
+el('section').addEventListener('change', drawColumns);
+el('search').addEventListener('input', drawColumns);
+let jsonTimer;
+function showJSON() {
+  clearTimeout(jsonTimer);
   el('json').querySelector('pre').textContent = el('json').open && payload ? JSON.stringify(payload) : '';
-});
+}
+el('json').addEventListener('toggle', showJSON);
 
-// Keep edits in memory and render from the same object that will be sent.
-// A file selection or any change to the text invalidates the previous review.
-let briefsValid = true;
+// The full file passed ResearchSchema.valid on import and must pass it again
+// before sending. Between those checks, validate only the edited item. Identity
+// distinguishes identical summaries and survives deletion and page changes.
+const pageSize = 8;
+const firstBriefOverhead = ',"briefs":[]'.length;
+class BriefEditor {
+  page = 0;
+  invalid = new Set();
+  detailed = 0;
+  units = 0;
+  constructor(data) {
+    this.data = data;
+    this.bytes = ResearchSchema.byteSize(data);
+    this.remaining = data.groups.map(group => group.tasks + 4);
+    for (const item of data.briefs || []) {
+      this.remaining[item.group]--;
+      if (item.units) {
+        this.detailed++;
+        this.units += item.units.length;
+      }
+    }
+  }
+  get problem() {
+    return this.invalid.size ? 'blocked' : this.bytes > ResearchSchema.limit ? 'size' : '';
+  }
+  changed(item, previous) {
+    this.bytes += ResearchSchema.byteSize(item.text) - ResearchSchema.byteSize(previous);
+    if (ResearchSchema.validBrief(item.text)) this.invalid.delete(item);
+    else this.invalid.add(item);
+  }
+  canAdd(group) {
+    if (!(this.remaining[group] > 0)) return false;
+    if (this.remaining[group] > 4) return true;
+    // A summary beyond its rounded group count also uses one of the
+    // remaining task slots in the global schema limit.
+    return this.data.groups.reduce((total, g, i) =>
+      total + g.tasks + Math.max(0, 4 - this.remaining[i]), 0) < ResearchSchema.maxBriefs;
+  }
+  add(group) {
+    const items = this.data.briefs || [];
+    if (!this.canAdd(group)) return;
+    const item = { group, text: '' };
+    this.bytes += ResearchSchema.byteSize(item) + (items.length ? 1 : firstBriefOverhead);
+    this.invalid.add(item);
+    this.remaining[group]--;
+    items.push(item);
+    this.data.briefs = items;
+    return items.length - 1;
+  }
+  remove(index) {
+    const items = this.data.briefs;
+    const [item] = items.splice(index, 1);
+    this.bytes -= ResearchSchema.byteSize(item) + (items.length ? 1 : firstBriefOverhead);
+    this.invalid.delete(item);
+    this.remaining[item.group]++;
+    if (item.units) {
+      this.detailed--;
+      this.units -= item.units.length;
+    }
+    if (!items.length) delete this.data.briefs;
+    return Math.min(index, items.length - 1);
+  }
+  removeUnit(item, index) {
+    const previous = ResearchSchema.byteSize(item);
+    item.units.splice(index, 1);
+    this.units--;
+    if (!item.units.length) {
+      delete item.units;
+      this.detailed--;
+    }
+    this.bytes += ResearchSchema.byteSize(item) - previous;
+  }
+  firstInvalid() {
+    return this.data.briefs?.findIndex(item => this.invalid.has(item)) ?? -1;
+  }
+}
+let editor = null;
 function clearEditor() {
+  clearTimeout(jsonTimer);
+  editor = null;
   el('brief-list').replaceChildren();
   el('brief-group').replaceChildren();
   el('brief-review').checked = false;
   el('brief-consent').hidden = true;
   el('brief-problem').textContent = '';
   el('brief-count').textContent = '';
+  el('brief-coverage').replaceChildren();
+  el('brief-pages').hidden = el('brief-fix').hidden = true;
+  el('brief-range').textContent = el('brief-page-total').textContent = el('brief-page').value = '';
   el('briefs').hidden = true;
-  briefsValid = true;
 }
-function updateBriefs() {
+function updateBriefs(edited = false) {
   const items = payload.briefs || [];
   const inputs = el('brief-list').querySelectorAll('textarea');
-  const seen = new Set();
-  let problem = '';
-  for (const [index, { text }] of items.entries()) {
-    const invalid = !ResearchSchema.validBrief(text) ? 'blocked' : seen.has(text) ? 'duplicate' : '';
-    seen.add(text);
-    inputs[index].setAttribute('aria-invalid', String(Boolean(invalid)));
-    inputs[index].nextElementSibling.textContent = numbers.format([...text].length) + ' / ' + numbers.format(900);
-    if (!problem) problem = invalid;
+  for (const [offset, input] of inputs.entries()) {
+    const item = items[editor.page * pageSize + offset];
+    input.setAttribute('aria-invalid', String(editor.invalid.has(item)));
+    input.nextElementSibling.textContent = numbers.format([...item.text].length) + ' / ' + numbers.format(900);
   }
-  if (!problem && ResearchSchema.byteSize(payload) > ResearchSchema.limit) problem = 'size';
-  briefsValid = !problem;
-  el('brief-problem').textContent = t.brief[problem] || '';
-  el('brief-count').textContent = numbers.format(items.length) + ' / ' + numbers.format(ResearchSchema.maxBriefs);
+  el('brief-problem').textContent = t.brief[editor.problem] || '';
+  el('brief-fix').hidden = !editor.invalid.size;
+  el('brief-count').textContent = numbers.format(items.length);
+  const coverage = el('brief-coverage');
+  coverage.hidden = !items.length;
+  const fraction = node('bdi', numbers.format(editor.detailed) + ' / ' + numbers.format(items.length));
+  fraction.dir = 'ltr';
+  coverage.replaceChildren(t.brief.withUnits + ' ', fraction, ' · ' + t.brief.units + ' ' + numbers.format(editor.units));
   el('brief-consent').hidden = el('brief-clear').hidden = !items.length;
-  el('brief-review').disabled = !briefsValid;
+  el('brief-review').disabled = Boolean(editor.problem);
   el('brief-add').disabled = items.length >= ResearchSchema.maxBriefs || !el('brief-group').options.length;
   el('brief-group').disabled = el('brief-add').disabled;
-  el('json').querySelector('pre').textContent = el('json').open ? JSON.stringify(payload) : '';
+  if (edited) {
+    el('brief-review').checked = false;
+    if (el('json').open) {
+      // Never display an outdated payload while typing into a large preview.
+      if (editor.bytes > ResearchSchema.baseLimit) {
+        clearTimeout(jsonTimer);
+        el('json').querySelector('pre').textContent = '';
+        jsonTimer = setTimeout(showJSON, 180);
+      } else showJSON();
+    }
+  }
   sync();
 }
-function drawBriefs() {
-  clearEditor();
+
+// Only a sentence generated here can be replaced. Never infer a verdict from
+// imported or edited prose, and never put control state in the upload object.
+const supplements = new WeakMap();
+const marker = '【用户补充】';
+const acceptance = { pending: '待验收', passed: '验收通过', partial: '验收部分通过', failed: '验收未通过' };
+const adoption = { asIs: '原样采用', edited: '修改后采用', unused: '未采用', reverted: '采用后撤回' };
+function readSupplement(item) {
+  const at = item.text.indexOf(marker);
+  if (at < 0) {
+    supplements.delete(item);
+    return {};
+  }
+  const saved = supplements.get(item);
+  return saved && at === item.text.lastIndexOf(marker) && item.text.startsWith(saved.sentence, at) ? saved : null;
+}
+function setSupplement(item, review, use) {
+  const old = readSupplement(item);
+  if (!old) return;
+  const words = [acceptance[review], adoption[use]].filter(Boolean);
+  const sentence = words.length ? marker + words.join('，') + '。' : '';
+  item.text = old.sentence ? item.text.replace(old.sentence, sentence) : item.text + sentence;
+  if (sentence) supplements.set(item, { sentence, review, use });
+  else supplements.delete(item);
+}
+function outcomeEditor(item, input) {
+  const ui = t.outcome;
+  const panel = document.createElement('details');
+  panel.className = 'outcome';
+  const title = node('summary', ui.title);
+  title.setAttribute('aria-describedby', input.id + '-label');
+  const hint = node('p', ui.hint);
+  hint.id = input.id + '-hint';
+  const controls = document.createElement('div');
+  function choice(label, options) {
+    const field = node('label', label);
+    const select = document.createElement('select');
+    select.autocomplete = 'off';
+    select.setAttribute('aria-describedby', hint.id);
+    select.add(new Option(ui.blank, ''));
+    for (const key of Object.keys(options)) select.add(new Option(ui[key], key));
+    select.addEventListener('change', apply);
+    field.append(select);
+    controls.append(field);
+    return select;
+  }
+  const review = choice(ui.acceptance, acceptance);
+  const use = choice(ui.adoption, adoption);
+  const clear = node('button', ui.clear);
+  clear.type = 'button';
+  clear.addEventListener('click', () => {
+    if (mutating()) return;
+    review.value = use.value = '';
+    apply();
+    review.focus();
+  });
+  controls.append(clear);
+  panel.append(title, hint, controls);
+  function refresh() {
+    const current = readSupplement(item);
+    review.value = current?.review || '';
+    use.value = current?.use || '';
+    review.disabled = use.disabled = !current;
+    clear.disabled = !current?.sentence;
+    hint.textContent = current ? ui.hint : ui.manual;
+  }
+  function changed(previous) {
+    editor.changed(item, previous);
+    refresh();
+    updateBriefs(true);
+  }
+  function apply() {
+    if (mutating()) return;
+    const previous = item.text;
+    setSupplement(item, review.value, use.value);
+    input.value = item.text;
+    const added = supplements.get(item);
+    if (added && item.text.endsWith(added.sentence)) input.scrollTop = input.scrollHeight;
+    changed(previous);
+  }
+  input.addEventListener('input', () => {
+    if (mutating()) return;
+    const previous = item.text;
+    item.text = input.value;
+    changed(previous);
+  });
+  refresh();
+  return panel;
+}
+const unitNames = {
+  initial: '初始要求', addition: '追加要求', revision: '修改要求', verification: '核验', new_goal: '新目标',
+  create: '新建', revise: '修改', extract: '提取', summarize: '概括', translate: '翻译', search: '检索',
+  explain: '解释', analyze: '分析', calculate: '计算', diagnose: '诊断', fix: '修复', compare: '对比',
+  test: '测试', execute: '执行', review: '评审', plan: '规划', optimize: '优化', convert: '转换',
+  classify: '分类', merge: '合并', recommend: '推荐', other: '其他',
+};
+function workItems(item, input) {
+  const panel = document.createElement('details');
+  panel.className = 'brief-units';
+  const title = node('summary', '');
+  title.setAttribute('aria-describedby', input.id + '-label');
+  const list = document.createElement('ol');
+  panel.append(title, node('p', t.brief.unitNote), list);
+  function render() {
+    title.textContent = t.brief.units + ' · ' + numbers.format(item.units.length);
+    list.replaceChildren();
+    for (const [index, [role, action, note]] of item.units.entries()) {
+      const row = document.createElement('li');
+      const content = document.createElement('div');
+      const tags = node('bdi', [role, action].map(code =>
+        lang === 'zh-CN' ? unitNames[code] + ' (' + code + ')' : code).join(' · '));
+      tags.dir = 'ltr';
+      const sentence = node('div', note);
+      sentence.dir = 'auto';
+      sentence.lang = 'zh-CN';
+      content.append(tags, sentence);
+      const remove = node('button', t.brief.removeUnit);
+      remove.type = 'button';
+      remove.setAttribute('aria-label', t.brief.removeUnit + ' ' + numbers.format(index + 1));
+      remove.addEventListener('click', () => {
+        if (mutating()) return;
+        editor.removeUnit(item, index);
+        updateBriefs(true);
+        if (!item.units) {
+          panel.remove();
+          input.focus();
+          return;
+        }
+        render();
+        list.children[Math.min(index, item.units.length - 1)].querySelector('button').focus();
+      });
+      row.append(content, remove);
+      list.append(row);
+    }
+  }
+  render();
+  panel.open = item.units.length <= 3;
+  return panel;
+}
+function drawBriefs(edited = false) {
   if (payload.version !== 2) return;
+  editor ??= new BriefEditor(payload);
   el('briefs').hidden = false;
   const items = payload.briefs || [];
-  for (const [index, group] of payload.groups.entries()) {
-    if (items.filter(item => item.group === index).length >= group.tasks) continue;
+  const pages = Math.ceil(items.length / pageSize);
+  const start = editor.page * pageSize;
+  const end = Math.min(start + pageSize, items.length);
+  el('brief-pages').hidden = pages <= 1;
+  el('brief-range').textContent = items.length ? [start + 1, end].map(n => numbers.format(n)).join('–') +
+    ' / ' + numbers.format(items.length) : '';
+  el('brief-page').max = String(pages);
+  el('brief-page').value = String(editor.page + 1);
+  el('brief-page-total').textContent = '/ ' + numbers.format(pages);
+  el('brief-prev').disabled = editor.page === 0;
+  el('brief-next').disabled = editor.page + 1 >= pages;
+  const selected = el('brief-group').value || el('group').value;
+  el('brief-group').replaceChildren();
+  for (const index of editor.remaining.keys()) {
+    if (!editor.canAdd(index)) continue;
     const option = el('group').options[index];
-    el('brief-group').add(new Option(option.textContent, option.value, false, option.selected));
+    el('brief-group').add(new Option(option.textContent, option.value, false, option.value === selected));
   }
-  for (const [index, item] of (payload.briefs || []).entries()) {
+  const list = el('brief-list');
+  list.replaceChildren();
+  for (let index = start; index < end; index++) {
+    const item = items[index];
     const card = document.createElement('div');
     const head = document.createElement('div');
     const label = node('label', numbers.format(index + 1) + ' · ' + t.brief.group + '  ');
@@ -395,6 +726,7 @@ function drawBriefs() {
     label.append(group);
     const input = document.createElement('textarea');
     label.htmlFor = input.id = 'brief-' + index;
+    label.id = input.id + '-label';
     input.maxLength = 1801;
     input.rows = Math.min(12, Math.max(4, 1 + Math.ceil([...item.text].length / 49)));
     input.dir = 'auto';
@@ -403,47 +735,54 @@ function drawBriefs() {
     input.setAttribute('autocorrect', 'off');
     input.setAttribute('aria-describedby', 'brief-privacy brief-problem');
     input.value = item.text;
-    input.addEventListener('input', () => {
-      if (mutating()) return;
-      item.text = input.value;
-      el('brief-review').checked = false;
-      updateBriefs();
-    });
     const remove = node('button', t.brief.remove);
     remove.type = 'button';
     remove.addEventListener('click', () => {
       if (mutating()) return;
-      payload.briefs.splice(index, 1);
-      if (!payload.briefs.length) delete payload.briefs;
-      drawBriefs();
-      (el('brief-' + index) || el('brief-add')).focus();
+      showBrief(editor.remove(index), true);
     });
     head.append(label, remove);
-    card.append(head, input, node('small', ''));
-    el('brief-list').append(card);
+    card.append(head, input, node('small', ''), outcomeEditor(item, input));
+    if (item.units) card.append(workItems(item, input));
+    list.append(card);
   }
-  updateBriefs();
+  list.scrollTop = 0;
+  updateBriefs(edited);
 }
+function showBrief(index, edited = false) {
+  if (!editor || mutating()) return;
+  editor.page = Math.max(0, Math.floor(index / pageSize));
+  drawBriefs(edited);
+  (el('brief-' + index) || el('brief-add')).focus();
+}
+function jumpToPage() {
+  const input = el('brief-page');
+  if (input.reportValidity()) showBrief((input.valueAsNumber - 1) * pageSize);
+}
+el('brief-page').addEventListener('keydown', event => {
+  if (event.key === 'Enter') {
+    event.preventDefault();
+    jumpToPage();
+  }
+});
+el('brief-prev').addEventListener('click', () => showBrief((editor.page - 1) * pageSize));
+el('brief-next').addEventListener('click', () => showBrief((editor.page + 1) * pageSize));
+el('brief-jump').addEventListener('click', jumpToPage);
+el('brief-fix').addEventListener('click', () => showBrief(editor.firstInvalid()));
 el('brief-add').addEventListener('click', () => {
-  if (mutating() || !payload || payload.version !== 2) return;
-  const items = payload.briefs || [];
-  if (items.length >= ResearchSchema.maxBriefs) return;
-  const group = Number(el('brief-group').value);
-  if (items.filter(item => item.group === group).length >= payload.groups[group].tasks) return;
-  items.push({ group, text: '' });
-  payload.briefs = items;
-  drawBriefs();
-  el('brief-' + (items.length - 1)).focus();
+  if (mutating() || !editor) return;
+  const index = editor.add(Number(el('brief-group').value));
+  if (index !== undefined) showBrief(index, true);
 });
 el('brief-clear').addEventListener('click', () => {
-  if (mutating() || !payload) return;
+  if (mutating() || !editor) return;
   delete payload.briefs;
-  drawBriefs();
-  el('brief-add').focus();
+  editor = new BriefEditor(payload);
+  showBrief(-1, true);
 });
 el('brief-review').addEventListener('change', sync);
 function approved() {
-  return payload && (!payload.briefs || (briefsValid && el('brief-review').checked));
+  return payload && (!payload.briefs || (editor && !editor.problem && el('brief-review').checked));
 }
 
 function mutating() {

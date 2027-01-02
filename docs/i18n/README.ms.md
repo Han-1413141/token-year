@@ -83,6 +83,7 @@ Buka `my-year/token-year-2026.html` dalam Chrome atau Edge. Gunakan kekunci anak
 | `token-year-2026.json` | Statistik penuh dan catatan peribadi |
 | `token-year-2026.entry.json` | Hanya jumlah tahunan, jumlah mengikut model dan jumlah aktiviti yang layak untuk penyertaan sukarela dalam papan kedudukan |
 | `modelcost-summary.json` | 789 medan dalam 31 bahagian · Ringkasan tugasan tanpa maklumat pengenalan · Python 3.11+ |
+| `modelcost-summary.local.jsonl` | Semua ringkasan tugasan dan bahagian kerja · Kegunaan setempat sahaja, jangan muat naik |
 
 **Sejarah penggunaan model** · Laporan Token tahunan + Laporan kos tahunan
 
@@ -103,7 +104,7 @@ Secara lalai, pengimbas menggunakan direktori utama anda dan mengikut tetapan `C
 
 [600 medan asas + 189 medan tambahan.](../../docs/research-fields.csv)
 
-Secara lalai, laporan tahunan menyediakan ringkasan 789 medan pada peranti anda. Tiada arahan tambahan diperlukan. Setiap sesi utama yang layak dalam log tempatan Codex dan Claude Code dikira sekali. Ringkasan memerlukan Python 3.11 atau versi yang lebih baharu serta sekurang-kurangnya 10 sesi yang layak. Pilihan `--no-text` atau `--extra-only` melangkau langkah ini.
+Secara lalai, laporan tahunan menyediakan ringkasan 789 medan pada peranti anda. Tiada arahan tambahan diperlukan. Setiap sesi utama yang layak dalam log tempatan Codex dan Claude Code dikira sekali. Penyediaan `modelcost-summary.json` memerlukan Python 3.11 atau versi yang lebih baharu serta sekurang-kurangnya 10 sesi yang layak. Pilihan `--no-text` atau `--extra-only` melangkau langkah ini.
 
 Dalam mana-mana satu daripada dua laporan, klik “[Pratonton 789 medan](https://year.modelcost-ai.com/research/?lang=ms)”. Jika pratonton kosong, pilih `modelcost-summary.json` daripada folder laporan. Buka bahagian “Minta ejen mengaudit proses muat naik” untuk menyalin arahan audit. Semak kandungan JSON.
 
@@ -112,11 +113,21 @@ Dalam mana-mana satu daripada dua laporan, klik “[Pratonton 789 medan](https:/
 
 Setiap kumpulan mempunyai sekurang-kurangnya 10 rekod. Nilai dibahagikan mengikut julat. Bilangan rekod bagi setiap kumpulan dan setiap julat dibundarkan ke bawah kepada gandaan 5. Bilangan kurang daripada 5 disembunyikan. `[]` bermaksud data tiada atau di bawah nilai ambang.
 
-**Ringkasan tugasan tanpa maklumat pengenalan** · token-year menyediakan draf pada peranti anda menggunakan frasa bahasa Cina yang telah ditetapkan tanpa memetik teks asal. Setiap penghantaran boleh menyertakan ringkasan sehingga 24 tugas yang mewakili kumpulan masing-masing. Ringkasan hanya dipautkan kepada kumpulan statistik, tanpa kaitan dengan akaun pengguna, ID tugas individu atau data setiap tugas. Anda boleh menulisnya semula dalam bahasa anda sendiri.
+Dalam v2, 789 lajur kekal sama. Medan pilihan `group.links` memuatkan bilangan kes bagi 16 pasangan penunjuk kos, proses dan hasil yang ditetapkan. Peranti hanya mengira gabungan apabila kedua-dua nilai direkodkan untuk tugasan yang sama. Bagi setiap kumpulan, hanya gabungan dengan sekurang-kurangnya 5 kes disertakan. Bilangan kes dibundarkan ke bawah kepada gandaan 5. Butiran caj dan ID tugasan tidak dihantar. Bilangan ini tidak dipautkan kepada ringkasan tertentu. Fail lama masih boleh digunakan.
+
+**Ringkasan tugasan tanpa maklumat pengenalan** · token-year menyediakan draf pada peranti anda menggunakan frasa bahasa Cina yang telah ditetapkan tanpa memetik teks asal. Setiap tugasan atau sesi utama yang diambil kira mempunyai ringkasan sendiri walaupun teksnya sama. Ringkasan hanya dipautkan kepada kumpulan statistik, tanpa kaitan dengan akaun pengguna, ID tugas individu atau data setiap tugas. Anda boleh menulisnya semula dalam bahasa anda sendiri.
+
+Draf menerangkan matlamat khusus, permintaan susulan dan perubahan penting. Hasil tindakan terakhir, penyerahan kerja dan penerimaan selepas semakan bebas diterangkan secara berasingan. Arahan, laluan, pengecam dan petikan laporan atau log tidak disalin.
+
+Bahagian kerja yang dapat dikenal pasti diringkaskan secara berasingan dan boleh dibuang (`units`, 1–64 entri dengan 4–300 aksara setiap satu). Panggilan alat tidak mewujudkan tugasan baharu. Kos dan penerimaan keseluruhan dikira sekali bagi tugasan utama.
 
 Nyatakan matlamat tugasan, kekangan, langkah yang diambil dan hasil pengesahan dengan jelas. Nyatakan urutan penggunaan alat, perkara yang gagal dan pembetulannya, sama ada hasil diterima serta tindakan susulan. Semak setiap ringkasan dan buang nama individu, pelanggan serta projek dalaman dan sebarang butiran yang boleh mendedahkan identiti mereka.
 
-Gunakan satu baris teks biasa sepanjang 12 hingga 900 aksara bagi setiap ringkasan. Bilangan ringkasan setiap kumpulan tidak boleh melebihi bilangan tugasan yang dibundarkan ke bawah. [v2 `briefs` · JSON (UTF-8) ≤ 256 KiB](../research.md#data-sources-and-limits)
+**Tambah hasil** · Ujian penerimaan / Penggunaan hasil · Pilihan anda dimasukkan ke dalam ringkasan ini dalam bahasa Cina sebagai laporan anda sendiri. Statistik kos dan keputusan ujian penerimaan bebas tidak berubah.
+
+Gunakan satu baris teks biasa sepanjang 12 hingga 900 aksara bagi setiap ringkasan. Penerima dapat melihat bilangan ringkasan yang dikekalkan. Bilangan ini boleh melebihi bilangan tugasan yang dibundarkan dalam setiap kumpulan sebanyak 4. Had keseluruhan ialah 1,000,000 tugasan dan 256 KiB untuk statistik kumpulan. [v2 `briefs` · JSON (UTF-8) ≤ 8 MiB](../research.md#data-sources-and-limits)
+
+Semua ringkasan disimpan pada peranti dalam `modelcost-summary.local.jsonl`. Jangan muat naik fail ini. Jika rekod kurang daripada 10, fail penghantaran tidak dihasilkan. Jika saiz melebihi 8 MiB, fail penghantaran hanya mengandungi statistik.
 
 Anda boleh menyunting, membuang atau menambah ringkasan dalam pratonton. Selepas menyemak setiap ringkasan, sahkan sekali untuk menghantar statistik mengikut kumpulan bersama teks yang anda kekalkan kepada ModelCost bagi tujuan penyelidikan yang tidak terbuka kepada umum.
 
@@ -352,7 +363,7 @@ npm run build
 
 Buka `http://127.0.0.1:4326/`. Dalam persekitaran pembangunan setempat, SQL Worker dijalankan dalam memori menggunakan SQLite. Data ditetapkan semula apabila persekitaran dimulakan semula. Perintah `npm run demo` menjana contoh rekaan yang sama setiap kali. Proses binaan mengesahkan Cloudflare Build Output dan membungkus laman web awam serta Worker tanpa menerbitkannya.
 
-Untuk [pengehosan sendiri](../../worker/README.md), tetapkan `reportHost` dalam `public/site.js` kepada nama hos anda sahaja dan konfigurasikan D1 serta ruang nama had kadar permintaan dalam `cloudflare.config.ts`. Nama lalai ialah `modelcost-token-year` untuk Worker dan `modelcost-year-2026` untuk D1. Jalankan migrasi daripada `migrations/0001.sql` hingga `0007.sql` mengikut urutan dan langkau migrasi yang sudah dijalankan. Bina projek, kemudian terbitkannya dengan `cf deploy --prebuilt`. Jika nama hos berubah, anda juga perlu menjana semula laporan dan kad perkongsian. Fail HTML dan PNG sedia ada masih menghala ke destinasi lama.
+Untuk [pengehosan sendiri](../../worker/README.md), tetapkan `reportHost` dalam `public/site.js` kepada nama hos anda sahaja dan konfigurasikan D1 serta ruang nama had kadar permintaan dalam `cloudflare.config.ts`. Nama lalai ialah `modelcost-token-year` untuk Worker dan `modelcost-year-2026` untuk D1. Jalankan migrasi daripada `migrations/0001.sql` hingga `0008.sql` mengikut urutan dan langkau migrasi yang sudah dijalankan. Bina projek, kemudian terbitkannya dengan `cf deploy --prebuilt`. Jika nama hos berubah, anda juga perlu menjana semula laporan dan kad perkongsian. Fail HTML dan PNG sedia ada masih menghala ke destinasi lama.
 
 ## Penghargaan dan lesen
 

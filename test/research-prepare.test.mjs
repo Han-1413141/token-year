@@ -247,11 +247,11 @@ test('local code preserves public APIs and structure, without private symbols or
   assert.doesNotMatch(raw, /NeverExportMe|function|input/);
   const { groups, briefs } = JSON.parse(raw);
   assert.doesNotMatch(JSON.stringify(groups), /JSON\.parse|Promise\.all/);
-  assert.equal(briefs.length, 1);
+  assert.equal(briefs.length, 10);
   assert.match(briefs[0].text, /JSON\.parse|Promise\.all/);
 });
 
-test('no automatic scans from invalid flags, no writes below threshold, no private model fallback', t => {
+test('no automatic scans from invalid flags, no shareable file below threshold, no private model fallback', t => {
   const { home, out, put, run, success } = fixture(t);
   const path = put('tasks.jsonl', repeat(9, task));
   for (const args of [[], ['--home', home], ['--features', path, '--home', home],
@@ -345,6 +345,7 @@ test('annual CLI prepares one v2 summary from the explicit home without changing
   assert.equal(data.version, 2);
   assert.equal(data.basis, 'sessions-2026');
   assert.equal(data.groups[0].tasks, 10);
+  assert.equal(data.briefs.length, 12);
   assert.equal(data.groups[0].columns.length, ResearchSchema.fields.length);
   t.diagnostic(stderr.split(/\r?\n/).filter(s => s.startsWith('[time]')).join(' / '));
 });
@@ -427,11 +428,50 @@ test('短任务、只要求解释、检查冲突和外部中止均通过真实�
   success('--source', 'tasks', '--input', put('short.jsonl', rows));
   const { briefs } = JSON.parse(readFileSync(out, 'utf8'));
   const text = briefs.map(b => b.text).join(' ');
-  assert.equal(briefs.length, 5);
+  assert.equal(briefs.length, rows.length);
   assert.match(text, /修复软件问题/);
-  assert.match(text, /概括主要内容/);
+  assert.match(text, /概括报告的主要内容/);
   assert.match(text, /说明如何迁移.*避免实际执行/);
   assert.match(text, /检查记录不一致/);
   assert.match(text, /外部原因中止/);
   assert.doesNotMatch(text, /通过了独立测试|未通过独立测试|用户希望迁移/);
+});
+
+test('同样的字段仍能说清不同指标，末次操作失败不会被较早的成功遮住', t => {
+  const { out, put, success } = fixture(t);
+  const rows = repeat(40, i => {
+    const question = '请按周汇总订单，比较新老用户的' + (i % 2 ? '复购率' : '退款率') + '，绘制折线图。';
+    const tools = ['terminal', 'web', 'file', 'file', 'terminal'].map((kind, index) => ({
+      kind, ...(index === 2 ? { _action: 'edit' } : index === 3 ? { _action: 'read' } : {}),
+      started_at: new Date(Date.parse(timestamp) + index * 1000).toISOString(), duration_ms: 100,
+      command: secret, path: secret, status: index === 0 || (index === 4 && i % 4 > 1) ? 'failed' : 'success',
+    }));
+    return { ...task(i), tools, duration_ms: 6000, messages: [{ role: 'user', content: question }] };
+  });
+  success('--source', 'tasks', '--input', put('stories.jsonl', rows));
+  const { briefs } = JSON.parse(readFileSync(out, 'utf8'));
+  assert.equal(briefs.length, rows.length);
+  for (const word of ['复购率', '退款率']) {
+    const selected = briefs.map(b => b.text).filter(text => text.includes(word));
+    assert.equal(selected.length, rows.length / 2);
+    for (const text of selected) {
+      assert.match(text, /【目标】按周汇总订单.*新用户和老用户.*折线图.*【过程】.*终端操作失败.*网页.*修改了文件/);
+      assert.doesNotMatch(text, /修复成功|通过验收|已交付|最终答复|【结果】/);
+    }
+    assert.ok(selected.some(text => /最后一次终端操作失败/.test(text)));
+    assert.ok(selected.some(text => /最后一次终端操作返回成功/.test(text)));
+  }
+});
+
+test('已重开的任务保留费用事实，不计为最终独立通过', t => {
+  const { put, out, success } = fixture(t);
+  const meta = { source: 'human_report', coverage: 'complete', timing: 'after_execution' };
+  const rows = repeat(10, i => ({ ...task(i), status: 'success', verified: true, evaluation: 'tests',
+    cost_usd: 1.5, delivery: { meta, adoption: 'as_is' },
+    observations: { history: { meta, activeReopen: true, reopenedCount: 1 } } }));
+  const { groups: [group] } = success('--source', 'tasks', '--input', put('reopened.jsonl', rows));
+  assert.deepEqual(column(group, 'value_billed_review'), []);
+  assert.ok(column(group, 'task_cost_usd').includes(10));
+  const { briefs } = JSON.parse(readFileSync(out, 'utf8'));
+  assert.ok(briefs.every(item => item.text.includes('已重开') && !item.text.includes('通过了独立')));
 });

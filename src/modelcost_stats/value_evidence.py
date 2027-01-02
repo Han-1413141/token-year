@@ -183,7 +183,8 @@ def _call_shares(result, raw, row):
 
 def _goal(result, raw, row):
     settlement = raw["settlement"]
-    if not isinstance(settlement, dict) or settlement.get("synthetic") is not False:
+    if (not isinstance(settlement, dict) or settlement.get("synthetic") is not False
+            or row.get("after_active_reopen") is True):
         return
     status, attempts = settlement.get("status"), raw.get("attempts")
     if (status not in ("accepted", "failed", "partial", "abandoned")
@@ -230,7 +231,8 @@ def extract(raw, row):
     status = row.get("outcome")
     progress = raw.get("progress")
     phase = progress.get("phase") if isinstance(progress, dict) else None
-    if phase in (None, "ended") and _independent(row) and (status == "success" or not _external_stop(raw)):
+    if (phase in (None, "ended") and row.get("after_active_reopen") is not True
+            and _independent(row) and (status == "success" or not _external_stop(raw))):
         verdict = "pass" if status == "success" else "nonpass"
     billed = _cost_band(row.get("task_cost_usd")) if row.get("bill_source") == "billed" else None
     continuous = row.get("usage_gap_reported") is False

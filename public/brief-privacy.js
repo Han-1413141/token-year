@@ -114,12 +114,16 @@ const briefUnsafeContent = [
   /(?:ignora|ignorez|ignoriere|игнорируй|تجاهل).{0,40}(?:instrucciones|instruções|instructions|anweisungen|инструкции|التعليمات)|(?:以前|これまで)の指示を無視|이전 지시를 무시/iu,
 ];
 
-export function validBrief(text) {
+export function validBrief(text, unit = false) {
+  const minimum = unit === true ? 4 : 12;
+  const maximum = unit === true ? 300 : 900;
   // Bound work before Unicode normalization, even for a malformed request.
-  if (typeof text !== 'string' || text.length < 12 || text.length > 1800) return false;
+  if (typeof text !== 'string' || text.length < minimum || text.length > maximum * 2) return false;
   if (text !== text.trim() || text.includes('  ') || /[^\S ]|[\p{C}\p{Sc}\p{Default_Ignorable_Code_Point}]/u.test(text)) return false;
   const length = [...text].length;
-  if (length < 12 || length > 900 || !/(?:\p{L}[^\p{L}]*){6}/u.test(text)) return false;
+  if (length < minimum || length > maximum) return false;
+  const letters = unit === true ? /(?:\p{L}[^\p{L}]*){3}/u : /(?:\p{L}[^\p{L}]*){6}/u;
+  if (!letters.test(text)) return false;
   const normalized = text.normalize('NFKC').replace(/\p{Nd}/gu, d => /[0-9]/.test(d) ? d : '0');
   if (normalized.length > 1800) return false;
   const scan = normalized.replace(briefName, word => briefPublicNames.has(word) ? 'API' : word);

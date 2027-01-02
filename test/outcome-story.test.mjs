@@ -6,10 +6,11 @@ import { join } from 'node:path';
 const setup = String.raw`
 import sys, re
 sys.path.insert(0, "src")
-from modelcost_stats.outcome_story import outcome_story
+from modelcost_stats.outcome_story import outcome_sections, outcome_story
 
 def story(**row):
     text = outcome_story(row)
+    assert text == "".join(outcome_sections(row))
     assert len(text) <= 150
     assert not text or re.fullmatch(r"[\u4e00-\u9fff，。、]+。", text)
     return text
@@ -58,8 +59,9 @@ test('a reply, a self-check, a cancelled task and an independent result remain d
   check(String.raw`
 assert story() == "" and outcome_story(None) == ""
 assert story(turns_completed=100, final_messages=18, dialogue_followups=0) == ""
-text = story(after_final_n=8, after_correction_replied_n=2, after_feedback_n=0)
-assert "最终答复" in text and "通过" not in text and "纠错" not in text
+assert story(after_final_n=8, after_correction_replied_n=2, after_feedback_n=0) == ""
+assert "中途停止" in story(after_correction_aborted_n=1)
+assert "尚未结束" in story(after_correction_open_n=1)
 review = dict(evaluation="review", independent_review=True, verified_success=True, outcome="success")
 assert "通过了独立人工复核" in story(**review)
 text = story(**review, after_validation_independence="self_check", after_adoption="unused")
@@ -75,6 +77,43 @@ assert "失败" not in story(outcome="abandoned")
 assert "部分采用" in story(after_adoption="partial")
 assert "人工接管" in story(after_manual_takeover_count=2)
 assert "返工" not in story(after_revision_count=2)
+assert "尚待验收" in story(after_first_acceptance="pending")
+assert "尚未执行" in story(after_criteria_executed=0)
+assert "只执行了一部分" in story(after_validation_coverage=.25)
+assert "关键验收项尚未全部通过" in story(after_critical_criteria_planned=2,
+                                      after_critical_criteria_passed=1)
+assert "检查记录不一致" in story(**review, after_critical_criteria_planned=2,
+                               after_critical_criteria_passed=1)
+assert "检查记录不一致" in story(**review, checks_total=3, checks_passed=1)
+assert story(checks_total=3, checks_passed=1) == "登记的检查中有未通过项。"
+assert story(checks_total=3, checks_passed=3) == "登记的检查项均已通过。"
+assert "评定来自用户" in story(outcome="partial", evaluation="user")
+assert "通过了独立人工复核" in story(**review, after_adoption="unused")
+assert "未被采用" in story(**review, after_adoption="unused")
+assert "返工" not in story(after_correction_replied_n=3, after_correction_only_n=3)
+assert "通过" not in story(after_validation_coverage=1, after_criteria_executed=2)
+assert "任务重开" in story(after_history_reopened_count=1, after_followup_status="complete",
+                         after_followup_window="d30", after_reopened_count=0)
+`);
+});
+
+test('费用、重试和标准积分单列投入，原接口仍按相同顺序拼接两段', () => {
+  check(String.raw`
+assert outcome_sections(None) == ("", "")
+bill = dict(task_cost_usd=18, bill_source="estimated", after_final_n=1)
+assert outcome_sections(bill) == ("", "估算费用处于较高档。")
+cost = dict(std_coverage=1, usage_gap_reported=False, std_credits=25,
+            calls=2, retry_calls=1, coverage_retry=1)
+assert outcome_sections(cost) == ("", "模型调用出现过重试，主线程标准积分用量处于较高档。")
+raw = dict(messages=[dict(role="assistant", content="已生成报告。测试未通过。")])
+result, investment = outcome_sections(bill, raw)
+assert result == "答复列出了报告。助手报告有测试未通过。"
+assert investment == "估算费用处于较高档。"
+assert result + investment == outcome_story(bill, raw=raw)
+assert outcome_sections(dict(after_adoption="unused")) == ("成果未被采用。", "")
+assert "未经核验" in story(pattern_verify_final_n=2, pattern_verify_unchecked=1)
+assert "已通过" not in story(pattern_verify_final_n=2, pattern_verify_report=2)
+assert story(pattern_next_new_goal=1, pattern_verify_final_n=1, pattern_verify_report=1) == ""
 `);
 });
 

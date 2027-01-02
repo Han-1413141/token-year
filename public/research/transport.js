@@ -32,10 +32,12 @@ async function send(method, body) {
   if (body) headers['Content-Type'] = 'application/json';
   let result;
   try {
+    // Allow ~1 Mbit/s upstream plus the normal time for a receipt.
+    const uploadMs = method === 'POST' ? Math.ceil(new TextEncoder().encode(body).length / 125) : 0;
     const response = await fetch('/api/research', {
       method, headers, body, mode: 'same-origin', credentials: 'omit',
       redirect: 'error', cache: 'no-store', referrerPolicy: 'strict-origin',
-      signal: AbortSignal.timeout(20000),
+      signal: AbortSignal.timeout(20000 + Math.min(90000, uploadMs)),
     });
     if (!response.ok) {
       if (response.status === 429) throw failure('limit');

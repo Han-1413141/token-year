@@ -83,6 +83,7 @@ Open `my-year/token-year-2026.html` in Chrome of Edge. Ga met de pijltjestoetsen
 | `token-year-2026.json` | Volledige statistieken en privénotities |
 | `token-year-2026.entry.json` | Alleen de jaar-, model- en activiteitstotalen die je desgewenst op de ranglijst kunt delen |
 | `modelcost-summary.json` | 789 velden in 31 rubrieken · Taaksamenvattingen zonder herleidbare gegevens · Python 3.11+ |
+| `modelcost-summary.local.jsonl` | Alle taaksamenvattingen en deeltaken · Alleen lokaal gebruiken, niet uploaden |
 
 **Gebruiksgeschiedenis van modellen** · Token-jaaroverzicht + Jaarlijks kostenoverzicht
 
@@ -103,7 +104,7 @@ De scanner gebruikt standaard je persoonlijke map en houdt voor Codex rekening m
 
 [600 basisvelden + 189 extra velden.](../../docs/research-fields.csv)
 
-Bij het maken van je jaaroverzicht worden standaard 789 statistiekvelden lokaal voorbereid. Je hoeft geen extra opdracht uit te voeren. Elke hoofdsessie in de lokale logboeken van Codex en Claude Code die aan de voorwaarden voldoet, telt één keer mee. Voor de samenvatting heb je Python 3.11 of hoger en minstens 10 geschikte sessies nodig. Met `--no-text` of `--extra-only` sla je deze stap over.
+Bij het maken van je jaaroverzicht worden standaard 789 statistiekvelden lokaal voorbereid. Je hoeft geen extra opdracht uit te voeren. Elke hoofdsessie in de lokale logboeken van Codex en Claude Code die aan de voorwaarden voldoet, telt één keer mee. Voor `modelcost-summary.json` heb je Python 3.11 of hoger en minstens 10 geschikte sessies nodig. Met `--no-text` of `--extra-only` sla je deze stap over.
 
 Klik in een van beide rapporten op ‘[Voorbeeld van 789 velden](https://year.modelcost-ai.com/research/?lang=nl)’. Blijft het voorbeeld leeg, kies dan `modelcost-summary.json` in de map van het rapport. Klap ‘Laat een agent de upload controleren’ open om de controle-instructies te kopiëren. Controleer de JSON.
 
@@ -112,11 +113,21 @@ Klik in een van beide rapporten op ‘[Voorbeeld van 789 velden](https://year.mo
 
 Elke groep bevat minstens 10 records. Waarden worden ingedeeld in intervallen. De groepsgrootte en het aantal per interval worden naar beneden afgerond op een veelvoud van 5. Aantallen onder 5 blijven verborgen. `[]` betekent dat gegevens ontbreken of de drempel niet is gehaald.
 
-**Taaksamenvattingen zonder herleidbare gegevens** · token-year maakt op je apparaat concepten met vaste Chinese formuleringen, zonder de oorspronkelijke tekst te citeren. Per inzending kun je samenvattingen van maximaal 24 representatieve taken meesturen. Ze zijn alleen gekoppeld aan statistische groepen en hebben geen koppeling met gebruikersaccounts, afzonderlijke taak-ID’s of gegevens per taak. Je kunt ze in je eigen taal herschrijven.
+In v2 blijven de 789 kolommen gelijk. Het optionele veld `group.links` bevat tellingen voor 16 vaste paren van gegevens over kosten, verloop en resultaat. Je apparaat telt een combinatie alleen als beide waarden voor dezelfde taak zijn vastgelegd. Per groep blijven alleen combinaties met minstens 5 gevallen over. De tellingen worden naar beneden afgerond op een veelvoud van 5. Ze bevatten geen afzonderlijke kostenposten of taak-ID’s en zijn niet gekoppeld aan specifieke samenvattingen. Oudere bestanden blijven bruikbaar.
+
+**Taaksamenvattingen zonder herleidbare gegevens** · token-year maakt op je apparaat concepten met vaste Chinese formuleringen, zonder de oorspronkelijke tekst te citeren. Elke opgenomen taak of hoofdsessie krijgt een eigen samenvatting, ook als de teksten gelijk zijn. Ze zijn alleen gekoppeld aan statistische groepen en hebben geen koppeling met gebruikersaccounts, afzonderlijke taak-ID’s of gegevens per taak. Je kunt ze in je eigen taal herschrijven.
+
+De concepten beschrijven het concrete doel, latere verzoeken en belangrijke wendingen. Ze onderscheiden het resultaat van de laatste handeling van de oplevering en de onafhankelijke beoordeling. Ze nemen geen opdrachten, paden, identificatiecodes of fragmenten uit rapporten of logboeken over.
+
+Herkenbare deeltaken krijgen aparte samenvattingen die je kunt verwijderen (`units`, 1–64 onderdelen van elk 4–300 tekens). Aanroepen van hulpmiddelen maken geen nieuwe taken aan. Kosten en eindbeoordeling tellen één keer per hoofdtaak.
 
 Beschrijf het doel, de beperkingen, de werkwijze en de resultaten van de controles. Beschrijf de volgorde waarin je hulpmiddelen gebruikte, wat er misging, hoe dat werd opgelost, of het resultaat werd geaccepteerd en wat er daarna gebeurde. Lees elke samenvatting na en verwijder namen van personen, klanten en interne projecten en alle andere herleidbare details.
 
-Gebruik per samenvatting één regel platte tekst van 12 tot 900 tekens. Per groep mag het aantal samenvattingen niet groter zijn dan het naar beneden afgeronde aantal taken. [v2 `briefs` · JSON (UTF-8) ≤ 256 KiB](../research.md#data-sources-and-limits)
+**Resultaat toevoegen** · Acceptatietest / Gebruik van het resultaat · Je keuzes worden in het Chinees aan deze samenvatting toegevoegd als je eigen verklaring. De kostenstatistieken en onafhankelijke acceptatietests blijven ongewijzigd.
+
+Gebruik per samenvatting één regel platte tekst van 12 tot 900 tekens. Het aantal bewaarde samenvattingen is zichtbaar en kan per groep tot 4 hoger zijn dan het afgeronde aantal taken. De limieten zijn 1.000.000 taken in totaal en 256 KiB voor de gegroepeerde statistieken. [v2 `briefs` · JSON (UTF-8) ≤ 8 MiB](../research.md#data-sources-and-limits)
+
+`modelcost-summary.local.jsonl` bevat alle samenvattingen voor lokaal gebruik. Upload dit bestand niet. Bij minder dan 10 records is er geen inzending. Boven 8 MiB bevat het inzendbestand alleen statistieken.
 
 In het voorbeeld kun je samenvattingen bewerken, verwijderen of toevoegen. Controleer ze één voor één en bevestig eenmaal om de gegroepeerde statistieken samen met de bewaarde tekst naar ModelCost te sturen voor niet-openbaar onderzoek.
 
@@ -352,7 +363,7 @@ npm run build
 
 Open `http://127.0.0.1:4326/`. Bij lokale ontwikkeling voert SQLite de SQL van de Worker uit in het geheugen. Bij het opnieuw starten wordt de database teruggezet naar de begintoestand. Met `npm run demo` maak je een vast fictief voorbeeld. De build valideert Cloudflare Build Output en bundelt de openbare website en de Worker zonder ze te publiceren.
 
-Wil je [zelf hosten](../../worker/README.md), vul dan bij `reportHost` in `public/site.js` alleen je hostnaam in en configureer D1 en de naamruimte voor verzoeklimieten in `cloudflare.config.ts`. De standaardnamen zijn `modelcost-token-year` voor de Worker en `modelcost-year-2026` voor D1. Pas de migraties van `migrations/0001.sql` tot en met `0007.sql` in volgorde toe en sla de al uitgevoerde migraties over. Maak eerst de build en publiceer die vervolgens met `cf deploy --prebuilt`. Bij een nieuwe hostnaam moet je ook de rapporten en deelkaarten opnieuw genereren. Bestaande HTML- en PNG-bestanden blijven naar de oude bestemming verwijzen.
+Wil je [zelf hosten](../../worker/README.md), vul dan bij `reportHost` in `public/site.js` alleen je hostnaam in en configureer D1 en de naamruimte voor verzoeklimieten in `cloudflare.config.ts`. De standaardnamen zijn `modelcost-token-year` voor de Worker en `modelcost-year-2026` voor D1. Pas de migraties van `migrations/0001.sql` tot en met `0008.sql` in volgorde toe en sla de al uitgevoerde migraties over. Maak eerst de build en publiceer die vervolgens met `cf deploy --prebuilt`. Bij een nieuwe hostnaam moet je ook de rapporten en deelkaarten opnieuw genereren. Bestaande HTML- en PNG-bestanden blijven naar de oude bestemming verwijzen.
 
 ## Bronvermeldingen en licenties
 

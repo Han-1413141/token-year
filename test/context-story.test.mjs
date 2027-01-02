@@ -74,7 +74,8 @@ const program = [
   'assert not valid_context(None) and not valid_context([])',
   'assert not valid_context(texts[0] + "任意用户原话。")',
   'assert not valid_context(texts[0] + texts[0])',
-  'assert not valid_context("目标是" + "甲" * 176 + "。")',
+  'assert not valid_context("目标是" + "甲" * 261 + "。")',
+  'assert not valid_context(texts[0] + "后续要求沿用原来的配置。")',
   'sentences = []',
   'for prefix, separator, maximum, phrases in CONTEXT_TEMPLATES:',
   '    sentences.extend(prefix + p + "。" for p in phrases)',
@@ -85,7 +86,7 @@ const program = [
   'prepare = runpy.run_path("prepare-stats.py")',
   'base = extract_task(tasks[0])',
   'brief = prepare["prepared"](tasks[0],base,True)["brief"]',
-  'assert brief.startswith(texts[0])',
+  'assert brief.startswith("【目标】") and texts[0].removeprefix("目标是") in brief.split("【过程】", 1)[0]',
   'assert "brief" not in prepare["prepared"](tasks[0],base,False)',
   'print(json.dumps([texts,sentences,brief]))',
 ].join('\n');
@@ -111,7 +112,7 @@ test('业务目标、保留条件和验收要求各有具体依据，改动专�
 });
 
 test('同一任务的补充可以进入摘要，助手自述、另开任务、否定、样例和隐私载荷均不进入', () => {
-  assert.equal(continued, '目标是' + frontend + '。交付时需要沿用原来的配置，保留已有数据。验收时要检查重启后原有设置能否继续生效。');
+  assert.equal(continued, '目标是' + frontend + '。后续要求沿用原来的配置，并保留已有数据，并检查重启后原有设置能否继续生效。');
   assert.equal(negative, '目标是' + frontend + '。');
   assert.deepEqual(texts.slice(fixture.length), ignored.map(() => ''));
 });
@@ -120,8 +121,8 @@ test('固定句可通过提交端隐私过滤，用户原话和路径均不进�
   assert.doesNotMatch(brief, /虚构甲|report\.md|C:\\/);
   assert.equal(validBrief(brief), true);
   for (const text of [...texts.slice(0, fixture.length), ...sentences]) {
-    assert.ok(text.length > 0 && text.length <= 175 && text.endsWith('。'), text);
-    assert.ok(text.split('。').length <= 4, text);
+    assert.ok(text.length > 0 && text.length <= 260 && text.endsWith('。'), text);
+    assert.ok(text.split('。').length <= 5, text);
     assert.ok(validBrief(text + '本次记录未提供费用明细。'), text);
   }
 });

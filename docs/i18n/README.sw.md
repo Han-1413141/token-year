@@ -83,6 +83,7 @@ Fungua `my-year/token-year-2026.html` katika Chrome au Edge. Tumia vitufe vya mi
 | `token-year-2026.json` | Takwimu kamili na maelezo binafsi |
 | `token-year-2026.entry.json` | Jumla za mwaka, modeli na shughuli zinazostahili kuingizwa kwenye orodha ya viwango ya hiari pekee |
 | `modelcost-summary.json` | Sehemu 31 zenye vipengele 789 · Muhtasari wa kazi usio na taarifa za utambulisho · Python 3.11+ |
+| `modelcost-summary.local.jsonl` | Mihtasari yote na sehemu za kazi · Kwa matumizi ya kifaa pekee, usipakie |
 
 **Historia ya matumizi ya modeli** · Ripoti ya mwaka ya Token + Ripoti ya gharama za mwaka
 
@@ -103,7 +104,7 @@ Kwa chaguo-msingi, kichanganuzi hutumia saraka yako ya nyumbani na huzingatia `C
 
 [Sehemu 600 za msingi + sehemu 189 za ziada.](../../docs/research-fields.csv)
 
-Kwa chaguomsingi, ripoti ya mwaka huandaa takwimu za vipengele 789 kwenye kifaa chako. Huhitaji kuendesha amri nyingine. Kila kipindi kikuu kinachotimiza masharti katika rekodi za Codex na Claude Code kwenye kifaa chako huhesabiwa mara moja. Muhtasari unahitaji Python 3.11 au toleo jipya zaidi na angalau vipindi 10 vinavyotimiza masharti. Ukitumia `--no-text` au `--extra-only`, hatua hii itarukwa.
+Kwa chaguomsingi, ripoti ya mwaka huandaa takwimu za vipengele 789 kwenye kifaa chako. Huhitaji kuendesha amri nyingine. Kila kipindi kikuu kinachotimiza masharti katika rekodi za Codex na Claude Code kwenye kifaa chako huhesabiwa mara moja. Kuandaa `modelcost-summary.json` kunahitaji Python 3.11 au toleo jipya zaidi na angalau vipindi 10 vinavyotimiza masharti. Ukitumia `--no-text` au `--extra-only`, hatua hii itarukwa.
 
 Bofya “[Hakiki vipengele 789](https://year.modelcost-ai.com/research/?lang=sw)” kwenye mojawapo ya ripoti hizo mbili. Ikiwa huoni takwimu, chagua `modelcost-summary.json` katika folda ya ripoti. Fungua “Mwombe wakala wa AI akague upakiaji” ili unakili maagizo ya ukaguzi. Kagua maudhui ya JSON.
 
@@ -112,11 +113,21 @@ Bofya “[Hakiki vipengele 789](https://year.modelcost-ai.com/research/?lang=sw)
 
 Kila kundi lina angalau rekodi 10. Thamani hupangwa kwa masafa. Idadi ya rekodi katika kila kundi na kila fungu la thamani hukadiriwa kwenda chini hadi kizidisho cha 5 kilicho karibu zaidi. Idadi iliyo chini ya 5 hufichwa. `[]` inaonyesha data haipo au haijafikia kiwango cha chini.
 
-**Muhtasari wa kazi usio na taarifa za utambulisho** · token-year huandaa rasimu kwenye kifaa chako kwa kutumia vifungu vya Kichina vilivyowekwa mapema bila kunukuu maandishi ya awali. Kila utumaji unaweza kujumuisha mihtasari ya kazi wakilishi zisizozidi 24. Mihtasari huunganishwa na makundi ya takwimu pekee, bila kuhusishwa na akaunti za watumiaji, vitambulisho vya kazi mahususi au data ya kila kazi. Unaweza kuziandika upya kwa lugha yako.
+Katika v2, safu wima 789 hazibadiliki. Sehemu ya hiari ya `group.links` ina idadi ya matukio kwa jozi 16 za viashiria vya gharama, mchakato na matokeo zilizowekwa mapema. Kifaa chako huhesabu mchanganyiko ikiwa thamani zote mbili zimerekodiwa kwa kazi moja. Kila kundi hubakiza michanganyiko yenye matukio 5 au zaidi. Idadi hushushwa hadi kizidisho cha 5 kilicho karibu. Hakuna ada za kila muamala au vitambulisho vya kazi vinavyotumwa. Idadi haiunganishwi na muhtasari mahususi. Faili za zamani bado zinaweza kutumika.
+
+**Muhtasari wa kazi usio na taarifa za utambulisho** · token-year huandaa rasimu kwenye kifaa chako kwa kutumia vifungu vya Kichina vilivyowekwa mapema bila kunukuu maandishi ya awali. Kila kazi au kipindi kikuu kinachohesabiwa kina muhtasari wake hata kama maandishi yanafanana. Mihtasari huunganishwa na makundi ya takwimu pekee, bila kuhusishwa na akaunti za watumiaji, vitambulisho vya kazi mahususi au data ya kila kazi. Unaweza kuziandika upya kwa lugha yako.
+
+Rasimu hueleza lengo mahususi, maombi ya baadaye na mabadiliko muhimu. Hutofautisha matokeo ya hatua ya mwisho, makabidhiano ya kazi na kukubaliwa kwa kazi baada ya ukaguzi huru. Amri, njia za faili, vitambulisho na vifungu vya ripoti au kumbukumbu havinakiliwi.
+
+Kila sehemu ya kazi inayoweza kutambuliwa ina muhtasari unaoweza kuondolewa (`units`, sehemu 1–64 zenye herufi 4–300 kila moja). Kuitisha zana hakuongezi kazi. Gharama na kukubaliwa kwa kazi nzima huhesabiwa mara moja kwa kazi kuu.
 
 Eleza wazi lengo, vikwazo, hatua ulizofuata na matokeo ya uhakiki. Eleza mpangilio wa matumizi ya zana, kilichoshindikana na jinsi kilivyorekebishwa, iwapo matokeo yalikubaliwa na kilichotokea baadaye. Pitia kila muhtasari na uondoe majina ya watu, wateja na miradi ya ndani pamoja na maelezo yoyote yanayoweza kuwatambulisha.
 
-Andika kila muhtasari katika mstari mmoja wa maandishi ya kawaida yenye herufi 12 hadi 900. Idadi ya mihtasari katika kila kundi haiwezi kuzidi idadi ya kazi baada ya kuizungusha kwenda chini. [v2 `briefs` · JSON (UTF-8) ≤ 256 KiB](../research.md#data-sources-and-limits)
+**Ongeza matokeo** · Ukaguzi wa kukubalika / Matumizi ya matokeo · Chaguo zako zinaongezwa kwa Kichina kwenye muhtasari huu kama taarifa yako binafsi. Hazibadili takwimu za gharama au matokeo ya ukaguzi huru wa kukubalika.
+
+Andika kila muhtasari katika mstari mmoja wa maandishi ya kawaida yenye herufi 12 hadi 900. Mpokeaji anaona idadi ya mihtasari iliyobaki. Inaweza kuzidi idadi ya kazi iliyoshushwa kwa kila kundi kwa hadi 4. Kikomo ni kazi 1,000,000 kwa jumla na 256 KiB za takwimu za makundi. [v2 `briefs` · JSON (UTF-8) ≤ 8 MiB](../research.md#data-sources-and-limits)
+
+Mihtasari yote inahifadhiwa kwenye kifaa katika `modelcost-summary.local.jsonl`. Usipakie faili hili. Chini ya rekodi 10 hakuna faili la kutuma. Ukubwa ukizidi 8 MiB, faili la kutuma huwa na takwimu pekee.
 
 Unaweza kuhariri, kuondoa au kuongeza mihtasari katika onyesho la kukagua. Baada ya kukagua kila muhtasari, thibitisha mara moja ili kutuma takwimu za makundi pamoja na maandishi uliyobakiza kwa ModelCost kwa ajili ya utafiti usio wazi kwa umma.
 
@@ -352,7 +363,7 @@ npm run build
 
 Fungua `http://127.0.0.1:4326/`. Katika mazingira ya uundaji kwenye kifaa, SQLite huendesha SQL ya Worker kwenye kumbukumbu ya muda na data hurudi katika hali ya awali kila unapowasha programu upya. `npm run demo` hutengeneza mfano uleule wa kubuni kila mara. Mchakato wa kujenga programu huhakiki Cloudflare Build Output na kufungasha tovuti ya umma na Worker bila kuvichapisha.
 
-Ili [kuendesha tovuti kwenye seva yako](../../worker/README.md), weka jina la seva yako pekee katika `reportHost` ndani ya `public/site.js` na usanidi D1 na nafasi ya majina ya kudhibiti kasi ya maombi katika `cloudflare.config.ts`. Majina ya chaguo-msingi ni `modelcost-token-year` kwa Worker na `modelcost-year-2026` kwa D1. Tekeleza mabadiliko ya hifadhidata kuanzia `migrations/0001.sql` hadi `0007.sql` kwa mpangilio, ukiruka yale yaliyotekelezwa tayari. Jenga programu, kisha ichapishe kwa `cf deploy --prebuilt`. Ukibadili jina la seva, lazima pia utengeneze upya ripoti na kadi za kushiriki. Faili zilizopo za HTML na PNG bado zitaelekeza kwenye anwani ya zamani.
+Ili [kuendesha tovuti kwenye seva yako](../../worker/README.md), weka jina la seva yako pekee katika `reportHost` ndani ya `public/site.js` na usanidi D1 na nafasi ya majina ya kudhibiti kasi ya maombi katika `cloudflare.config.ts`. Majina ya chaguo-msingi ni `modelcost-token-year` kwa Worker na `modelcost-year-2026` kwa D1. Tekeleza mabadiliko ya hifadhidata kuanzia `migrations/0001.sql` hadi `0008.sql` kwa mpangilio, ukiruka yale yaliyotekelezwa tayari. Jenga programu, kisha ichapishe kwa `cf deploy --prebuilt`. Ukibadili jina la seva, lazima pia utengeneze upya ripoti na kadi za kushiriki. Faili zilizopo za HTML na PNG bado zitaelekeza kwenye anwani ya zamani.
 
 ## Shukrani na leseni
 

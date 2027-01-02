@@ -8,6 +8,8 @@ from collections.abc import Iterable, Iterator
 from datetime import UTC, datetime
 from decimal import Decimal
 
+from .action_evidence import bare_receipt, call_action, command_action
+
 _BAD_CALL = "Invalid call data"
 _BAD_SESSION = "Invalid or oversized session data"
 _COUNTS = ("input_tokens", "output_tokens", "cache_read_tokens",
@@ -182,6 +184,18 @@ def _content(content):
     return blocks
 
 
+def _intermediate(message):
+    """Reduce delivery metadata to a local flag, without saving any tool arguments."""
+    content = message.get("content")
+    includes_tool = isinstance(content, list) and any(
+        isinstance(block, dict) and block.get("type") in ("tool_use", "server_tool_use", "function_call")
+        for block in content)
+    return (includes_tool or message.get("delivery") == "async" or bool(message.get("tool_calls"))
+            or message.get("phase") not in (None, "final", "final_answer")
+            or message.get("stop_reason") not in (None, "end_turn", "stop_sequence")
+            or message.get("status") in ("aborted", "incomplete", "in_progress", "cancelled", "failed"))
+
+
 class _Session:
     def __init__(self):
         self.session_id = None
@@ -189,6 +203,7 @@ class _Session:
         self.messages = []
         self.tools = []
         self.tool_ids = {}
+        self.ambiguous_actions = set()
         self.calls = []
         self.incomplete = False
 
@@ -204,18 +219,29 @@ class _Session:
             if self.ended is None or time > self.ended:
                 self.ended = time
 
-    def message(self, role, content):
+    def message(self, role, content, *, intermediate=False):
         data = _content(content)
         if data:
             self.messages.append({"role": role, "content": data})
+            if role == "assistant" and intermediate:
+                self.messages[-1]["_not_final"] = True
 
-    def tool(self, key, name, status="unknown"):
-        action = {"Edit": "edit", "MultiEdit": "edit", "Write": "edit",
-                  "Read": "read", "apply_patch": "edit"}.get(name) if isinstance(name, str) else None
+    def tool(self, key, name, status="unknown", *, action=None, receipt_only=False):
+        # A tool-only block may follow an earlier streaming text fragment.
+        if self.messages and self.messages[-1]["role"] == "assistant":
+            self.messages[-1]["_not_final"] = True
+        if isinstance(name, str):
+            action = {"Edit": "edit", "MultiEdit": "edit", "Write": "edit",
+                      "Read": "read", "apply_patch": "edit"}.get(name, action)
         if key and key in self.tool_ids:
             tool = self.tool_ids[key]
-            if action:
-                tool["_action"] = action
+            # 回执通常不再带命令。沿用先前的类别，冲突的调用不再细分。
+            if name and not receipt_only and key not in self.ambiguous_actions:
+                if "_action" in tool and tool["_action"] != action:
+                    tool.pop("_action")
+                    self.ambiguous_actions.add(key)
+                elif action:
+                    tool["_action"] = action
             if name:
                 tool["kind"] = _kind(name)
             if status != "unknown":
@@ -226,7 +252,11 @@ class _Session:
             tool["_action"] = action
         self.tools.append(tool)
         if key:
-            self.tool_ids[_identifier(key)] = tool
+            key = _identifier(key)
+            self.tool_ids[key] = tool
+            if tool["kind"] == "terminal" and not action and not receipt_only:
+                # 明确被排除的请求不能靠后续重放获得更具体的动作。
+                self.ambiguous_actions.add(key)
 
     def finish(self):
         if (self.started and self.started.astimezone(UTC).date() != self.ended.astimezone(UTC).date()
@@ -298,7 +328,8 @@ class _Claude(_Session):
                 if not isinstance(block, dict):
                     continue
                 if block.get("type") == "tool_use" and kind == "assistant":
-                    self.tool(block.get("id"), block.get("name"))
+                    name = block.get("name")
+                    self.tool(block.get("id"), name, action=call_action(name, block))
                 elif block.get("type") == "tool_result" and kind == "user":
                     state = "failed" if block.get("is_error") is True else "success"
                     self.tool(block.get("tool_use_id"), None, state)
@@ -310,6 +341,8 @@ class _Claude(_Session):
                     return
                 self.text_seen.add(signature)
             self.messages.append({"role": kind, "content": value})
+            if kind == "assistant" and (_intermediate(msg) or _intermediate(row)):
+                self.messages[-1]["_not_final"] = True
 
 
 def _codex_counts(value):
@@ -414,13 +447,14 @@ class _Codex(_Session):
                         parts.extend({"type": "image"} for _ in payload[field])
                 if _content(parts):
                     self.event_roles.add(role)
-                    self.message(role, parts)
+                    self.message(role, parts, intermediate=_intermediate(payload))
                 if role == "assistant":
                     self._response(stamp)
             elif event == "exec_command_end":
                 code = payload.get("exit_code")
                 state = ("success" if code == 0 else "failed") if type(code) is int else "unknown"
-                self.tool(payload.get("call_id"), "exec_command", state)
+                self.tool(payload.get("call_id"), "exec_command", state,
+                          action=command_action(payload), receipt_only=bare_receipt(payload))
             return
         if event == "message":
             role = payload.get("role")
@@ -435,13 +469,15 @@ class _Codex(_Session):
                 if role == "assistant":
                     self._response(stamp)
                 prior = len(self.messages)
-                self.message("system" if role == "developer" else role, payload.get("content"))
+                self.message("system" if role == "developer" else role, payload.get("content"),
+                             intermediate=_intermediate(payload))
                 if prior < len(self.messages):
                     self.responses.add(prior)
         elif event in ("function_call", "custom_tool_call", "local_shell_call",
                        "web_search_call", "file_search_call", "code_interpreter_call"):
             state = {"completed": "success", "failed": "failed"}.get(payload.get("status"), "unknown")
-            self.tool(payload.get("call_id") or payload.get("id"), payload.get("name") or event, state)
+            name = payload.get("name") or event
+            self.tool(payload.get("call_id") or payload.get("id"), name, state, action=call_action(name, payload))
             self._response(stamp)
         elif event in ("function_call_output", "custom_tool_call_output"):
             self.tool(payload.get("call_id"), None)

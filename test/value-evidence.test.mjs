@@ -210,6 +210,7 @@ assert extract(*goal(after_followup_window="d30", after_reopened_count=1))["valu
 assert extract(*goal(after_followup_status="right_censored"))["value_goal_followup"] is None
 assert extract(*goal(after_reopened_count=None))["value_goal_followup"] is None
 assert extract(*goal(independent_review=False, verified_success=None))["value_goal_assessment"] == "retry_reported_pass"
+assert not any(extract(*goal(after_active_reopen=True)).values())
 assert extract(*goal(after_criteria_executed=1))["value_goal_assessment"] == "retry_reported_pass"
 assert extract(*goal(after_acceptance="human"))["value_goal_assessment"] == "retry_reported_pass"
 assert extract(*goal(status="abandoned"))["value_goal_assessment"] == "retry_unrated"

@@ -81,6 +81,7 @@ Open `my-year/token-year-2026.html` in Chrome or Edge. Use the arrow keys or the
 | `token-year-2026.json` | Full statistics and private notes |
 | `token-year-2026.entry.json` | Only the annual, model and activity totals eligible for the optional leaderboard |
 | `modelcost-summary.json` | 789 fields in 31 sections · optional redacted task summaries · Python 3.11+ |
+| `modelcost-summary.local.jsonl` | Every task summary and its work items · Local only, do not upload |
 
 **Model usage history** · Annual Token report + Annual cost report
 
@@ -101,17 +102,22 @@ By default the scanner uses your home directory and honors `CODEX_HOME` for Code
 
 [600 core fields + 189 additional fields.](../../docs/research-fields.csv) · [Data sources, text examples and settlements](../research.md#data-sources-and-limits)
 
-The annual report prepares 789 fields locally by default. No extra command is needed. Each eligible main session in your local Codex and Claude Code logs counts once. The summary requires Python 3.11+ and at least 10 eligible sessions. Either `--no-text` or `--extra-only` skips this step.
+The annual report prepares 789 fields locally by default. No extra command is needed. Each eligible main session in your local Codex and Claude Code logs counts once. Preparing `modelcost-summary.json` requires Python 3.11+ and at least 10 eligible sessions. Either `--no-text` or `--extra-only` skips this step.
 
 **When you confirm, ModelCost receives the 789 grouped statistics and any redacted task summaries you keep in the preview for private research.** Generating or previewing the report does not submit data. To share statistics alone, click **Remove all summaries** first.
 
 Click [Preview 789 fields](https://year.modelcost-ai.com/research/?lang=en) from either report. If it is empty, choose `modelcost-summary.json` from the report folder. Expand **Ask an agent to audit the upload** to copy the audit prompt.
 
 - **Grouped statistics** cover the input source, task category and subtype, estimated complexity, model family, code structure, tool calls, retries, usage, cost and acceptance. They include counts for recognized public model versions and API names.
-- **Redacted task summaries** are drafted locally using fixed Chinese phrases without quoting your messages. Check the goal, constraints, order of tool use, failures and corrections, acceptance and follow-up. Edit or remove drafts, or select a group and add a summary in your own language. You can include up to 24 representative examples. Each links to a group without an account, task ID or individual metric row.
+- **Counts for the same task** are optional in v2 (`group.links`). The 789 columns stay the same. Your device checks 16 predefined pairs of cost, process and outcome measures. One pair counts tasks that passed initial acceptance and were later used after edits. Both values must come from the same record. Within each group, counts below 5 are hidden and the rest are rounded down to multiples of 5. They contain no itemized charges or task IDs and cannot be matched to individual summaries. Older files still work.
+- **Redacted task summaries** are drafted on your device, one per included task or main session. Identical summaries are kept separately. Drafts use fixed Chinese phrases and never copy messages, commands, paths, identifiers, reports or log excerpts. Check the specific goal, constraints, later requests, tool order, failures and corrections. The last operation’s result, delivery, independent acceptance and follow-up are distinct. Each summary refers only to a group, with no account or individual metric row.
+- **Tasks with several goals** get an overall summary and separate descriptions of the work items that can be identified from the record. Tool calls do not create extra tasks. Costs and overall acceptance count once for the parent task. The optional `units` list holds 1–64 entries of 4–300 characters each. You can remove individual entries.
+- **During review**, edit or remove drafts, or select a group and add a summary in your own language. Use **Add an outcome** to record acceptance and use of the result. Your selections appear in Chinese as your own account. They do not add independent evidence or change cost or combination counts.
 - **Before submitting**, remove names, clients, internal projects and other identifying details. Do not paste chats, code, paths, links, keys, account details, precise timestamps, bills or the full report. Automated checks can miss sensitive information. Review the outgoing JSON. If you keep text, check the review box once for all summaries, then click **Confirm and submit**.
 
-Each entry in the optional v2 `briefs` array takes one line of plain text, 12–900 Unicode code points. The entire UTF-8 JSON document must fit within 256 KiB. Each group contains at least 10 records. Group sizes and bin counts are rounded down to multiples of 5. Counts below 5 are hidden. `[]` means missing or below threshold. The number of examples per group cannot exceed its rounded size. Legacy 600-field files still work.
+Each entry in the optional v2 `briefs` array has one line of plain text, 12–900 Unicode code points. Grouped statistics must fit within 256 KiB and the complete UTF-8 JSON within 8 MiB. The limit is 1,000,000 records, with at least 10 per group. Group sizes and bin counts round down to multiples of 5. Counts below 5 are hidden. `[]` means missing or below threshold. The recipient can see the exact number of summaries you keep. Keeping all of them can reveal up to 4 records beyond a group’s rounded count. Legacy 600-field files still work.
+
+`modelcost-summary.local.jsonl` keeps every summary on your device. Do not upload it. Fewer than 10 records produce no submission file. If including all summaries would exceed 8 MiB, `modelcost-summary.json` contains only grouped statistics.
 
 Participation is voluntary and independent of the annual leaderboard. Replace or withdraw the statistics and text together in this browser. Clearing site data or losing access to this browser may prevent either action.
 
@@ -341,7 +347,7 @@ npm run build
 
 Open `http://127.0.0.1:4326/`. Local development runs the Worker's SQL in memory with SQLite and resets on restart. `npm run demo` generates a fixed fictional example. The build validates Cloudflare Build Output and bundles the public site and Worker without deploying.
 
-For [self-hosting](../../worker/README.md), set `reportHost` in `public/site.js` to your hostname alone and configure D1 and the rate-limit namespace in `cloudflare.config.ts`. Defaults are `modelcost-token-year` for the Worker and `modelcost-year-2026` for D1. Apply `migrations/0001.sql` through `0007.sql` in order, skipping applied migrations. Build, then publish with `cf deploy --prebuilt`. A new hostname also requires regenerating reports and sharing cards. Existing HTML and PNG files retain the old destination.
+For [self-hosting](../../worker/README.md), set `reportHost` in `public/site.js` to your hostname alone and configure D1 and the rate-limit namespace in `cloudflare.config.ts`. Defaults are `modelcost-token-year` for the Worker and `modelcost-year-2026` for D1. Apply `migrations/0001.sql` through `0008.sql` in order, skipping applied migrations. Build, then publish with `cf deploy --prebuilt`. A new hostname also requires regenerating reports and sharing cards. Existing HTML and PNG files retain the old destination.
 
 ## Credits and licenses
 

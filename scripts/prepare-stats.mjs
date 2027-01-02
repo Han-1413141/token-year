@@ -10,6 +10,7 @@ import { parseArgs } from 'node:util';
 import { createResearch } from '../public/research-aggregate.js';
 import { boardOrigin } from '../public/site.js';
 import { ResearchSchema } from '../public/research-schema.js';
+import { createResearchArchive } from './research-archive.mjs';
 
 const guide = `本地准备研究摘要，需 Node.js 24 和 Python 3.11 或更高版本。
 node scripts/prepare-stats.mjs --year 2026 [--home 用户目录] --out modelcost-summary.json
@@ -18,7 +19,9 @@ node scripts/prepare-stats.mjs --source tasks --input tasks.jsonl [--year 2026] 
 三种输入任选一种。仅第一种读取本机 Codex 和 Claude Code 会话。
 特征文件须为完整的 ModelCost task-features/1.3，缺少日期和标识，请事先选好时段并去重。
 任务文件按行读取。指定年份时按本机时区筛选，缺少开始时间的记录会跳过。
-至少需要 10 条有效记录。只新建 JSON，不覆盖已有文件，不联网。`;
+从第 1 条起，同目录的 .local.jsonl 存档逐条保留脱敏摘要和可识别的工作项。请勿上传此存档。
+至少 10 条有效记录才生成可分享的 JSON。若整份文件会超过 8 MiB，分享文件只保留分组统计。
+不覆盖已有文件，不联网。若本机存档同名，新存档依次加编号 .local.2.jsonl、.local.3.jsonl。`;
 
 class Notice extends Error {}
 function options() {
@@ -61,7 +64,7 @@ const reasons = {
   compressed: '未处理的 zstd 压缩日志',
 };
 
-async function collect({ mode, path, year, codexHome, signal }, stats, log) {
+async function collect({ mode, path, year, codexHome, signal }, stats, archive, log) {
   const child = spawn(process.platform === 'win32' ? 'python' : 'python3',
     ['-B', '-I', '-S', '-X', 'utf8', join(import.meta.dirname, '../src/prepare-stats.py'), mode, path, year, codexHome],
     { signal, windowsHide: true, stdio: ['ignore', 'pipe', 'ignore'] });
@@ -69,14 +72,20 @@ async function collect({ mode, path, year, codexHome, signal }, stats, log) {
     child.once('error', () => resolve(-1));
     child.once('close', resolve);
   });
-  let total = 0, summary;
+  let total = 0, detailed = 0, units = 0, summary;
   try {
     for await (const line of createInterface({ input: child.stdout, crlfDelay: Infinity })) {
       if (summary || line.length > 1 << 20) throw new Error();
       const row = JSON.parse(line);
       if (Object.hasOwn(row, 'skipped')) summary = row;
       else {
-        stats.add(row.fields, row.brief);
+        const record = stats.add(row.fields, row.brief, row.units);
+        if (!record) throw new Error();
+        archive.append(record);
+        if (record.units?.length) {
+          detailed++;
+          units += record.units.length;
+        }
         total++;
       }
     }
@@ -92,7 +101,8 @@ async function collect({ mode, path, year, codexHome, signal }, stats, log) {
     }
     log(`纳入 ${total} 条，跳过 ${skipped} 项${details.length ? '（' + details.join('，') + '）' : ''}。`);
     if (summary.skipped.compressed) log('可使用带有 compression.zstd 的 Python 3.14+，或在当前解释器的系统包目录安装 zstandard 后重试。');
-    return { total, settlement: summary.settlement === true };
+    log(`生成 ${total} 条脱敏任务摘要，从其中 ${detailed} 条任务中识别出 ${units} 个工作项。`);
+    return { total, detailed, units, settlement: summary.settlement === true };
   } finally {
     if (child.exitCode === null) child.kill();
   }
@@ -109,23 +119,44 @@ async function prepare(opts, log) {
     log('仅处理指定任务文件。相同任务标识只计首条，无标识的任务请事先去重。验收和账单取自输入声明。');
   }
   const stats = createResearch(opts.mode + (opts.year === '2026' ? '-2026' : ''));
-  const { total, settlement } = await collect(opts, stats, log);
-  if (total < 10) throw new Notice('有效样本不足 10 条，未生成摘要。');
+  const archive = createResearchArchive(opts.out, log, opts.annual);
+  let counts;
+  try {
+    counts = await collect(opts, stats, archive, log);
+    opts.signal?.throwIfAborted();
+    // Keep complete local records even when the sharing threshold, size or
+    // grouping rules prevent the creation of a shareable summary.
+    if (!archive.publish(counts.total) && !opts.annual)
+      throw new Notice('未能保存本机逐条存档，未生成分享文件。请检查输出目录权限和可用空间后重试。');
+  } finally {
+    archive.discard();
+  }
+  const { total, detailed, units, settlement } = counts;
+  if (total < 10) throw new Notice('有效样本不足 10 条，未生成可分享的研究摘要。');
   const data = stats.finish(settlement ? 'settlement' : undefined);
-  const payload = JSON.stringify(data);
-  if (ResearchSchema.valid(data) !== true || Buffer.byteLength(payload) > ResearchSchema.limit)
-    throw new Notice('摘要未通过字段或大小校验，未写入文件。');
-  if (data.briefs) log(`含 ${data.briefs.length} 段本机生成的任务摘要。提交前请核对内容，可修改、补充或删除。`);
+  let sharedDetailed = 0, sharedUnits = 0;
+  for (const brief of data.briefs ?? []) {
+    if (!brief.units?.length) continue;
+    sharedDetailed++;
+    sharedUnits += brief.units.length;
+  }
+  if (data.briefs?.length !== total || sharedDetailed !== detailed || sharedUnits !== units) {
+    delete data.briefs;
+    log('8 MiB 的分享文件无法容纳全部任务摘要和工作项，已仅保留分组统计。');
+  }
+  const bytes = Buffer.byteLength(JSON.stringify(data));
+  if (bytes > ResearchSchema.limit || ResearchSchema.valid(data, bytes) !== true)
+    throw new Notice('研究摘要未通过字段或大小校验，未生成分享文件。');
+  if (data.briefs) log(`分享文件含全部 ${total} 条任务摘要和 ${units} 个工作项。提交前请核对内容，可修改、补充或删除。`);
   return data;
 }
 
-// The annual CLI owns creation of the complete file set. Do not save, read
-// or upload a separate artifact here. A missing Python or a bad input must
-// not prevent the two HTML reports from being generated.
-export async function annualResearch({ home, codexHome, year, signal, log }) {
+// The annual CLI owns both reports and their shareable JSON. The independent
+// local archive and the Python extractor must never prevent report generation.
+export async function annualResearch({ home, codexHome, year, out, signal, log }) {
   try {
-    localPaths(home, codexHome);
-    return await prepare({ mode: 'sessions', path: home, codexHome, year: String(year), signal }, log);
+    localPaths(home, codexHome, out);
+    return await prepare({ mode: 'sessions', path: home, codexHome, year: String(year), out, annual: true, signal }, log);
   } catch (error) {
     if (!signal.aborted) log(error instanceof Notice ? error.message :
       '无法完成 600 项基础字段及扩展摘要，已跳过。请检查 Python 3.11+ 和会话记录。');

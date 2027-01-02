@@ -1,9 +1,11 @@
-"""把同一任务的结构化证据写成中文。输出只由固定短语组成。"""
+"""分别叙述答复中的自述、登记的检查与交付后的记录。输出只由固定短语组成。"""
 from __future__ import annotations
 
 import math
 
-from .value_evidence import conflicting_checks
+from .deliverable_story import describe_delivery
+from .followup_evidence import _DIRECT, _POST
+from .value_evidence import _external_stop, conflicting_checks
 
 
 def _label(row, key, phrases):
@@ -32,7 +34,20 @@ def _sentence(*parts):
     return text + "。" if text else ""
 
 
-def _assessment(row):
+def _checked_passes(raw, checked):
+    """实际通过数未单列入统计行。只在同源完整的执行后记录中读取，不补算。"""
+    observations = raw.get("observations")
+    block = observations.get("validation") if type(observations) is dict else None
+    meta = block.get("meta") if type(block) is dict else None
+    if (not checked or type(meta) is not dict or meta.get("coverage") != "complete"
+            or meta.get("source") not in _DIRECT or meta.get("timing") not in _POST
+            or _count(block, "criteriaExecuted") != checked):
+        return None
+    hits = _count(block, "criteriaPassed")
+    return hits if hits is not None and hits <= checked else None
+
+
+def _assessment(row, raw):
     first = _label(row, "after_first_acceptance", {
         "accepted": "首次交付就通过了验收", "partial": "首次交付仅部分通过验收",
         "failed": "首次交付未通过验收", "pending": "首次交付时尚待验收",
@@ -40,19 +55,30 @@ def _assessment(row):
     if row.get("after_active_reopen") is True:
         return _sentence(first, "任务已重开，目前仍在处理")
     status = row.get("outcome")
-    if row.get("_story_external_stop") is True:
+    assessment = row.get("value_goal_assessment")
+    if (row.get("_story_external_stop") is True or (status != "success" and _external_stop(raw))
+            or (status in ("failed", "partial") and assessment in ("once_unrated", "retry_unrated"))):
         return _sentence(first, "任务因外部原因中止，未形成有效评定")
-    if row.get("_story_pending") is True:
+    progress = raw.get("progress")
+    if row.get("_story_pending") is True or (type(progress) is dict and progress.get("phase") not in (None, "ended")):
         return _sentence(first, "记录截止时任务尚在进行中")
-    if status in ("success", "failed", "partial") and conflicting_checks(row):
-        return "任务登记的结果与检查记录不一致，暂不判定是否通过。"
 
     method = row.get("after_validation_independence")
     total = _count(row, "after_acceptance_total")
     checked = _count(row, "after_criteria_executed")
+    checked_passes = _checked_passes(raw, checked)
     passed = _count(row, "after_acceptance_passed")
-    partial_check = bool(total and checked is not None and checked < total)
-    assessment = row.get("value_goal_assessment")
+    coverage = _number(row, "after_validation_coverage", 1)
+    partial_check = ((total and checked is not None and checked < total)
+                     or (coverage is not None and coverage < 1))
+    critical = _count(row, "after_critical_criteria_planned")
+    met = _count(row, "after_critical_criteria_passed")
+    outstanding = critical and met is not None and met < critical
+    unmet = (outstanding or (total and passed is not None and passed != total)
+             or (checked_passes is not None and checked_passes < checked))
+    if ((status in ("success", "failed", "partial") and conflicting_checks(row))
+            or (status == "success" and unmet)):
+        return "任务登记的结果与检查记录不一致，暂不判定是否通过。"
     confirmed = (("once_independent_pass", "retry_independent_pass") if status == "success"
                  else ("once_independent_nonpass", "retry_independent_nonpass"))
     review = _label(row, "evaluation", {
@@ -62,8 +88,7 @@ def _assessment(row):
                       or (method == "separate_tool" and row.get("evaluation") in ("tests", "benchmark")))
     if (row.get("independent_review") is not True or status not in ("success", "partial", "failed")
             or row.get("verified_success") is not (status == "success") or not method_matches
-            or (assessment is not None and assessment not in confirmed) or partial_check or checked == 0
-            or (status == "success" and total and passed is not None and passed != total)):
+            or (assessment is not None and assessment not in confirmed) or partial_check or checked == 0):
         review = ""
     result = _label(row, "outcome", {
         "success": "任务登记为已完成", "partial": "任务只完成了一部分",
@@ -72,24 +97,44 @@ def _assessment(row):
     if status == "success":
         if review:
             result = "最终通过了" + review
-        elif total and passed == total and not partial_check:
-            result = "约定的验收项均已通过"
         if row.get("after_first_acceptance") == "accepted" and not review:
             result = ""
     elif status in ("failed", "partial") and review:
         result = "最终未通过" + review if status == "failed" else "经" + review + "确认仅部分完成"
-    elif status in ("failed", "partial") and assessment in ("once_unrated", "retry_unrated"):
-        result = "任务因外部原因中止，未形成有效评定"
 
-    basis = ""
-    if not review and checked != 0:
+    basis = checks = ""
+    if not review and checked != 0 and coverage != 0:
         basis = _label(row, "after_validation_independence", {
-            "self_check": "核验方式为执行方自查", "mixed": "登记了多种核验方式",
-            "separate_human": "核验方式为独立人工复核", "separate_tool": "核验方式为独立工具检查",
+            "self_check": "由执行方自查", "mixed": "登记了多种核验方式",
+            "separate_human": "由他人独立复核", "separate_tool": "由独立工具检查",
         })
-    if partial_check:
-        basis = "约定的检查只执行了一部分" if checked else "约定的检查尚未执行"
-    return _sentence(first, result, basis)
+        if not basis and row.get("evaluation") == "user" and result:
+            basis = "评定来自用户"
+    actual = ""
+    if checked_passes is not None:
+        actual = "已检项均通过" if checked_passes == checked else "已检项中有未通过项"
+    if checked == 0 or coverage == 0:
+        checks = "约定的检查尚未执行"
+    elif partial_check:
+        checks = "约定的检查只执行了一部分" + ("，" + actual if actual else "")
+    elif not review:
+        # 检查数与约定项数可以不同。只描述各自的通过情况，不将它们当作独立验收。
+        count, hits = _count(row, "checks_total"), _count(row, "checks_passed")
+        if total and passed is not None and passed <= total:
+            if passed < total and not outstanding:
+                checks = "约定的验收项尚未全部通过"
+            elif passed == total and not outstanding and row.get("after_first_acceptance") != "accepted":
+                checks = "记录显示约定的检查项均已通过"
+        elif actual:
+            checks = actual
+        elif count and hits is not None and hits <= count:
+            checks = "登记的检查项均已通过" if hits == count else "登记的检查中有未通过项"
+        elif coverage == 1:
+            checks = "约定的检查均已执行"
+        elif checked and not basis:
+            checks = "记录显示已执行过验收检查"
+    key_checks = "关键验收项尚未全部通过" if outstanding else ""
+    return _sentence(first, result, basis, checks, key_checks)
 
 
 def _work(row):
@@ -105,9 +150,14 @@ def _work(row):
     if _positive(row, "after_rollback_count"):
         work.append("回滚")
     if (_positive(row, "after_history_reopened_count") and row.get("after_active_reopen") is not True
-            and row.get("after_followup_status") != "complete"):
+            and not (_positive(row, "after_reopened_count") or _positive(row, "after_partial_reopened_count"))):
         work.append("任务重开")
-    return _sentence(retry, "执行期间有过" + "、".join(work) if work else "")
+    correction = ""
+    if _positive(row, "after_correction_aborted_n"):
+        correction = "用户指出问题后，有回合中途停止"
+    elif _positive(row, "after_correction_open_n"):
+        correction = "用户指出问题后，后续回合尚未结束"
+    return _sentence(retry, "执行期间有过" + "、".join(work) if work else "") + _sentence(correction)
 
 
 def _adoption(row):
@@ -193,16 +243,33 @@ def _cost(row):
     return _sentence(retry, cost)
 
 
-def outcome_story(row: dict) -> str:
-    """只拼接固定短语。省略无法判断的环节，按完整句控制段落长度。"""
+def outcome_sections(row: dict, raw=None, *, changed_goal=False) -> tuple[str, str]:
+    """分开交付结果与调用投入。共同计入字数上限，保留完整语句。"""
     if type(row) is not dict:
-        return ""
-    assessment = _assessment(row)
-    if not assessment and _positive(row, "after_final_n"):
-        assessment = "助手给出了最终答复。"
+        return "", ""
+    raw = raw if type(raw) is dict else {}
+    changed = changed_goal or _positive(row, "after_new_goal_n") or _positive(row, "pattern_next_new_goal")
+    delivery = "" if changed else describe_delivery(row, raw)
+    if not raw and not changed and _positive(row, "pattern_verify_final_n"):
+        # 只有汇总值时，不把某个回合的核查报告解释为末次交付的结果。
+        report = "助手曾报告检查情况" if _positive(row, "pattern_verify_report") else ""
+        missing = "助手曾说明有项目未经核验" if _positive(row, "pattern_verify_unchecked") else ""
+        delivery = _sentence(report, missing)
+    assessment = _assessment(row, raw) + _adoption(row) + _followup(row)
     work = _work(row)
-    result = assessment + _adoption(row) + _followup(row) + _cost(row)
-    if len(work + result) <= 150:
-        return work + result
+    cost = _cost(row)
+    limit = 230 if raw else 150
+    result = delivery + assessment if len(delivery + assessment) <= limit else assessment
+    if len(work + result + cost) <= limit:
+        return work + result, cost
+    if raw and len(work + result) <= limit:
+        return work + result, ""
     retry = "同一目标经过多轮尝试。" if (_count(row, "after_attempts") or 0) > 1 else ""
-    return retry + result if len(retry + result) <= 150 else result
+    if len(retry + result + cost) <= limit:
+        return retry + result, cost
+    return result, cost if len(result + cost) <= limit else ""
+
+
+def outcome_story(row: dict, raw=None) -> str:
+    """保留旧接口，两个部分均可独立为空。"""
+    return "".join(outcome_sections(row, raw))

@@ -83,6 +83,7 @@ Buksan ang `my-year/token-year-2026.html` sa Chrome o Edge. Gamitin ang mga arro
 | `token-year-2026.json` | Kumpletong estadistika at mga pribadong tala |
 | `token-year-2026.entry.json` | Mga kabuuan lang para sa taon, modelo at aktibidad na puwedeng isama sa opsiyonal na ranggo |
 | `modelcost-summary.json` | 789 field sa 31 seksyon · Mga buod ng gawain na inalisan ng pagkakakilanlan · Python 3.11+ |
+| `modelcost-summary.local.jsonl` | Lahat ng buod at bahagi ng gawain · Sa device lang, huwag i-upload |
 
 **Kasaysayan ng paggamit ng mga modelo** · Taunang ulat sa Token + Taunang ulat sa gastos
 
@@ -103,7 +104,7 @@ Bilang default, ginagamit ng scanner ang home directory mo at sinusunod nito ang
 
 [600 pangunahing field + 189 karagdagang field.](../../docs/research-fields.csv)
 
-Awtomatikong inihahanda sa device na ito ang buod ng 789 field ng taunang ulat. Hindi na kailangang magpatakbo ng ibang command. Isang beses lang binibilang ang bawat kwalipikadong pangunahing session sa mga lokal na log ng Codex at Claude Code. Kailangan ng Python 3.11 o mas bago at hindi bababa sa 10 kwalipikadong session para sa buod. Nilalaktawan ito kapag ginamit ang `--no-text` o `--extra-only`.
+Awtomatikong inihahanda sa device na ito ang buod ng 789 field ng taunang ulat. Hindi na kailangang magpatakbo ng ibang command. Isang beses lang binibilang ang bawat kwalipikadong pangunahing session sa mga lokal na log ng Codex at Claude Code. Kailangan ng Python 3.11 o mas bago at hindi bababa sa 10 kwalipikadong session para sa `modelcost-summary.json`. Nilalaktawan ito kapag ginamit ang `--no-text` o `--extra-only`.
 
 I-click ang “[I-preview ang 789 field](https://year.modelcost-ai.com/research/?lang=fil)” sa alinman sa dalawang ulat. Kung blangko ang preview, piliin ang `modelcost-summary.json` sa folder ng ulat. Buksan ang “Ipa-audit sa agent ang pag-upload” para kopyahin ang mga tagubilin sa pag-audit. Suriin ang JSON.
 
@@ -112,11 +113,21 @@ I-click ang “[I-preview ang 789 field](https://year.modelcost-ai.com/research/
 
 May hindi bababa sa 10 tala bawat pangkat. Pinapangkat ang mga halaga ayon sa saklaw. Ang bilang ng mga tala sa bawat pangkat at saklaw ay niro-round down sa pinakamalapit na multiple ng 5. Itinatago ang mga bilang na mas mababa sa 5. Ang `[]` ay nangangahulugang walang datos o kulang ito sa minimum.
 
-**Mga buod ng gawain na inalisan ng pagkakakilanlan** · Gumagawa ang token-year ng mga draft sa iyong device gamit ang mga nakatakdang pariralang Tsino nang hindi sumisipi sa orihinal na teksto. Sa bawat pagpapadala, puwedeng isama ang buod ng hanggang 24 na gawaing kumakatawan sa kani-kanilang grupo. Nakaugnay lang ang mga buod sa mga grupo ng istatistika, at walang ugnayan sa account ng gumagamit, ID ng bawat gawain o datos ng indibidwal na gawain. Puwede mong isulat muli ang mga ito sa sarili mong wika.
+Hindi nagbabago ang 789 na column sa v2. Nasa opsyonal na `group.links` ang mga bilang para sa 16 na itinakdang pares ng sukatan ng gastos, proseso at resulta. Binibilang lang ng device mo ang kumbinasyon kapag parehong naitala ang mga halaga sa iisang gawain. Sa bawat grupo, pinapanatili ang mga kumbinasyong may 5 o higit pang kaso at ibinababa ang bilang sa pinakamalapit na multiple ng 5. Walang ipinapadalang indibidwal na singil o ID ng gawain at walang katapat na partikular na buod ang mga bilang. Magagamit pa rin ang mga lumang file.
+
+**Mga buod ng gawain na inalisan ng pagkakakilanlan** · Gumagawa ang token-year ng mga draft sa iyong device gamit ang mga nakatakdang pariralang Tsino nang hindi sumisipi sa orihinal na teksto. May sariling buod ang bawat kasamang gawain o pangunahing session kahit magkapareho ang teksto. Nakaugnay lang ang mga buod sa mga grupo ng istatistika, at walang ugnayan sa account ng gumagamit, ID ng bawat gawain o datos ng indibidwal na gawain. Puwede mong isulat muli ang mga ito sa sarili mong wika.
+
+Inilalarawan ng draft ang tiyak na layunin, mga sumunod na kahilingan at mahahalagang pagbabago. Hiwalay ang resulta ng huling hakbang, ang paghahatid ng gawa at ang pagtanggap matapos ang independiyenteng pagsusuri. Hindi kinokopya ang mga command, path, ID o bahagi ng ulat at log.
+
+May hiwalay na buod ang bawat bahaging matutukoy at puwede mo itong alisin (`units`, 1–64 na entry na may tig-4–300 karakter). Walang bagong gawain sa bawat tawag sa tool. Isang beses lang binibilang ang gastos at pangkalahatang pagtanggap sa pangunahing gawain.
 
 Linawin ang layunin, mga limitasyon, mga hakbang at resulta ng pagsusuri. Isama ang pagkakasunod-sunod ng paggamit ng mga tool, kung ano ang pumalya at paano ito inayos, kung tinanggap ang resulta at ano ang sumunod na nangyari. Suriin ang bawat buod at alisin ang mga pangalan ng tao, kliyente at panloob na proyekto, pati ang mga detalyeng makapagpapakilala sa kanila.
 
-Gumamit ng isang linya ng tekstong walang format na may 12 hanggang 900 karakter sa bawat buod. Hindi puwedeng lumampas ang bilang ng mga buod sa bawat grupo sa bilang ng mga gawain nito matapos i-round down. [v2 `briefs` · JSON (UTF-8) ≤ 256 KiB](../research.md#data-sources-and-limits)
+**Magdagdag ng resulta** · Pagsusuri sa pagtanggap / Paggamit ng resulta · Idinaragdag sa buod na ito sa wikang Tsino ang mga pinili mo bilang sarili mong ulat. Hindi nito binabago ang mga istatistika ng gastos o resulta ng hiwalay na pagsusuri sa pagtanggap.
+
+Gumamit ng isang linya ng tekstong walang format na may 12 hanggang 900 karakter sa bawat buod. Makikita ng tatanggap ang bilang ng natirang buod. Puwede itong lumampas nang hanggang 4 sa bilang ng gawain sa bawat grupo matapos i-round down. Hanggang 1,000,000 gawain sa kabuuan at 256 KiB ng nakagrupong estadistika ang pinapayagan. [v2 `briefs` · JSON (UTF-8) ≤ 8 MiB](../research.md#data-sources-and-limits)
+
+Lahat ng buod ay nasa `modelcost-summary.local.jsonl` sa device mo. Huwag i-upload ang file na ito. Kapag wala pang 10 tala, walang gagawing file para ipadala. Kapag lampas 8 MiB, mga estadistika lang ang nasa file na ipapadala.
 
 Puwede kang mag-edit, mag-alis o magdagdag ng mga buod sa preview. Pagkatapos suriin ang bawat isa, isang kumpirmasyon lang ang kailangan para maipadala ang mga istatistika ng grupo kasama ng tekstong pinanatili mo sa ModelCost para sa pananaliksik na hindi bukas sa publiko.
 
@@ -352,7 +363,7 @@ npm run build
 
 Buksan ang `http://127.0.0.1:4326/`. Sa lokal na pagbuo, pinapatakbo ng SQLite sa memorya ang SQL ng Worker at nabubura ang datos sa bawat pag-restart. Gumagawa ang `npm run demo` ng iisang kathang-isip na halimbawa sa bawat pagtakbo. Sinusuri ng build ang bisa ng Cloudflare Build Output at pinapakete ang pampublikong site at Worker nang walang pag-deploy.
 
-Para sa [sariling pagho-host](../../worker/README.md), ilagay lang ang iyong hostname sa `reportHost` sa `public/site.js` at i-configure ang D1 at ang namespace para sa rate limit sa `cloudflare.config.ts`. Ang mga default na pangalan ay `modelcost-token-year` para sa Worker at `modelcost-year-2026` para sa D1. Ilapat nang sunod-sunod ang `migrations/0001.sql` hanggang `0007.sql` at laktawan ang mga nailapat nang migration. Patakbuhin ang build, saka i-publish gamit ang `cf deploy --prebuilt`. Kung magpapalit ng hostname, kailangan ding gumawa ulit ng mga ulat at card na ibabahagi. Sa dating destinasyon pa rin nakaturo ang mga kasalukuyang HTML at PNG file.
+Para sa [sariling pagho-host](../../worker/README.md), ilagay lang ang iyong hostname sa `reportHost` sa `public/site.js` at i-configure ang D1 at ang namespace para sa rate limit sa `cloudflare.config.ts`. Ang mga default na pangalan ay `modelcost-token-year` para sa Worker at `modelcost-year-2026` para sa D1. Ilapat nang sunod-sunod ang `migrations/0001.sql` hanggang `0008.sql` at laktawan ang mga nailapat nang migration. Patakbuhin ang build, saka i-publish gamit ang `cf deploy --prebuilt`. Kung magpapalit ng hostname, kailangan ding gumawa ulit ng mga ulat at card na ibabahagi. Sa dating destinasyon pa rin nakaturo ang mga kasalukuyang HTML at PNG file.
 
 ## Mga pagkilala at lisensiya
 

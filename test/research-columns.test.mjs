@@ -212,7 +212,7 @@ for (const version of [1, 2]) {
     });
     const data = { version, basis: 'features', groups };
     assert.equal(valid({ ...data, groups: groups.slice(0, 2) }), true);
-    assert.ok(JSON.stringify(data).length > schema.limit);
+    assert.ok(JSON.stringify(data).length > schema.baseLimit);
     assert.equal(valid(data), false);
     const huge = groups.slice(0, 2).map(group => ({
       ...group, tasks: 500005,
@@ -242,7 +242,7 @@ for (const version of [1, 2]) {
   });
 }
 
-test('各组轮流选取不同摘要，隐藏未通过检查的文字，保持分组统计不变', () => {
+test('所有纳入的任务均保留一份摘要，同文不丢失，隐藏未通过检查的文字', () => {
   const examples = createResearch();
   const plain = createResearch();
   for (const model of ['gpt-6.2-sol', 'claude']) {
@@ -257,11 +257,12 @@ test('各组轮流选取不同摘要，隐藏未通过检查的文字，保持�
   }
   const { briefs, ...result } = examples.finish();
   assert.deepEqual(result, plain.finish());
-  assert.equal(briefs.length, 24);
-  assert.equal(new Set(briefs.map(entry => entry.text)).size, 24);
-  assert.equal(briefs.filter(item => item.group === 0).length, 12);
+  assert.equal(briefs.length, 60);
+  assert.equal(new Set(briefs.map(entry => entry.text)).size, 31);
+  assert.equal(briefs.filter(item => item.group === 0).length, 30);
+  assert.equal(briefs.filter(item => item.text.includes('证据不足')).length, 2);
   for (const { group, text } of briefs) {
-    assert.equal(text.includes('数据导出'), result.groups[group].model === 'claude');
+    if (!text.includes('证据不足')) assert.equal(text.includes('数据导出'), result.groups[group].model === 'claude');
     assert.doesNotMatch(text, /example/);
   }
 });

@@ -83,6 +83,7 @@ npm start
 | `token-year-2026.json` | Vollständige Statistiken und private Notizen |
 | `token-year-2026.entry.json` | Nur die Jahres-, Modell- und Aktivitätssummen, die für die freiwillige Rangliste infrage kommen |
 | `modelcost-summary.json` | 789 Felder in 31 Bereichen · Aufgabenzusammenfassungen ohne identifizierende Angaben · Python 3.11+ |
+| `modelcost-summary.local.jsonl` | Alle Aufgabenzusammenfassungen und Teilaufgaben · Nur lokal verwenden, nicht hochladen |
 
 **Nutzungsverlauf der Modelle** · Token-Jahresbericht + Jahreskostenbericht
 
@@ -103,7 +104,7 @@ Standardmäßig verwendet der Scanner dein Home-Verzeichnis und berücksichtigt 
 
 [600 Basisfelder + 189 Zusatzfelder.](../../docs/research-fields.csv)
 
-Beim Erstellen des Jahresrückblicks werden standardmäßig 789 Statistikfelder lokal aufbereitet. Du brauchst keinen weiteren Befehl. Jede geeignete Hauptsitzung in den lokalen Protokollen von Codex und Claude Code zählt einmal. Die Zusammenfassung erfordert Python 3.11 oder neuer und mindestens 10 geeignete Sitzungen. Mit `--no-text` oder `--extra-only` entfällt sie.
+Beim Erstellen des Jahresrückblicks werden standardmäßig 789 Statistikfelder lokal aufbereitet. Du brauchst keinen weiteren Befehl. Jede geeignete Hauptsitzung in den lokalen Protokollen von Codex und Claude Code zählt einmal. Die Datei `modelcost-summary.json` erfordert Python 3.11 oder neuer und mindestens 10 geeignete Sitzungen. Mit `--no-text` oder `--extra-only` entfällt sie.
 
 Klicke in einem der beiden Berichte auf „[Vorschau auf 789 Felder](https://year.modelcost-ai.com/research/?lang=de)“. Bleibt die Vorschau leer, wähle `modelcost-summary.json` im Berichtsordner aus. Unter „Upload von einem Agenten prüfen lassen“ kannst du die Prüfanweisung kopieren. Prüfe die JSON-Daten.
 
@@ -112,11 +113,21 @@ Klicke in einem der beiden Berichte auf „[Vorschau auf 789 Felder](https://yea
 
 Jede Gruppe umfasst mindestens 10 Einträge. Werte werden in Intervalle eingeteilt. Gruppengrößen und Anzahlen je Intervall werden auf Vielfache von 5 abgerundet. Anzahlen unter 5 werden ausgeblendet. `[]` bedeutet, dass Daten fehlen oder der Schwellenwert nicht erreicht wurde.
 
-**Aufgabenzusammenfassungen ohne identifizierende Angaben** · token-year erstellt auf deinem Gerät Entwürfe aus vorgegebenen chinesischen Formulierungen, ohne den Originaltext zu zitieren. Pro Übermittlung sind Zusammenfassungen von bis zu 24 repräsentativen Aufgaben möglich. Sie sind nur mit statistischen Gruppen verknüpft, ohne Bezug zu Benutzerkonten, einzelnen Aufgaben-IDs oder Einzeldaten der Aufgaben. Du kannst sie in deiner Sprache neu formulieren.
+Das optionale Feld `group.links` in v2 ergänzt die 789 Spalten um Häufigkeiten für 16 festgelegte Paare aus Kosten, Ablauf und Ergebnis. Dein Gerät zählt nur Paare, bei denen beide Werte für dieselbe Aufgabe vorliegen. Pro Gruppe werden Kombinationen ab 5 Fällen auf ein Vielfaches von 5 abgerundet. Es gibt weder Einzelabrechnungen noch Aufgaben-IDs oder eine Zuordnung zu einzelnen Zusammenfassungen. Ältere Dateien bleiben lesbar.
+
+**Aufgabenzusammenfassungen ohne identifizierende Angaben** · token-year erstellt auf deinem Gerät Entwürfe aus vorgegebenen chinesischen Formulierungen, ohne den Originaltext zu zitieren. Jede erfasste Aufgabe oder Hauptsitzung erhält eine eigene Zusammenfassung, auch bei gleichem Wortlaut. Sie sind nur mit statistischen Gruppen verknüpft, ohne Bezug zu Benutzerkonten, einzelnen Aufgaben-IDs oder Einzeldaten der Aufgaben. Du kannst sie in deiner Sprache neu formulieren.
+
+Die Entwürfe beschreiben das konkrete Ziel, spätere Anforderungen und wichtige Wendepunkte. Sie unterscheiden das Ergebnis der letzten Aktion von der Übergabe und der unabhängigen Abnahme. Befehle, Pfade, Kennungen und Auszüge aus Berichten oder Protokollen bleiben außen vor.
+
+Erkennbare Teilaufgaben lassen sich einzeln zusammenfassen und entfernen (`units`, 1–64 Einträge mit je 4–300 Zeichen). Werkzeugaufrufe erzeugen keine neuen Aufgaben. Kosten und Gesamtabnahme zählen einmal pro Hauptaufgabe.
 
 Beschreibe Ziel, Einschränkungen, Vorgehen und Prüfergebnisse. Nenne die Reihenfolge der Werkzeugeinsätze, fehlgeschlagene Schritte und Korrekturen, die Abnahme und spätere Rückmeldungen. Prüfe jede Zusammenfassung und entferne Namen von Personen, Kunden und internen Projekten sowie alle Details, die Rückschlüsse auf sie zulassen.
 
-Verwende je Zusammenfassung 12 bis 900 Zeichen in einer Zeile ohne Formatierung. Pro Gruppe sind höchstens so viele Zusammenfassungen zulässig wie Aufgaben nach dem Abrunden. [v2 `briefs` · JSON (UTF-8) ≤ 256 KiB](../research.md#data-sources-and-limits)
+**Ergebnis ergänzen** · Abnahmeprüfung / Nutzung des Ergebnisses · Deine Auswahl wird als persönliche Angabe auf Chinesisch in die Zusammenfassung eingefügt. Kostenstatistiken und unabhängige Abnahmeprüfungen bleiben unverändert.
+
+Verwende je Zusammenfassung 12 bis 900 Zeichen in einer Zeile ohne Formatierung. Die Anzahl der beibehaltenen Texte ist sichtbar und kann pro Gruppe bis zu 4 über der abgerundeten Aufgabenzahl liegen. Insgesamt gelten 1.000.000 Aufgaben und 256 KiB für die gruppierten Statistiken als Obergrenzen. [v2 `briefs` · JSON (UTF-8) ≤ 8 MiB](../research.md#data-sources-and-limits)
+
+Alle Texte bleiben zusätzlich in `modelcost-summary.local.jsonl` auf deinem Gerät. Lade diese Datei nicht hoch. Unter 10 Einträgen gibt es keine Einreichung, über 8 MiB enthält sie nur Statistiken.
 
 In der Vorschau kannst du Zusammenfassungen bearbeiten, löschen oder ergänzen. Lies sie einzeln durch und bestätige einmal, dass ModelCost die gruppierten Statistiken und die beibehaltenen Texte für nicht öffentliche Forschungszwecke erhalten darf.
 
@@ -352,7 +363,7 @@ npm run build
 
 Öffne `http://127.0.0.1:4326/`. Bei der lokalen Entwicklung führt SQLite die SQL-Anweisungen des Workers im Arbeitsspeicher aus. Beim Neustart werden die Daten zurückgesetzt. `npm run demo` erzeugt ein fest vorgegebenes fiktives Beispiel. Der Build prüft Cloudflare Build Output und bündelt die öffentliche Website und den Worker ohne Bereitstellung.
 
-Für das [Selbsthosting](../../worker/README.md) trägst du in `public/site.js` unter `reportHost` ausschließlich deinen Hostnamen ein und konfigurierst D1 und den Namespace für die Ratenbegrenzung in `cloudflare.config.ts`. Die Standardnamen sind `modelcost-token-year` für den Worker und `modelcost-year-2026` für D1. Wende `migrations/0001.sql` bis `0007.sql` der Reihe nach an und überspringe bereits ausgeführte Migrationen. Erstelle den Build und veröffentliche ihn dann mit `cf deploy --prebuilt`. Bei einem neuen Hostnamen musst du auch Berichte und Karten zum Teilen neu erzeugen. Vorhandene HTML- und PNG-Dateien behalten das alte Ziel.
+Für das [Selbsthosting](../../worker/README.md) trägst du in `public/site.js` unter `reportHost` ausschließlich deinen Hostnamen ein und konfigurierst D1 und den Namespace für die Ratenbegrenzung in `cloudflare.config.ts`. Die Standardnamen sind `modelcost-token-year` für den Worker und `modelcost-year-2026` für D1. Wende `migrations/0001.sql` bis `0008.sql` der Reihe nach an und überspringe bereits ausgeführte Migrationen. Erstelle den Build und veröffentliche ihn dann mit `cf deploy --prebuilt`. Bei einem neuen Hostnamen musst du auch Berichte und Karten zum Teilen neu erzeugen. Vorhandene HTML- und PNG-Dateien behalten das alte Ziel.
 
 ## Mitwirkende und Lizenzen
 

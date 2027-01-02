@@ -83,6 +83,7 @@ Apri `my-year/token-year-2026.html` in Chrome o Edge. Usa i tasti freccia o le f
 | `token-year-2026.json` | Statistiche complete e note private |
 | `token-year-2026.entry.json` | Solo i totali annuali, per modello e per attività ammessi alla classifica facoltativa |
 | `modelcost-summary.json` | 789 campi in 31 sezioni · Riepiloghi delle attività senza dati identificativi · Python 3.11+ |
+| `modelcost-summary.local.jsonl` | Tutti i riepiloghi e le relative attività secondarie · Solo per uso locale, non caricare |
 
 **Cronologia di utilizzo dei modelli** · Riepilogo annuale dei Token + Rapporto annuale sui costi
 
@@ -103,7 +104,7 @@ Per impostazione predefinita lo scanner usa la tua directory home e rispetta `CO
 
 [600 campi di base + 189 campi aggiuntivi.](../../docs/research-fields.csv)
 
-Per impostazione predefinita, il rapporto annuale genera un riepilogo di 789 campi sul tuo dispositivo. Non serve un altro comando. Ogni sessione principale idonea nei registri locali di Codex e Claude Code viene conteggiata una sola volta. Il riepilogo richiede Python 3.11 o versioni successive e almeno 10 sessioni idonee. Se usi `--no-text` o `--extra-only`, il riepilogo viene omesso.
+Per impostazione predefinita, il rapporto annuale genera un riepilogo di 789 campi sul tuo dispositivo. Non serve un altro comando. Ogni sessione principale idonea nei registri locali di Codex e Claude Code viene conteggiata una sola volta. La creazione di `modelcost-summary.json` richiede Python 3.11 o versioni successive e almeno 10 sessioni idonee. Se usi `--no-text` o `--extra-only`, il riepilogo viene omesso.
 
 In uno dei due rapporti, fai clic su «[Anteprima dei 789 campi](https://year.modelcost-ai.com/research/?lang=it)». Se l’anteprima è vuota, seleziona `modelcost-summary.json` nella cartella del rapporto. Espandi «Chiedi a un agente di verificare l’invio» per copiare le istruzioni di verifica. Controlla il JSON.
 
@@ -112,11 +113,21 @@ In uno dei due rapporti, fai clic su «[Anteprima dei 789 campi](https://year.mo
 
 Ogni gruppo contiene almeno 10 record. I valori sono suddivisi in intervalli. I conteggi per gruppo e per intervallo sono arrotondati per difetto a multipli di 5. I conteggi inferiori a 5 sono nascosti. `[]` indica che i dati mancano o che la soglia non è stata raggiunta.
 
-**Riepiloghi delle attività senza dati identificativi** · token-year prepara le bozze sul tuo dispositivo usando frasi predefinite in cinese, senza citare il testo originale. Ogni invio può includere i riepiloghi di un massimo di 24 attività rappresentative. I riepiloghi sono associati solo ai gruppi statistici, senza collegamenti con gli account utente, gli ID delle singole attività o i dati di ciascuna attività. Puoi riscrivere i riepiloghi nella tua lingua.
+In v2 il campo facoltativo `group.links` lascia invariate le 789 colonne e aggiunge i conteggi per 16 coppie predefinite di indicatori di costo, processo ed esito. Il dispositivo conta solo le combinazioni con entrambi i valori registrati per la stessa attività. In ogni gruppo mantiene quelle con almeno 5 casi e arrotonda il conteggio per difetto a un multiplo di 5. I conteggi non contengono singoli addebiti o ID delle attività e non rimandano a riepiloghi specifici. I vecchi file restano validi.
+
+**Riepiloghi delle attività senza dati identificativi** · token-year prepara le bozze sul tuo dispositivo usando frasi predefinite in cinese, senza citare il testo originale. Ogni attività o sessione principale inclusa ha un proprio riepilogo, anche quando il testo coincide con un altro. I riepiloghi sono associati solo ai gruppi statistici, senza collegamenti con gli account utente, gli ID delle singole attività o i dati di ciascuna attività. Puoi riscrivere i riepiloghi nella tua lingua.
+
+Le bozze descrivono l’obiettivo preciso, le richieste successive e i passaggi decisivi. Distinguono l’esito dell’ultima operazione dalla consegna e dalla verifica indipendente. Omettono comandi, percorsi, identificativi ed estratti di rapporti o registri.
+
+Le parti di lavoro identificabili hanno riepiloghi separati che puoi rimuovere (`units`, da 1 a 64 voci di 4–300 caratteri ciascuna). Le chiamate agli strumenti non creano attività. Costi e accettazione complessiva si contano una sola volta per l’attività principale.
 
 Descrivi obiettivo, vincoli, passaggi e risultati delle verifiche. Indica l’ordine di utilizzo degli strumenti, i tentativi falliti e le correzioni, se il risultato è stato accettato e cosa è successo dopo. Rileggi ogni riepilogo ed elimina i nomi di persone, clienti e progetti interni, oltre a qualsiasi dettaglio che permetta di identificarli.
 
-Per ciascuno usa una sola riga di testo semplice da 12 a 900 caratteri. In ogni gruppo il numero di riepiloghi non può superare il numero di attività arrotondato per difetto. [v2 `briefs` · JSON (UTF-8) ≤ 256 KiB](../research.md#data-sources-and-limits)
+**Aggiungi esito** · Verifica di accettazione / Uso del risultato · Le tue scelte vengono aggiunte in cinese a questo riepilogo come dichiarazione personale. Non modificano le statistiche sui costi né le verifiche di accettazione indipendenti.
+
+Per ciascuno usa una sola riga di testo semplice da 12 a 900 caratteri. Il numero dei riepiloghi conservati è visibile e può superare di 4 il numero arrotondato delle attività di ciascun gruppo. Il limite totale è di 1.000.000 di attività e 256 KiB di statistiche raggruppate. [v2 `briefs` · JSON (UTF-8) ≤ 8 MiB](../research.md#data-sources-and-limits)
+
+`modelcost-summary.local.jsonl` conserva tutti i riepiloghi sul dispositivo. Non caricare questo file. Con meno di 10 record non si prepara alcun invio. Oltre 8 MiB si includono solo le statistiche.
 
 Nell’anteprima puoi modificare, eliminare o aggiungere riepiloghi. Dopo averli controllati uno per uno, conferma una sola volta per inviare a ModelCost le statistiche raggruppate insieme ai testi che hai mantenuto per scopi di ricerca non pubblica.
 
@@ -352,7 +363,7 @@ npm run build
 
 Apri `http://127.0.0.1:4326/`. In locale, SQLite esegue in memoria le istruzioni SQL del Worker e i dati vengono azzerati al riavvio. `npm run demo` genera un esempio fittizio sempre uguale. La build verifica Cloudflare Build Output e crea il pacchetto del sito pubblico e del Worker senza pubblicarlo.
 
-Per [ospitare il sito autonomamente](../../worker/README.md), imposta `reportHost` in `public/site.js` con il solo nome host e configura D1 e il namespace per la limitazione delle richieste in `cloudflare.config.ts`. I nomi predefiniti sono `modelcost-token-year` per il Worker e `modelcost-year-2026` per D1. Applica in ordine le migrazioni da `migrations/0001.sql` a `0007.sql`, saltando quelle già applicate. Esegui la build e pubblica con `cf deploy --prebuilt`. Se cambi nome host devi anche rigenerare rapporti e schede da condividere. I file HTML e PNG già creati mantengono la destinazione precedente.
+Per [ospitare il sito autonomamente](../../worker/README.md), imposta `reportHost` in `public/site.js` con il solo nome host e configura D1 e il namespace per la limitazione delle richieste in `cloudflare.config.ts`. I nomi predefiniti sono `modelcost-token-year` per il Worker e `modelcost-year-2026` per D1. Applica in ordine le migrazioni da `migrations/0001.sql` a `0008.sql`, saltando quelle già applicate. Esegui la build e pubblica con `cf deploy --prebuilt`. Se cambi nome host devi anche rigenerare rapporti e schede da condividere. I file HTML e PNG già creati mantengono la destinazione precedente.
 
 ## Riconoscimenti e licenze
 

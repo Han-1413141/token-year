@@ -22,3 +22,6 @@ __pycache__/
 *.py[cod]
 modelcost-summary*.json
 features.jsonl
+*.local.jsonl
+*.local.*.jsonl
+.modelcost-*.tmp

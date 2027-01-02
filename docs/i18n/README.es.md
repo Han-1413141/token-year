@@ -83,6 +83,7 @@ Abre `my-year/token-year-2026.html` en Chrome o Edge. Usa las flechas del teclad
 | `token-year-2026.json` | Estadísticas completas y notas privadas |
 | `token-year-2026.entry.json` | Solo los totales anuales, por modelo y de actividad que se pueden compartir en la clasificación opcional |
 | `modelcost-summary.json` | 789 campos en 31 secciones · Resúmenes de tareas sin datos identificativos · Python 3.11+ |
+| `modelcost-summary.local.jsonl` | Todos los resúmenes y sus partes · Solo para uso local, no subir |
 
 **Historial de uso de modelos** · Informe anual de Tokens + Informe anual de costes
 
@@ -103,7 +104,7 @@ Por defecto, el analizador usa tu directorio personal y respeta `CODEX_HOME` par
 
 [600 campos básicos + 189 campos adicionales.](../../docs/research-fields.csv)
 
-Por defecto, el informe anual genera un resumen de 789 campos en tu equipo. No hace falta ejecutar otro comando. Cada sesión principal válida de los registros locales de Codex y Claude Code cuenta una sola vez. El resumen requiere Python 3.11 o posterior y al menos 10 sesiones válidas. Si usas `--no-text` o `--extra-only`, se omite el resumen.
+Por defecto, el informe anual genera un resumen de 789 campos en tu equipo. No hace falta ejecutar otro comando. Cada sesión principal válida de los registros locales de Codex y Claude Code cuenta una sola vez. El archivo `modelcost-summary.json` requiere Python 3.11 o posterior y al menos 10 sesiones válidas. Si usas `--no-text` o `--extra-only`, se omite el resumen.
 
 En cualquiera de los dos informes, pulsa «[Previsualizar 789 campos](https://year.modelcost-ai.com/research/?lang=es)». Si la vista previa está vacía, elige `modelcost-summary.json` en la carpeta del informe. Abre «Pedir a un agente que audite el envío» para copiar las instrucciones de auditoría. Revisa el JSON.
 
@@ -112,11 +113,21 @@ En cualquiera de los dos informes, pulsa «[Previsualizar 789 campos](https://ye
 
 Cada grupo contiene al menos 10 registros. Los valores se agrupan en intervalos. Los recuentos por grupo y por intervalo se redondean hacia abajo a múltiplos de 5. Los recuentos inferiores a 5 se ocultan. `[]` indica que faltan datos o que no se alcanza el umbral.
 
-**Resúmenes de tareas sin datos identificativos** · token-year redacta los borradores en tu dispositivo con frases predefinidas en chino, sin copiar el texto original. Cada envío admite hasta 24 resúmenes de tareas representativas. Solo se vinculan a grupos estadísticos, sin asociarlos a cuentas de usuario, identificadores de tareas ni datos individuales de cada tarea. Puedes reescribirlos en tu idioma.
+En v2, el campo opcional `group.links` mantiene las 789 columnas y añade recuentos para 16 pares de indicadores de coste, proceso y resultado. El equipo solo cuenta los pares con ambos valores registrados para la misma tarea. En cada grupo se conservan las combinaciones con al menos 5 casos y se redondea el recuento hacia abajo al múltiplo de 5. No se envían cargos individuales ni identificadores de tareas, y los recuentos no se vinculan a resúmenes concretos. Los archivos anteriores siguen siendo válidos.
+
+**Resúmenes de tareas sin datos identificativos** · token-year redacta los borradores en tu dispositivo con frases predefinidas en chino, sin copiar el texto original. Cada tarea o sesión principal incluida tiene su propio resumen, aunque coincida con otro. Solo se vinculan a grupos estadísticos, sin asociarlos a cuentas de usuario, identificadores de tareas ni datos individuales de cada tarea. Puedes reescribirlos en tu idioma.
+
+Los borradores describen el objetivo concreto, las peticiones posteriores y los cambios clave. Distinguen el resultado de la última operación de la entrega y de la aceptación independiente. Omiten comandos, rutas, identificadores y extractos de informes o registros.
+
+Los trabajos identificables se resumen por separado y se pueden quitar (`units`, de 1 a 64 entradas de 4 a 300 caracteres). Las llamadas a herramientas no crean tareas. El coste y la aceptación global se cuentan una sola vez en la tarea principal.
 
 Describe el objetivo, las restricciones, los pasos y los resultados de la verificación. Indica en qué orden se usaron las herramientas, qué falló, cómo se corrigió, si se aceptó el resultado y qué ocurrió después. Revisa cada resumen y elimina los nombres de personas, clientes y proyectos internos, así como cualquier detalle que permita identificarlos.
 
-Cada resumen debe tener entre 12 y 900 caracteres en una sola línea de texto sin formato. En cada grupo, el número de resúmenes no puede superar el de tareas tras redondear a la baja. [v2 `briefs` · JSON (UTF-8) ≤ 256 KiB](../research.md#data-sources-and-limits)
+**Añadir resultado** · Verificación de aceptación / Uso del resultado · Tus selecciones se añaden en chino a este resumen como testimonio personal. No cambian las estadísticas de costes ni las verificaciones de aceptación independientes.
+
+Cada resumen debe tener entre 12 y 900 caracteres en una sola línea de texto sin formato. Se ve el número de resúmenes conservados, que puede superar hasta en 4 el número redondeado de tareas por grupo. El límite total es de 1.000.000 de tareas y 256 KiB de estadísticas agrupadas. [v2 `briefs` · JSON (UTF-8) ≤ 8 MiB](../research.md#data-sources-and-limits)
+
+`modelcost-summary.local.jsonl` conserva todos los resúmenes solo en tu equipo. No subas ese archivo. Con menos de 10 registros no se genera un envío y, si se superan los 8 MiB, solo se incluyen las estadísticas.
 
 Puedes editar, eliminar o añadir resúmenes en la vista previa. Tras revisarlos uno por uno, confirma una sola vez para enviar a ModelCost las estadísticas agrupadas junto con el texto que hayas conservado para una investigación no pública.
 
@@ -352,7 +363,7 @@ npm run build
 
 Abre `http://127.0.0.1:4326/`. En desarrollo local, el SQL del Worker se ejecuta en memoria con SQLite y los datos se restablecen al reiniciar. `npm run demo` genera un ejemplo ficticio fijo. La compilación valida Cloudflare Build Output y empaqueta el sitio público y el Worker sin desplegarlos.
 
-Para [alojar el sitio en tu propio servidor](../../worker/README.md), asigna a `reportHost` en `public/site.js` únicamente tu nombre de host y configura D1 y el espacio de nombres del límite de solicitudes en `cloudflare.config.ts`. Los valores predeterminados son `modelcost-token-year` para el Worker y `modelcost-year-2026` para D1. Aplica las migraciones desde `migrations/0001.sql` hasta `0007.sql` en orden y omite las ya aplicadas. Compila y después publica con `cf deploy --prebuilt`. Si cambias el nombre de host, también tendrás que volver a generar los informes y las tarjetas para compartir. Los archivos HTML y PNG existentes conservan el destino anterior.
+Para [alojar el sitio en tu propio servidor](../../worker/README.md), asigna a `reportHost` en `public/site.js` únicamente tu nombre de host y configura D1 y el espacio de nombres del límite de solicitudes en `cloudflare.config.ts`. Los valores predeterminados son `modelcost-token-year` para el Worker y `modelcost-year-2026` para D1. Aplica las migraciones desde `migrations/0001.sql` hasta `0008.sql` en orden y omite las ya aplicadas. Compila y después publica con `cf deploy --prebuilt`. Si cambias el nombre de host, también tendrás que volver a generar los informes y las tarjetas para compartir. Los archivos HTML y PNG existentes conservan el destino anterior.
 
 ## Créditos y licencias
 

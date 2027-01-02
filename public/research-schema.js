@@ -841,8 +841,17 @@ export const ResearchSchema = (() => {
   const dimensions = ['category', 'difficulty', 'model'].map(name => ({
     name, index: fields.findIndex(f => f.key === (name === 'model' ? 'model_label' : name)),
   }));
-  const limit = 262144;
-  const maxBriefs = 24;
+  const baseLimit = 262144;
+  const limit = 8 * 1024 * 1024;
+  const maxBriefs = 1000000;
+  const roles = new Set(['initial', 'addition', 'revision', 'verification', 'new_goal']);
+  const actions = new Set(['create', 'revise', 'extract', 'summarize', 'translate', 'search', 'explain',
+    'analyze', 'calculate', 'diagnose', 'fix', 'compare', 'test', 'execute', 'review', 'plan',
+    'optimize', 'convert', 'classify', 'merge', 'recommend', 'other']);
+  function validUnit(unit) {
+    return Array.isArray(unit) && unit.length === 3 && roles.has(unit[0]) && actions.has(unit[1]) &&
+      validBrief(unit[2], true);
+  }
   const byteSize = data => new TextEncoder().encode(JSON.stringify(data)).byteLength;
   function record(value, keys) {
     return value !== null && typeof value === 'object' && !Array.isArray(value) &&
@@ -852,8 +861,89 @@ export const ResearchSchema = (() => {
     return Number.isSafeInteger(n) && n >= 0 && n <= 1000000 && n % 5 === 0 && !Object.is(n, -0);
   }
   const goalCurrencies = new Set(['value_goal_usd', 'value_goal_cny', 'value_goal_eur']);
+  // Append only. A pair identifies two existing columns, never an arbitrary join.
+  const pairs = Object.freeze([
+    ['value_billed_review', 'after_adoption'],
+    ['value_standard_review', 'after_first_acceptance'],
+    ['value_goal_usd', 'value_goal_assessment'],
+    ['value_goal_cny', 'value_goal_assessment'],
+    ['value_goal_eur', 'value_goal_assessment'],
+    ['value_goal_assessment', 'value_goal_followup'],
+    ['after_first_acceptance', 'after_adoption'],
+    ['after_first_acceptance', 'after_manual_takeover_count'],
+    ['after_adoption', 'after_post_delivery_rollback_count'],
+    ['after_adoption', 'after_delayed_defect_count'],
+    ['value_tool_failure_review', 'after_adoption'],
+    ['value_correction_standard', 'turns_user_led'],
+    ['value_tool_failure_standard', 'process_failed_tool_same_kind_later_n'],
+    ['value_tool_followup_load', 'after_correction_only_n'],
+    ['task_kind_text', 'value_correction_standard'],
+    ['after_correction_only_n', 'turns_user_led'],
+  ].map(names => Object.freeze(names.map(key => {
+    const index = fields.findIndex(field => field.key === key);
+    if (index < 0) throw new Error('Unknown research column');
+    return index;
+  }))));
+
+  function compatible(pair, x, y) {
+    const [a, b] = pairs[pair];
+    const right = fields[b].bins[y];
+    if (fields[b].key === 'value_goal_assessment') {
+      const [, attempt, outcome] = fields[a].bins[x].split('_');
+      return right.startsWith(attempt + '_') && (outcome === 'accepted') === right.endsWith('_pass');
+    }
+    if (fields[b].key === 'value_goal_followup') {
+      const assessment = fields[a].bins[x];
+      return assessment.endsWith('_pass') && assessment.split('_')[0] === right.split('_')[1];
+    }
+    return true;
+  }
+  const maxCells = pairs.reduce((n, [a, b]) => n + fields[a].bins.length * fields[b].bins.length, 0);
+  function validLinks({ links, columns, tasks }) {
+    if (!Array.isArray(links) || !links.length || links.length > maxCells) return false;
+    let previous = -1, position = -1, left, right;
+    let assessments, required = 0;
+    for (const cell of links) {
+      if (!Array.isArray(cell) || cell.length !== 4) return false;
+      const [pair, x, y, n] = cell;
+      if (!cell.every(v => Number.isSafeInteger(v) && v >= 0 && !Object.is(v, -0)) ||
+          pair >= pairs.length || pair < previous || !count(n) || !n) return false;
+      // The sum of the rounded cells along either axis cannot exceed the
+      // corresponding rounded marginal. Missing observations stay missing.
+      if (pair !== previous) {
+        if (required) return false;
+        previous = pair;
+        position = -1;
+        const [a, b] = pairs[pair];
+        left = columns[a].slice();
+        // Published marginals are lower bounds. There can be at most four
+        // additional tasks, so some intersections must survive rounding.
+        for (const m of columns[a]) for (const n of columns[b]) {
+          if (m + n >= tasks + 9) required++;
+        }
+        // USD, CNY and EUR tasks are disjoint and share one verdict budget.
+        if (goalCurrencies.has(fields[a].key)) {
+          assessments ??= columns[b].slice();
+          right = assessments;
+        } else right = columns[b].slice();
+      }
+      if (x >= left.length || y >= right.length || x * right.length + y <= position) return false;
+      position = x * right.length + y;
+      const [a, b] = pairs[pair];
+      const lowerBound = columns[a][x] + columns[b][y] - (tasks + 4);
+      if (n + 4 < lowerBound) return false;
+      if (lowerBound >= 5) required--;
+      left[x] -= n;
+      right[y] -= n;
+      if (left[x] < 0 || right[y] < 0 || !compatible(pair, x, y)) return false;
+    }
+    return required === 0;
+  }
   function validGroup(group, width, basis) {
-    if (!record(group, ['category', 'difficulty', 'model', 'tasks', 'columns'])) return false;
+    const keys = ['category', 'difficulty', 'model', 'tasks', 'columns'];
+    const linked = width === fields.length && group != null && Object.hasOwn(group, 'links');
+    if (linked) keys.push('links');
+    if (!record(group, keys)) return false;
     const { tasks, columns } = group;
     if (!count(tasks) || tasks < 10 || !Array.isArray(columns) || columns.length !== width) return false;
     let settled = 0;
@@ -881,7 +971,7 @@ export const ResearchSchema = (() => {
       const bin = fields[index].bins.indexOf(group[name]);
       if (bin === -1 || columns[index][bin] !== tasks) return false;
     }
-    return seen;
+    return seen && (!linked || validLinks(group));
   }
   // A residual group cannot also contain a separately published exact
   // combination. Only reject intersections forced by the rounded marginals:
@@ -900,7 +990,8 @@ export const ResearchSchema = (() => {
   }
   // Session summaries and independently defined tasks must never share a denominator.
   const bases = new Set(['features', 'tasks', 'tasks-2026', 'sessions', 'sessions-2026', 'settlement']);
-  function valid(data) {
+  // Pass wireBytes only after verifying the compact UTF-8 body byte for byte.
+  function valid(data, wireBytes) {
     const withBriefs = data?.version === 2 && Object.hasOwn(data, 'briefs');
     const properties = ['version', 'basis', 'groups'];
     if (withBriefs) properties.push('briefs');
@@ -921,20 +1012,27 @@ export const ResearchSchema = (() => {
       if (dimensions.some(({ name }) => exact[name] === 'pooled')) continue;
       if (data.groups.some(group => overlapsExact(group, exact))) return false;
     }
-    if (withBriefs) {
-      const { briefs, groups } = data;
-      if (!Array.isArray(briefs) || !briefs.length || briefs.length > maxBriefs) return false;
-      const remaining = groups.map(group => group.tasks);
-      const seen = new Set();
-      for (const brief of briefs) {
-        if (!record(brief, ['group', 'text'])) return false;
-        const { group, text } = brief;
-        if (!Number.isInteger(group) || Object.is(group, -0) || group < 0 || group >= groups.length ||
-            --remaining[group] < 0 || !validBrief(text) || seen.has(text)) return false;
-        seen.add(text);
-      }
+    if (!withBriefs) return byteSize(data) <= baseLimit;
+    const { briefs, groups, basis } = data;
+    if (!Array.isArray(briefs) || !briefs.length || briefs.length > maxBriefs ||
+        byteSize({ version: data.version, basis, groups }) > baseLimit) return false;
+    // Count records, not distinct prose. The published group size is rounded
+    // down by at most four. Never count a work unit as another billed task.
+    const remaining = groups.map(group => group.tasks + 4);
+    let lastText, extra = 0;
+    for (const brief of briefs) {
+      const detailed = brief != null && Object.hasOwn(brief, 'units');
+      if (!record(brief, detailed ? ['group', 'text', 'units'] : ['group', 'text'])) return false;
+      const { group, text, units } = brief;
+      if (!Number.isInteger(group) || Object.is(group, -0) || group < 0 || group >= groups.length ||
+          --remaining[group] < 0 || typeof text !== 'string' || (text !== lastText && !validBrief(text))) return false;
+      if (remaining[group] < 4) extra++;
+      if (detailed && (!Array.isArray(units) || !units.length || units.length > 64 || !units.every(validUnit))) return false;
+      lastText = text;
     }
-    return byteSize(data) <= limit;
+    if (total + extra > maxBriefs) return false;
+    return wireBytes === undefined ? byteSize(data) <= limit :
+      Number.isSafeInteger(wireBytes) && wireBytes > 0 && wireBytes <= limit;
   }
-  return Object.freeze({ fields, models, limit, valid, version, baseCount, byteSize, maxBriefs, validBrief });
+  return Object.freeze({ fields, pairs, models, baseLimit, limit, validUnit, valid, version, baseCount, byteSize, maxBriefs, validBrief });
 })();

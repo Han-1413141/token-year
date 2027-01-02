@@ -83,6 +83,7 @@ Deschide `my-year/token-year-2026.html` în Chrome sau Edge. Folosește tastele 
 | `token-year-2026.json` | Statistici complete și notițe private |
 | `token-year-2026.entry.json` | Doar totalurile anuale, pe model și de activitate eligibile pentru clasamentul opțional |
 | `modelcost-summary.json` | 789 de câmpuri în 31 de secțiuni · Rezumate ale sarcinilor fără date de identificare · Python 3.11+ |
+| `modelcost-summary.local.jsonl` | Toate rezumatele și componentele sarcinilor · Doar pentru uz local, nu încărca fișierul |
 
 **Istoricul utilizării modelelor** · Raport anual de consum de tokenuri + Raport anual de costuri
 
@@ -103,7 +104,7 @@ node cli.mjs --home /path/to/profile --out ./my-year/another
 
 [600 de câmpuri de bază + 189 câmpuri suplimentare.](../../docs/research-fields.csv)
 
-În mod implicit, raportul anual generează pe dispozitivul tău un rezumat cu 789 de câmpuri. Nu trebuie să rulezi altă comandă. Fiecare sesiune principală eligibilă din jurnalele locale Codex și Claude Code se numără o singură dată. Rezumatul necesită Python 3.11 sau o versiune ulterioară și cel puțin 10 sesiuni eligibile. Dacă folosești `--no-text` sau `--extra-only`, rezumatul este omis.
+În mod implicit, raportul anual generează pe dispozitivul tău un rezumat cu 789 de câmpuri. Nu trebuie să rulezi altă comandă. Fiecare sesiune principală eligibilă din jurnalele locale Codex și Claude Code se numără o singură dată. Crearea fișierului `modelcost-summary.json` necesită Python 3.11 sau o versiune ulterioară și cel puțin 10 sesiuni eligibile. Dacă folosești `--no-text` sau `--extra-only`, rezumatul este omis.
 
 În oricare dintre cele două rapoarte, apasă pe „[Previzualizează 789 de câmpuri](https://year.modelcost-ai.com/research/?lang=ro)”. Dacă previzualizarea este goală, alege `modelcost-summary.json` din dosarul raportului. Extinde „Cere unui agent să verifice trimiterea datelor” pentru a copia instrucțiunile de verificare. Verifică datele JSON.
 
@@ -112,11 +113,21 @@ node cli.mjs --home /path/to/profile --out ./my-year/another
 
 Fiecare grup are cel puțin 10 înregistrări. Valorile sunt împărțite pe intervale. Numărul de înregistrări din fiecare grup și din fiecare interval se rotunjește în jos la un multiplu de 5. Numerele mai mici de 5 sunt ascunse. `[]` indică date lipsă sau un prag neatins.
 
-**Rezumate ale sarcinilor fără date de identificare** · token-year pregătește schițe pe dispozitivul tău cu formulări prestabilite în chineză, fără a cita textul original. Fiecare trimitere poate include rezumatele a cel mult 24 de sarcini reprezentative. Rezumatele sunt asociate numai cu grupurile statistice, fără legături cu conturile de utilizator, ID-urile sarcinilor sau datele fiecărei sarcini. Le poți rescrie în limba ta.
+În v2, câmpul opțional `group.links` păstrează cele 789 de coloane și adaugă frecvențele pentru 16 perechi prestabilite de indicatori de cost, proces și rezultat. Dispozitivul numără doar combinațiile cu ambele valori înregistrate pentru aceeași sarcină. În fiecare grup păstrează combinațiile cu cel puțin 5 cazuri și rotunjește numărul în jos la un multiplu de 5. Nu trimite sume facturate individual sau ID-uri de sarcini și nu asociază frecvențele cu anumite rezumate. Fișierele mai vechi rămân valabile.
+
+**Rezumate ale sarcinilor fără date de identificare** · token-year pregătește schițe pe dispozitivul tău cu formulări prestabilite în chineză, fără a cita textul original. Fiecare sarcină sau sesiune principală inclusă primește un rezumat propriu, chiar dacă textul coincide cu al altuia. Rezumatele sunt asociate numai cu grupurile statistice, fără legături cu conturile de utilizator, ID-urile sarcinilor sau datele fiecărei sarcini. Le poți rescrie în limba ta.
+
+Schițele descriu obiectivul concret, cerințele ulterioare și momentele decisive. Ele disting rezultatul ultimei operațiuni de predare și de evaluarea independentă. Nu reproduc comenzi, căi, identificatori sau fragmente din rapoarte ori jurnale.
+
+Componentele identificabile au rezumate separate pe care le poți elimina (`units`, 1–64 de intrări a câte 4–300 de caractere). Apelurile instrumentelor nu creează sarcini. Costul și acceptarea finală se numără o singură dată pentru sarcina principală.
 
 Descrie clar obiectivul sarcinii, constrângerile, pașii urmați și rezultatele verificării. Precizează ordinea în care ai folosit instrumentele, ce nu a funcționat, cum ai remediat problema, dacă rezultatul a fost acceptat și ce a urmat. Recitește fiecare rezumat și elimină numele persoanelor, clienților și proiectelor interne, precum și detaliile care ar putea permite identificarea acestora.
 
-Fiecare rezumat trebuie să aibă între 12 și 900 de caractere de text simplu, pe un singur rând. În fiecare grup, numărul de rezumate nu poate depăși numărul de sarcini rotunjit în jos. [v2 `briefs` · JSON (UTF-8) ≤ 256 KiB](../research.md#data-sources-and-limits)
+**Adaugă un rezultat** · Test de acceptare / Utilizarea rezultatului · Opțiunile tale sunt adăugate în chineză la acest rezumat ca declarație personală. Nu modifică statisticile de cost sau rezultatele verificărilor independente de acceptare.
+
+Fiecare rezumat trebuie să aibă între 12 și 900 de caractere de text simplu, pe un singur rând. Numărul rezumatelor păstrate este vizibil și poate depăși cu cel mult 4 numărul rotunjit al sarcinilor din grup. Limita totală este de 1.000.000 de sarcini și 256 KiB pentru statisticile grupate. [v2 `briefs` · JSON (UTF-8) ≤ 8 MiB](../research.md#data-sources-and-limits)
+
+`modelcost-summary.local.jsonl` păstrează toate rezumatele pe dispozitiv. Nu încărca acest fișier. Sub 10 înregistrări nu se pregătește nicio trimitere. Peste 8 MiB se includ numai statisticile.
 
 În previzualizare poți edita, elimina sau adăuga rezumate. După ce le verifici pe rând, confirmă o singură dată pentru a trimite statisticile grupate împreună cu textele păstrate către ModelCost pentru cercetare nepublică.
 
@@ -352,7 +363,7 @@ npm run build
 
 Deschide `http://127.0.0.1:4326/`. Mediul local de dezvoltare execută instrucțiunile SQL ale Worker-ului în memorie cu SQLite și se resetează la repornire. `npm run demo` generează un exemplu fictiv fix. Procesul de compilare validează Cloudflare Build Output și împachetează site-ul public și Worker-ul fără a le publica.
 
-Pentru [găzduirea pe infrastructura proprie](../../worker/README.md), setează `reportHost` în `public/site.js` doar la numele gazdei tale și configurează D1 și spațiul de nume pentru limitarea frecvenței cererilor în `cloudflare.config.ts`. Valorile implicite sunt `modelcost-token-year` pentru Worker și `modelcost-year-2026` pentru D1. Aplică în ordine migrările de la `migrations/0001.sql` până la `0007.sql`, omițându-le pe cele deja aplicate. Compilează proiectul, apoi publică-l cu `cf deploy --prebuilt`. Schimbarea numelui gazdei necesită și regenerarea rapoartelor și a cardurilor de partajare. Fișierele HTML și PNG existente păstrează vechea destinație.
+Pentru [găzduirea pe infrastructura proprie](../../worker/README.md), setează `reportHost` în `public/site.js` doar la numele gazdei tale și configurează D1 și spațiul de nume pentru limitarea frecvenței cererilor în `cloudflare.config.ts`. Valorile implicite sunt `modelcost-token-year` pentru Worker și `modelcost-year-2026` pentru D1. Aplică în ordine migrările de la `migrations/0001.sql` până la `0008.sql`, omițându-le pe cele deja aplicate. Compilează proiectul, apoi publică-l cu `cf deploy --prebuilt`. Schimbarea numelui gazdei necesită și regenerarea rapoartelor și a cardurilor de partajare. Fișierele HTML și PNG existente păstrează vechea destinație.
 
 ## Mulțumiri și licențe
 

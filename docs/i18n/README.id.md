@@ -83,6 +83,7 @@ Buka `my-year/token-year-2026.html` di Chrome atau Edge. Gunakan tombol panah at
 | `token-year-2026.json` | Statistik lengkap dan catatan pribadi |
 | `token-year-2026.entry.json` | Hanya total tahunan, total per model, dan total aktivitas yang memenuhi syarat untuk dibagikan secara sukarela di papan peringkat |
 | `modelcost-summary.json` | 789 kolom dalam 31 bagian · Ringkasan tugas tanpa informasi pengenal · Python 3.11+ |
+| `modelcost-summary.local.jsonl` | Semua ringkasan tugas dan bagian pekerjaan · Hanya untuk penggunaan lokal, jangan unggah |
 
 **Riwayat penggunaan model** · Laporan Token tahunan + Laporan biaya tahunan
 
@@ -103,7 +104,7 @@ Secara default, pemindai menggunakan direktori beranda Anda dan mengikuti pengat
 
 [600 kolom dasar + 189 kolom tambahan.](../../docs/research-fields.csv)
 
-Secara default, laporan tahunan menyiapkan 789 kolom statistik di perangkat ini. Anda tidak perlu menjalankan perintah tambahan. Setiap sesi utama yang memenuhi syarat di log lokal Codex dan Claude Code dihitung sekali. Ringkasan memerlukan Python 3.11 atau lebih baru dan minimal 10 sesi yang memenuhi syarat. Opsi `--no-text` atau `--extra-only` akan melewati pembuatan ringkasan.
+Secara default, laporan tahunan menyiapkan 789 kolom statistik di perangkat ini. Anda tidak perlu menjalankan perintah tambahan. Setiap sesi utama yang memenuhi syarat di log lokal Codex dan Claude Code dihitung sekali. Pembuatan `modelcost-summary.json` memerlukan Python 3.11 atau lebih baru dan minimal 10 sesi yang memenuhi syarat. Opsi `--no-text` atau `--extra-only` akan melewati pembuatan ringkasan.
 
 Di salah satu dari kedua laporan, klik “[Pratinjau 789 kolom](https://year.modelcost-ai.com/research/?lang=id)”. Jika pratinjau kosong, pilih `modelcost-summary.json` di folder laporan. Buka bagian “Minta agen mengaudit proses unggah” untuk menyalin petunjuk audit. Periksa isi JSON.
 
@@ -112,11 +113,21 @@ Di salah satu dari kedua laporan, klik “[Pratinjau 789 kolom](https://year.mod
 
 Tiap kelompok berisi minimal 10 entri. Nilai dikelompokkan menurut rentang. Jumlah entri per kelompok dan per rentang dibulatkan ke bawah ke kelipatan 5. Jumlah di bawah 5 disembunyikan. `[]` berarti data tidak tersedia atau di bawah ambang batas.
 
-**Ringkasan tugas tanpa informasi pengenal** · token-year membuat draf di perangkat Anda dengan frasa bahasa Mandarin yang sudah ditentukan tanpa mengutip teks asli. Setiap kiriman dapat memuat ringkasan hingga 24 tugas yang mewakili kelompoknya. Ringkasan hanya ditautkan ke kelompok statistik, tanpa kaitan dengan akun pengguna, ID tugas, atau data tiap tugas. Anda dapat menulis ulang draf dalam bahasa Anda sendiri.
+Di v2, 789 kolom tetap sama. Bidang opsional `group.links` memuat jumlah kasus untuk 16 pasangan indikator biaya, proses, dan hasil yang telah ditentukan. Perangkat hanya menghitung kombinasi jika kedua nilai tercatat untuk tugas yang sama. Di setiap grup, hanya kombinasi dengan setidaknya 5 kasus yang disertakan. Jumlahnya dibulatkan ke bawah ke kelipatan 5. Rincian tagihan dan ID tugas tidak dikirim. Angka ini tidak terkait dengan ringkasan tertentu. File lama tetap dapat digunakan.
+
+**Ringkasan tugas tanpa informasi pengenal** · token-year membuat draf di perangkat Anda dengan frasa bahasa Mandarin yang sudah ditentukan tanpa mengutip teks asli. Setiap tugas atau sesi utama yang disertakan mendapat ringkasan tersendiri meskipun teksnya sama. Ringkasan hanya ditautkan ke kelompok statistik, tanpa kaitan dengan akun pengguna, ID tugas, atau data tiap tugas. Anda dapat menulis ulang draf dalam bahasa Anda sendiri.
+
+Draf menjelaskan tujuan spesifik, permintaan lanjutan, dan perubahan penting. Hasil tindakan terakhir dibedakan dari penyerahan pekerjaan dan pemeriksaan penerimaan secara independen. Draf tidak menyalin perintah, jalur, pengenal, atau kutipan laporan dan log.
+
+Bagian pekerjaan yang dapat dibedakan diringkas satu per satu dan bisa dihapus (`units`, 1–64 entri, masing-masing 4–300 karakter). Panggilan alat tidak membuat tugas baru. Biaya dan penerimaan keseluruhan dihitung sekali untuk tugas utama.
 
 Jelaskan tujuan, batasan, langkah pengerjaan, dan hasil verifikasi. Sebutkan urutan penggunaan alat, kegagalan dan perbaikannya, apakah hasilnya diterima, serta tindak lanjutnya. Periksa setiap ringkasan dan hapus nama orang, klien, proyek internal, serta detail apa pun yang dapat mengungkap identitas mereka.
 
-Gunakan satu baris teks biasa sepanjang 12 hingga 900 karakter untuk setiap ringkasan. Jumlah ringkasan per kelompok tidak boleh melebihi jumlah tugas setelah dibulatkan ke bawah. [v2 `briefs` · JSON (UTF-8) ≤ 256 KiB](../research.md#data-sources-and-limits)
+**Tambahkan hasil** · Uji penerimaan / Penggunaan hasil · Pilihan Anda ditambahkan ke ringkasan ini dalam bahasa Mandarin sebagai laporan pribadi. Statistik biaya dan hasil uji penerimaan independen tidak berubah.
+
+Gunakan satu baris teks biasa sepanjang 12 hingga 900 karakter untuk setiap ringkasan. Penerima dapat melihat jumlah ringkasan yang dipertahankan. Jumlah ini bisa melebihi jumlah tugas yang dibulatkan per grup hingga 4. Batas totalnya 1.000.000 tugas dan 256 KiB untuk statistik grup. [v2 `briefs` · JSON (UTF-8) ≤ 8 MiB](../research.md#data-sources-and-limits)
+
+Seluruh ringkasan disimpan di perangkat dalam `modelcost-summary.local.jsonl`. Jangan unggah file ini. Jika ada kurang dari 10 catatan, file kiriman tidak dibuat. Jika ukuran melebihi 8 MiB, file kiriman hanya berisi statistik.
 
 Di pratinjau, Anda dapat mengedit, menghapus, atau menambahkan ringkasan. Periksa satu per satu, lalu konfirmasikan sekali untuk mengirim statistik per kelompok beserta teks yang Anda pertahankan ke ModelCost untuk penelitian yang tidak terbuka untuk umum.
 
@@ -352,7 +363,7 @@ npm run build
 
 Buka `http://127.0.0.1:4326/`. Lingkungan pengembangan lokal menjalankan SQL Worker di memori dengan SQLite dan diatur ulang setiap kali dimulai ulang. `npm run demo` menghasilkan contoh fiktif yang selalu sama. Proses build memvalidasi Cloudflare Build Output dan mengemas situs publik serta Worker tanpa menerapkannya ke server.
 
-Untuk [menghosting sendiri](../../worker/README.md), isi `reportHost` di `public/site.js` hanya dengan nama host Anda, lalu konfigurasikan D1 dan namespace pembatasan laju permintaan di `cloudflare.config.ts`. Nama default adalah `modelcost-token-year` untuk Worker dan `modelcost-year-2026` untuk D1. Terapkan migrasi dari `migrations/0001.sql` hingga `0007.sql` secara berurutan dengan melewati migrasi yang sudah diterapkan. Jalankan build, lalu publikasikan dengan `cf deploy --prebuilt`. Jika nama host berubah, buat ulang laporan dan kartu berbagi. Berkas HTML dan PNG yang sudah ada tetap mengarah ke tujuan lama.
+Untuk [menghosting sendiri](../../worker/README.md), isi `reportHost` di `public/site.js` hanya dengan nama host Anda, lalu konfigurasikan D1 dan namespace pembatasan laju permintaan di `cloudflare.config.ts`. Nama default adalah `modelcost-token-year` untuk Worker dan `modelcost-year-2026` untuk D1. Terapkan migrasi dari `migrations/0001.sql` hingga `0008.sql` secara berurutan dengan melewati migrasi yang sudah diterapkan. Jalankan build, lalu publikasikan dengan `cf deploy --prebuilt`. Jika nama host berubah, buat ulang laporan dan kartu berbagi. Berkas HTML dan PNG yang sudah ada tetap mengarah ke tujuan lama.
 
 ## Kredit dan lisensi
 

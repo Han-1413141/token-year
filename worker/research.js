@@ -17,6 +17,26 @@ function researchReply(data, status = 200, headers = {}) {
   });
 }
 
+// One UTF-16 code unit encodes to at most three UTF-8 bytes. Limit each JSON
+// array to 256 Ki code units (768 KiB) and never split an item or its units.
+function splitBriefs(briefs) {
+  const parts = [];
+  let items = [];
+  let length = 2;
+  for (const brief of briefs) {
+    const item = JSON.stringify(brief);
+    if (items.length && length + 1 + item.length > 256 * 1024) {
+      parts.push('[' + items.join(',') + ']');
+      items = [];
+      length = 2;
+    }
+    length += (items.length ? 1 : 0) + item.length;
+    items.push(item);
+  }
+  parts.push('[' + items.join(',') + ']');
+  return parts;
+}
+
 async function researchRead(request) {
   const type = request.headers.get('Content-Type') || '';
   if (!/^application\/json(?:\s*;\s*charset\s*=\s*(?:utf-8|"utf-8"))?$/i.test(type) ||
@@ -29,53 +49,68 @@ async function researchRead(request) {
   if (size !== null && !/^\d+$/.test(size)) return invalid();
   if (Number(size) > ResearchSchema.limit) return tooLarge();
   if (!request.body) return invalid();
-  const bytes = new Uint8Array(ResearchSchema.limit);
+  // Decode incrementally so a small upload doesn't reserve the 8 MiB limit.
+  // Keep a leading BOM in the decoded text so JSON.parse rejects it.
+  const decoder = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true });
   const reader = request.body.getReader();
-  let length = 0;
+  let length = 0, text = '';
   try {
     while (true) {
       const { done, value } = await reader.read();
       if (done) break;
-      if (value.byteLength > bytes.length - length) {
+      if (value.byteLength > ResearchSchema.limit - length) {
         reader.cancel().catch(() => {});
         return tooLarge();
       }
-      bytes.set(value, length);
       length += value.byteLength;
+      text += decoder.decode(value, { stream: true });
     }
     if (size !== null && Number(size) !== length) return invalid();
-    // Keep a leading BOM in the decoded text so JSON.parse rejects it.
-    const text = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes.subarray(0, length));
+    text += decoder.decode();
     const data = JSON.parse(text);
     // Require the client's compact wire format. Reject duplicate keys, numeric
     // rounding, escape aliases and arbitrary padding before any database access.
-    if (!ResearchSchema.valid(data) || JSON.stringify(data) !== text) return invalid();
-    return { payload: text, bytes: length, groups: data.groups.length,
+    if (JSON.stringify(data) !== text || !ResearchSchema.valid(data, length)) return invalid();
+    const summary = { bytes: length, groups: data.groups.length,
       tasks: data.groups.reduce((sum, group) => sum + group.tasks, 0) };
+    if (length <= ResearchSchema.baseLimit) return { ...summary, payload: text, parts: [] };
+    const { briefs, ...base } = data;
+    return { ...summary, payload: JSON.stringify(base), parts: splitBriefs(briefs) };
   } catch {
+    reader.cancel().catch(() => {});
     return invalid();
   } finally {
     reader.releaseLock();
   }
 }
 
-// Remove the old row's charge, attempt the replacement and charge the row
-// actually present, all in one transaction. An over-budget upload leaves both
-// the previous summary and its charge intact, even when the table is full.
+// Release the old charge, apply the same capacity predicate to every write,
+// then charge the document actually present. The counter stays fixed between
+// release and charge, so a rejected replacement also keeps every old part.
+const researchSize = `COALESCE(
+    (SELECT payload_bytes FROM research_brief_parts WHERE digest = r.digest AND part = 0),
+    length(CAST(r.payload AS BLOB)))`;
+const researchFits = 'singleton = 1 AND records < 4096 AND payload_bytes + ? <= 67108864';
 const researchRelease = `
   UPDATE research_capacity SET records = records - 1,
-    payload_bytes = payload_bytes - length(CAST(r.payload AS BLOB))
+    payload_bytes = payload_bytes - ${researchSize}
   FROM research_contributions AS r WHERE singleton = 1 AND r.digest = ?`;
 const researchUpsert = `
   INSERT INTO research_contributions (digest, payload, group_count, task_count)
   SELECT ?, ?, ?, ? FROM research_capacity
-  WHERE singleton = 1 AND records < 4096 AND payload_bytes + ? <= 67108864
+  WHERE ${researchFits}
   ON CONFLICT(digest) DO UPDATE SET payload = excluded.payload,
     group_count = excluded.group_count, task_count = excluded.task_count
   RETURNING group_count, task_count`;
+const researchClearParts = `
+  DELETE FROM research_brief_parts WHERE digest = ?
+  AND EXISTS (SELECT 1 FROM research_capacity WHERE ${researchFits})`;
+const researchInsertPart = `
+  INSERT INTO research_brief_parts (digest, part, briefs, payload_bytes)
+  SELECT ?, ?, ?, ? FROM research_capacity WHERE ${researchFits}`;
 const researchCharge = `
   UPDATE research_capacity SET records = records + 1,
-    payload_bytes = payload_bytes + length(CAST(r.payload AS BLOB))
+    payload_bytes = payload_bytes + ${researchSize}
   FROM research_contributions AS r WHERE singleton = 1 AND r.digest = ?`;
 
 async function researchStore(db, method, token, summary) {
@@ -87,9 +122,16 @@ async function researchStore(db, method, token, summary) {
   if (method === 'POST') {
     queries.push(
       db.prepare(researchUpsert).bind(digest, summary.payload, summary.groups, summary.tasks, summary.bytes),
-      db.prepare(researchCharge).bind(digest),
+      db.prepare(researchClearParts).bind(digest, summary.bytes),
     );
+    for (const [part, briefs] of summary.parts.entries()) {
+      queries.push(db.prepare(researchInsertPart).bind(
+        digest, part, briefs, part === 0 ? summary.bytes : null, summary.bytes,
+      ));
+    }
+    queries.push(db.prepare(researchCharge).bind(digest));
   } else if (method === 'DELETE') {
+    // The foreign key cascades to all brief parts in the same transaction.
     queries.push(db.prepare('DELETE FROM research_contributions WHERE digest = ?').bind(digest));
   } else {
     queries.push(db.prepare('SELECT group_count, task_count FROM research_contributions WHERE digest = ?').bind(digest));

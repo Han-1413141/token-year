@@ -27,6 +27,11 @@ test('research transport only sends the preview, survives a lost response and re
     Object.defineProperty(object, key, { value, configurable: true });
     t.after(() => old ? Object.defineProperty(object, key, old) : delete object[key]);
   }
+  const deadlines = [];
+  replace(AbortSignal, 'timeout', ms => {
+    deadlines.push(ms);
+    return new AbortController().signal;
+  });
   replace(globalThis, 'localStorage', storage);
   replace(navigator, 'locks', { request: (name, options, action) => action({ name }) });
   let lost = true;
@@ -50,9 +55,11 @@ test('research transport only sends the preview, survives a lost response and re
   await assert.rejects(submit(summary(), initial), { code: 'network' });
   assert.equal(requests[0].body, JSON.stringify(summary()));
   assert.equal(requests[0].method, 'POST');
+  assert.equal(deadlines[0], 20000 + Math.ceil(Buffer.byteLength(requests[0].body) / 125));
   lost = false;
   const recovered = await status();
   assert.equal(recovered.saved, true);
+  assert.equal(deadlines[1], 20000);
   assert.equal(requests[1].headers.Authorization, requests[0].headers.Authorization);
   const next = await submit(summary(2), recovered);
   assert.equal(requests[2].body, JSON.stringify(summary(2)));

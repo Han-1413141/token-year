@@ -145,8 +145,9 @@ def prepared(raw, base, briefs):
         return fields
     # Keep local observation records separate from the statistical row. Only
     # closed-vocabulary prose may accompany the row across the Python/JS pipe.
-    from modelcost_stats.narrative import task_brief
-    return {"fields": fields, "brief": task_brief(raw, fields)}
+    from modelcost_stats.narrative import brief_with_units
+    story, units = brief_with_units(raw, fields)
+    return {"fields": fields, "brief": story, **({"units": units} if units else {})}
 
 
 def imported(path, mode, year, skipped, source, *, briefs=False):

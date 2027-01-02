@@ -83,6 +83,7 @@ Chrome veya Edge’de `my-year/token-year-2026.html` dosyasını açın. Bölüm
 | `token-year-2026.json` | Tüm istatistikler ve özel notlar |
 | `token-year-2026.entry.json` | Yalnızca isteğe bağlı liderlik tablosuna uygun yıllık toplamlar, model ve etkinlik toplamları |
 | `modelcost-summary.json` | 31 bölümde 789 alan · Kimlik bilgileri çıkarılmış görev özetleri · Python 3.11+ |
+| `modelcost-summary.local.jsonl` | Tüm görev özetleri ve iş kalemleri · Yalnızca cihazında kullan, yükleme |
 
 **Model kullanım geçmişi** · Yıllık Token raporu + Yıllık maliyet raporu
 
@@ -103,7 +104,7 @@ Tarayıcı varsayılan olarak kullanıcı ana dizininizi kullanır ve Codex içi
 
 [600 temel alan + 189 ek alan.](../../docs/research-fields.csv)
 
-Yıllık rapor varsayılan olarak 789 alanın özetini cihazında hazırlar. Ek bir komut çalıştırman gerekmez. Cihazındaki Codex ve Claude Code kayıtlarında koşulları sağlayan her ana oturum bir kez sayılır. Özet için Python 3.11 veya sonraki bir sürüm ve koşulları sağlayan en az 10 oturum gerekir. `--no-text` veya `--extra-only` seçeneğini kullanırsan özet oluşturulmaz.
+Yıllık rapor varsayılan olarak 789 alanın özetini cihazında hazırlar. Ek bir komut çalıştırman gerekmez. Cihazındaki Codex ve Claude Code kayıtlarında koşulları sağlayan her ana oturum bir kez sayılır. `modelcost-summary.json` dosyası için Python 3.11 veya sonraki bir sürüm ve koşulları sağlayan en az 10 oturum gerekir. `--no-text` veya `--extra-only` seçeneğini kullanırsan özet oluşturulmaz.
 
 İki rapordan birinde “[789 alanı önizle](https://year.modelcost-ai.com/research/?lang=tr)” bağlantısına tıkla. Önizleme boşsa rapor klasöründen `modelcost-summary.json` dosyasını seç. Denetim talimatlarını kopyalamak için “Bir yapay zekâ aracısından yükleme sürecini denetlemesini iste” bölümünü aç. JSON içeriğini kontrol et.
 
@@ -112,11 +113,21 @@ Yıllık rapor varsayılan olarak 789 alanın özetini cihazında hazırlar. Ek 
 
 Her grupta en az 10 kayıt bulunur. Değerler aralıklara ayrılır. Her gruptaki ve her aralıktaki kayıt sayısı, 5’in en yakın katına aşağı yuvarlanır. 5’ten küçük sayılar gizlenir. `[]` verinin eksik olduğunu veya eşiğe ulaşılmadığını gösterir.
 
-**Kimlik bilgileri çıkarılmış görev özetleri** · token-year, özgün metinden alıntı yapmadan cihazında önceden belirlenmiş Çince ifadelerle taslaklar oluşturur. Her gönderim en fazla 24 temsili görevin özetini içerebilir. Özetler yalnızca istatistik gruplarıyla ilişkilendirilir. Kullanıcı hesapları, tek tek görevlerin kimlikleri veya görev bazındaki verilerle ilişkilendirilmez. Bunları kendi dilinde yeniden yazabilirsin.
+v2’de 789 sütun aynı kalır. İsteğe bağlı `group.links` alanı maliyet, süreç ve sonuç göstergelerinden oluşan 16 sabit çiftin kombinasyon sayılarını içerir. Cihazın yalnızca her iki değerin de aynı görevde kayıtlı olduğu durumları sayar. Her grupta en az 5 kez görülen kombinasyonlar kalır. Sayılar 5’in katlarına aşağı yuvarlanır. Tek tek ücretler ve görev kimlikleri gönderilmez. Sayılar belirli özetlerle eşleştirilmez. Eski dosyalar da kullanılabilir.
+
+**Kimlik bilgileri çıkarılmış görev özetleri** · token-year, özgün metinden alıntı yapmadan cihazında önceden belirlenmiş Çince ifadelerle taslaklar oluşturur. Kapsama alınan her görev veya ana oturum için, metinler aynı olsa bile ayrı bir özet oluşturulur. Özetler yalnızca istatistik gruplarıyla ilişkilendirilir. Kullanıcı hesapları, tek tek görevlerin kimlikleri veya görev bazındaki verilerle ilişkilendirilmez. Bunları kendi dilinde yeniden yazabilirsin.
+
+Taslaklar somut hedefi, sonraki istekleri ve önemli değişiklikleri açıklar. Son işlemin sonucu, teslim ve bağımsız kabul değerlendirmesi ayrı ayrı belirtilir. Komutlar, yollar, kimlik bilgileri, rapor ve günlük alıntıları kopyalanmaz.
+
+Ayırt edilebilen iş kalemleri ayrı ayrı özetlenir ve bunları kaldırabilirsin (`units`, her biri 4–300 karakter olan 1–64 kayıt). Araç çağrıları yeni görev oluşturmaz. Maliyet ve genel kabul ana görev için bir kez sayılır.
 
 Görevin amacını, kısıtları, izlediğin adımları ve doğrulama sonuçlarını açıkça yaz. Araçların hangi sırayla kullanıldığını, nelerin başarısız olduğunu, bunları nasıl düzelttiğini, sonucun kabul edilip edilmediğini ve sonrasında neler olduğunu belirt. Her özeti gözden geçir. Kişi, müşteri ve kurum içi proje adlarını ve bunların tanınmasını sağlayabilecek ayrıntıları kaldır.
 
-Her özeti 12 ila 900 karakterlik tek satır düz metin olarak yaz. Her gruptaki özet sayısı, aşağı yuvarlanmış görev sayısını aşamaz. [v2 `briefs` · JSON (UTF-8) ≤ 256 KiB](../research.md#data-sources-and-limits)
+**Sonuç ekle** · Kabul testi / Sonucun kullanımı · Seçimlerin kendi beyanın olarak bu özete Çince eklenir. Maliyet istatistikleri ve bağımsız kabul testi sonuçları değişmez.
+
+Her özeti 12 ila 900 karakterlik tek satır düz metin olarak yaz. Korunan özet sayısı görünür ve her gruptaki yuvarlanmış görev sayısını en fazla 4 aşabilir. Toplam sınır 1.000.000 görev ve gruplandırılmış istatistikler için 256 KiB’dir. [v2 `briefs` · JSON (UTF-8) ≤ 8 MiB](../research.md#data-sources-and-limits)
+
+Tüm özetler cihazında `modelcost-summary.local.jsonl` içinde saklanır. Bu dosyayı yükleme. 10 kayıttan azsa gönderim dosyası oluşturulmaz. 8 MiB aşılırsa yalnızca istatistikler eklenir.
 
 Önizlemede özetleri düzenleyebilir, kaldırabilir veya yeni özetler ekleyebilirsin. Her birini kontrol ettikten sonra tek bir onayla gruplandırılmış istatistikleri ve sakladığın metinleri birlikte ModelCost’a, kamuya açık olmayan araştırmalarda kullanılmak üzere gönderebilirsin.
 
@@ -352,7 +363,7 @@ npm run build
 
 `http://127.0.0.1:4326/` adresini açın. Yerel geliştirme ortamında Worker’ın SQL sorguları SQLite ile bellekte çalıştırılır. Yeniden başlatıldığında veriler sıfırlanır. `npm run demo` sabit bir kurgusal örnek oluşturur. Derleme işlemi Cloudflare Build Output’u doğrular ve herkese açık site ile Worker’ı dağıtıma göndermeden paketler.
 
-[Kendi sunucunuzda barındırmak](../../worker/README.md) için `public/site.js` dosyasındaki `reportHost` değerine yalnızca ana makine adınızı girin. D1’i ve istek hızı sınırlandırma ad alanını `cloudflare.config.ts` dosyasında yapılandırın. Varsayılan adlar Worker için `modelcost-token-year`, D1 için `modelcost-year-2026` şeklindedir. `migrations/0001.sql` ile `0007.sql` arasındaki geçişleri ilk ve son dosya dahil sırayla uygulayın. Daha önce uygulanmış geçişleri atlayın. Derledikten sonra `cf deploy --prebuilt` ile yayımlayın. Ana makine adını değiştirirseniz raporları ve paylaşım kartlarını yeniden oluşturmanız gerekir. Mevcut HTML ve PNG dosyaları eski adrese yönlendirmeye devam eder.
+[Kendi sunucunuzda barındırmak](../../worker/README.md) için `public/site.js` dosyasındaki `reportHost` değerine yalnızca ana makine adınızı girin. D1’i ve istek hızı sınırlandırma ad alanını `cloudflare.config.ts` dosyasında yapılandırın. Varsayılan adlar Worker için `modelcost-token-year`, D1 için `modelcost-year-2026` şeklindedir. `migrations/0001.sql` ile `0008.sql` arasındaki geçişleri ilk ve son dosya dahil sırayla uygulayın. Daha önce uygulanmış geçişleri atlayın. Derledikten sonra `cf deploy --prebuilt` ile yayımlayın. Ana makine adını değiştirirseniz raporları ve paylaşım kartlarını yeniden oluşturmanız gerekir. Mevcut HTML ve PNG dosyaları eski adrese yönlendirmeye devam eder.
 
 ## Katkıda bulunanlar ve lisanslar
 

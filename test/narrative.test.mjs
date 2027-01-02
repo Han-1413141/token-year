@@ -137,7 +137,7 @@ test('补充信息和再次答复不等于验收，提前结束的随访不等�
   assert.match(posted, /增加了工作内容/);
   assert.match(posted, /再次给出了答复/);
   assert.doesNotMatch(posted, /通过验收|已解决/);
-  assert.match(quiet, /最终答复/);
+  assert.equal(quiet, empty);
   assert.doesNotMatch(quiet, /通过验收|已解决/);
   assert.match(open, /随访提前结束/);
   assert.doesNotMatch(open, /没有缺陷|未记录到.*缺陷|已完成/);

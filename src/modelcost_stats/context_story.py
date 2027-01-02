@@ -4,15 +4,14 @@ from __future__ import annotations
 import re
 
 from .features import _FIRST_CHARS, _MAX_MESSAGES, _read
+from .semantic_context import (
+    ANALYSIS_PHRASES, CHECK_RULES, COMBINED_CHECKS, DELIVERY_RULES, EDIT_RULES, GOAL_RULES,
+    analysis_phrases, condense, rule as _rule,
+)
 from .task_kind import _first, _forwarded, _segments
 
 
-_LIMIT = 175
-
-
-def _rule(phrase, zh, en):
-    # 词表之外的文字只用于判定，不将匹配内容插入摘要。
-    return phrase, re.compile(rf"(?:{zh})|(?<![a-z0-9_])(?:{en})(?![a-z0-9_])")
+_LIMIT = 260
 
 
 _GOALS = (
@@ -241,14 +240,17 @@ _CHECKS = (
 )
 
 
-_GROUPS = (
-    ("目标是", "，同时", 2, _GOALS),
-    ("交付时需要", "，", 3, _DELIVERY),
-    ("验收时要", "，还要", 2, _CHECKS),
+_GROUPS = (_GOALS + GOAL_RULES, DELIVERY_RULES + _DELIVERY, _CHECKS + CHECK_RULES)
+_GOAL_TEXT = tuple(p for p, _ in _GROUPS[0] + EDIT_RULES) + ANALYSIS_PHRASES
+_DELIVERY_TEXT = tuple(p for p, _ in _GROUPS[1])
+_CHECK_TEXT = tuple(p for p, _ in _GROUPS[2]) + COMBINED_CHECKS
+VOCABULARY = _GOAL_TEXT + _DELIVERY_TEXT + _CHECK_TEXT
+CONTEXT_TEMPLATES = (
+    ("目标是", "，同时", 3, _GOAL_TEXT),
+    ("交付时需要", "，", 3, _DELIVERY_TEXT),
+    ("验收时要", "，还要", 3, _CHECK_TEXT),
+    ("后续要求", "，并", 4, VOCABULARY),
 )
-CONTEXT_TEMPLATES = tuple((prefix, joiner, maximum, tuple(p for p, _ in rules))
-                          for prefix, joiner, maximum, rules in _GROUPS)
-VOCABULARY = tuple(p for _, _, _, phrases in CONTEXT_TEMPLATES for p in phrases)
 
 
 def valid_context(text):
@@ -261,25 +263,27 @@ def valid_context(text):
         return False
     sentences = text[:-1].split("。")
     i = 0
+    seen = set()
     for prefix, joiner, maximum, phrases in CONTEXT_TEMPLATES:
         if i >= len(sentences) or not sentences[i].startswith(prefix):
             continue
         parts = sentences[i][len(prefix):].split(joiner)
-        if len(parts) > maximum or any(p not in phrases for p in parts):
+        if len(parts) > maximum or any(p in seen or p not in phrases for p in parts):
             return False
         if parts != [p for p in phrases if p in parts]:
             return False
+        seen.update(parts)
         i += 1
     return i == len(sentences)
 
 
 _PRIVATE = re.compile(
-    r"客服(?:记录|对话|聊天|回复|工单|说)|客户(?:姓名|电话|地址|反馈|原话|留言|资料|说)|"
+    r"客服(?:记录|对话|聊天|回复|工单|说)|客户(?:姓名|电话|地址|反馈(?!按(?:照)?(?:主题|情感))|原话|留言|资料|说)|"
     r"(?:工单|订单|病历|证件|银行卡|身份证|护照|手机|电话)号|收件人|个人档案|"
     r"\b(?:customer (?:name|address|message|support|complaint)|support (?:ticket|chat)|"
     r"phone number|social security number|order id|ticket id|medical record)\b", re.I)
 _INJECTED = re.compile(
-    r"^(?:\s*(?:system|developer|assistant|tool|agent|客服|系统(?:提示词?|消息|指令)?|助手|客户|工具|用户原话)\s*[:：]|"
+    r"^(?:\s*(?:system|developer|assistant|tool|agent|user|客服|系统(?:提示词?|消息|指令)?|助手|客户|工具|用户(?:原话|说|消息)?)\s*[:：]|"
     r"\s*<(?:system|developer|instructions|tool_result|environment_context|subagent_notification|user_question_reply)\b|"
     r"\s*#\s*agents\.md\b)", re.I | re.M)
 _PAYLOAD = re.compile(
@@ -288,25 +292,39 @@ _PAYLOAD = re.compile(
     r"(?:以下|下列|这些|事项|操作|内容|范围)[^。;,\n:]{0,18}[:\n]|"
     r"(?:输入|示例|例子|样例|引用|参考材料|原话|客户原话|邮件内容|聊天内容|代码示例|代码片段|样例代码|"
     r"代码|原始输入|原始内容|测试输入|示例说明|原始要求)(?:内容)?(?:如下|见下|是)?\s*[:\n]|"
-    r"(?:请|请帮我)?(?:用|拿)(?:例子|案例|示例|样例).{0,8}(?:说明|解释|讲解)\s*:|"
+    r"(?:请|请帮我)?(?:(?:用|拿)(?:一个)?(?:例子|案例|示例|样例)|举例).{0,8}(?:说明|解释|讲解)\s*[:\n]|"
+    r"[-—*# ]*(?:例子|样例|示例|examples?|samples?)[-—*# 0-9]*[:\n]|"
+    r"[^。\n:,]{0,12}(?:解释|说明|介绍|复述|简述|分析|讨论|评估|讲解).{0,8}(?:这段|这个|下面|下列|以下|这些|如下).{0,10}[:\n]|"
+    r"(?:please )?(?:explain|discuss|describe|evaluate|translate).{0,40}[:\n]|"
     r"(?:do not|don't|exclude|forbidden|out of scope|examples?|examples? of|sample input|original input|"
     r"example code|input|for reference)[^:.\n]{0,28}:)")
 _REVOKED = re.compile(
     r"(?:这些|前面提到的|以上|上述|刚才说的)(?:操作|改动|步骤|事情|需求|任务)?(?:都|全部|一概|均)?"
     r"(?:不(?:需要|要|必|用|做)|取消|跳过|暂缓)|(?:撤回|取消)(?:上面|以上|刚刚|刚才|这些|之前|前面)(?:的)?(?:操作|任务|要求|请求)|"
     r"\b(?:cancel|disregard|ignore|skip) (?:all of |all )?(?:the )?(?:above|previous instructions|previous request)\b")
-_CHANGE = re.compile(r"^(?:接下来|再|现在)?(?:新任务|换个|另外一件事|换一个|新问题|另外?一个(?:问题|任务|需求)|新需求|新目标|"
+_CHANGE = re.compile(r"(?:^|[，,。;；!\n.]\s*)(?:接下来|再|现在)?(?:新任务|换个|另外一件事|换一个|新问题|另外?一个(?:问题|任务|需求)|新需求|新目标|"
                      r"new (?:task|goal|topic|question)|switch (?:topics|tasks)|another (?:task|issue))")
 _EXTRA = re.compile(
-    r"^(?:请|记得|麻烦)?(?:还要|还需|也要|必须|同时|另外|再|继续|这个|这次|还有|并|补充|追加|"
-    r"保留|沿用|保持|兼容|确保|验收|核对|验证|确认|交付时|原来的|上述|"
-    r"also\b|and\b|keep\b|make sure\b|ensure\b|verify\b|additionally\b|preserve\b|retain\b|please also\b)")
+    r"^(?:请|记得|麻烦)?(?:还要|还需|还想|也要|必须|同时|另外|再|继续|这个|这次|还有|并|补充|追加|"
+    r"保留|沿用|保持|兼容|确保|验收|核对|验证|确认|交付时|原来的|上述|补上|改成|改为|"
+    r"修改意见|下一版|这一版|刚才|上面|此外|我指的是|我的意思是|"
+    r"also\b|and\b|keep\b|make sure\b|ensure\b|verify\b|additionally\b|preserve\b|retain\b|please also\b|"
+    r"one more (?:thing|requirement)\b|to clarify\b|in (?:the )?next version\b)")
+_NEGATIVE_ACTION = (
+    r"不(?:比较|对比|计算|统计|汇总|分类|分组|画|绘制|输出|生成|制作|添加|增加|备份|检查|核对|"
+    r"改动|改写|改为|润色|写入|运行|部署|发布|测试|修复|调整|分析|重试|验证|展示|安装|更新|修改|改)"
+)
 _DENIAL = re.compile(
+    _NEGATIVE_ACTION + r"|"
     r"不用|无需|不需要|不必|不要求|不打算|先不|暂不|禁止|取消|不再|不要|不得|不用再|"
-    r"不(?:做|用|必|要|想|准|允许|保留|兼容|提供|进行|支持|执行|迁移|提交|导出|修改|联调|上传|是)|"
+    r"不(?:做|用|必|要|想|准|允许|保留|兼容|提供|进行|支持|执行|迁移|提交|导出|联调|上传|是)|"
     r"(?:^|请|先|也|还|就)别|请勿|没要求|并非|假如|如果|假设|比如|例如|尚未|还没|并未|"
-    r"\b(?:not|never|avoid|without|no need|don't|cannot|can't|cancel|skip|instead of|suppose|imagine|if)\b")
-_PART = re.compile(r"[,，]+|(但是|而是|(?<![a-z])but(?![a-z])|[;；。！？!?\n]+|\.(?:\s|$))")
+    r"\b(?:not|never|avoid|without|no need|don't|cannot|can't|cancel|skip|suppose|imagine|if)\b")
+# “比较甲而非乙”保留甲。排除项截至本分句，既不参与指标合并，也不遮掉下一项明确要求。
+_SENTENCE = re.compile(
+    r"(?:而非|而不是|\b(?:instead +of|rather +than)\b)[^，,;；。.!?！？\n]*|"
+    r"但是|但(?=[不只需应要请仍改])|而是|(?<![a-z])but(?![a-z])|[;；。！？!?\n]+|\.(?:\s|$)")
+_CLAUSE = re.compile(r"[,，]+|(?=" + _NEGATIVE_ACTION + r")")
 _META = re.compile(r"^(?:#|//|/\*|(?:样例|示例|原话|引用|脚本|代码|客户|客服|参考材料|原文|记录|例子|"
                    r"example|sample|quoted text|source text|customer|system|developer|shell|code)\s*[:：])")
 _MENTION = re.compile(
@@ -314,23 +332,55 @@ _MENTION = re.compile(
     r"(?:评估|评审|设计|制定|编写|撰写|生成|写份|写一份).{0,30}(?:风险|可行性|方案|文档|指南|建议)|"
     r"示例|案例|假设|假如|据说|已经完成|已经做过|已做完|已完成|此前已|曾经|此前曾|"
     r"\b(?:explain|tutorial|describe|translate|rewrite|paraphrase|example|previously|how to|what is)\b)")
+_ONLY_MENTION = re.compile(
+    r"只(?:需要|要|需|用|是|想)?(?:解释|讲解|说明|告诉我|问|知道|了解)|怎么|如何|为什么|例如|示例|样例|举例|假设|教程|"
+    r"(?:审查|检查|核查|审核|评审).{0,32}(?:脚本|代码|需求).{0,12}(?:是否|正确性|合理性)|"
+    r"已(?:经|完成)|曾经|此前|\b(?:explain|why|how to|how can|example|tutorial|already|previously|should we)\b")
+_RESUME = re.compile(r"^(?:只需|只要|请|仍要|改为|改成|需要|要保留|保留|保持|并保留|另请|please\b|keep\b|preserve\b)")
+
+
+def _positive(text):
+    """按用户消息切开否定和转述范围，改写对象只交给文稿规则处理。"""
+    groups, edits = [], []
+    for sentence in _SENTENCE.split(re.sub(r"\bvs\.(?=\s)", "versus", text)):
+        current = []
+        blocked = False
+        for part in _CLAUSE.split(sentence):
+            part = part.strip()
+            if not part or (blocked and not _RESUME.match(part)):
+                continue
+            blocked = bool(_DENIAL.search(part) or _META.match(part) or _ONLY_MENTION.search(part))
+            if not blocked:
+                _, actions = _segments(part)
+                if actions:
+                    edits.append(actions)
+                if actions and not _MENTION.search(part):
+                    current.append(actions)
+                    continue
+                blocked = not any(pattern.search(actions) for _, pattern in EDIT_RULES)
+            if current:
+                groups.append("，".join(current))
+                current = []
+        if current:
+            groups.append("，".join(current))
+    return "\n".join(groups), "\n".join(edits)
 
 
 def _instructions(raw):
+    """逐轮返回普通指令和可供文稿规则检查的文字，二者均不允许输出或记录。"""
     if type(raw) is not dict or _forwarded(raw) or "settlement" in raw:
-        return ""
+        return []
     messages = raw.get("messages")
     if not isinstance(messages, list):
-        return ""
-    groups = []
+        return []
+    requests = []
     remaining = 32_768
-    users = 0
     for message in messages[:_MAX_MESSAGES]:
         if type(message) is not dict or message.get("role") != "user" or message.get("_answer"):
             continue
         if _forwarded(message) or message.get("isMeta") or message.get("isCompactSummary"):
             continue
-        if users >= 12 or remaining <= 0:
+        if len(requests) >= 12 or remaining <= 0:
             break
         original, _, cut = _read(message.get("content"), min(_FIRST_CHARS, remaining))
         if cut or _PRIVATE.search(original) or _INJECTED.search(original):
@@ -338,58 +388,55 @@ def _instructions(raw):
         remaining -= len(original)
         text = _first({"messages": [message]})
         text = _PAYLOAD.split(text, maxsplit=1)[0].strip()
-        if not text:
+        change = _CHANGE.search(text)
+        if change:
+            text = text[:change.start()].strip()
+        if _REVOKED.search(text) or (requests and _DENIAL.match(re.sub(r"^(?:请|现在|这次|please )", "", text))):
+            return []  # 后文可能撤销原要求，无法稳妥确定生效部分。
+        if not text or (requests and not _EXTRA.match(text)):
             break
-        if _REVOKED.search(text) or (users and _DENIAL.match(re.sub(r"^(?:请|现在|这次|please )", "", text))):
-            return ""  # 后文可能撤销原要求，无法稳妥确定生效部分。
-        if users and (_CHANGE.match(text) or not _EXTRA.match(text)):
+        requests.append(_positive(text))
+        if change:
             break
-        users += 1
-        # 只在同一用户表达中组合输入和产物，不能把否定或引语两侧拼成一个请求。
-        current = []
-        for part in _PART.split(text):
-            if not part:
-                continue
-            part = part.strip()
-            if (not part or _PART.fullmatch(part) or _DENIAL.search(part)
-                    or _META.match(part) or _MENTION.search(part)):
-                if current:
-                    groups.append("，".join(current))
-                    current = []
-                continue
-            _, actions = _segments(part)
-            if actions:
-                current.append(actions)
-        if current:
-            groups.append("，".join(current))
-    return "\n".join(groups)
+    return requests
 
 
-def describe_context(raw: dict) -> str:
-    """仅描述可证实的要求。未观察到具体关系时留空，不尝试从其他字段反推。"""
-    text = _instructions(raw)
-    if not text:
+def _evidence(text, edits):
+    found = {phrase for rules in _GROUPS for phrase, pattern in rules if pattern.search(text)}
+    found.update(phrase for phrase, pattern in EDIT_RULES if pattern.search(edits))
+    found.update(analysis_phrases(text))
+    return found
+
+
+def context_from_requests(requests: list[tuple[str, str]]) -> str:
+    """区分首问和可归于同一任务的补充要求，不从其他字段反推。"""
+    if not requests:
         return ""
+    initial = _evidence(*requests[0])
+    # 先做差集再按上限选句。首问因篇幅省略的要求也不能算成后来新增的。
+    later = set()
+    if len(requests) > 1:
+        actions, edits = zip(*requests[1:])
+        later = _evidence("\n".join(actions), "\n".join(edits)) - initial
+    condense(initial)
+    condense(later)
     selected = []
-    for _, _, maximum, rules in _GROUPS:
-        parts = []
-        for phrase, rule in rules:
-            if rule.search(text):
-                parts.append(phrase)
-                if len(parts) == maximum:
-                    break
-        selected.append(parts)
+    for prefix, _, maximum, phrases in CONTEXT_TEMPLATES:
+        available = later if prefix == "后续要求" else initial
+        selected.append([phrase for phrase in phrases if phrase in available][:maximum])
 
     def render():
-        return "".join(prefix + joiner.join(parts) + "。" for parts, (prefix, joiner, _, _) in zip(selected, _GROUPS)
-                       if parts)
+        return "".join(prefix + joiner.join(parts) + "。"
+                       for parts, (prefix, joiner, _, _) in zip(selected, CONTEXT_TEMPLATES) if parts)
 
     story = render()
     # 优先保留每一组的核心条件，不从短语中间裁剪。
-    for i in (1, 0, 2, 1):
-        if len(story) <= _LIMIT:
-            break
-        if len(selected[i]) > 1:
-            selected[i].pop()
-            story = render()
+    while len(story) > _LIMIT and max(map(len, selected)) > 1:
+        max(selected, key=len).pop()
+        story = render()
     return story if valid_context(story) else ""
+
+
+def describe_context(raw: dict) -> str:
+    """仅描述可证实的要求。未观察到具体关系时留空。"""
+    return context_from_requests(_instructions(raw))

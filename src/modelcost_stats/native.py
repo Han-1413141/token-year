@@ -9,6 +9,7 @@ from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from statistics import median
 
+from .action_evidence import command_action
 from .adapters import _Codex, _codex_counts, _content, _instant, _kind
 from . import cadence, phases
 
@@ -69,6 +70,8 @@ _add("subagent_token_share", "子代理用量占比", "子代理已归属用量�
 class Signals:
     values: dict
     continuation: bool = False
+    # Session-wide counts cannot tell us whether the last answer was delivered.
+    last_final: bool = False
 
 
 def features(raw):
@@ -167,9 +170,10 @@ def _tool(event, item, counts):
                 if change.get("type") == action:
                     counts["patch_" + action + "s"] += 1
     tool = {"kind": kind, "status": status, "cost_usd": None}
-    # Local action labels are independent of the argument/path contents.
     if typ in ("FileChange", "ImageView"):
         tool["_action"] = "edit" if typ == "FileChange" else "view"
+    elif typ == "CommandExecution" and (action := command_action(item)):
+        tool["_action"] = action
     if kind == "other":
         if typ == "McpToolCall":
             tool["_family"] = "computer" if "cua_repl" in str(item.get("server", "")).lower() else "mcp"
@@ -308,7 +312,9 @@ def task(turns, *, continuation=False, family=None, branches=None, previous=None
     values.update(followup_evidence.adjacency(turns, incomplete=incomplete))
     first = next((m for m in messages if m["role"] == "user"), {})
     raw = {"messages": messages, "calls": calls, "tools": tools, "status": "unknown", "mode": "agent",
-           "started_at": turns[0].start.isoformat(), "_codex": Signals(values, continuation or first.get("_answer", False)),
+           "started_at": turns[0].start.isoformat(),
+           "_codex": Signals(values, continuation or first.get("_answer", False),
+                             last_final=followup_evidence._final(turns[-1])),
            "usage_incomplete": bool(incomplete or counts["usage_discontinuities"] or counts["turns_open"]
                                     or any(not t.calls or not t.observed for t in turns)
                                     or any(c["model"] == "unknown" or "input_tokens" not in c
