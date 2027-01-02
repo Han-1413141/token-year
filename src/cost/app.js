@@ -78,7 +78,7 @@
   $('#historyLink').onclick = () => watchHistory();
   $('#valueLink').textContent = 'ModelCost   /   ' + window.YearValueText[lang].lab + '   ↗';
   $('#valueLink').onclick = () => window.YearValue.open(cost, { origin: boardOrigin });
-  $('#valueLink').after(window.YearValue.caption());
+  $('#valueLink').after(window.YearValue.researchInvitation(boardOrigin));
   $('main.wrap').prepend(window.YearValue.invitation(boardOrigin));
   $('main.wrap').append(window.YearValue.invitation(boardOrigin, true));
   if (cost.monitor) {

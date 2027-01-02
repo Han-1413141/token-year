@@ -275,6 +275,17 @@ window.YearValueText = {
       "spread": "类别分布",
       "scope": "参与比较的首问需要同时识别类别和复杂度。"
     },
+    "study": {
+      "title": "同样的任务，哪个模型更划算？",
+      "why": "有的模型一次就通过，有的要改五次。分享脱敏摘要，帮我们把失败和重试也算进去，比较不同模型做成同类任务的成本。",
+      "see": "不用上传，先看各组已有的费用、重试和验收数据。",
+      "control": "你可以删改脱敏摘要，也可以只交分组统计。确认后才上传，仅用于非公开研究。原始对话、代码和完整年报留在本机。",
+      "receipt": "提交成功后，回执会显示组数和向下取整后的记录数。保留本浏览器的网站数据，就能整份替换或撤回。",
+      "preview": "预览统计与可选摘要",
+      "guide": "查看上传步骤",
+      "manual": "这里无法自动载入统计。下一页可查看生成方法，或选择本机的 modelcost-summary.json。",
+      "details": "提交前还要检查什么？会影响年榜吗？"
+    },
     "mission": {
       "title": "为什么做 ModelCost",
       "research": "预览 789 项统计与任务摘要",
@@ -293,7 +304,7 @@ window.YearValueText = {
       "preview": "先在浏览器里核对分组统计和脱敏任务摘要，确认后才会提交。",
       "briefNote": "也可以只提交分组统计。移除全部摘要后，提交内容将不含文字。",
       "briefPrivacy": "不要粘贴对话、代码、密钥、路径、链接或账号。自动检查可能漏掉敏感信息。",
-      "studyScope": "提交的资料只用于非公开研究。你可以替换或撤回整份资料，不影响年榜。"
+      "studyScope": "参与完全自愿，不影响年榜。ModelCost 会收到分组统计和你保留的文字，仅用于非公开研究。请核对待发送的 JSON，删去人名、客户名和内部项目名。你可以替换或撤回整份资料。"
     },
     "githubAccount": "GitHub 账号",
     "peersIntro": "想看看自己的使用习惯和别人有什么不同，可以从年报里挑几项数字来比。参加对比不会让你出现在公开年榜上。",
@@ -594,6 +605,17 @@ window.YearValueText = {
       "top": "主要類別",
       "spread": "類別分布",
       "scope": "首次提問的類別和複雜度都能判定，才會納入比較。"
+    },
+    "study": {
+      "title": "做同一件事，哪個模型比較划算？",
+      "why": "有的模型一次就通過，有的要改五次。分享去除敏感資訊的摘要，幫我們把失敗和重試也算進去，比較不同模型完成同類任務的成本。",
+      "see": "不用上傳，就能預覽各組已有的費用、重試及驗收資料。",
+      "control": "對話原文、程式碼和完整年報留在本機。你可以修改或刪除摘要，也可以只提供分組統計。核對後按下確認才會送出。",
+      "receipt": "送出成功後，回執會顯示組數及向下取整的紀錄筆數。請保留這個瀏覽器的網站資料，方便日後整份替換或撤回。",
+      "preview": "預覽統計與選填摘要",
+      "guide": "查看上傳步驟",
+      "manual": "無法在此自動載入統計。下一頁可查看產生方式，或選取本機的 modelcost-summary.json。",
+      "details": "送出前的隱私檢查"
     },
     "mission": {
       "title": "為什麼做 ModelCost",
@@ -914,6 +936,17 @@ window.YearValueText = {
       "spread": "Category distribution",
       "scope": "An initial request is included in the comparison only if both its category and complexity are identified."
     },
+    "study": {
+      "title": "Which model costs less to finish the job?",
+      "why": "One model might need five tries where another needs one. Share a redacted summary to help ModelCost compare the cost of similar tasks, including failed attempts and retries.",
+      "see": "Preview available costs, retries and acceptance results by group without submitting anything.",
+      "control": "Your original chats, code and full report stay on your device. Edit or remove summaries, or share grouped counts alone. Nothing is submitted until you confirm.",
+      "receipt": "Your receipt shows the number of groups and the rounded-down record count. Keep this browser’s site data to replace or withdraw the submission.",
+      "preview": "Preview before sharing",
+      "guide": "How to participate",
+      "manual": "Statistics can’t load automatically here. The next page explains how to create or open modelcost-summary.json.",
+      "details": "Privacy checks before you submit"
+    },
     "mission": {
       "title": "Why we built ModelCost",
       "research": "Preview 789 metrics and task summaries",
@@ -1232,6 +1265,17 @@ window.YearValueText = {
       "top": "Categorías principales",
       "spread": "Distribución por categoría",
       "scope": "Solo se comparan las solicitudes iniciales cuya categoría y complejidad se hayan identificado."
+    },
+    "study": {
+      "title": "¿Cuánto cuesta realmente completar una tarea con éxito?",
+      "why": "Comparte un resumen sin datos sensibles para que ModelCost pueda comparar los costes de distintos modelos en tareas similares, incluidos los reintentos y los fallos.",
+      "see": "La vista previa muestra los costes, los reintentos y las estadísticas de aceptación de cada grupo con registros. Si faltan datos, algunos campos pueden quedar vacíos.",
+      "control": "Las conversaciones y el código se quedan en tu dispositivo. Puedes editar o eliminar los resúmenes o enviar solo los recuentos por grupo. No se envía nada hasta que lo confirmes.",
+      "receipt": "El comprobante indica el número de grupos y el número aproximado de registros. Conserva los datos de este sitio en este navegador para poder sustituir o retirar tu envío.",
+      "preview": "Vista previa antes de compartir",
+      "guide": "Cómo participar",
+      "manual": "Aquí no se pueden cargar las estadísticas automáticamente. En la página siguiente puedes ver cómo generar modelcost-summary.json o seleccionar el archivo en tu dispositivo.",
+      "details": "Privacidad y revisión antes del envío"
     },
     "mission": {
       "title": "Por qué creamos ModelCost",
@@ -1552,6 +1596,17 @@ window.YearValueText = {
       "spread": "श्रेणी के अनुसार वितरण",
       "scope": "तुलना में सिर्फ़ वे शुरुआती अनुरोध शामिल होते हैं जिनकी श्रेणी और जटिलता दोनों तय हो चुकी हैं।"
     },
+    "study": {
+      "title": "एक काम सफलतापूर्वक पूरा करने में असल में कितना खर्च आता है?",
+      "why": "संवेदनशील जानकारी हटाकर सारांश साझा करें। इससे ModelCost को मिलते-जुलते कामों पर अलग-अलग मॉडलों के खर्च की तुलना करने में मदद मिलेगी। इसमें दोबारा किए गए और असफल प्रयासों का खर्च भी शामिल है।",
+      "see": "पूर्वावलोकन में हर समूह के लिए दर्ज खर्च, दोबारा किए गए प्रयासों और स्वीकृति के आँकड़े देखें। जहाँ डेटा नहीं है, वहाँ जगह खाली रह सकती है।",
+      "control": "चैट और कोड आपके डिवाइस पर ही रहते हैं। सारांश बदलें या हटाएँ, या सिर्फ़ समूहवार गिनती भेजें। आपकी पुष्टि के बाद ही डेटा भेजा जाएगा।",
+      "receipt": "रसीद में समूहों की संख्या और रिकॉर्ड की अनुमानित संख्या दिखती है। भेजा गया डेटा बदलने या वापस लेने के लिए इस ब्राउज़र में इस साइट का डेटा न मिटाएँ।",
+      "preview": "साझा करने से पहले देखें",
+      "guide": "भाग कैसे लें",
+      "manual": "यहाँ आँकड़े अपने आप लोड नहीं हो सकते। अगले पन्ने पर फ़ाइल बनाने का तरीका देखें या अपने डिवाइस से modelcost-summary.json चुनें।",
+      "details": "गोपनीयता और भेजने से पहले की जाँच"
+    },
     "mission": {
       "title": "हमने ModelCost क्यों बनाया",
       "research": "789 फ़ील्ड का पूर्वावलोकन",
@@ -1870,6 +1925,17 @@ window.YearValueText = {
       "top": "الفئات الرئيسية",
       "spread": "التوزيع حسب الفئة",
       "scope": "لا يدخل الطلب الأول في المقارنة إلا إذا حُدّدت فئته ودرجة تعقيده معًا."
+    },
+    "study": {
+      "title": "كم يكلّف إنجاز مهمة بنجاح فعلاً؟",
+      "why": "شارك ملخصًا حُذفت منه المعلومات الحساسة لتساعد ModelCost على مقارنة تكاليف النماذج المختلفة في مهام متشابهة، بما فيها تكلفة إعادة المحاولة والمحاولات الفاشلة.",
+      "see": "تعرض المعاينة إحصاءات التكاليف وإعادة المحاولة والقبول للمجموعات التي تتضمن سجلات. قد تبقى بعض الخانات فارغة عند غياب البيانات.",
+      "control": "تبقى المحادثات والشفرة على جهازك. يمكنك تعديل الملخصات أو حذفها أو إرسال الأعداد فقط لكل مجموعة. لن يُرسل شيء قبل تأكيدك.",
+      "receipt": "يُظهر الإيصال عدد المجموعات والعدد التقريبي للسجلات. احتفظ ببيانات الموقع في هذا المتصفح لتتمكن من استبدال ما أرسلته أو سحبه.",
+      "preview": "معاينة قبل المشاركة",
+      "guide": "كيفية المشاركة",
+      "manual": "يتعذر تحميل الإحصاءات تلقائيًا هنا. في الصفحة التالية يمكنك معرفة طريقة إنشاء ملف modelcost-summary.json أو اختياره من جهازك.",
+      "details": "الخصوصية والمراجعة قبل الإرسال"
     },
     "mission": {
       "title": "لماذا طوّرنا ModelCost؟",
@@ -2190,6 +2256,17 @@ window.YearValueText = {
       "spread": "Répartition par catégorie",
       "scope": "Seules les demandes initiales dont la catégorie et la complexité ont toutes deux été déterminées entrent dans la comparaison."
     },
+    "study": {
+      "title": "Combien coûte vraiment une tâche réussie ?",
+      "why": "Partagez un résumé sans données sensibles pour aider ModelCost à comparer les coûts de différents modèles sur des tâches similaires, en tenant compte des nouvelles tentatives et des échecs.",
+      "see": "L’aperçu présente les coûts, les nouvelles tentatives et les statistiques de validation de chaque groupe avec des enregistrements. Certains champs peuvent rester vides si des données manquent.",
+      "control": "Vos conversations et votre code restent sur votre appareil. Vous pouvez modifier ou supprimer les résumés ou envoyer uniquement les décomptes par groupe. Rien n’est envoyé sans votre confirmation.",
+      "receipt": "Le reçu indique le nombre de groupes et le nombre approximatif d’enregistrements. Conservez les données de ce site dans ce navigateur pour pouvoir remplacer ou retirer votre envoi.",
+      "preview": "Aperçu avant partage",
+      "guide": "Comment participer",
+      "manual": "Le chargement automatique des statistiques est impossible ici. À la page suivante, vous pouvez voir comment générer modelcost-summary.json ou le sélectionner sur votre appareil.",
+      "details": "Confidentialité et vérifications avant envoi"
+    },
     "mission": {
       "title": "Pourquoi nous avons créé ModelCost",
       "research": "Aperçu des 789 champs",
@@ -2508,6 +2585,17 @@ window.YearValueText = {
       "top": "প্রধান ধরন",
       "spread": "ধরন অনুযায়ী বণ্টন",
       "scope": "শুধু যেসব প্রথম অনুরোধের ধরন ও জটিলতা দুটোই নির্ধারিত হয়েছে, সেগুলো তুলনায় অন্তর্ভুক্ত হয়।"
+    },
+    "study": {
+      "title": "একটা কাজ সফলভাবে শেষ করতে আসলে কত খরচ হয়?",
+      "why": "সংবেদনশীল তথ্য বাদ দিয়ে সারাংশ শেয়ার করুন। এতে একই ধরনের কাজে বিভিন্ন মডেলের খরচ তুলনা করতে ModelCost-এর সুবিধা হবে। আবার চেষ্টা করলে বা চেষ্টা ব্যর্থ হলে যে খরচ হয়, তাও ধরা হয়।",
+      "see": "প্রিভিউতে দলভিত্তিক খরচ, পুনরায় চেষ্টা আর ফলাফল গ্রহণের নথিভুক্ত পরিসংখ্যান দেখুন। তথ্য না থাকলে কিছু ঘর ফাঁকা থাকতে পারে।",
+      "control": "চ্যাট আর কোড আপনার ডিভাইসেই থাকে। সারাংশ বদলাতে বা মুছতে পারেন। চাইলে শুধু দলভিত্তিক সংখ্যা পাঠান। আপনি নিশ্চিত করলেই কেবল তথ্য পাঠানো হবে।",
+      "receipt": "রসিদে দলের সংখ্যা আর রেকর্ডের আনুমানিক সংখ্যা দেখানো হয়। জমা দেওয়া তথ্য বদলাতে বা ফিরিয়ে নিতে এই ব্রাউজারে সাইটটির ডেটা মুছবেন না।",
+      "preview": "শেয়ার করার আগে দেখে নিন",
+      "guide": "কীভাবে অংশ নেবেন",
+      "manual": "এখানে পরিসংখ্যান স্বয়ংক্রিয়ভাবে লোড করা যায় না। পরের পাতায় ফাইল তৈরির পদ্ধতি দেখুন বা আপনার ডিভাইস থেকে modelcost-summary.json বেছে নিন।",
+      "details": "গোপনীয়তা ও জমা দেওয়ার আগে যাচাই"
     },
     "mission": {
       "title": "কেন আমরা ModelCost তৈরি করেছি",
@@ -2828,6 +2916,17 @@ window.YearValueText = {
       "spread": "Distribuição por categoria",
       "scope": "Só entram na comparação as solicitações iniciais cuja categoria e complexidade foram identificadas."
     },
+    "study": {
+      "title": "Quanto custa de fato concluir uma tarefa com sucesso?",
+      "why": "Compartilhe um resumo sem dados sensíveis para ajudar o ModelCost a comparar os custos de diferentes modelos em tarefas semelhantes, incluindo novas tentativas e falhas.",
+      "see": "A prévia mostra os custos, as novas tentativas e as estatísticas de aceitação de cada grupo com registros. Alguns campos podem ficar em branco se faltarem dados.",
+      "control": "As conversas e o código ficam no seu dispositivo. Você pode editar ou excluir os resumos ou enviar só as contagens por grupo. Nada é enviado sem sua confirmação.",
+      "receipt": "O comprovante mostra a quantidade de grupos e o número aproximado de registros. Mantenha os dados deste site neste navegador para poder substituir ou retirar sua contribuição.",
+      "preview": "Ver antes de compartilhar",
+      "guide": "Como participar",
+      "manual": "Não é possível carregar as estatísticas automaticamente aqui. Na próxima página, veja como gerar o arquivo modelcost-summary.json ou selecione-o no seu dispositivo.",
+      "details": "Privacidade e revisão antes do envio"
+    },
     "mission": {
       "title": "Por que criamos o ModelCost",
       "research": "Prévia dos 789 campos",
@@ -3146,6 +3245,17 @@ window.YearValueText = {
       "top": "Основные категории",
       "spread": "Распределение по категориям",
       "scope": "В сравнении участвуют только первые запросы, для которых определены и категория, и сложность."
+    },
+    "study": {
+      "title": "Во сколько на самом деле обходится успешное выполнение задачи?",
+      "why": "Поделитесь сводкой без конфиденциальных данных. Это поможет ModelCost сравнить затраты на схожие задачи у разных моделей с учётом повторных попыток и неудач.",
+      "see": "В предпросмотре видна статистика затрат, повторных попыток и приёмки по группам с записями. Поля без данных могут остаться пустыми.",
+      "control": "Чаты и код остаются на вашем устройстве. Сводки можно изменить или удалить. Можно отправить только счётчики по группам. Без вашего подтверждения ничего не отправится.",
+      "receipt": "В квитанции указаны число групп и примерное число записей. Сохраните данные сайта в этом браузере, чтобы заменить или отозвать отправленные данные.",
+      "preview": "Просмотр перед отправкой",
+      "guide": "Как участвовать",
+      "manual": "Здесь нельзя загрузить статистику автоматически. На следующей странице можно узнать, как создать файл modelcost-summary.json, или выбрать его на устройстве.",
+      "details": "Конфиденциальность и проверка перед отправкой"
     },
     "mission": {
       "title": "Зачем мы создали ModelCost",
@@ -3466,6 +3576,17 @@ window.YearValueText = {
       "spread": "Distribusi kategori",
       "scope": "Perbandingan hanya mencakup permintaan pertama yang kategori dan kompleksitasnya sama-sama teridentifikasi."
     },
+    "study": {
+      "title": "Berapa biaya sebenarnya untuk menuntaskan satu tugas?",
+      "why": "Bagikan ringkasan yang informasi sensitifnya sudah disamarkan untuk membantu ModelCost membandingkan biaya berbagai model pada tugas serupa. Biaya percobaan ulang dan percobaan yang gagal juga dihitung.",
+      "see": "Pratinjau menampilkan biaya, jumlah percobaan ulang, dan statistik penerimaan untuk tiap grup yang memiliki catatan. Kolom tanpa data bisa kosong.",
+      "control": "Percakapan dan kode tetap di perangkat Anda. Anda bisa mengubah atau menghapus ringkasan, atau hanya mengirim jumlah data per grup. Tidak ada yang dikirim sebelum Anda mengonfirmasi.",
+      "receipt": "Bukti penerimaan menampilkan jumlah grup dan perkiraan jumlah catatan. Jangan hapus data situs di peramban ini agar Anda bisa mengganti atau menarik kembali kiriman.",
+      "preview": "Pratinjau sebelum berbagi",
+      "guide": "Cara berpartisipasi",
+      "manual": "Statistik tidak dapat dimuat otomatis di sini. Di halaman berikutnya, lihat cara membuat berkas atau pilih modelcost-summary.json dari perangkat Anda.",
+      "details": "Privasi dan pemeriksaan sebelum mengirim"
+    },
     "mission": {
       "title": "Mengapa kami membuat ModelCost",
       "research": "Pratinjau 789 kolom",
@@ -3784,6 +3905,17 @@ window.YearValueText = {
       "top": "اہم اقسام",
       "spread": "اقسام کی تقسیم",
       "scope": "موازنے میں صرف وہ پہلے سوالات شامل ہوتے ہیں جن کی قسم اور پیچیدگی دونوں معلوم ہوں۔"
+    },
+    "study": {
+      "title": "کسی کام کو کامیابی سے مکمل کرنے کی اصل لاگت کیا ہے؟",
+      "why": "حساس معلومات ہٹا کر خلاصہ شیئر کریں تاکہ ModelCost ملتے جلتے کاموں پر مختلف ماڈلز کی لاگت کا موازنہ کر سکے۔ اس میں دوبارہ کی گئی کوششوں اور ناکام کوششوں کی لاگت بھی شامل ہے۔",
+      "see": "پیش منظر میں ریکارڈ والے گروپوں کی لاگت، دوبارہ کی گئی کوششوں اور منظوری کے اعداد و شمار دیکھیں۔ ڈیٹا نہ ہو تو کچھ خانے خالی رہ سکتے ہیں۔",
+      "control": "گفتگو اور کوڈ آپ کے آلے پر ہی رہتے ہیں۔ آپ خلاصوں میں ترمیم کر سکتے ہیں، انہیں ہٹا سکتے ہیں یا ہر گروپ کے لیے صرف گنتی بھیج سکتے ہیں۔ آپ کی تصدیق تک کچھ بھی نہیں بھیجا جائے گا۔",
+      "receipt": "رسید پر گروپوں کی تعداد اور ریکارڈز کی اندازاً تعداد درج ہوتی ہے۔ بھیجی ہوئی معلومات بدلنے یا واپس لینے کے لیے اس براؤزر میں سائٹ کا ڈیٹا محفوظ رکھیں۔",
+      "preview": "شیئر کرنے سے پہلے دیکھیں",
+      "guide": "حصہ لینے کا طریقہ",
+      "manual": "یہاں اعداد و شمار خودکار طور پر لوڈ نہیں ہو سکتے۔ اگلے صفحے پر modelcost-summary.json فائل بنانے کا طریقہ دیکھیں یا اپنے آلے سے یہ فائل منتخب کریں۔",
+      "details": "رازداری اور بھیجنے سے پہلے جانچ"
     },
     "mission": {
       "title": "ہم نے ModelCost کیوں بنایا؟",
@@ -4104,6 +4236,17 @@ window.YearValueText = {
       "spread": "Verteilung nach Kategorie",
       "scope": "Für den Vergleich zählen nur Erstanfragen, bei denen sowohl die Kategorie als auch die Komplexität erkannt wurden."
     },
+    "study": {
+      "title": "Was kostet eine erfolgreich erledigte Aufgabe wirklich?",
+      "why": "Teile eine um sensible Daten bereinigte Zusammenfassung. So kann ModelCost die Kosten verschiedener Modelle bei ähnlichen Aufgaben vergleichen und dabei auch Wiederholungsversuche und Fehlschläge berücksichtigen.",
+      "see": "Die Vorschau zeigt für jede Gruppe mit Einträgen die Kosten, Wiederholungsversuche und Abnahmestatistiken. Bei fehlenden Daten können Felder leer bleiben.",
+      "control": "Deine Gespräche und dein Code bleiben auf deinem Gerät. Du kannst Zusammenfassungen bearbeiten oder löschen. Du kannst auch nur die Zählwerte je Gruppe senden. Ohne deine Bestätigung wird nichts gesendet.",
+      "receipt": "Dein Beleg zeigt die Anzahl der Gruppen und die ungefähre Anzahl der Datensätze. Bewahre die Daten dieser Website in diesem Browser auf, damit du deinen Beitrag ersetzen oder zurückziehen kannst.",
+      "preview": "Vorschau vor dem Teilen",
+      "guide": "So machst du mit",
+      "manual": "Hier lassen sich Statistiken nicht automatisch laden. Auf der nächsten Seite kannst du nachlesen, wie du modelcost-summary.json erstellst, oder die Datei auf deinem Gerät auswählen.",
+      "details": "Datenschutz und Prüfung vor dem Senden"
+    },
     "mission": {
       "title": "Warum wir ModelCost entwickelt haben",
       "research": "Vorschau auf 789 Felder",
@@ -4422,6 +4565,17 @@ window.YearValueText = {
       "top": "主な種類",
       "spread": "種類別の分布",
       "scope": "初回依頼のうち、タスクの種類と複雑さの両方を判定できたものだけを比較します。"
+    },
+    "study": {
+      "title": "タスクを1件成功させるのに、実際いくらかかる？",
+      "why": "機密情報を伏せた要約を共有すると、ModelCost が似たタスクでモデルごとの費用を比較できます。再試行や失敗にかかった費用も含めます。",
+      "see": "プレビューでは、記録のあるグループごとに費用、再試行回数、合否の集計を確認できます。データのない項目は空欄になることがあります。",
+      "control": "チャットとコードは端末に残ります。要約は編集や削除ができ、グループごとの件数だけを送ることもできます。確認するまで何も送信されません。",
+      "receipt": "受付票にはグループ数とおおよその記録件数が表示されます。送信内容を差し替えたり撤回したりするには、このブラウザのサイトデータを残しておいてください。",
+      "preview": "共有前にプレビュー",
+      "guide": "参加方法",
+      "manual": "ここでは統計を自動で読み込めません。次のページで作成方法を確認するか、端末内の modelcost-summary.json を選んでください。",
+      "details": "プライバシーと送信前の確認"
     },
     "mission": {
       "title": "ModelCost を作った理由",
@@ -4742,6 +4896,17 @@ window.YearValueText = {
       "spread": "ਕਿਸਮਾਂ ਅਨੁਸਾਰ ਵੰਡ",
       "scope": "ਤੁਲਨਾ ਵਿੱਚ ਸਿਰਫ਼ ਉਹ ਪਹਿਲੇ ਸਵਾਲ ਸ਼ਾਮਲ ਹਨ ਜਿਨ੍ਹਾਂ ਦੀ ਕਿਸਮ ਅਤੇ ਗੁੰਝਲਤਾ ਦੋਵਾਂ ਦੀ ਪਛਾਣ ਹੋਈ ਹੈ।"
     },
+    "study": {
+      "title": "ਇੱਕ ਕੰਮ ਸਫਲਤਾਪੂਰਵਕ ਪੂਰਾ ਕਰਨ ’ਤੇ ਅਸਲ ਵਿੱਚ ਕਿੰਨਾ ਖ਼ਰਚ ਆਉਂਦਾ ਹੈ?",
+      "why": "ਸੰਵੇਦਨਸ਼ੀਲ ਜਾਣਕਾਰੀ ਹਟਾ ਕੇ ਸਾਰ ਸਾਂਝਾ ਕਰੋ। ਇਸ ਨਾਲ ModelCost ਨੂੰ ਮਿਲਦੇ-ਜੁਲਦੇ ਕੰਮਾਂ ਲਈ ਵੱਖ-ਵੱਖ ਮਾਡਲਾਂ ਦੇ ਖ਼ਰਚਿਆਂ ਦੀ ਤੁਲਨਾ ਕਰਨ ਵਿੱਚ ਮਦਦ ਮਿਲੇਗੀ। ਇਸ ਵਿੱਚ ਦੁਬਾਰਾ ਕੀਤੀਆਂ ਅਤੇ ਨਾਕਾਮ ਕੋਸ਼ਿਸ਼ਾਂ ਦਾ ਖ਼ਰਚ ਵੀ ਸ਼ਾਮਲ ਹੈ।",
+      "see": "ਝਲਕ ਵਿੱਚ ਹਰ ਸਮੂਹ ਦੇ ਦਰਜ ਕੀਤੇ ਖ਼ਰਚੇ, ਮੁੜ ਕੀਤੀਆਂ ਕੋਸ਼ਿਸ਼ਾਂ ਤੇ ਮਨਜ਼ੂਰੀ ਦੇ ਅੰਕੜੇ ਦੇਖੋ। ਡਾਟਾ ਨਾ ਹੋਣ ’ਤੇ ਕੁਝ ਖਾਨੇ ਖਾਲੀ ਰਹਿ ਸਕਦੇ ਹਨ।",
+      "control": "ਚੈਟ ਤੇ ਕੋਡ ਤੁਹਾਡੇ ਡਿਵਾਈਸ ’ਤੇ ਹੀ ਰਹਿੰਦੇ ਹਨ। ਸਾਰ ਬਦਲੋ ਜਾਂ ਹਟਾਓ, ਜਾਂ ਸਿਰਫ਼ ਹਰ ਸਮੂਹ ਦੀ ਗਿਣਤੀ ਭੇਜੋ। ਤੁਹਾਡੀ ਪੁਸ਼ਟੀ ਤੋਂ ਬਾਅਦ ਹੀ ਡਾਟਾ ਭੇਜਿਆ ਜਾਵੇਗਾ।",
+      "receipt": "ਰਸੀਦ ’ਤੇ ਸਮੂਹਾਂ ਦੀ ਗਿਣਤੀ ਅਤੇ ਰਿਕਾਰਡਾਂ ਦੀ ਅੰਦਾਜ਼ਨ ਗਿਣਤੀ ਦਿਖਾਈ ਜਾਂਦੀ ਹੈ। ਭੇਜਿਆ ਡਾਟਾ ਬਦਲਣ ਜਾਂ ਵਾਪਸ ਲੈਣ ਲਈ ਇਸ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚੋਂ ਇਸ ਸਾਈਟ ਦਾ ਡਾਟਾ ਨਾ ਮਿਟਾਓ।",
+      "preview": "ਸਾਂਝਾ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਦੇਖੋ",
+      "guide": "ਹਿੱਸਾ ਕਿਵੇਂ ਲੈਣਾ ਹੈ",
+      "manual": "ਇੱਥੇ ਅੰਕੜੇ ਆਪਣੇ ਆਪ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕਦੇ। ਅਗਲੇ ਪੰਨੇ ’ਤੇ ਫ਼ਾਈਲ ਬਣਾਉਣ ਦਾ ਤਰੀਕਾ ਦੇਖੋ ਜਾਂ ਆਪਣੇ ਡਿਵਾਈਸ ਤੋਂ modelcost-summary.json ਚੁਣੋ।",
+      "details": "ਪਰਦੇਦਾਰੀ ਤੇ ਭੇਜਣ ਤੋਂ ਪਹਿਲਾਂ ਦੀ ਜਾਂਚ"
+    },
     "mission": {
       "title": "ਅਸੀਂ ModelCost ਕਿਉਂ ਬਣਾਇਆ?",
       "research": "789 ਖੇਤਰਾਂ ਦੀ ਝਲਕ",
@@ -5060,6 +5225,17 @@ window.YearValueText = {
       "top": "प्रमुख प्रकार",
       "spread": "प्रकारानुसार वितरण",
       "scope": "प्रकार आणि गुंतागुंत या दोन्हींची ओळख पटलेले पहिले प्रश्नच तुलनेत समाविष्ट होतात."
+    },
+    "study": {
+      "title": "एखादं काम यशस्वीपणे पूर्ण करायला प्रत्यक्षात किती खर्च येतो?",
+      "why": "संवेदनशील माहिती काढून सारांश शेअर करा. यामुळे सारख्याच प्रकारच्या कामांसाठी वेगवेगळ्या मॉडेलना येणाऱ्या खर्चाची तुलना करायला ModelCost ला मदत होईल. यात पुन्हा केलेल्या आणि अयशस्वी प्रयत्नांचाही खर्च धरला जातो.",
+      "see": "पूर्वावलोकनात गटनिहाय खर्च, पुन्हा केलेले प्रयत्न आणि निकालांच्या स्वीकृतीची नोंदलेली आकडेवारी पाहा. माहिती नसलेले काही रकाने रिकामे असू शकतात.",
+      "control": "चॅट आणि कोड तुमच्या डिव्हाइसवरच राहतात. सारांश बदला किंवा काढून टाका. हवं तर फक्त गटनिहाय संख्या पाठवा. तुम्ही पुष्टी केल्यावरच माहिती पाठवली जाईल.",
+      "receipt": "पावतीवर गटांची संख्या आणि नोंदींची अंदाजे संख्या दिसते. पाठवलेली माहिती बदलण्यासाठी किंवा मागे घेण्यासाठी या ब्राउझरमधील या साइटचा डेटा मिटवू नका.",
+      "preview": "शेअर करण्यापूर्वी पाहा",
+      "guide": "सहभागी कसं व्हायचं",
+      "manual": "इथे आकडेवारी आपोआप लोड होऊ शकत नाही. पुढच्या पानावर फाइल कशी तयार करायची ते पाहा किंवा तुमच्या डिव्हाइसवरील modelcost-summary.json निवडा.",
+      "details": "गोपनीयता आणि पाठवण्यापूर्वीची तपासणी"
     },
     "mission": {
       "title": "आम्ही ModelCost का तयार केले?",
@@ -5380,6 +5556,17 @@ window.YearValueText = {
       "spread": "రకాలవారీగా పంపిణీ",
       "scope": "పని రకం, సంక్లిష్టత రెండూ గుర్తించిన మొదటి ప్రశ్నలను మాత్రమే పోలికలో చేర్చుతాం."
     },
+    "study": {
+      "title": "ఒక పనిని విజయవంతంగా పూర్తి చేయడానికి అసలు ఖర్చెంత?",
+      "why": "గోప్య వివరాలు తొలగించిన సారాంశాన్ని పంచుకోండి. ఒకే తరహా పనులకు వేర్వేరు మోడళ్ల ఖర్చులను పోల్చడానికి ఇది ModelCostకు తోడ్పడుతుంది. మళ్లీ చేసిన ప్రయత్నాల ఖర్చూ, విఫలమైన ప్రయత్నాల ఖర్చూ లెక్కలోకి వస్తాయి.",
+      "see": "ముందస్తు వీక్షణలో రికార్డులున్న ప్రతి సమూహానికి ఖర్చు, మళ్లీ చేసిన ప్రయత్నాలు, ఆమోదాల గణాంకాలు చూడవచ్చు. సమాచారం లేని అంశాలు ఖాళీగా ఉండవచ్చు.",
+      "control": "చాట్‌లు, కోడ్ మీ పరికరంలోనే ఉంటాయి. సారాంశాలను మార్చవచ్చు లేదా తొలగించవచ్చు. కావాలంటే సమూహాల వారీగా లెక్కలు మాత్రమే పంపవచ్చు. మీరు నిర్ధారించే వరకు ఏదీ పంపరు.",
+      "receipt": "రసీదులో సమూహాల సంఖ్య, సుమారుగా ఎన్ని రికార్డులు ఉన్నాయో కనిపిస్తాయి. పంపిన వివరాలను మార్చాలన్నా వెనక్కి తీసుకోవాలన్నా ఈ బ్రౌజర్‌లో ఈ సైట్ డేటాను తొలగించకండి.",
+      "preview": "పంచుకునే ముందు చూడండి",
+      "guide": "ఎలా పాల్గొనాలి?",
+      "manual": "ఇక్కడ గణాంకాలు వాటంతట అవే లోడ్ కావు. తర్వాతి పేజీలో modelcost-summary.json ఎలా సృష్టించాలో చూడవచ్చు లేదా మీ పరికరం నుంచి ఆ ఫైల్‌ను ఎంచుకోవచ్చు.",
+      "details": "గోప్యత, పంపే ముందు తనిఖీలు"
+    },
     "mission": {
       "title": "మేము ModelCost ఎందుకు రూపొందించాం?",
       "research": "789 ఫీల్డ్‌ల ప్రివ్యూ",
@@ -5698,6 +5885,17 @@ window.YearValueText = {
       "top": "Başlıca türler",
       "spread": "Tür dağılımı",
       "scope": "Karşılaştırmaya yalnızca hem türü hem de karmaşıklığı belirlenmiş ilk sorular dahil edilir."
+    },
+    "study": {
+      "title": "Bir görevi başarıyla tamamlamanın gerçek maliyeti ne?",
+      "why": "Hassas bilgileri çıkarılmış bir özet paylaşarak ModelCost’un benzer görevlerde farklı modellerin maliyetlerini karşılaştırmasına yardımcı olun. Tekrar denemelerin ve başarısız girişimlerin maliyeti de hesaba katılır.",
+      "see": "Önizlemede kayıt içeren grupların maliyet, tekrar deneme ve kabul istatistiklerini görebilirsiniz. Veri olmayan alanlar boş kalabilir.",
+      "control": "Sohbetler ve kod cihazınızda kalır. Özetleri düzenleyebilir, kaldırabilir veya yalnızca gruplara göre sayıları gönderebilirsiniz. Onayınız olmadan hiçbir şey gönderilmez.",
+      "receipt": "Gönderim belgesinde grup sayısı ve yaklaşık kayıt sayısı görünür. Gönderinizi değiştirebilmek veya geri çekebilmek için bu tarayıcıdaki site verilerini saklayın.",
+      "preview": "Paylaşmadan önce önizle",
+      "guide": "Nasıl katılırım?",
+      "manual": "İstatistikler burada otomatik olarak yüklenemiyor. Sonraki sayfada modelcost-summary.json dosyasını nasıl oluşturacağınızı öğrenebilir veya dosyayı cihazınızdan seçebilirsiniz.",
+      "details": "Gizlilik ve gönderim öncesi kontrol"
     },
     "mission": {
       "title": "ModelCost’u neden geliştirdik?",
@@ -6018,6 +6216,17 @@ window.YearValueText = {
       "spread": "வகை வாரியான பகிர்வு",
       "scope": "பணி வகையும் சிக்கல் நிலையும் கண்டறியப்பட்ட முதல் கேள்விகள் மட்டுமே ஒப்பீட்டில் சேர்க்கப்படும்."
     },
+    "study": {
+      "title": "ஒரு பணியை வெற்றிகரமாக முடிக்க உண்மையில் எவ்வளவு செலவாகும்?",
+      "why": "தனிப்பட்ட தகவல்களை நீக்கிய சுருக்கத்தைப் பகிருங்கள். ஒரே வகைப் பணிகளுக்கு வெவ்வேறு மாதிரிகளில் ஆகும் செலவை ஒப்பிட இது ModelCost சேவைக்கு உதவும். மறுமுயற்சிகள், தோல்வியடைந்த முயற்சிகள் ஆகியவற்றின் செலவும் இதில் அடங்கும்.",
+      "see": "முன்னோட்டத்தில் பதிவுகள் உள்ள ஒவ்வொரு குழுவின் செலவு, மறுமுயற்சிகள், ஏற்கப்பட்ட முடிவுகள் பற்றிய புள்ளிவிவரங்களைப் பார்க்கலாம். தரவு இல்லாத இடங்கள் காலியாக இருக்கலாம்.",
+      "control": "உரையாடல்களும் நிரல் குறியீடும் உங்கள் சாதனத்திலேயே இருக்கும். சுருக்கங்களைத் திருத்தலாம் அல்லது நீக்கலாம். குழுவாரியான எண்ணிக்கைகளை மட்டும் அனுப்பலாம். நீங்கள் உறுதிப்படுத்தும் வரை எதுவும் அனுப்பப்படாது.",
+      "receipt": "ரசீதில் குழுக்களின் எண்ணிக்கையும் பதிவுகளின் தோராயமான எண்ணிக்கையும் தெரியும். சமர்ப்பித்ததை மாற்றவோ திரும்பப் பெறவோ இந்த உலாவியில் இந்தத் தளத்தின் தரவை அழிக்காமல் வைத்திருங்கள்.",
+      "preview": "பகிரும் முன் பாருங்கள்",
+      "guide": "பங்கேற்பது எப்படி?",
+      "manual": "இங்கே புள்ளிவிவரங்களைத் தானாக ஏற்ற முடியாது. அடுத்த பக்கத்தில் modelcost-summary.json கோப்பை உருவாக்கும் முறையைப் பார்க்கலாம் அல்லது உங்கள் சாதனத்திலிருந்து அந்தக் கோப்பைத் தேர்ந்தெடுக்கலாம்.",
+      "details": "தனியுரிமையும் அனுப்பும் முன் செய்யும் சரிபார்ப்புகளும்"
+    },
     "mission": {
       "title": "ModelCost ஏன் உருவானது?",
       "research": "789 புலங்களின் முன்னோட்டம்",
@@ -6336,6 +6545,17 @@ window.YearValueText = {
       "top": "Các loại chính",
       "spread": "Phân bố theo loại",
       "scope": "Chỉ những câu hỏi đầu tiên đã xác định được cả loại tác vụ lẫn độ phức tạp mới được đưa vào so sánh."
+    },
+    "study": {
+      "title": "Hoàn thành một tác vụ thực sự tốn bao nhiêu?",
+      "why": "Chia sẻ bản tóm tắt đã ẩn thông tin nhạy cảm để giúp ModelCost so sánh chi phí của các mô hình khi xử lý những tác vụ tương tự. Chi phí này bao gồm cả những lần thử lại và thất bại.",
+      "see": "Bản xem trước hiển thị chi phí, số lần thử lại và thống kê nghiệm thu theo từng nhóm có bản ghi. Mục thiếu dữ liệu có thể để trống.",
+      "control": "Nội dung trò chuyện và mã nguồn vẫn ở trên thiết bị của bạn. Bạn có thể sửa hoặc xóa bản tóm tắt, hoặc chỉ gửi số lượng theo nhóm. Dữ liệu chỉ được gửi khi bạn xác nhận.",
+      "receipt": "Phiếu xác nhận ghi số nhóm và số bản ghi ước tính. Hãy giữ dữ liệu trang web trong trình duyệt này để có thể thay thế hoặc rút lại nội dung đã gửi.",
+      "preview": "Xem trước khi chia sẻ",
+      "guide": "Cách tham gia",
+      "manual": "Trang này không thể tự động tải số liệu thống kê. Ở trang tiếp theo, bạn có thể xem cách tạo tệp hoặc chọn modelcost-summary.json trên thiết bị.",
+      "details": "Quyền riêng tư và kiểm tra trước khi gửi"
     },
     "mission": {
       "title": "Vì sao chúng tôi làm ModelCost?",
@@ -6656,6 +6876,17 @@ window.YearValueText = {
       "spread": "유형별 분포",
       "scope": "작업 유형과 복잡도가 모두 파악된 첫 질문만 비교에 포함됩니다."
     },
+    "study": {
+      "title": "작업 하나를 성공시키는 데 실제로 얼마가 들까요?",
+      "why": "민감한 정보를 가린 요약을 공유해 주세요. ModelCost가 비슷한 작업에서 재시도와 실패에 든 비용까지 포함해 모델별 비용을 비교하는 데 도움이 됩니다.",
+      "see": "미리 보기에서 기록이 있는 그룹별로 비용, 재시도 횟수, 통과 통계를 확인할 수 있습니다. 데이터가 없는 항목은 빈칸으로 표시될 수 있습니다.",
+      "control": "대화와 코드는 기기에 남습니다. 요약을 수정하거나 삭제할 수 있고, 그룹별 건수만 보낼 수도 있습니다. 직접 확인하기 전에는 아무것도 전송되지 않습니다.",
+      "receipt": "접수증에는 그룹 수와 대략적인 기록 건수가 표시됩니다. 제출한 내용을 교체하거나 철회하려면 이 브라우저의 사이트 데이터를 지우지 마세요.",
+      "preview": "공유 전 미리 보기",
+      "guide": "참여 방법",
+      "manual": "여기서는 통계를 자동으로 불러올 수 없습니다. 다음 페이지에서 생성 방법을 확인하거나 기기에 있는 modelcost-summary.json 파일을 선택하세요.",
+      "details": "개인정보 보호 및 제출 전 확인"
+    },
     "mission": {
       "title": "ModelCost를 만든 이유",
       "research": "통계 789개 항목 미리보기",
@@ -6974,6 +7205,17 @@ window.YearValueText = {
       "top": "Categorie principali",
       "spread": "Distribuzione per categoria",
       "scope": "Il confronto include solo le prime domande per cui sono state determinate sia la categoria sia la complessità."
+    },
+    "study": {
+      "title": "Quanto costa davvero completare un’attività con successo?",
+      "why": "Condividi un riepilogo senza dati sensibili per aiutare ModelCost a confrontare i costi di diversi modelli per attività simili, compresi i tentativi ripetuti e quelli falliti.",
+      "see": "L’anteprima mostra i costi, i tentativi ripetuti e le statistiche di accettazione per ogni gruppo con dati registrati. Se mancano dati, alcuni campi possono restare vuoti.",
+      "control": "Le conversazioni e il codice restano sul tuo dispositivo. Puoi modificare o eliminare i riepiloghi oppure inviare solo i conteggi per gruppo. Non viene inviato nulla senza la tua conferma.",
+      "receipt": "La ricevuta indica il numero di gruppi e il numero approssimativo di registrazioni. Conserva i dati di questo sito in questo browser per poter sostituire o ritirare il tuo contributo.",
+      "preview": "Controlla prima di condividere",
+      "guide": "Come partecipare",
+      "manual": "Qui non è possibile caricare le statistiche in automatico. Nella pagina successiva puoi vedere come generare modelcost-summary.json o selezionarlo sul tuo dispositivo.",
+      "details": "Privacy e controlli prima dell’invio"
     },
     "mission": {
       "title": "Perché abbiamo creato ModelCost",
@@ -7294,6 +7536,17 @@ window.YearValueText = {
       "spread": "توزیع دسته‌ها",
       "scope": "فقط پرسش‌های اولی در مقایسه گنجانده می‌شوند که هم دسته و هم پیچیدگی آن‌ها مشخص شده باشد."
     },
+    "study": {
+      "title": "انجام موفق یک کار واقعاً چقدر هزینه دارد؟",
+      "why": "با اشتراک‌گذاری خلاصه‌ای که اطلاعات حساسش حذف شده، به ModelCost کمک کنید هزینهٔ مدل‌های مختلف را در کارهای مشابه مقایسه کند. هزینهٔ تلاش‌های مجدد و ناموفق هم حساب می‌شود.",
+      "see": "در پیش‌نمایش، آمار هزینه، تلاش مجدد و پذیرش گروه‌های دارای رکورد را می‌بینید. اگر داده‌ای نباشد، ممکن است بعضی خانه‌ها خالی بمانند.",
+      "control": "گفت‌وگوها و کد روی دستگاه شما می‌مانند. می‌توانید خلاصه‌ها را ویرایش یا حذف کنید یا فقط تعداد موارد را به تفکیک گروه بفرستید. تا تأیید نکنید چیزی ارسال نمی‌شود.",
+      "receipt": "در رسید، تعداد گروه‌ها و تعداد تقریبی رکوردها را می‌بینید. برای جایگزینی یا پس گرفتن داده‌های ارسالی، داده‌های این سایت را در همین مرورگر نگه دارید.",
+      "preview": "پیش‌نمایش پیش از اشتراک‌گذاری",
+      "guide": "روش مشارکت",
+      "manual": "اینجا بارگذاری خودکار آمار امکان‌پذیر نیست. در صفحهٔ بعد می‌توانید روش ساخت فایل modelcost-summary.json را ببینید یا آن را از دستگاهتان انتخاب کنید.",
+      "details": "حریم خصوصی و بررسی پیش از ارسال"
+    },
     "mission": {
       "title": "چرا ModelCost را ساختیم؟",
       "research": "پیش‌نمایش 789 فیلد",
@@ -7612,6 +7865,17 @@ window.YearValueText = {
       "top": "Aina kuu",
       "spread": "Mgawanyo kwa aina",
       "scope": "Tunalinganisha maswali ya kwanza tu ambayo tumetambua aina ya kazi na kiwango cha utata wake."
+    },
+    "study": {
+      "title": "Kufanikisha kazi moja hugharimu kiasi gani hasa?",
+      "why": "Ondoa taarifa nyeti kwenye muhtasari kisha uushiriki. Utasaidia ModelCost kulinganisha gharama za kutumia modeli tofauti kwa kazi zinazofanana. Gharama za kujaribu tena na za majaribio yaliyoshindikana pia huhesabiwa.",
+      "see": "Katika onyesho la kukagua, unaweza kuona gharama, idadi ya majaribio ya kurudia na takwimu za matokeo yaliyokubaliwa kwa kila kundi lenye rekodi. Sehemu zisizo na data zinaweza kuwa tupu.",
+      "control": "Mazungumzo na msimbo hubaki kwenye kifaa chako. Unaweza kuhariri au kufuta mihtasari, au kutuma tu jumla za kila kundi. Hakuna kitakachotumwa mpaka uthibitishe.",
+      "receipt": "Risiti yako inaonyesha idadi ya makundi na makadirio ya idadi ya rekodi. Usifute data ya tovuti hii kwenye kivinjari hiki ili uweze kubadilisha au kuondoa ulichotuma.",
+      "preview": "Hakiki kabla ya kushiriki",
+      "guide": "Jinsi ya kushiriki",
+      "manual": "Takwimu haziwezi kupakiwa kiotomatiki hapa. Kwenye ukurasa unaofuata unaweza kuona jinsi ya kuunda faili la modelcost-summary.json au kulichagua kwenye kifaa chako.",
+      "details": "Faragha na ukaguzi kabla ya kutuma"
     },
     "mission": {
       "title": "Kwa nini tuliunda ModelCost?",
@@ -7932,6 +8196,17 @@ window.YearValueText = {
       "spread": "પ્રકાર પ્રમાણે વિતરણ",
       "scope": "સરખામણીમાં ફક્ત એવા પ્રથમ પ્રશ્નો સામેલ થાય છે જેમના કાર્યનો પ્રકાર અને જટિલતા બંને નક્કી થયાં હોય."
     },
+    "study": {
+      "title": "એક કામ સફળતાથી પૂરું કરવા ખરેખર કેટલો ખર્ચ થાય છે?",
+      "why": "સંવેદનશીલ માહિતી કાઢીને સારાંશ શેર કરો. આથી ModelCost ને એકસરખાં કામો માટે અલગ અલગ મૉડલના ખર્ચની સરખામણી કરવામાં મદદ મળશે. એમાં ફરી કરેલા અને નિષ્ફળ ગયેલા પ્રયાસોનો ખર્ચ પણ ગણાય છે.",
+      "see": "પૂર્વાવલોકનમાં જૂથવાર ખર્ચ, ફરી કરેલા પ્રયાસો અને સ્વીકૃતિના નોંધાયેલા આંકડા જુઓ. જ્યાં માહિતી નથી ત્યાં કેટલાંક ખાનાં ખાલી હોઈ શકે છે.",
+      "control": "ચૅટ અને કોડ તમારા ઉપકરણ પર જ રહે છે. સારાંશ બદલો કે કાઢી નાખો અથવા ફક્ત જૂથવાર ગણતરી મોકલો. તમે પુષ્ટિ કરશો પછી જ ડેટા મોકલાશે.",
+      "receipt": "રસીદમાં જૂથોની સંખ્યા અને નોંધોની અંદાજિત સંખ્યા દેખાય છે. મોકલેલો ડેટા બદલવા કે પાછો ખેંચવા આ બ્રાઉઝરમાંથી આ સાઇટનો ડેટા કાઢી નાખશો નહીં.",
+      "preview": "શેર કરતાં પહેલાં જુઓ",
+      "guide": "ભાગ કેવી રીતે લેવો",
+      "manual": "અહીં આંકડા આપમેળે લોડ થઈ શકતા નથી. આગળના પાને ફાઇલ બનાવવાની રીત જુઓ અથવા તમારા ઉપકરણમાંથી modelcost-summary.json પસંદ કરો.",
+      "details": "ગોપનીયતા અને મોકલતાં પહેલાંની તપાસ"
+    },
     "mission": {
       "title": "અમે ModelCost કેમ બનાવ્યું?",
       "research": "789 ફીલ્ડનું પૂર્વદર્શન",
@@ -8250,6 +8525,17 @@ window.YearValueText = {
       "top": "ประเภทหลัก",
       "spread": "สัดส่วนแต่ละประเภท",
       "scope": "คำถามแรกที่นำมาเปรียบเทียบต้องระบุได้ทั้งประเภทงานและระดับความซับซ้อน"
+    },
+    "study": {
+      "title": "กว่าจะทำงานหนึ่งสำเร็จ ต้องจ่ายจริงเท่าไร?",
+      "why": "แชร์สรุปที่ปกปิดข้อมูลอ่อนไหวแล้วเพื่อช่วยให้ ModelCost เปรียบเทียบค่าใช้จ่ายของแต่ละโมเดลในงานที่คล้ายกัน โดยรวมค่าใช้จ่ายจากการลองใหม่และครั้งที่ล้มเหลวด้วย",
+      "see": "ในหน้าตัวอย่าง คุณดูค่าใช้จ่าย จำนวนครั้งที่ลองใหม่ และสถิติการตรวจรับของแต่ละกลุ่มที่มีบันทึกได้ ช่องที่ไม่มีข้อมูลอาจว่างอยู่",
+      "control": "แชตและโค้ดยังคงอยู่ในอุปกรณ์ของคุณ คุณแก้ไขหรือลบสรุปได้ หรือจะส่งเฉพาะจำนวนรายการแยกตามกลุ่มก็ได้ ระบบจะไม่ส่งข้อมูลใด ๆ จนกว่าคุณจะยืนยัน",
+      "receipt": "ใบรับข้อมูลจะแสดงจำนวนกลุ่มและจำนวนรายการโดยประมาณ โปรดเก็บข้อมูลเว็บไซต์ในเบราว์เซอร์นี้ไว้เพื่อให้ส่งข้อมูลใหม่แทนชุดเดิมหรือถอนข้อมูลที่ส่งไปได้",
+      "preview": "ดูตัวอย่างก่อนแชร์",
+      "guide": "วิธีเข้าร่วม",
+      "manual": "หน้านี้โหลดสถิติอัตโนมัติไม่ได้ ดูวิธีสร้างไฟล์หรือเลือก modelcost-summary.json จากอุปกรณ์ของคุณได้ในหน้าถัดไป",
+      "details": "ความเป็นส่วนตัวและการตรวจสอบก่อนส่ง"
     },
     "mission": {
       "title": "ทำไมเราถึงทำ ModelCost",
@@ -8570,6 +8856,17 @@ window.YearValueText = {
       "spread": "Rozkład kategorii",
       "scope": "Porównanie obejmuje tylko pierwsze pytania, dla których określono zarówno kategorię, jak i poziom złożoności."
     },
+    "study": {
+      "title": "Ile naprawdę kosztuje pomyślne wykonanie zadania?",
+      "why": "Udostępnij podsumowanie po usunięciu poufnych danych. Pomożesz w ten sposób ModelCost porównać koszty różnych modeli przy podobnych zadaniach, z uwzględnieniem ponownych prób i niepowodzeń.",
+      "see": "W podglądzie zobaczysz statystyki kosztów, ponownych prób i akceptacji w grupach z rekordami. Pola bez danych mogą pozostać puste.",
+      "control": "Rozmowy i kod zostają na Twoim urządzeniu. Możesz edytować lub usuwać podsumowania albo wysłać same liczby zdarzeń w podziale na grupy. Nic nie zostanie wysłane bez Twojego potwierdzenia.",
+      "receipt": "Potwierdzenie zawiera liczbę grup i przybliżoną liczbę rekordów. Zachowaj dane tej witryny w tej przeglądarce, aby móc zastąpić lub wycofać przesłane dane.",
+      "preview": "Podgląd przed udostępnieniem",
+      "guide": "Jak wziąć udział?",
+      "manual": "Tutaj nie można automatycznie wczytać statystyk. Na następnej stronie możesz sprawdzić, jak utworzyć plik modelcost-summary.json, lub wybrać go z urządzenia.",
+      "details": "Prywatność i kontrola przed wysłaniem"
+    },
     "mission": {
       "title": "Dlaczego stworzyliśmy ModelCost",
       "research": "Podgląd 789 pól",
@@ -8888,6 +9185,17 @@ window.YearValueText = {
       "top": "Основні категорії",
       "spread": "Розподіл за категоріями",
       "scope": "До порівняння входять лише перші запитання, для яких вдалося визначити і категорію, і складність."
+    },
+    "study": {
+      "title": "Скільки насправді коштує успішне виконання завдання?",
+      "why": "Поділіться зведенням без конфіденційних даних. Це допоможе ModelCost порівняти витрати різних моделей на схожі завдання з урахуванням повторних і невдалих спроб.",
+      "see": "У попередньому перегляді видно статистику витрат, повторних спроб і приймання для груп із записами. Поля без даних можуть залишитися порожніми.",
+      "control": "Чати й код залишаються на вашому пристрої. Можна змінити чи видалити зведення або надіслати лише кількісні показники за групами. Без вашого підтвердження нічого не буде надіслано.",
+      "receipt": "У квитанції вказано кількість груп і приблизну кількість записів. Збережіть дані сайту в цьому браузері, щоб мати змогу замінити або відкликати надіслані дані.",
+      "preview": "Перегляд перед надсиланням",
+      "guide": "Як долучитися",
+      "manual": "Тут неможливо завантажити статистику автоматично. На наступній сторінці можна дізнатися, як створити файл modelcost-summary.json, або вибрати його на своєму пристрої.",
+      "details": "Конфіденційність і перевірка перед надсилання"
     },
     "mission": {
       "title": "Навіщо ми створили ModelCost",
@@ -9208,6 +9516,17 @@ window.YearValueText = {
       "spread": "Taburan kategori",
       "scope": "Hanya soalan pertama yang telah dikenal pasti kategori dan tahap kerumitannya boleh dibandingkan."
     },
+    "study": {
+      "title": "Berapakah kos sebenar untuk menyiapkan satu tugasan?",
+      "why": "Kongsikan ringkasan yang telah disunting untuk menyembunyikan maklumat sensitif. Ini membantu ModelCost membandingkan kos pelbagai model bagi tugasan yang serupa, termasuk kos percubaan semula dan percubaan yang gagal.",
+      "see": "Pratonton menunjukkan kos, bilangan percubaan semula dan statistik penerimaan bagi setiap kumpulan yang mempunyai rekod. Ruangan tanpa data mungkin kosong.",
+      "control": "Perbualan dan kod kekal pada peranti anda. Anda boleh menyunting atau memadam ringkasan, atau menghantar bilangan rekod mengikut kumpulan sahaja. Tiada apa-apa dihantar sehingga anda mengesahkannya.",
+      "receipt": "Resit memaparkan bilangan kumpulan dan anggaran bilangan rekod. Simpan data laman web dalam pelayar ini supaya anda boleh menggantikan atau menarik balik data yang dihantar.",
+      "preview": "Pratonton sebelum berkongsi",
+      "guide": "Cara menyertai",
+      "manual": "Statistik tidak dapat dimuatkan secara automatik di sini. Pada halaman seterusnya, lihat cara menjana fail atau pilih modelcost-summary.json pada peranti anda.",
+      "details": "Privasi dan semakan sebelum menghantar"
+    },
     "mission": {
       "title": "Mengapa kami membina ModelCost",
       "research": "Pratonton 789 medan",
@@ -9526,6 +9845,17 @@ window.YearValueText = {
       "top": "Mga pangunahing kategorya",
       "spread": "Distribusyon ng mga kategorya",
       "scope": "Ang mga unang tanong lang na natukoy ang kategorya at antas ng pagiging kumplikado ang isasama sa paghahambing."
+    },
+    "study": {
+      "title": "Magkano talaga ang gastos para matapos nang maayos ang isang gawain?",
+      "why": "Ibahagi ang buod na inalisan ng sensitibong impormasyon para matulungan ang ModelCost na ihambing ang gastos ng iba’t ibang modelo sa magkakatulad na gawain. Kasama sa gastos ang mga pag-ulit at bigong pagsubok.",
+      "see": "Bago magbahagi, makikita sa paunang tingin ang gastos, bilang ng mga pag-ulit at estadistika ng pagtanggap sa bawat grupong may tala. Maaaring blangko ang mga bahaging walang datos.",
+      "control": "Mananatili sa aparato mo ang mga usapan at kodigo ng programa. Maaari mong baguhin o burahin ang mga buod, o ipadala lang ang bilang ng mga tala sa bawat grupo. Walang ipapadala hangga’t hindi mo kinukumpirma.",
+      "receipt": "Nasa katibayan ng pagtanggap ang bilang ng mga grupo at tinatayang bilang ng mga tala. Huwag burahin ang datos ng site sa browser na ito para mapalitan o mabawi mo ang ipinadala mo.",
+      "preview": "Tingnan bago ibahagi",
+      "guide": "Paano makilahok",
+      "manual": "Hindi awtomatikong makukuha rito ang mga estadistika. Sa susunod na pahina, tingnan kung paano gawin ang file o piliin ang modelcost-summary.json sa aparato mo.",
+      "details": "Pagkapribado at pagsusuri bago ipadala"
     },
     "mission": {
       "title": "Bakit namin ginawa ang ModelCost",
@@ -9846,6 +10176,17 @@ window.YearValueText = {
       "spread": "Verdeling over categorieën",
       "scope": "Alleen eerste vragen waarvan zowel de categorie als de complexiteit bekend is, tellen mee voor de vergelijking."
     },
+    "study": {
+      "title": "Wat kost een geslaagde taak echt?",
+      "why": "Deel een samenvatting zonder gevoelige gegevens. Zo kan ModelCost de kosten van verschillende modellen voor soortgelijke taken vergelijken, inclusief de kosten van herhaalde en mislukte pogingen.",
+      "see": "In het voorbeeld zie je de kosten, herhaalde pogingen en acceptatiestatistieken per groep met gegevens. Als er gegevens ontbreken, kunnen velden leeg blijven.",
+      "control": "Je gesprekken en code blijven op je apparaat. Je kunt samenvattingen bewerken of verwijderen, of alleen de aantallen per groep sturen. Er wordt pas iets verstuurd als je bevestigt.",
+      "receipt": "Je ontvangstbewijs vermeldt het aantal groepen en een schatting van het aantal gegevensregels. Bewaar de gegevens van deze site in deze browser om je inzending te kunnen vervangen of intrekken.",
+      "preview": "Voorbeeld bekijken",
+      "guide": "Zo doe je mee",
+      "manual": "De statistieken kunnen hier niet automatisch worden geladen. Op de volgende pagina lees je hoe je modelcost-summary.json maakt. Je kunt daar ook het bestand op je apparaat selecteren.",
+      "details": "Privacy en controle vóór verzending"
+    },
     "mission": {
       "title": "Waarom we ModelCost hebben gemaakt",
       "research": "Voorbeeld van 789 velden",
@@ -10164,6 +10505,17 @@ window.YearValueText = {
       "top": "קטגוריות עיקריות",
       "spread": "התפלגות לפי קטגוריות",
       "scope": "רק שאלות ראשונות שזוהו עבורן גם הקטגוריה וגם רמת המורכבות נכללות בהשוואה."
+    },
+    "study": {
+      "title": "כמה באמת עולה להשלים משימה בהצלחה?",
+      "why": "שיתוף תקציר שהוסרו ממנו פרטים רגישים יעזור ל־ModelCost להשוות בין עלויות של מודלים שונים במשימות דומות, כולל עלות הניסיונות החוזרים והכישלונות.",
+      "see": "בתצוגה המקדימה אפשר לראות נתוני עלויות, ניסיונות חוזרים וקבלה בקבוצות שיש בהן רשומות. שדות ללא נתונים עשויים להישאר ריקים.",
+      "control": "השיחות והקוד נשארים במכשיר שלך. אפשר לערוך או למחוק תקצירים, או לשלוח רק ספירות לפי קבוצה. שום דבר לא יישלח בלי אישור שלך.",
+      "receipt": "באישור השליחה מופיעים מספר הקבוצות ומספר הרשומות המשוער. כדי להחליף את הנתונים ששלחת או למשוך אותם, יש לשמור את נתוני האתר בדפדפן הזה.",
+      "preview": "תצוגה מקדימה לפני שיתוף",
+      "guide": "איך משתתפים?",
+      "manual": "כאן אי אפשר לטעון את הנתונים הסטטיסטיים אוטומטית. בעמוד הבא אפשר ללמוד איך ליצור את הקובץ modelcost-summary.json או לבחור אותו מהמכשיר.",
+      "details": "פרטיות ובדיקה לפני השליחה"
     },
     "mission": {
       "title": "למה יצרנו את ModelCost",
@@ -10484,6 +10836,17 @@ window.YearValueText = {
       "spread": "Rarraba ayyuka bisa nau’i",
       "scope": "Don a haɗa tambayar farko cikin kwatanci, dole ne a iya tantance nau’in aikin da matakin wahalarsa."
     },
+    "study": {
+      "title": "Nawa ake kashewa a zahiri kafin a kammala aiki da nasara?",
+      "why": "Ku cire bayanan sirri sannan ku raba taƙaitaccen bayani. Hakan zai taimaka wa ModelCost ya kwatanta kuɗin amfani da samfura daban-daban a ayyuka masu kama da juna. Ana haɗa kuɗin sake gwadawa da na yunƙurin da bai yi nasara ba.",
+      "see": "A samfoti za ku ga kuɗin da aka kashe, adadin sake gwadawa da na sakamakon da aka amince da shi a kowane rukuni mai bayanai. Wuraren da ba su da bayanai na iya zama fanko.",
+      "control": "Hirarraki da lambobin shirye-shirye za su kasance a na’urarku kawai. Za ku iya gyara ko cire taƙaitattun bayanai, ko ku aika adadin kowane rukuni kawai. Ba za a aika da komai ba sai kun tabbatar.",
+      "receipt": "Rasidin ya nuna yawan rukunoni da kiyasin adadin bayanai. Kada ku goge bayanan wannan shafi daga wannan manhajar bincike don ku iya sauya ko janye abin da kuka aika.",
+      "preview": "Duba kafin rabawa",
+      "guide": "Yadda ake shiga",
+      "manual": "Ba za a iya ɗora ƙididdiga kai tsaye a nan ba. A shafi na gaba za ku iya ganin yadda ake ƙirƙirar fayil ɗin modelcost-summary.json ko ku zaɓe shi daga na’urarku.",
+      "details": "Sirri da dubawa kafin aikawa"
+    },
     "mission": {
       "title": "Me ya sa muka ƙirƙiri ModelCost?",
       "research": "Duba samfotin filaye 789",
@@ -10802,6 +11165,17 @@ window.YearValueText = {
       "top": "ಪ್ರಮುಖ ವರ್ಗಗಳು",
       "spread": "ವರ್ಗವಾರು ಹಂಚಿಕೆ",
       "scope": "ಕಾರ್ಯದ ವರ್ಗ ಮತ್ತು ಸಂಕೀರ್ಣತೆ ಎರಡನ್ನೂ ಗುರುತಿಸಿದ ಮೊದಲ ಪ್ರಶ್ನೆಗಳನ್ನು ಮಾತ್ರ ಹೋಲಿಕೆಯಲ್ಲಿ ಸೇರಿಸಲಾಗುತ್ತದೆ."
+    },
+    "study": {
+      "title": "ಒಂದು ಕೆಲಸವನ್ನು ಯಶಸ್ವಿಯಾಗಿ ಮುಗಿಸಲು ನಿಜವಾಗಿ ಎಷ್ಟು ಖರ್ಚಾಗುತ್ತದೆ?",
+      "why": "ಗೌಪ್ಯ ಮಾಹಿತಿ ತೆಗೆದ ಸಾರಾಂಶವನ್ನು ಹಂಚಿಕೊಳ್ಳಿ. ಒಂದೇ ಬಗೆಯ ಕೆಲಸಗಳಿಗೆ ವಿವಿಧ ಮಾದರಿಗಳ ವೆಚ್ಚವನ್ನು ಹೋಲಿಸಲು ಇದು ModelCost ಗೆ ನೆರವಾಗುತ್ತದೆ. ಮರುಪ್ರಯತ್ನಗಳು ಮತ್ತು ವಿಫಲ ಪ್ರಯತ್ನಗಳ ವೆಚ್ಚವೂ ಇದರಲ್ಲಿ ಸೇರಿದೆ.",
+      "see": "ಮುನ್ನೋಟದಲ್ಲಿ ದಾಖಲೆಗಳಿರುವ ಪ್ರತಿ ಗುಂಪಿನ ವೆಚ್ಚ, ಮರುಪ್ರಯತ್ನಗಳು ಮತ್ತು ಅಂಗೀಕಾರದ ಅಂಕಿಅಂಶಗಳನ್ನು ನೋಡಬಹುದು. ಮಾಹಿತಿ ಇಲ್ಲದ ಜಾಗಗಳು ಖಾಲಿ ಇರಬಹುದು.",
+      "control": "ಚಾಟ್‌ಗಳು ಮತ್ತು ಕೋಡ್ ನಿಮ್ಮ ಸಾಧನದಲ್ಲೇ ಇರುತ್ತವೆ. ಸಾರಾಂಶಗಳನ್ನು ತಿದ್ದಬಹುದು ಅಥವಾ ತೆಗೆದುಹಾಕಬಹುದು. ಬೇಕಿದ್ದರೆ ಗುಂಪುವಾರು ಎಣಿಕೆಗಳನ್ನು ಮಾತ್ರ ಕಳುಹಿಸಬಹುದು. ನೀವು ಖಚಿತಪಡಿಸುವವರೆಗೆ ಏನನ್ನೂ ಕಳುಹಿಸುವುದಿಲ್ಲ.",
+      "receipt": "ರಸೀದಿಯಲ್ಲಿ ಗುಂಪುಗಳ ಸಂಖ್ಯೆ ಮತ್ತು ದಾಖಲೆಗಳ ಅಂದಾಜು ಸಂಖ್ಯೆ ಕಾಣುತ್ತವೆ. ಸಲ್ಲಿಸಿದ್ದನ್ನು ಬದಲಿಸಲು ಅಥವಾ ಹಿಂಪಡೆಯಲು ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಈ ತಾಣದ ಡೇಟಾವನ್ನು ಅಳಿಸಬೇಡಿ.",
+      "preview": "ಹಂಚಿಕೊಳ್ಳುವ ಮುನ್ನ ನೋಡಿ",
+      "guide": "ಭಾಗವಹಿಸುವುದು ಹೇಗೆ?",
+      "manual": "ಇಲ್ಲಿ ಅಂಕಿಅಂಶಗಳನ್ನು ತಾನಾಗಿಯೇ ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಿಲ್ಲ. ಮುಂದಿನ ಪುಟದಲ್ಲಿ modelcost-summary.json ರಚಿಸುವ ವಿಧಾನವನ್ನು ನೋಡಬಹುದು ಅಥವಾ ನಿಮ್ಮ ಸಾಧನದಿಂದ ಆ ಫೈಲ್ ಆಯ್ಕೆ ಮಾಡಬಹುದು.",
+      "details": "ಗೌಪ್ಯತೆ ಮತ್ತು ಸಲ್ಲಿಸುವ ಮುನ್ನ ಪರಿಶೀಲನೆ"
     },
     "mission": {
       "title": "ನಾವು ModelCost ರೂಪಿಸಿದ್ದು ಏಕೆ?",
@@ -11122,6 +11496,17 @@ window.YearValueText = {
       "spread": "വിഭാഗം തിരിച്ചുള്ള വിതരണം",
       "scope": "ജോലിയുടെ വിഭാഗവും സങ്കീർണതയും തിരിച്ചറിഞ്ഞ ആദ്യ ചോദ്യങ്ങൾ മാത്രമേ താരതമ്യത്തിൽ ഉൾപ്പെടുത്തൂ."
     },
+    "study": {
+      "title": "ഒരു ജോലി വിജയകരമായി പൂർത്തിയാക്കാൻ ശരിക്കും എത്ര ചെലവാകും?",
+      "why": "സ്വകാര്യ വിവരങ്ങൾ നീക്കിയ സംഗ്രഹം പങ്കിടൂ. സമാന ജോലികൾക്ക് വ്യത്യസ്ത മോഡലുകളിൽ വരുന്ന ചെലവ് താരതമ്യം ചെയ്യാൻ ഇത് ModelCost-നെ സഹായിക്കും. ആവർത്തിച്ച ശ്രമങ്ങളുടെയും പരാജയപ്പെട്ട ശ്രമങ്ങളുടെയും ചെലവും ഇതിൽപ്പെടും.",
+      "see": "പ്രിവ്യൂവിൽ രേഖകളുള്ള ഓരോ ഗ്രൂപ്പിന്റെയും ചെലവ്, വീണ്ടും നടത്തിയ ശ്രമങ്ങൾ, അംഗീകരിച്ച ഫലങ്ങൾ എന്നിവയുടെ കണക്കുകൾ കാണാം. വിവരമില്ലാത്ത ഇടങ്ങൾ ശൂന്യമായേക്കാം.",
+      "control": "ചാറ്റുകളും കോഡും നിങ്ങളുടെ ഉപകരണത്തിൽത്തന്നെ തുടരും. സംഗ്രഹങ്ങൾ തിരുത്തുകയോ നീക്കുകയോ ചെയ്യാം. വേണമെങ്കിൽ ഓരോ ഗ്രൂപ്പിലെയും കണക്കുകൾ മാത്രം അയയ്ക്കാം. നിങ്ങൾ സ്ഥിരീകരിക്കുന്നതുവരെ ഒന്നും അയയ്ക്കില്ല.",
+      "receipt": "രസീതിൽ ഗ്രൂപ്പുകളുടെ എണ്ണവും റെക്കോർഡുകളുടെ ഏകദേശ എണ്ണവും കാണാം. സമർപ്പിച്ച വിവരങ്ങൾ മാറ്റാനോ പിൻവലിക്കാനോ ഈ ബ്രൗസറിൽ ഈ സൈറ്റിന്റെ ഡാറ്റ മായ്ക്കാതെ സൂക്ഷിക്കൂ.",
+      "preview": "പങ്കിടും മുമ്പ് കാണുക",
+      "guide": "എങ്ങനെ പങ്കെടുക്കാം?",
+      "manual": "ഇവിടെ കണക്കുകൾ സ്വയം ലോഡ് ചെയ്യാനാകില്ല. അടുത്ത പേജിൽ modelcost-summary.json എങ്ങനെ സൃഷ്ടിക്കാമെന്ന് കാണാം അല്ലെങ്കിൽ നിങ്ങളുടെ ഉപകരണത്തിൽ നിന്ന് ആ ഫയൽ തിരഞ്ഞെടുക്കാം.",
+      "details": "സ്വകാര്യതയും സമർപ്പിക്കുന്നതിന് മുമ്പുള്ള പരിശോധനയും"
+    },
     "mission": {
       "title": "ഞങ്ങൾ എന്തിനാണ് ModelCost ഒരുക്കിയത്?",
       "research": "789 ഫീൽഡുകളുടെ പ്രിവ്യൂ",
@@ -11440,6 +11825,17 @@ window.YearValueText = {
       "top": "ዋና ምድቦች",
       "spread": "የምድቦች ስርጭት",
       "scope": "በንጽጽሩ ውስጥ የሚካተቱት የሥራ ምድባቸውና ውስብስብነታቸው የታወቁ የመጀመሪያ ጥያቄዎች ብቻ ናቸው።"
+    },
+    "study": {
+      "title": "አንድን ሥራ በስኬት ለማጠናቀቅ በእርግጥ ስንት ያስወጣል?",
+      "why": "ሚስጥራዊ መረጃ የተወገደበትን ማጠቃለያ ያጋሩ። ይህም ModelCost ተመሳሳይ ሥራዎችን በተለያዩ ሞዴሎች የማከናወን ወጪን እንዲያወዳድር ይረዳል። የድጋሚ ሙከራዎችና ያልተሳኩ ሙከራዎች ወጪም ይካተታል።",
+      "see": "በቅድመ እይታው መዝገብ ላለው ለእያንዳንዱ ቡድን ወጪውን፣ የድጋሚ ሙከራዎችንና ተቀባይነት ያገኙ ውጤቶችን ብዛት ማየት ይችላሉ። መረጃ የሌላቸው ቦታዎች ባዶ ሊሆኑ ይችላሉ።",
+      "control": "ውይይቶችና ኮድ በመሣሪያዎ ላይ ይቀራሉ። ማጠቃለያዎችን ማረም ወይም ማስወገድ ይችላሉ። በየቡድኑ ያለውን ብዛት ብቻም መላክ ይችላሉ። እስኪያረጋግጡ ድረስ ምንም አይላክም።",
+      "receipt": "ደረሰኙ የቡድኖቹን ብዛትና ግምታዊውን የመዝገቦች ብዛት ያሳያል። የላኩትን ለመተካት ወይም መልሰው ለማንሳት እንዲችሉ በዚህ አሳሽ ያለውን የጣቢያውን ውሂብ አያጥፉ።",
+      "preview": "ከማጋራትዎ በፊት ይመልከቱ",
+      "guide": "እንዴት ልሳተፍ?",
+      "manual": "እዚህ ስታቲስቲክስን በራስ ሰር መጫን አይቻልም። በሚቀጥለው ገጽ modelcost-summary.json ፋይልን እንዴት እንደሚፈጥሩ ማየት ወይም ፋይሉን ከመሣሪያዎ መምረጥ ይችላሉ።",
+      "details": "ግላዊነትና ከመላክ በፊት የሚደረግ ማረጋገጫ"
     },
     "mission": {
       "title": "ModelCostን ለምን ሠራን?",
@@ -11760,6 +12156,17 @@ window.YearValueText = {
       "spread": "Distribuția pe categorii",
       "scope": "În comparație intră doar întrebările inițiale pentru care s-au putut identifica atât categoria, cât și complexitatea."
     },
+    "study": {
+      "title": "Cât costă de fapt o sarcină finalizată cu succes?",
+      "why": "Trimite un rezumat fără date sensibile pentru a ajuta ModelCost să compare costurile diferitelor modele pentru sarcini similare, inclusiv costurile reîncercărilor și ale eșecurilor.",
+      "see": "În previzualizare vezi costurile, reîncercările și statisticile de validare pentru fiecare grup cu înregistrări. Unele câmpuri pot rămâne goale dacă lipsesc date.",
+      "control": "Conversațiile și codul rămân pe dispozitivul tău. Poți modifica sau șterge rezumatele ori poți trimite doar totalurile pe grupuri. Nu se trimite nimic fără confirmarea ta.",
+      "receipt": "Confirmarea de primire indică numărul de grupuri și numărul aproximativ de înregistrări. Păstrează datele acestui site în browserul curent ca să poți înlocui sau retrage datele trimise.",
+      "preview": "Previzualizare înainte de trimitere",
+      "guide": "Cum poți participa",
+      "manual": "Statisticile nu se pot încărca automat aici. Pe pagina următoare poți vedea cum să generezi fișierul modelcost-summary.json sau îl poți selecta de pe dispozitiv.",
+      "details": "Confidențialitate și verificări înainte de trimitere"
+    },
     "mission": {
       "title": "De ce am creat ModelCost",
       "research": "Previzualizează 789 de câmpuri",
@@ -12079,6 +12486,17 @@ window.YearValueText = {
       "spread": "အမျိုးအစားအလိုက် ဖြန့်ကျက်မှု",
       "scope": "အလုပ်အမျိုးအစားနှင့် ရှုပ်ထွေးမှု နှစ်ခုလုံးကို သတ်မှတ်နိုင်သည့် ပထမမေးခွန်းများကိုသာ နှိုင်းယှဉ်ရာတွင် ထည့်သွင်းသည်။"
     },
+    "study": {
+      "title": "အလုပ်တစ်ခု အောင်မြင်ဖို့ တကယ် ဘယ်လောက်ကုန်ကျလဲ။",
+      "why": "အရေးကြီးတဲ့ အချက်အလက်တွေကို ဖုံးထားတဲ့ အနှစ်ချုပ်ကို မျှဝေရင် အလားတူအလုပ်တွေအတွက် မော်ဒယ်တစ်ခုချင်းစီရဲ့ ကုန်ကျစရိတ်ကို ModelCost က နှိုင်းယှဉ်နိုင်ပါတယ်။ ထပ်ကြိုးစားရတဲ့အခါနဲ့ မအောင်မြင်တဲ့အခါ ကုန်ကျတာတွေလည်း ထည့်တွက်ပါတယ်။",
+      "see": "အကြိုကြည့်ရှုရာမှာ မှတ်တမ်းရှိတဲ့ အုပ်စုအလိုက် ကုန်ကျစရိတ်၊ ထပ်ကြိုးစားတဲ့ အကြိမ်ရေနဲ့ စစ်ဆေးလက်ခံမှု စာရင်းတွေကို ကြည့်နိုင်ပါတယ်။ ဒေတာမရှိတဲ့ အကွက်တွေ လွတ်နေနိုင်ပါတယ်။",
+      "control": "စကားပြောမှတ်တမ်းနဲ့ ကုဒ်တွေက သင့်စက်ထဲမှာပဲ ရှိနေပါမယ်။ အနှစ်ချုပ်တွေကို ပြင်နိုင်၊ ဖျက်နိုင်သလို အုပ်စုအလိုက် အရေအတွက်တွေကိုပဲ ပို့နိုင်ပါတယ်။ သင်အတည်မပြုမချင်း ဘာမှ မပို့ပါဘူး။",
+      "receipt": "လက်ခံဖြတ်ပိုင်းမှာ အုပ်စုအရေအတွက်နဲ့ ခန့်မှန်းမှတ်တမ်းအရေအတွက်ကို ဖော်ပြပါတယ်။ ပို့ထားတာကို အစားထိုးဖို့ ဒါမှမဟုတ် ပြန်ရုပ်သိမ်းဖို့ ဒီဘရောက်ဇာထဲက ဝဘ်ဆိုက်ဒေတာကို မဖျက်ပါနဲ့။",
+      "preview": "မမျှဝေခင် ကြိုကြည့်မယ်",
+      "guide": "ပါဝင်နည်း",
+      "manual": "ဒီမှာ စာရင်းအင်းတွေကို အလိုအလျောက် ဖွင့်မရပါဘူး။ နောက်စာမျက်နှာမှာ ဖိုင်ဖန်တီးနည်းကို ကြည့်နိုင်သလို သင့်စက်ထဲက modelcost-summary.json ဖိုင်ကိုလည်း ရွေးနိုင်ပါတယ်။",
+      "details": "ကိုယ်ရေးလုံခြုံမှုနဲ့ မပို့ခင် စစ်ဆေးရမယ့်အချက်များ"
+    },
     "mission": {
       "title": "ModelCost ကို ဘာကြောင့် ဖန်တီးခဲ့တာလဲ",
       "research": "အချက် 789 ကို ကြိုကြည့်ရန်",
@@ -12397,6 +12815,17 @@ window.YearValueText = {
       "top": "प्रमुख वर्गहरू",
       "spread": "वर्गअनुसार वितरण",
       "scope": "कामको वर्ग र जटिलता दुवै पहिचान भएका प्रारम्भिक प्रश्नहरू मात्र तुलनामा समावेश गरिन्छ।"
+    },
+    "study": {
+      "title": "एउटा काम सफलतापूर्वक सक्न खासमा कति खर्च लाग्छ?",
+      "why": "संवेदनशील जानकारी हटाएर सारांश साझा गर्नुहोस्। यसले ModelCost लाई उस्तै काममा फरकफरक मोडेलको खर्च तुलना गर्न मद्दत गर्छ। यसमा दोहोरिएका र असफल प्रयासको खर्च पनि पर्छ।",
+      "see": "पूर्वावलोकनमा समूहअनुसार खर्च, पुनः प्रयास र स्वीकृतिका उपलब्ध तथ्याङ्क हेर्नुहोस्। तथ्याङ्क नभएका केही ठाउँ खाली हुन सक्छन्।",
+      "control": "च्याट र कोड तपाईंकै उपकरणमा रहन्छन्। सारांश सच्याउन वा हटाउन सक्नुहुन्छ। चाहेमा समूहअनुसारको गन्ती मात्र पठाउनुहोस्। तपाईंले पुष्टि गरेपछि मात्र डाटा पठाइन्छ।",
+      "receipt": "रसिदमा समूहको सङ्ख्या र रेकर्डको अनुमानित सङ्ख्या देखिन्छ। पठाएको डाटा फेर्न वा फिर्ता लिन यो ब्राउजरबाट यस साइटको डाटा नमेट्नुहोस्।",
+      "preview": "साझा गर्नुअघि हेर्नुहोस्",
+      "guide": "कसरी सहभागी हुने",
+      "manual": "यहाँ तथ्याङ्क आफैँ लोड हुन सक्दैन। अर्को पृष्ठमा फाइल बनाउने तरिका हेर्नुहोस् वा आफ्नो उपकरणबाट modelcost-summary.json छान्नुहोस्।",
+      "details": "गोपनीयता र पठाउनुअघिको जाँच"
     },
     "mission": {
       "title": "हामीले ModelCost किन बनायौँ?",

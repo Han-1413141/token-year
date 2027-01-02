@@ -52,6 +52,30 @@
     block.append(actions);
     return block;
   }
+  // Reuse the existing preview bridge. Opening the link never submits the report.
+  function researchInvitation(origin) {
+    const lang = document.documentElement.lang;
+    const { study, mission } = window.YearValueText[lang];
+    const ready = location.protocol === 'file:' && window.top === window && document.getElementById('research-bridge');
+    const card = el('aside', null, 'mvStudy');
+    const title = el('h3', study.title);
+    title.id = 'studyTitle';
+    card.setAttribute('aria-labelledby', title.id);
+    const brand = el('span', 'ModelCost', 'mvStudyBrand');
+    brand.dir = 'ltr';
+    const cta = link(ready ? study.preview : study.guide, origin + '/research/?lang=' + encodeURIComponent(lang));
+    const head = el('div', null, 'mvStudyHead');
+    head.append(title, cta);
+    const privacy = el('details');
+    privacy.append(el('summary', study.details), el('p', mission.studyScope),
+      el('p', mission.briefNote), el('p', mission.briefPrivacy));
+    card.append(brand, head, el('p', study.why));
+    if (!ready) card.append(el('p', study.manual, 'mvStudyManual'));
+    const notes = el('div', null, 'mvStudyNotes');
+    notes.append(el('strong', study.see), el('p', study.receipt), el('p', study.control));
+    card.append(notes, privacy);
+    return card;
+  }
   function caption() {
     const lang = document.documentElement.lang;
     const copy = window.YearValueText[lang].mission;
@@ -921,5 +945,5 @@
     show(Object.hasOwn(buttons, tab) ? tab : Object.keys(buttons)[0]);
     exit.focus();
   }
-  window.YearValue = Object.freeze({ open, overview, purpose, caption, invitation });
+  window.YearValue = Object.freeze({ open, overview, purpose, caption, invitation, researchInvitation });
 })();

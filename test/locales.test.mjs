@@ -64,6 +64,48 @@ test('browser detection, RTL and local template values work without storage or n
   assert.equal(ui.label('non-catalogued value'), 'non-catalogued value');
 });
 
+test('the final invitation distinguishes a local preview from setup and links only the locale', () => {
+  let embedded;
+  const document = {
+    documentElement: {},
+    getElementById: id => embedded && id === 'research-bridge' ? {} : null,
+    createElement: tag => ({
+      tag, children: [],
+      append(...items) { this.children.push(...items); },
+      setAttribute(key, value) { this[key] = value; },
+    }),
+  };
+  const window = {};
+  window.top = window;
+  const location = { protocol: 'file:' };
+  const context = { window, document, location };
+  runInNewContext(read('value-text.js'), context);
+  runInNewContext(read('value.js'), context);
+  const flatten = node => [node, ...node.children.flatMap(flatten)];
+  const origin = 'https://year.modelcost-ai.com';
+  for (const { value: code } of boot('').options) {
+    document.documentElement.lang = code;
+    const { study, mission } = window.YearValueText[code];
+    for (const [hasFile, protocol, ready] of [[true, 'file:', true], [false, 'file:', false], [true, 'https:', false]]) {
+      embedded = hasFile;
+      location.protocol = protocol;
+      const nodes = flatten(window.YearValue.researchInvitation(origin));
+      const links = nodes.filter(node => node.tag === 'a');
+      assert.equal(links.length, 1);
+      assert.equal(links[0].href, origin + '/research/?lang=' + code);
+      assert.equal(links[0].rel, 'noopener noreferrer');
+      assert.equal(links[0].target, '_blank');
+      assert.equal(links[0].textContent, (ready ? study.preview : study.guide) + ' ↗');
+      const texts = nodes.map(node => node.textContent);
+      assert.equal(texts.includes(study.manual), !ready, code);
+      for (const line of [study.title, study.why, study.see, study.control, study.receipt, study.details,
+        mission.studyScope, mission.briefNote, mission.briefPrivacy]) {
+        assert.ok(line?.trim() && texts.includes(line), code);
+      }
+    }
+  }
+});
+
 test('report panels link to the selected language without passing any report data', () => {
   const context = { window: {}, URL };
   runInNewContext(read('value-text.js'), context);

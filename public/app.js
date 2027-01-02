@@ -410,10 +410,11 @@ import { boardOrigin } from './site.js';
     if ((offline || data) && (page === 0 || page === 10)) {
       pages.firstElementChild.append(window.YearValue.invitation(boardOrigin, page === 10));
     }
-    if (page === 0 || page === 10) pages.firstElementChild.append(window.YearValue.caption());
+    if (page === 0) pages.firstElementChild.append(window.YearValue.caption());
     if (page === 2) setupHeat();
     if (page === 4) showPet(activeBrand.name);
     if (page === 10) {
+      pages.querySelector('.outbound').before(window.YearValue.researchInvitation(boardOrigin));
       const top = data.models[0].name;
       const actor = window.ModelReel.scene(top).actor;
       const { sticker } = window.ModelReel.friend(actor === 'guide' ? 'collector' : actor);
@@ -701,7 +702,8 @@ import { boardOrigin } from './site.js';
     <div class="actions"><button class="primary" data-act="share">${L('微信分享', 'Share on WeChat', 'WeChat で共有')} ${arrow}</button>
       <button class="textbtn" data-act="board">${L('查看年度榜单', 'View leaderboard', '年間ランキングを見る')}</button>
       ${offline && !data.demo ? `<button class="textbtn" data-act="join">${L('直接上榜', 'Join leaderboard', 'ランキングに参加')}</button>` : ''}</div>
-      <div class="outbound">${valueLink()}${chapters.open('', L('ModelCost 首页', 'ModelCost home', 'ModelCost ホーム'))}${chapters.open('vbti/', L('VBTI 画像', 'VBTI profile', 'VBTI プロフィール'))}${chapters.summaryLink()}</div>`;
+      <div class="outbound">${valueLink()}${chapters.open('', L('ModelCost 首页', 'ModelCost home', 'ModelCost ホーム'))}${chapters.open('vbti/', L('VBTI 画像', 'VBTI profile', 'VBTI プロフィール'))}
+        <button type="button" class="portal guideLink" data-act="summary">${L('准备 ModelCost 私人日记', 'Prepare a private ModelCost journal entry', 'ModelCost の非公開日記を準備')}</button></div>`;
   }
   function help() {
     modal(
