@@ -54,23 +54,25 @@
     if (mode === 'projects') section.append(caption());
     const links = el('nav', null, 'mvProjects');
     links.setAttribute('aria-label', copy.links);
-    for (const [name, detail, href, label, target] of [
-      ['Token Year', copy.year, 'https://github.com/Han-1413141/token-year', copy.source, 'GitHub'],
-      ['ModelCost', copy.model, 'https://github.com/Han-1413141/ModelCost', copy.source, 'GitHub'],
-      ['AgentRates', copy.rates, main + 'rates/?lang=' + lang + '#prices', copy.calculator, ''],
+    for (const [name, detail, href] of [
+      ['Token Year', copy.year, 'https://github.com/Han-1413141/token-year'],
+      ['ModelCost', copy.model, 'https://github.com/Han-1413141/ModelCost'],
+      ['AgentRates', copy.rates, 'https://github.com/Han-1413141/AgentRates'],
     ]) {
       const item = el('div');
       const title = el('bdi', name);
       title.dir = 'ltr';
       item.append(title, el('span', detail));
-      const visit = link(target || label, href);
-      visit.setAttribute('aria-label', name + ' · ' + label + (target ? ' · ' + target : ''));
+      const visit = link('GitHub', href);
+      visit.setAttribute('aria-label', name + ' · ' + copy.source + ' · GitHub');
       item.append(visit);
       if (name === 'ModelCost') item.append(link(copy.research, window.YearPeers.destination + '/research/?lang=' + lang));
       if (name === 'AgentRates') {
+        const calculator = link(copy.calculator, main + 'rates/?lang=' + lang + '#prices');
+        calculator.setAttribute('aria-label', name + ' · ' + copy.calculator);
         const sdk = link('SDK (.tgz)', main + 'rates/agent-rates-sdk.tgz');
         sdk.setAttribute('aria-label', 'AgentRates SDK (.tgz)');
-        item.append(sdk);
+        item.append(calculator, sdk);
       }
       links.append(item);
     }
