@@ -64,49 +64,64 @@ const filter =
 const digest = (key) => createHash('sha256').update(key).digest('base64url').slice(0, 22);
 const messageHash = (text) => digest(text.trim().replace(/\r\n?/g, '\n'));
 const block = 512 * 1024;
+const lineLimit = 8 * 1024 * 1024;
+const meterEvents = /"type"\s*:\s*"(?:token_usage_record|token_count)"/;
 
 // Don't decode output text just to discover whether a tool result carried
 // an explicit status. Scanner and deferred-message replay must visit identical lines.
 const toolOutput = /"type"\s*:\s*"(?:function_call_output|custom_tool_call_output)"/;
 const statusFields = ['"is_error"', '"isError"', '"status"', '"exit_code"', '"success"', '"Err"'];
-function relevant(line, events) {
-  const header = line.toString('latin1', 0, 512);
-  return events.test(header) && (!toolOutput.test(header) || statusFields.some(key => line.includes(key)));
-}
-async function readLog(path, visit, events = filter) {
+// A nested type in metadata cannot rule out a later meter event.
+const responseItem = /^\s*\{\s*(?:"timestamp"\s*:\s*"[^"\\]*"\s*,\s*)?"type"\s*:\s*"response_item"/;
+
+async function readLog(path, visit, { events = filter, oversized = () => {} } = {}) {
   const stages = [createReadStream(path, { highWaterMark: block })];
   if (!path.endsWith('.jsonl')) stages.push(createZstdDecompress({ chunkSize: block }));
   await pipeline(...stages, async (chunks) => {
-    let rest = Buffer.alloc(0),
-      skip = false;
+    let parts = [], size = 0, skip = false;
+    function emit(line) {
+      const header = line.toString('latin1', 0, 512);
+      if (events.test(header)) {
+        if (!toolOutput.test(header) || statusFields.some(key => line.includes(key))) return visit(line);
+      } else if (line.length <= 512) return;
+      // A meter type can follow long metadata. Validate the whole JSON record
+      // and its actual type before counting anything found by the fallback.
+      if (!responseItem.test(header) && (line.includes('"token_usage_record"') || line.includes('"token_count"')))
+        visit(line, true);
+    }
     for await (const chunk of chunks) {
       let i = 0;
       while (i < chunk.length) {
         const end = chunk.indexOf(10, i);
         const part = chunk.subarray(i, end < 0 ? chunk.length : end);
         if (!skip) {
-          const line = rest.length ? Buffer.concat([rest, part]) : part;
-          if (end < 0) {
-            skip = (line.length >= 512 && !events.test(line.toString('latin1', 0, 512))) ||
-              line.length > 4 * 1024 * 1024;
-            rest = skip ? Buffer.alloc(0) : Buffer.from(line);
-          } else {
-            if (relevant(line, events)) visit(line);
-            if (rest.length) rest = Buffer.alloc(0);
+          if (size + part.length > lineLimit) {
+            oversized();
+            skip = true;
+            parts = [];
+          } else if (end >= 0) emit(size ? Buffer.concat([...parts, part]) : part);
+          else {
+            if (!size && part.length >= 512) {
+              const header = part.toString('latin1', 0, 512);
+              skip = responseItem.test(header) && !events.test(header);
+            }
+            if (!skip) parts.push(part);
+            size += part.length;
           }
         }
         if (end < 0) break;
+        if (size) parts = [];
+        size = 0;
         skip = false;
         i = end + 1;
       }
     }
-    if (rest.length && relevant(rest, events)) visit(rest);
+    if (parts.length) emit(Buffer.concat(parts));
   });
 }
 
 // Replay only the structured meter events, without collecting usage, prompts
 // or tool data. Regular annual scans collect the same snapshots in one pass.
-const meterEvents = /"type"\s*:\s*"(?:token_usage_record|token_count)"/;
 export async function scanCodexQuota(root, year, progress = () => {}) {
   let errors = 0, invalid = 0;
   const files = logFiles(root, () => errors++);
@@ -121,7 +136,7 @@ export async function scanCodexQuota(root, year, progress = () => {}) {
       return;
     }
     quota.add(entry);
-  }, meterEvents), progress);
+  }, { events: meterEvents, oversized: () => invalid++ }), progress);
   return { quota: quota.finish(), files: files.length, errors, invalid };
 }
 
@@ -277,7 +292,7 @@ export async function scanCodex(root, year, progress = () => {}, withText = true
       if (gap >= 0 && gap <= 5000 && quota.turn === record.turn) addPlan(record, quota.plan, 1);
       quota = undefined;
     }
-    await readLog(path, (line) => {
+    await readLog(path, (line, meterOnly) => {
       lineNumber++;
       let entry;
       try {
@@ -288,6 +303,7 @@ export async function scanCodex(root, year, progress = () => {}, withText = true
       }
       const { type, timestamp, payload: p } = entry;
       if (!p) return;
+      if (meterOnly && type !== 'token_usage_record' && !(type === 'event_msg' && p.type === 'token_count')) return;
       if (p.rate_limits) meter.add(entry);
       if (type === 'session_meta') {
         // A cluster of child threads can share session_id with its parent. The thread id stays unique.
@@ -381,7 +397,7 @@ export async function scanCodex(root, year, progress = () => {}, withText = true
           kind: strongerSource(input.kind || sessionKind, turn === turnId ? turnKind : undefined),
         });
       }
-    });
+    }, { oversized: () => invalid++ });
     for (const msg of texts) {
       const key = msg.session + '/' + msg.hash;
       if (!messages.has(key)) messages.set(key, []);
