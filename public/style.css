@@ -3347,14 +3347,11 @@ html[dir='rtl'] #panel h2 {
 .makeIntro {
   align-self: end;
 }
-.makeOther {
+.makeLinks {
   align-self: start;
   min-width: 0;
-}
-.makeLinks {
   gap: 6px 22px;
   flex-wrap: wrap;
-  margin-top: clamp(6px, 1.4vh, 18px);
 }
 .makeLinks :is(button, a, summary) {
   font-size: 15px;
@@ -3422,7 +3419,7 @@ html[dir='rtl'] #panel h2 {
 .makeBar button:hover svg {
   transform: none;
 }
-:is(.makeTools, .makeCommand) textarea {
+.makeTools textarea {
   display: block;
   width: 100%;
   resize: none;
@@ -3449,29 +3446,10 @@ html[dir='rtl'] #panel h2 {
   height: clamp(210px, 47dvh, 540px);
   height: clamp(8lh, round(down, 48dvh, 1lh), 17lh);
 }
-.makeCommand {
-  padding: 11px 0;
-  border-block: 1px solid #cbe5ff47;
-  justify-content: flex-start;
-}
-.makeCommand > svg {
-  flex: none;
-  color: var(--accent);
-  font-size: 20px;
-}
-#commands {
-  font: 16px/1.45 Consolas, ui-monospace, monospace;
-  min-width: 11ch;
-  width: auto;
-  flex: 1 1 0;
-  color: #fff5d9;
-}
-.makeCommand button,
 .makeFinish button {
   background: #07193782;
   border-color: #c5dbf875;
 }
-.makeCommand button:hover,
 .makeFinish button:hover {
   background: #244473;
 }
@@ -3612,18 +3590,10 @@ html:is([lang='ta'], [lang='ml']) #generateReport p {
     padding: 10px 13px;
     gap: 6px;
   }
-  .makeCommand {
-    padding: 0 0 12px;
-    border-top: none;
-  }
-  .makeCommand > svg {
-    display: none;
-  }
   #generateReport .makeIntro p {
     line-height: 1.68;
   }
-  #generateReport .makePrivacy,
-  .makeLinks {
+  #generateReport .makePrivacy {
     margin-top: 12px;
   }
   .makeLinks {

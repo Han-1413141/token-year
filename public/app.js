@@ -730,9 +730,6 @@ import { boardOrigin } from './site.js';
       ? L('上一页', 'Previous page', '前のページ')
       : L('返回封面', 'Back to cover', '表紙に戻る');
     const copyLabel = window.YearLocale.code === 'zh-TW' ? '複製提示詞' : L('复制提示词', 'Copy prompt', 'プロンプトをコピー');
-    const commandLabel = window.YearLocale.code === 'zh-TW'
-      ? '複製指令'
-      : L('复制命令', 'Copy commands', 'コマンドをコピー');
     const copyIcon = '<svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h1"/></svg>';
     document.title = name + ' | ModelCost';
     document.body.classList.add('creatingReport');
@@ -744,7 +741,7 @@ import { boardOrigin } from './site.js';
         <div class="makePair"><span>${esc(modelHistory.usageTitle)}</span><i>＋</i><span>${esc(modelHistory.costTitle)}</span></div>
         <h1 id="generateTitle" tabindex="-1">${esc(name)}</h1>
         ${!offline ? toDesktop() : ''}
-        <p>${L('把提示词复制给你常用的 AI 助手，或下载源码，在项目目录里用 Node.js 24 运行下面的命令。', 'Copy the prompt into your AI assistant, or download the code and run the commands below in the project folder with Node.js 24.', 'AI アシスタントに指示を送るか、ソースコードをダウンロードしてプロジェクトフォルダーで Node.js 24 を使い、下のコマンドを実行してください。')}</p>
+        <p>${L('复制提示词，发给能在你电脑上运行程序的 AI 助手，让它生成两份年报。', 'Copy the prompt and send it to an AI assistant that can run programs on your computer.', 'プロンプトをコピーして、パソコンでプログラムを実行できる AI アシスタントに送ってください。')}</p>
         <p class="makePrivacy"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 4 9 8 11 4-2 8-6 8-11V5Z"/><path d="m8 12 3 3 5-6"/></svg>${esc(privacyNote)}</p>
       </div>
       <div class="makeTools">
@@ -754,20 +751,12 @@ import { boardOrigin } from './site.js';
         </div>
         <div class="makePaper"><textarea id="prompt" readonly rows="12" spellcheck="false">${esc(localPrompt)}</textarea></div>
       </div>
-      <div class="makeOther">
-        <div class="makeBar makeCommand">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 6 6 6-6 6m8 0h6"/></svg>
-          <textarea id="commands" readonly dir="ltr" rows="2" aria-label="Node.js 24 · npm" spellcheck="false">npm ci
-npm start</textarea>
-          <button class="minor" data-act="copyCommands">${copyIcon}${esc(commandLabel)}</button>
-        </div>
-        <div class="makeLinks">
-          <button class="textbtn" data-act="invite">${esc(valueText.inviteCopy)}</button>
-          ${valueLink()}
-          <button class="textbtn" data-act="sample">${L('先看示例', 'View sample', 'サンプルを見る')}</button>
-          <a class="textbtn" href="https://github.com/Han-1413141/token-year/blob/main/skills/year-task-editor/SKILL.md" target="_blank" rel="noopener noreferrer">${L('双版摘要技能', 'Dual-summary skill', '要約比較スキル')} ↗</a>
-          <details><summary>${L('私人手记', 'Private notes', '非公開メモ')}</summary><p>${L('你的发言和 AI 的工作分开记录。有足够的上下文时，电脑会自动整理任务手记和时间线。完整报告留在本机，分享卡和榜单不含手记。', 'The report separates your messages from the AI’s work. When there’s enough context, your computer builds task notes and a timeline. The full report stays on your device. Share cards and the leaderboard exclude your notes.', '本人の発言と AI の作業を分けて記録します。情報が十分にあれば、端末内でタスクのメモとタイムラインを自動作成します。完全版レポートは端末内に残り、シェアカードやランキングにメモは含まれません。')}</p></details>
-        </div>
+      <div class="makeLinks">
+        <button class="textbtn" data-act="invite">${esc(valueText.inviteCopy)}</button>
+        ${valueLink()}
+        <button class="textbtn" data-act="sample">${L('先看示例', 'View sample', 'サンプルを見る')}</button>
+        <a class="textbtn" href="https://github.com/Han-1413141/token-year/blob/main/skills/year-task-editor/SKILL.md" target="_blank" rel="noopener noreferrer">${L('双版摘要技能', 'Dual-summary skill', '要約比較スキル')} ↗</a>
+        <details><summary>${L('私人手记', 'Private notes', '非公開メモ')}</summary><p>${L('你的发言和 AI 的工作分开记录。有足够的上下文时，电脑会自动整理任务手记和时间线。完整报告留在本机，分享卡和榜单不含手记。', 'The report separates your messages from the AI’s work. When there’s enough context, your computer builds task notes and a timeline. The full report stays on your device. Share cards and the leaderboard exclude your notes.', '本人の発言と AI の作業を分けて記録します。情報が十分にあれば、端末内でタスクのメモとタイムラインを自動作成します。完全版レポートは端末内に残り、シェアカードやランキングにメモは含まれません。')}</p></details>
       </div>
       <div class="makeFinish">
         <div>
@@ -805,16 +794,13 @@ npm start</textarea>
       : pages.querySelector('[data-act="generate"]') || $('#brand');
     target.focus({ preventScroll: true });
   }
-  async function copyGeneration(commands = false) {
-    const field = $(commands ? '#commands' : '#prompt');
+  async function copyGeneration() {
+    const field = $('#prompt');
     if (!field) return;
     try {
-      if (commands) await navigator.clipboard.writeText(field.value);
-      else await navigator.clipboard.writeText(localPrompt);
+      await navigator.clipboard.writeText(localPrompt);
       if (!field.isConnected) return;
-      if (window.YearLocale.code === 'zh-TW') return toast(commands ? '已複製指令' : '已複製提示詞');
-      toast(commands
-        ? L('已复制命令', 'Commands copied', 'コマンドをコピーしました')
+      toast(window.YearLocale.code === 'zh-TW' ? '已複製提示詞'
         : L('已复制生成提示词', 'Prompt copied', 'プロンプトをコピーしました'));
     } catch {
       if (!field.isConnected) return;
@@ -1266,8 +1252,7 @@ npm start</textarea>
           .join(''),
       ),
     join,
-    copy: () => copyGeneration(),
-    copyCommands: () => copyGeneration(true),
+    copy: copyGeneration,
     board: () => board(),
     submit,
     withdraw: () => board('DELETE'),
