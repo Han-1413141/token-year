@@ -43,6 +43,8 @@ Each scan also creates a separate cost report at `my-year/cost-year-2026.html`.
 
 **Model usage history** · Annual Token report + Annual cost report
 
+[Browse 60 portraits](https://year.modelcost-ai.com/portraits.html?lang=en) across 18 families with three sizes each and six model-specific illustrations. Your reports assign sizes locally from the models you used that year. Lightweight models stay small. Each of the 14 families with a classic portrait reserves it for one model, favoring frequently used flagships. See [credits and noncommercial terms](public/portraits.LICENSE.txt).
+
 Models　/　First used　/　Last used　/　Days with records　/　Token usage　/　Estimated cost
 
 Highlighted dates show when the model was used. Times are shown in the local time zone in effect when the report was generated.

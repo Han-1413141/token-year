@@ -43,6 +43,8 @@ npm start
 
 **模型使用历程** · Token 年报 + 年度费用报告
 
+[查看 60 张立绘](https://year.modelcost-ai.com/portraits.html?lang=zh-CN)。18 个系列各有大、中、小三种形象，另有 6 张型号专属立绘。年报按本机当年用过的型号分档，轻量型号保持小号。14 个有画师原版的系列各保留一个经典席位，优先给用量较大的旗舰。详见[分配规则](docs/reel-portraits.md)与[署名及非商业使用条件](public/portraits.LICENSE.txt)。
+
 模型　/　首次使用　/　最后使用　/　有记录的天数　/　Token 用量　/　估算费用
 
 高亮标出有使用记录的日期，时间以生成报告时的本地时区为准。

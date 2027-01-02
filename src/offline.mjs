@@ -33,14 +33,17 @@ export function researchPreviewScript(research) {
 // Nothing is fetched from remote servers, even when the file is shared between devices.
 export function offline(report, { preview = false, scenes, research, monitor } = {}) {
   const classic = Boolean(report && !report.demo);
-  const { assets, attribution } = annualArt({ classic, includePersonas: true, scenes, models: report?.models });
+  const { assets, attribution, reelPortraits } = annualArt({ classic, includePersonas: true, scenes, models: report?.models });
   const credits = [attribution, ...['icons', 'opencost', 'qrcode'].map((name) => read(name + '.LICENSE.txt'))];
   const costLabels = report?.equivalent?.engine === 'AgentRates'
     ? Object.fromEntries(Object.entries(JSON.parse(read('../src/cost/strings.json'))).map(
         ([code, { title, note, basis, scope, catalog, version }]) => [code, { title, note, basis, scope, catalog, version }],
       ))
     : undefined;
-  const payload = JSON.stringify({ report, monitor: classic && !preview ? monitor : undefined, assets, credits, classic, preview, costLabels }).replaceAll('<', '\\u003c');
+  const payload = JSON.stringify({
+    report, monitor: classic && !preview ? monitor : undefined, assets, reelPortraits, credits, classic, preview,
+    sampleLabel: classic && preview ? scenes?.sampleLabel : undefined, costLabels,
+  }).replaceAll('<', '\\u003c');
   const policy =
     "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'";
   return read('index.html')

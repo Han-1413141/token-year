@@ -99,13 +99,15 @@
   const aria = (id, label) => el(id).setAttribute('aria-label', label);
   aria('language', pick('语言', 'Language', '言語'));
   aria('brand', pick('返回封面', 'Back to cover', '表紙に戻る'));
-  aria('help', pick('生成方法和统计说明', 'How to create your report', '作成方法と集計について'));
-  aria('pages', pick('年度回顾', 'Your year in review', '年間の振り返り'));
-  aria('route', pick('章节', 'Chapters', '章'));
-  aria('close', pick('关闭窗口', 'Close dialog', '閉じる'));
-  el('soundless').title = pick('切换动效', 'Toggle animations', 'アニメーションの切り替え');
-  el('ranking').lastChild.textContent = pick('年度榜单', 'Leaderboard', 'ランキング');
-  el('cast').textContent = '✦　' + pick('AI 伙伴', 'AI companions', 'AI パートナー');
+  if (el('help')) {
+    aria('help', pick('生成方法和统计说明', 'How to create your report', '作成方法と集計について'));
+    aria('pages', pick('年度回顾', 'Your year in review', '年間の振り返り'));
+    aria('route', pick('章节', 'Chapters', '章'));
+    aria('close', pick('关闭窗口', 'Close dialog', '閉じる'));
+    el('soundless').title = pick('切换动效', 'Toggle animations', 'アニメーションの切り替え');
+    el('ranking').lastChild.textContent = pick('年度榜单', 'Leaderboard', 'ランキング');
+    el('cast').textContent = '✦　' + pick('AI 伙伴', 'AI companions', 'AI パートナー');
+  }
   menu.onchange = () => {
     if (!Object.hasOwn(names, menu.value)) return;
     try { localStorage.setItem(key, menu.value); } catch {}

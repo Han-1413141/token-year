@@ -118,12 +118,15 @@ body.watchingHistory > :is(#journey, header, main.wrap, footer, #tripTrain, #toa
 .reelFrame[data-motif=moon] .reelOrbit { box-shadow: inset 25px 0 12px #faeaff90, 0 0 60px #bba8ff77; }
 .reelFrame[data-motif=embers] .reelOrbit { box-shadow: 0 0 36px #fb713376, inset 0 -6px 25px #ffae4193; }
 .reelActor {
-  position: absolute; z-index: 3; top: max(9.8%, 61px); left: 75%; height: 99%; width: auto; max-width: 59vw;
-  object-fit: contain; object-position: center bottom;
+  --stature: .88; transform-origin: center 86%;
+  position: absolute; z-index: 3; top: var(--reel-nav); left: 75%;
+  height: calc(80% - var(--reel-nav)); width: 43vw; object-fit: contain;
   filter: drop-shadow(0 14px 26px #04051b69);
   animation: reelArrive .95s cubic-bezier(.21,.7,.16,1) both;
 }
-.reelFrame[data-actor=deepseek] .reelActor { height: 113%; left: 76%; }
+.reelFrame[data-stature=senior] .reelActor { --stature: 1; }
+.reelFrame[data-stature=junior] .reelActor { --stature: .70; }
+.reelFrame[data-stature=tiny] .reelActor { --stature: .62; }
 .reelFrame:not(:first-child) { animation: reelReveal .88s cubic-bezier(.32,.23,.21,1) both; }
 .reelWorld .reelFrame.reelDepart { animation: reelExit .94s linear forwards; }
 .reelDepart .reelActor { animation: reelFarewell .66s ease-in forwards; }
@@ -200,8 +203,14 @@ body.watchingHistory > :is(#journey, header, main.wrap, footer, #tripTrain, #toa
 @keyframes reelOrbit { from { transform: translate(-50%,-50%) rotate(-32deg); } to { transform: translate(-50%,-50%) rotate(328deg); } }
 @keyframes reelReveal { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 @keyframes reelExit { from { opacity: 1; } 90% { opacity: 1; } to { opacity: 0; } }
-@keyframes reelArrive { from { opacity: 0; transform: translate(-38%,2%); } to { opacity: 1; transform: translate(-50%,0); } }
-@keyframes reelFarewell { from { transform: translateX(-50%); } to { transform: translateX(-56%); opacity: 0; } }
+@keyframes reelArrive {
+  from { opacity: 0; transform: translate(-38%,2%) scale(var(--stature)); }
+  to { opacity: 1; transform: translate(-50%,0) scale(var(--stature)); }
+}
+@keyframes reelFarewell {
+  from { transform: translateX(-50%) scale(var(--stature)); }
+  to { transform: translateX(-56%) scale(var(--stature)); opacity: 0; }
+}
 @keyframes reelWrite { from { opacity: 0; transform: translateX(-3vw); } to { opacity: 1; transform: translateX(0); } }
 @keyframes reelLine { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @media (max-height: 720px) {
@@ -213,7 +222,7 @@ body.watchingHistory > :is(#journey, header, main.wrap, footer, #tripTrain, #toa
 #modelRecap.reelHeld .reelStage:not(.fastCut) *::after { animation-play-state: paused; }
 #modelRecap .reelStage.fastCut *, #modelRecap.isStill .reelStage * { animation-duration: 0s !important; animation-delay: 0s !important; }
 #modelRecap .reelStage.fastCut .reelDepart, #modelRecap.isStill .reelDepart { display: none; }
-#modelRecap .reelActor { transform: translateX(-50%); }
+#modelRecap .reelActor { transform: translateX(-50%) scale(var(--stature)); }
 #modelRecap .reelOrbit { transform: translate(-50%,-50%); }
 
 /* The star map is part of the scene, not the playback scrubber. */
@@ -347,14 +356,46 @@ body.watchingHistory > :is(#journey, header, main.wrap, footer, #tripTrain, #toa
   #modelRecap { --gutter: 3vw; --reel-nav: 106px; }
   #modelRecap .reelNav { flex-wrap: wrap; align-content: center; justify-content: space-between; gap: 7px; font-size: 13px; }
   #modelRecap .reelTitle { display: none; }
+  #modelRecap .reelNav .reelTitle[data-sample] {
+    display: block; font-size: 0; border: 0; padding: 0; margin: 0; max-width: 32vw;
+  }
+  #modelRecap .reelTitle[data-sample]::before { content: attr(data-sample); font-size: 12px; color: #ffe2a6; }
   #modelRecap .reelTools { order: 3; flex-basis: 100%; justify-content: center; gap: 14px; }
   #modelRecap .reelNav button { flex-shrink: 1; }
-  #modelRecap .reelCopy { left: 5vw; width: 67vw; max-height: 55vh; }
+  #modelRecap .reelCopy { left: 5vw; width: 47vw; max-height: 55vh; }
   #modelRecap .reelDates, #modelRecap .reelStats { flex-wrap: wrap; }
   #modelRecap .reelDates time { white-space: normal; }
   #modelRecap .reelDates bdi { display: block; margin: 0; }
   .routeHeading { top: max(15%,108px); }
-  .reelActor { left: 80%; }
+}
+/* The title and portrait share the upper row. Dates and numbers have
+   their own space below it, clear of both the artwork and the rail. */
+@media (max-width: 700px) and (orientation: portrait) {
+  #modelRecap .reelCopy {
+    top: var(--reel-nav); left: 5vw; width: 90vw; bottom: 24%; max-height: none;
+    transform: none; padding: 0; display: flex; flex-direction: column;
+  }
+  #modelRecap .reelKicker { margin-top: auto; font-size: min(3.78vw,14px); max-width: 40vw; gap: .5em; }
+  #modelRecap .reelKicker::after { display: none; }
+  /* The artwork stays on the right in both reading directions. */
+  [dir=rtl] #modelRecap .reelCopy > :is(.reelKicker, h2) { align-self: flex-end; width: 40vw; }
+  #modelRecap .reelCopy h2, #modelRecap .reelCopy h2.reelLong {
+    font-size: clamp(22px,6.65vw,34px); max-width: 40vw; margin: 1.3vh 0 auto;
+    line-height: 1.22; overflow-wrap: anywhere;
+  }
+  #modelRecap .reelDates, #modelRecap .reelStats { gap: 3vw; }
+  #modelRecap .reelDates { padding-top: 1vh; }
+  #modelRecap .reelDates bdi { display: inline; margin-inline-start: .4em; }
+  #modelRecap .reelDates time { font-size: clamp(15px,4.25vw,22px); }
+  #modelRecap .reelStats { margin-top: 2.3vh; }
+  #modelRecap .reelStats > div + div { padding-inline-start: 3vw; }
+  #modelRecap .reelStats bdi { font-size: clamp(16px,4.9vw,23px); }
+  #modelRecap .reelActor, #modelRecap .reelOrbit {
+    top: var(--reel-nav); left: 72%; width: 55vw; height: calc(76% - var(--reel-nav) - 150px);
+  }
+  #modelRecap .reelOrbit { top: calc(38% + var(--reel-nav) / 2 - 75px); height: auto; }
+  .reelFrame::before { background: linear-gradient(90deg,var(--reel-shadow),transparent 80%),
+    linear-gradient(0deg,var(--reel-shadow) 12%,transparent 72%); }
 }
 
 /* Keep the title clear of the star map in a short window or at high zoom. */
@@ -374,4 +415,16 @@ body.watchingHistory > :is(#journey, header, main.wrap, footer, #tripTrain, #toa
   #modelRecap .reelTools button { width: 30px; height: 30px; }
   .routeHeading > span { font-size: 12px; }
   #modelRecap .routeHeading h2 { margin-block: 2px; }
+}
+@media (orientation: landscape) and (max-height: 570px) {
+  #modelRecap .reelCopy { left: 5vw; width: 48vw; max-height: 56vh; padding: 0; top: 48%; }
+  #modelRecap .reelKicker { font-size: 14px; }
+  #modelRecap .reelCopy h2, #modelRecap .reelCopy h2.reelLong {
+    font-size: clamp(18px,min(4.2vw,7vh),32px); margin-block: 1vh 2vh;
+  }
+  #modelRecap .reelDates, #modelRecap .reelStats { flex-wrap: nowrap; }
+  #modelRecap .reelDates bdi { display: inline; margin-inline-start: .4em; }
+  #modelRecap .reelDates time, #modelRecap .reelStats bdi { font-size: min(2.7vw,17px); }
+  #modelRecap .reelDates span, #modelRecap .reelStats span { font-size: 12px; margin-bottom: .2em; }
+  #modelRecap .reelStats { margin-top: 2vh; }
 }

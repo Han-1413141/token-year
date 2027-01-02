@@ -12,8 +12,15 @@ The original costume variants and railway crew in cast-*.webp were created for t
 These independent AI-generated illustrations are not official provider characters or endorsements.
 The project makes its own artwork available under the project MIT license to the extent it holds rights.
 
-个人离线年报与非商业榜单 / Personal reports and noncommercial leaderboard · classic/portrait-*.webp
-下列经典形象用于个人年报与榜单图鉴、排名头像、车票。网站 gallery/ 原样分发仓库透明版。不要将它们用于商业推广。
+模型使用历程与图鉴 / Model history and gallery · local-portraits/
+新增 46 张 AI 立绘，含换装、幼年版和新设定。逐图署名、改动与来源见 local-portraits/credits.json。
+线上清单 https://year.modelcost-ai.com/portraits/credits.json
+这些插画仅供非商业使用，保留各自原作条件，不适用代码的 MIT 许可。基于下述四张透明版的改编沿用 CC BY-NC-SA 4.0，MiMo 改编沿用 CC BY-NC。
+The 46 AI illustrations are for noncommercial use. See the per-image credits above and the sources below.
+Adaptations of the four JAdpp cutouts retain CC BY-NC-SA 4.0. MiMo adaptations retain CC BY-NC.
+
+个人离线年报与非商业网站 / Personal reports and noncommercial site · classic/portrait-*.webp
+下列经典形象用于个人年报、在线示例、图鉴、排名头像与车票。网站 gallery/ 原样分发仓库透明版。不要将它们用于商业推广。
 The gallery serves the transparent versions described below without further edits. These are fan works, not official mascots.
 The community art below is for noncommercial use only. Its terms are separate from the code.
 

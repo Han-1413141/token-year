@@ -44,12 +44,17 @@ import { boardOrigin } from './site.js';
   const classic = !!boot?.classic;
   function watchHistory(startAtPlans = false) {
     if (!data || box.open || beforeGeneration) return;
+    const publicSample = !offline && data === window.SAMPLE;
+    const reel = window.ModelReel;
     modelHistory.watch(data, {
-      asset: (name) => boot?.assets?.['reel-' + name] || asset(name),
-      credits: boot?.credits?.[0] || 'ModelCost · AI illustrations · 2026\nhttps://year.modelcost-ai.com/portraits.LICENSE.txt',
+      reelPortraits: publicSample ? reel.portraits(data.models, { variants: reel.publishedVariants }) :
+        data === boot?.report ? boot.reelPortraits : undefined,
+      asset: publicSample ? reel.siteAsset : (name) => boot?.assets?.['reel-' + name] || asset(name),
+      credits: boot?.credits?.[0] || 'ZipZipPipe · 上善无形 · 甶丶 · JAdpp · ModelCost / ImageGen\n' +
+        boardOrigin + '/portraits.LICENSE.txt\n' + boardOrigin + '/portraits/credits.json',
       paused: motion.paused(),
       startAtPlans,
-      sampleLabel: data.demo ? L('示例数据', 'Sample data', 'サンプル') : '',
+      sampleLabel: data.demo ? L('示例数据', 'Sample data', 'サンプル') : boot?.sampleLabel,
       onExit: () => motion.resume(),
     });
   }
@@ -196,6 +201,7 @@ import { boardOrigin } from './site.js';
     modal(
       L('年度 AI 伙伴', 'AI companions', '今年の AI パートナー'),
       `<p class="fine">${classic ? galleryItems.length + L(' 张经典立绘　·　点开看大图，用左右键翻页。', ' portraits · Select to enlarge. Use ← and → to browse.', '枚のイラスト。選ぶと拡大し、左右キーで切り替えられます。') : galleryItems.length + '　·　ModelCost　/　2026'}</p>
+      ${offline ? '' : `<p><a class="portal" href="portraits.html?lang=${window.YearLocale.code}">${L('查看全部 60 张立绘', 'Explore all 60 portraits', '全60枚のイラストを見る')} ↗</a></p>`}
       <div class="castGrid">${galleryItems.map(([key, label], i) => `<button class="castTile" data-figure="${i}"><img alt="" loading="lazy"><strong>${window.ModelReel.mark(key)}${label}</strong></button>`).join('')}</div>
       <p class="fine">${classic ? L('鲸鱼娘原型 / 上善无形　·　立绘 / ZipZipPipe、甶丶（MiMo）　·　社区同人作品　', 'Whale Girl design by 上善无形 · Fan art by ZipZipPipe and 甶丶 (MiMo) · ', 'クジラちゃん原案 / 上善无形　·　イラスト / ZipZipPipe、甶丶（MiMo）　·　ファンアート　') : 'ModelCost · ImageGen　'}<button class="inline" data-act="credits">${L('来源与授权', 'Sources & licenses', '出典とライセンス')}</button></p>`,
       'gallery',
@@ -334,7 +340,7 @@ import { boardOrigin } from './site.js';
     cancelAnimationFrame(anim);
     document.body.dataset.page = page;
     document.body.dataset.demo = data?.demo ? 'yes' : 'no';
-    $('#badge').textContent = data?.demo ? L('示例数据', 'Sample data', 'サンプル') : data ? L('本地报告', 'Local report', 'ローカルレポート') : showcase ? L('本机预览', 'Local preview', 'ローカルプレビュー') : '';
+    $('#badge').textContent = boot?.sampleLabel || (data?.demo ? L('示例数据', 'Sample data', 'サンプル') : data ? L('本地报告', 'Local report', 'ローカルレポート') : showcase ? L('本机预览', 'Local preview', 'ローカルプレビュー') : '');
     document.documentElement.style.setProperty('--accent', '#ffda92');
     $('#stage').querySelector('.mascot')?.remove();
     let html;

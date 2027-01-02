@@ -1,5 +1,6 @@
 // Build both the Worker and the allow-listed website for cf deploy --prebuilt.
 import { albums, portrait } from '../public/awards.js';
+import { ModelReel } from '../public/reel.js';
 import { inlineResearchSchema } from '../src/research-inline.mjs';
 import { InputWorkerSchema } from '@cloudflare/config';
 import {
@@ -29,6 +30,17 @@ mkdirSync(join(assets, 'gallery'), { recursive: true });
 for (const model of albums) {
   copyFileSync(join(root, 'classic', `portrait-${model.toLowerCase()}.webp`), join(assets, portrait(model)));
 }
+// Never copy the whole local pack, which can contain private additions.
+const pack = join(root, 'local-portraits');
+const credits = JSON.parse(readFileSync(join(pack, 'credits.json'), 'utf8'));
+const published = {};
+mkdirSync(join(assets, 'portraits'), { recursive: true });
+for (const key of ModelReel.publishedVariants) {
+  if (typeof credits[key] !== 'string' || !credits[key].trim()) throw Error('Missing portrait credit for ' + key);
+  published[key] = credits[key];
+  copyFileSync(join(pack, key + '.webp'), join(assets, ModelReel.siteAsset(key)));
+}
+writeFileSync(join(assets, 'portraits', 'credits.json'), JSON.stringify(published, null, 2) + '\n');
 // Keep the entry validator identical to the browser version. A single ESM file also
 // avoids resolving a ../public import against the Workers upload's virtual root.
 const server = readFileSync(join(root, worker.entrypoint), 'utf8');
@@ -68,6 +80,9 @@ const bundled = await import(pathToFileURL(output));
 if (typeof bundled.default?.fetch !== 'function') throw new Error('Invalid Worker entrypoint');
 for (const name of [
   'index.html',
+  'portraits.html',
+  'portraits.css',
+  'portraits.js',
   'style.css',
   'research-schema.js',
   'brief-privacy.js',

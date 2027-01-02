@@ -19,24 +19,181 @@ export const ModelReel = (() => {
     [/^llama/, 'llama', 'google', '#b1e3ff', '#0f1d3c', 'twins'],
   ];
   const narrator = [null, 'guide', 'cover', '#ffdb98', '#081932', 'stars'];
+  const skies = {
+    ernie: [null, 'ernie', 'letter', '#bffbe7', '#07302d', 'paper'],
+    nova: [null, 'nova', 'dawn', '#ffd795', '#2a1729', 'embers'],
+    command: [null, 'command', 'anthropic', '#ffdec7', '#321920', 'paper'],
+    nemotron: [null, 'nemotron', 'openai', '#d4ff97', '#0e2922', 'prism'],
+  };
+  const palette = id => cast.find(([test]) => test.test(id)) || narrator;
+  // Tickets, plan stickers and board icons retain their original matching rules.
   function scene(name) {
-    const id = name.toLowerCase().split('/').at(-1);
-    const [, actor, backdrop, accent, shadow, motif] = cast.find(([test]) => test.test(id)) || narrator;
+    return frameStyle(name, palette(name.toLowerCase().split('/').at(-1)));
+  }
+  function historyScene(name) {
+    const { id, family } = identity(name);
+    return frameStyle(name, skies[family] || palette(id));
+  }
+  function frameStyle(name, [, actor, backdrop, accent, shadow, motif]) {
     // Version-specific framing and sky colour are independent of the portrait.
     let seed = 5381;
     for (const ch of name) seed = (Math.imul(seed, 33) ^ ch.codePointAt(0)) >>> 0;
     return { actor, backdrop, accent, shadow, motif, seed };
   }
 
-  // Keep the classic portrait for the most-used version in each family.
-  // Siblings take distinct costumes before borrowing a neutral crew portrait.
-  // Public and private films share only the original, project-owned extras.
+  // Art has its own identity rules. Keep scene decoration, ticket icons and
+  // report labels independent of who is eligible for a classic portrait.
+  const leadShare = 0.5;
+  const editions = new Map([
+    ['muse-spark', '01-muse-spark'], ['scnet-max', '02-scnet-max'],
+    ['gpt-6-sol', '05-gpt-6-sol'], ['gemini-4-neon', '06-gemini-4-neon'],
+    ['gpt-5-mini', '09-gpt-5-mini'], ['gemini-2.5-flash', '10-gemini-2.5-flash'],
+  ]);
+  // One classic per developer in the current collection. A different family
+  // may share the developer but has no claim on a sibling's costumes.
+  const classics = {
+    openai: 'gpt', deepseek: 'deepseek', anthropic: 'claude', google: 'gemini',
+    zhipu: 'glm', moonshot: 'kimi', alibaba: 'qwen', tencent: 'hunyuan', xiaomi: 'mimo',
+    xai: 'grok', minimax: 'minimax', mistral: 'mistral', bytedance: 'doubao', meta: 'llama',
+  };
+  // Match the whole model ID, including a conservative set of series suffixes.
+  // A prefix such as "gpt4all" or "hunyuan-router" is not a model identity.
+  const developers = [
+    // NVIDIA fine-tunes can start with "llama"; identify the released model first.
+    [/^(?:llama-\d+(?:\.\d+)?-)?nemotron(?:-\d+(?:\.\d+)?)?-(?:ultra|super|nano)(?:-(?:a?\d+b|vl|v\d+(?:\.\d+)?|instruct|bf16|fp8))*$/, 'nvidia', 'nemotron'],
+    [/^ernie-(?:light-dt-1\.0|\d+(?:\.\d+)?|lite|speed|tiny|bot)(?:-(?:a?\d+b|\d+\.\d+b|\d+k|turbo|flash|preview|instruct|base|thinking|latest|vl|[0-9]{4}))*$/, 'baidu', 'ernie'],
+    [/^(?:amazon[.-])?nova-(?:2-?)?(?:premier|pro|lite|micro)(?:-v\d+)?$/, 'amazon', 'nova'],
+    [/^(?:cohere[.-])?command(?:-(?:r7b|r|a|plus|light|reasoning|vision|v\d+|\d{2}-20\d\d))*$/, 'cohere', 'command'],
+    [/^gpt-(?:4(?:-32k)?-(?:0314|0613)|4-(?:0125|1106)-preview|4-1106-vision-preview|3\.5-turbo-(?:0301|0613|16k-0613|1106|0125))$/, 'openai'],
+    [/^(?:(?:chatgpt|gpt)(?:-\d+(?:\.\d+)?o?)?|o[134]|codex-(?:mini|\d+))(?:-(?:oss|20b|120b|mini|nano|pro|turbo|codex|max|spark|astra|sol|luna|terra|instant|chat|latest|preview|thinking|fast))*$/, 'openai'],
+    [/^deepseek(?:-(?:[vr]?\d+(?:\.\d+)?|reasoner|chat|flash|coder|math|pro|vision|exp|preview|0813|1017|1214|lite|instruct|thinking))*$/, 'deepseek'],
+    [/^claude(?:-(?:\d+(?:\.\d+)?|opus|sonnet|haiku|instant|fable|latest|thinking|preview))*$/, 'anthropic'],
+    [/^gemini(?:-\d+(?:\.\d+)?)?(?:-(?:flash|pro|ultra|lite|exp|preview|latest|thinking|image|neon|carbon|argon|hydrogen|helium|[0-9]{2,4}))*$/, 'google'],
+    [/^gemma(?:-?\d+)?(?:-(?:\d+b|it|instruct))*$/, 'google', 'gemma'],
+    [/^(?:chat)?glm(?:-?\d+(?:\.\d+)?)?(?:-(?:flashx?|air|plus|v|vplus|thinking|lite|turbo|preview))*$/, 'zhipu'],
+    [/^(?:kimi|moonshot)(?:-(?:[kv]?\d+(?:\.\d+)?|\d+k|pro|thinking|latest|linear|highspeed|turbo|instruct|preview|flash))*$/, 'moonshot'],
+    [/^(?:qwen|qwq)(?:-?\d+(?:\.\d+)?)?(?:-(?:max|plus|flash|coder|omni|next|moe|turbo|long|vl|instruct|thinking|preview|latest|a?\d+(?:\.\d+)?b|\d{4}))*$/, 'alibaba'],
+    [/^(?:hy\d+(?:\.\d+)?|hunyuan\d*)(?:-(?:\d+(?:\.\d+)?|turbo|t1|a13b|lite|pro|preview|flash|dev|latest|vision))*$/, 'tencent'],
+    [/^mimo(?:-?v?\d+(?:\.\d+)?)?(?:-(?:pro|flash|omni|ultraspeed|preview|thinking))*$/, 'xiaomi'],
+    [/^grok(?:-?\d+(?:\.\d+)?)?(?:-(?:code|fast|beta|vision|mini|reasoning|non|latest|heavy|\d+))*$/, 'xai'],
+    [/^mini-?max(?:-(?:m?\d+(?:\.\d+)?|text|abab\d+|highspeed|lightning|flash|preview))*$/, 'minimax'],
+    [/^(?:mistral|ministral)(?:-(?:\d+(?:\.\d+)?b?|nano|flash|large|small|medium|tiny|nemo|saba|latest|instruct))*$/, 'mistral'],
+    [/^(?:codestral|devstral)(?:-(?:\d+|small|medium|latest))*$/, 'mistral', 'code'],
+    [/^doubao(?:-(?:\d+(?:\.\d+)?|seed|pro|lite|mini|turbo|vision|flash|thinking|preview|\d+k))*$/, 'bytedance'],
+    [/^(?:meta-)?llama(?:-?\d+(?:\.\d+)?)?(?:-(?:\d+b|instruct|chat|scout|maverick|16e|128e))*$/, 'meta'],
+    [/^muse-(?:spark|wonder|ember)(?:-\d+(?:\.\d+)?)?$/, 'meta', 'muse'],
+  ];
+  const classicKeys = Object.freeze(Object.values(classics).map(actor => 'portrait-' + actor));
+  // The site only serves these approved variants. Report overrides stay local.
+  const publishedVariants = Object.freeze([
+    ...editions.values(),
+    ...Object.values(classics).flatMap(key => [key + '-mid', key + '-small']),
+    ...['ernie', 'nova', 'command', 'nemotron'].flatMap(key => [key + '-large', key + '-mid', key + '-small']),
+  ]);
+  function siteAsset(key) {
+    const folder = classicKeys.includes(key) ? 'gallery' : publishedVariants.includes(key) ? 'portraits' : 'art';
+    return folder + '/' + key + '.webp';
+  }
+
+  // Within each family, the first matching group is the highest product tier.
+  // This is a presentation rule, never a cross-vendor performance score.
+  // Order versions only when the named ranges are documented. See docs/reel-portraits.md.
+  const topLines = {
+    openai: [/^gpt-6\.3-astra$/, /^gpt-6\.2-astra$/, /^gpt-6(?:\.1)?-astra$/,
+      /^gpt-5\.6(?:-sol)?$/, /^gpt-5\.5(?:-pro)?$/, /^gpt-5\.4(?:-pro)?$/,
+      /^gpt-5\.2(?:-pro)?$/, /^gpt-5(?:-pro)?$/, /^o[13]-pro$/],
+    anthropic: [/^claude-fable-/, /^claude-opus-5-6$/, /^claude-opus-5-5$/,
+      /^claude-opus-4-8$/, /^claude-opus-4-7$/, /^claude-opus-4-6$/, /^claude-opus-4-5$/,
+      /^claude-(?:opus-|3-opus|4-opus)/],
+    google: [/^gemini-4-(?:carbon|argon)$/, /^gemini-3\.1-pro(?:-preview)?$/,
+      /^gemini-3-pro(?:-preview)?$/, /^gemini-2\.5-pro(?:-preview)?$/, /^gemini-(?:1\.5-)?pro$/],
+    deepseek: [/^deepseek-v4-pro(?:-0813)?$/],
+    zhipu: [/^glm-5\.4$/, /^glm-5\.3$/, /^glm-5(?:\.[12])?$/],
+    moonshot: [/^kimi-k3\.1-pro(?:-highspeed)?$/, /^kimi-k3(?:-256k)?$/, /^kimi-k2\.5$/],
+    alibaba: [/^qwen4-max$/, /^qwen3\.8-max$/, /^qwen3-max/, /^qwen-max(?:-latest)?$/],
+    tencent: [/^hy4(?:-preview)?$/, /^hunyuan-pro$/],
+    xiaomi: [/^mimo-v2\.6-pro(?:-ultraspeed)?$/, /^mimo-v2\.5-pro$/, /^mimo-v2-pro$/],
+    xai: [/^grok-5(?:-beta)?$/, /^grok-4\.7$/, /^grok-4\.3$/, /^grok-4\.1$/, /^grok-4(?:-heavy)?$/],
+    minimax: [/^minimax-m4(?:-highspeed)?$/, /^minimax-m3(?:-highspeed)?$/],
+    mistral: [/^mistral-large(?:-|$)/],
+    bytedance: [/^doubao-seed-2\.1-pro$/, /^doubao-seed-2\.0-pro$/],
+    meta: [/^muse-wonder/, /^(?:meta-)?llama-4-maverick/, /^(?:meta-)?llama-3\.1-405b/],
+    baidu: [/^ernie-5\.[01]$/, /^ernie-4\.5-300b/],
+    cohere: [/^(?:cohere[.-])?command-a-plus/, /^(?:cohere[.-])?command-a(?:-|$)/,
+      /^(?:cohere[.-])?command-r-plus/],
+    amazon: [/\bnova-2-?pro\b/, /\bnova-premier\b/],
+    nvidia: [/\bnemotron-(?:3-)?ultra\b/],
+  };
+  // Never promote a compact edition just because an older flagship shares its prefix.
+  const compact = {
+    openai: /^gpt-5\.3-codex-spark$/,
+    alibaba: /-(?:0\.5|0\.6|0\.8|1|1\.5|1\.7|1\.8|2|3|4|7|8)b\b/,
+    meta: /-(?:1|3|8)b\b|^muse-ember/,
+    google: /-(?:hydrogen|helium)\b|^gemma-?\d*-(?:1|2|4)b\b/,
+    mistral: /^ministral/,
+    zhipu: /-flashx\b/,
+    cohere: /-(?:r7b|light)\b/,
+    baidu: /-(?:light|0\.3b)\b/,
+  };
+  const intermediate = {
+    anthropic: /-sonnet\b/,
+    google: /-neon\b/,
+    openai: /-(?:sol|terra)\b/,
+    amazon: /-pro\b/,
+    meta: /-scout\b/,
+    nvidia: /-super\b/,
+    alibaba: /-plus\b/,
+    mistral: /-medium\b/,
+    bytedance: /-(?:lite|turbo)\b/,
+    cohere: /-r\b/,
+  };
+  function normalize(name) {
+    const parts = name.trim().toLowerCase().split('/');
+    let id = parts.at(-1).replace(/[_\s]+/g, '-')
+      .replace(/:(?:free|nitro|floor|online|exacto|extended|fast|latest)$/, '')
+      .replace(/^(?:us|eu|apac|global)\.(?=(?:anthropic|amazon|cohere|meta|mistral)\.)/, '')
+      .replace(/^(?:anthropic|mistral|meta)\.(?=claude-|mistral-|llama)/, '')
+      .replace(/^(claude-.*?)-v\d+:\d+$/, '$1')
+      .replace(/^((?:(?:amazon|cohere)[.-])?(?:nova|command)-.+-v\d+):\d+$/, '$1')
+      .replace(/^(llama|qwen|gemma)([\d.]+):([\d.]+b)$/, '$1-$2-$3')
+      .replace(/[-@]20\d\d-?\d\d-?\d\d$/, '')
+      .replace(/^(claude-(?:opus|sonnet|haiku|fable)-\d+)\.(\d+)(?=-|$)/, '$1-$2')
+      .replace(/^mini-max-/, 'minimax-')
+      .replace(/^(gpt|gemini)(?=\d)/, '$1-')
+      .replace(/^(qwen)-(\d)/, '$1$2');
+    if (['kimi', 'moonshot', 'moonshotai'].includes(parts.at(-2)) && /^k[23](?:[.-]|$)/.test(id))
+      id = 'kimi-' + id;
+    return id;
+  }
+
+  function identity(name) {
+    const id = normalize(name);
+    const [, developer, family = classics[developer]] = developers.find(([pattern]) => pattern.test(id)) || [];
+    if (!developer) return { id, flagship: false, rank: 0, stature: 'regular' };
+    const balanced = developer === 'bytedance' && /-lite\b/.test(id) ||
+      developer === 'baidu' && id === 'ernie-5.5-flash-preview' ||
+      developer === 'xiaomi' && id === 'mimo-v2.6-flash' ||
+      developer === 'mistral' && /^mistral-5(?:-0)?-flash/.test(id);
+    const tiny = (!balanced && /-(?:nano|micro|tiny|lite)\b/.test(id)) ||
+      (developer === 'alibaba' && /-(?:0\.\d|1(?:\.\d)?|2)b\b/.test(id));
+    const small = tiny || compact[developer]?.test(id) ||
+      (!balanced && /-(?:mini|flash|small|haiku|luna)\b/.test(id));
+    // A reasoning mode does not turn an otherwise identical model into a lower tier.
+    const tierId = id.replace(/-(?:thinking|latest)$/, '');
+    const band = topLines[developer].findIndex(line => line.test(tierId));
+    const flagship = !small && band >= 0;
+    const rank = tiny ? 1 : small ? 2 : flagship ? 100 - band :
+      intermediate[developer]?.test(id) ? 10 : 5;
+    const stature = tiny ? 'tiny' : small ? 'junior' : flagship ? 'senior' : 'regular';
+    return { id, developer, family, flagship, rank, stature };
+  }
+
   const set = (sheet, first, count) =>
     Array.from({ length: count }, (_, n) => 'cast-' + sheet + '-' + (first + n));
   const costumes = {
     gpt: [...set('astra', 0, 6), ...set('sol', 0, 6), ...set('forge', 0, 3),
       ...set('frost', 0, 6), ...set('spring', 0, 6)],
-    gemini: [...set('sky', 0, 6), ...set('star', 0, 4)],
+    gemini: [...set('sky', 3, 3), ...set('sky', 0, 3), ...set('star', 0, 4)],
     deepseek: [...set('sea', 0, 6), ...set('ink', 4, 2)],
     hunyuan: set('forge', 3, 3),
     claude: [...set('book', 0, 4), ...set('ink', 0, 4)],
@@ -46,42 +203,91 @@ export const ModelReel = (() => {
     minimax: set('amber', 2, 3), mistral: set('amber', 5, 1), mimo: set('mint', 0, 2),
   };
   const crew = [...set('moon', 2, 4), ...set('train', 0, 6), ...set('mint', 2, 4)];
+  // Shorter proportions, softer features and compact silhouettes in the
+  // existing gallery. These are preferences inside the family pool only.
+  const young = [
+    'cast-frost-0', 'cast-frost-1', 'cast-spring-1', 'cast-sol-0',
+    'cast-sky-4', 'cast-sky-0', 'cast-star-2', 'cast-sea-0', 'cast-sea-3',
+    'cast-book-0', 'cast-ink-0', 'cast-jade-2', 'cast-amber-3', 'cast-mint-0',
+  ];
 
-  function portraits(models) {
-    const parts = new Map();
+  function takeCostume(pool, { id, family, stature }) {
+    const small = stature === 'tiny' || stature === 'junior';
+    const preferred = small ? young.filter(key => pool.includes(key)) : pool.filter(key => !young.includes(key));
+    const style = family === 'gpt' && !small &&
+      (/-(sol|pro)(-|$)/.test(id) ? 'sol' : /codex|oss/.test(id) ? 'forge' : 'astra');
+    const match = style && preferred.find(key => key.startsWith('cast-' + style + '-'));
+    const key = match || preferred[0] || pool[0];
+    pool.splice(pool.indexOf(key), 1);
+    return key;
+  }
+
+  // Rebuilt per report, across positive rows only. The largest silhouette follows
+  // product position, while the one classic illustration still represents usage.
+  function lineup(models) {
+    const ordered = models.filter(m => typeof m?.name === 'string' && m.name.trim() && Number.isFinite(m.total) && m.total > 0)
+      .map(m => ({ ...identity(m.name), name: m.name, total: m.total, days: m.days ?? m.activeDays ?? 0 }))
+      .sort((a, b) => b.total - a.total || b.flagship - a.flagship || b.days - a.days ||
+        (a.name === b.name ? 0 : a.name < b.name ? -1 : 1));
+    const unique = new Map();
+    for (const row of ordered) if (!unique.has(row.name)) unique.set(row.name, row);
+    const groups = new Map();
+    for (const row of unique.values()) {
+      if (!row.developer) continue;
+      if (!groups.has(row.developer)) groups.set(row.developer, []);
+      groups.get(row.developer).push(row);
+    }
+    for (const [developer, group] of groups) {
+      const best = group.reduce((top, row) => row.rank > top.rank ? row : top);
+      best.strongest = true;
+      best.distinctTier = group.some(row => row.rank < best.rank);
+      const lead = group.find(row => row.flagship && row.total >= leadShare * group[0].total) || group[0];
+      if (classics[developer]) lead.classic = 'portrait-' + classics[developer];
+      for (const row of group) {
+        if (row.rank > 2) row.stature = row === best ? 'senior' : 'regular';
+      }
+    }
+    return unique;
+  }
+
+  function portraits(models, { available, variants = [] } = {}) {
+    const present = key => !available || available.has(key);
     const choices = new Map();
+    const unique = lineup(models);
+    for (const row of unique.values()) {
+      if (row.classic && present(row.classic)) choices.set(row.name, row.classic);
+    }
+    const unused = new Set(variants);
+    const pools = new Map();
     const overflow = [];
-    // A stable tie-break keeps the same characters in both documents even
-    // when prices or the report language change their display order.
-    const sorted = [...models].sort((a, b) => b.total - a.total ||
-      (a.name === b.name ? 0 : a.name < b.name ? -1 : 1));
-    for (const { name } of sorted) {
-      const { actor } = scene(name);
-      if (!parts.has(actor)) parts.set(actor, []);
-      parts.get(actor).push(name);
-    }
-    for (const [actor, names] of parts) {
-      if (actor === 'guide' && names.includes('unknown')) {
-        names.splice(names.indexOf('unknown'), 1);
-        names.unshift('unknown');
+    for (const row of unique.values()) {
+      const { name, id, family, stature } = row;
+      if (choices.has(name)) continue;
+      const exact = editions.get(id);
+      const tier = row.rank <= 2 ? 'small' : stature === 'senior' ? 'large' : 'mid';
+      // Artwork keys come from fixed family IDs, never raw user labels. Reserve
+      // model-specific illustrations for that model, even across snapshots.
+      const sizes = tier === 'large' ? ['large', 'mid'] : [tier];
+      const variantsForRow = [exact, ...sizes.map(size => family && family + '-' + size)];
+      const art = variantsForRow.find(key => key && unused.delete(key));
+      if (art) {
+        choices.set(name, art);
+        continue;
       }
-      choices.set(names[0], 'portrait-' + actor);
-      const variants = [...(costumes[actor] || [])];
-      for (const name of names.slice(1)) {
-        const preferred = actor === 'gpt' &&
-          (/sol|pro/i.test(name) ? 'sol' : /codex|oss/i.test(name) ? 'forge' : 'astra');
-        const index = preferred ? variants.findIndex(x => x.startsWith('cast-' + preferred + '-')) : 0;
-        if (variants.length) choices.set(name, variants.splice(Math.max(index, 0), 1)[0]);
-        else overflow.push(name);
+      if (!pools.has(family)) pools.set(family, (costumes[family] || []).filter(present));
+      const pool = pools.get(family);
+      if (!pool.length) {
+        overflow.push(name);
+        continue;
       }
+      choices.set(name, takeCostume(pool, row));
     }
-    // Aliases and routers do not imply a provider identity. Crew members
-    // intentionally carry no provider-specific icon.
-    // Only after exhausting the crew, use spare original artwork. Never
-    // substitute another provider's classic portrait or brand mark.
-    const assigned = new Set(choices.values());
-    const spare = [...crew, ...Object.values(costumes).flat().filter(key => !assigned.has(key))];
-    for (const [i, name] of overflow.entries()) choices.set(name, spare[i % spare.length]);
+    // Exhaustion is explicit: only unbranded crew may repeat, never another
+    // developer's unused costume. Reserve the narrator for unknown if present.
+    const neutral = ['portrait-guide', ...crew].filter(present);
+    const unknown = overflow.indexOf('unknown');
+    if (unknown > 0) overflow.unshift(...overflow.splice(unknown, 1));
+    for (const [i, name] of overflow.entries()) choices.set(name, neutral[i % neutral.length] || 'portrait-guide');
     return choices;
   }
 
@@ -163,7 +369,7 @@ export const ModelReel = (() => {
 
   // The wide shot shows every first use. The close-up follows the same order,
   // moving from left to right through a small window of neighbouring models.
-  function route(stage, entries, { select, date, amount }) {
+  function route(stage, entries, { select, date, amount, reelPortraits }) {
     const rail = document.createElement('div');
     rail.className = 'starRoute';
     rail.dir = 'ltr';
@@ -183,7 +389,7 @@ export const ModelReel = (() => {
       stats.textContent = amount(entry);
       info.append(day, name, stats);
       item.append(info);
-      item.style.setProperty('--star-color', scene(model.name).accent);
+      item.style.setProperty('--star-color', historyScene(model.name).accent);
       item.title = [text, model.first + ' — ' + model.last, stats.textContent].join('  ·  ');
       item.setAttribute('aria-label', item.title);
       item.onclick = () => select(i);
@@ -231,7 +437,10 @@ export const ModelReel = (() => {
         if (i === index) lamp = x;
       }
     }
-    return { layout, wave, portraits: portraits(entries.map(entry => entry.model)), lamps: () => anchors, target: () => overview ? 1.04 : lamp };
+    const used = entries.map(entry => entry.model);
+    const selected = reelPortraits ? new Map(reelPortraits) : portraits(used);
+    const roles = lineup(used);
+    return { layout, wave, roles, portraits: selected, lamps: () => anchors, target: () => overview ? 1.04 : lamp };
   }
 
   function create(stage, asset, reduced, route) {
@@ -248,12 +457,13 @@ export const ModelReel = (() => {
       image.alt = '';
       image.className = cls;
       image.draggable = false;
+      if (cls === 'reelActor') image.dataset.portrait = key;
       image.src = asset(key);
       return image;
     };
     const images = (s, name) => ({
       background: picture(s.backdrop, 'reelLand'),
-      portrait: picture(route.portraits.get(name) || 'portrait-' + s.actor, 'reelActor'),
+      portrait: picture(route.portraits.get(name) || 'portrait-guide', 'reelActor'),
     });
     function resize() {
       const scale = Math.min(1.5, window.devicePixelRatio || 1);
@@ -264,13 +474,14 @@ export const ModelReel = (() => {
       ctx.setTransform(scale, 0, 0, scale, 0, 0);
     }
     function switchScene(name, next) {
-      style = scene(name);
+      style = historyScene(name);
       const { actor, motif, seed, accent, shadow } = style;
       stage.style.setProperty('--reel-accent', accent);
       stage.style.setProperty('--reel-shadow', shadow);
       const frame = document.createElement('div');
       frame.className = 'reelFrame';
       frame.dataset.actor = actor;
+      frame.dataset.stature = route.roles.get(name)?.stature || 'regular';
       frame.dataset.motif = motif;
       frame.style.setProperty('--angle', (seed % 35 - 17) + 'deg');
       frame.style.setProperty('--focus', (40 + seed % 50) + '%');
@@ -293,7 +504,7 @@ export const ModelReel = (() => {
       }
       current = frame;
       sceneBox.insertBefore(frame, sky);
-      warm = next ? { name: next, ...images(scene(next), next) } : null;
+      warm = next ? { name: next, ...images(historyScene(next), next) } : null;
     }
     function star(x, y, r) {
       ctx.beginPath();
@@ -397,6 +608,7 @@ export const ModelReel = (() => {
     }
     return { resize, switchScene, draw };
   }
-  return { create, scene, portraits, route, mark, decorate, planFriend, friend, installFriends };
+  return { create, scene, portraits, identity, lineup, classicKeys, publishedVariants, siteAsset,
+    route, mark, decorate, planFriend, friend, installFriends };
 })();
 if (typeof window !== 'undefined') window.ModelReel = ModelReel;

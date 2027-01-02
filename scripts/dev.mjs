@@ -1,5 +1,6 @@
 // Local preview: public assets, the named album portraits and an ephemeral database.
 import { albums, portrait } from '../public/awards.js';
+import { ModelReel } from '../public/reel.js';
 import { createServer } from 'node:http';
 import { Readable } from 'node:stream';
 import { readFileSync, readdirSync } from 'node:fs';
@@ -41,6 +42,10 @@ const files = new Map();
 for (const model of albums) {
   files.set('/' + portrait(model), new URL(`../classic/portrait-${model.toLowerCase()}.webp`, publicURL));
 }
+const pack = new URL('../local-portraits/', publicURL);
+for (const key of ModelReel.publishedVariants) {
+  files.set('/' + ModelReel.siteAsset(key), new URL(key + '.webp', pack));
+}
 for (const sub of ['', 'art/', 'research/']) {
   for (const f of readdirSync(new URL(sub, publicURL), { withFileTypes: true })) {
     if (!f.isFile() || !Object.hasOwn(mime, f.name.split('.').pop())) continue;
@@ -66,6 +71,12 @@ const server = createServer(async (req, res) => {
       const reply = await worker.fetch(new Request(url, init), { DB });
       res.writeHead(reply.status, Object.fromEntries(reply.headers));
       res.end(Buffer.from(await reply.arrayBuffer()));
+      return;
+    }
+    if (url.pathname === '/portraits/credits.json' && ['GET', 'HEAD'].includes(req.method)) {
+      const credits = JSON.parse(readFileSync(new URL('credits.json', pack), 'utf8'));
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=UTF-8', 'Cache-Control': 'no-store' });
+      res.end(JSON.stringify(credits, ModelReel.publishedVariants, 2));
       return;
     }
     const target = files.get(url.pathname.endsWith('/') ? url.pathname + 'index.html' : url.pathname);

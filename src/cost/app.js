@@ -2,7 +2,8 @@
   'use strict';
   const $ = (selector) => document.querySelector(selector);
   const all = (selector) => [...document.querySelectorAll(selector)];
-  const { cost, strings, assets, attribution, boardOrigin, monitor: monitoring } = JSON.parse($('#cost-payload').textContent);
+  const { cost, strings, assets, reelPortraits, attribution, boardOrigin, sampleLabel, monitor: monitoring } =
+    JSON.parse($('#cost-payload').textContent);
   if (monitoring) cost.monitor = monitoring;
   const element = (tag, text, className) => {
     const node = document.createElement(tag);
@@ -64,10 +65,13 @@
     panel.hidden = false;
   }
   $('#historyLink').textContent = '▷ ' + history.title;
+  if (sampleLabel) $('header h1').prepend(sampleLabel + ' · ');
   $('#historyLink').hidden = !cost.models.length;
   const watchHistory = (startAtPlans = false) => history.watch(cost, {
     asset: (name) => name === 'dawn' ? $('.hero img').src : assets[name],
     currency: currency(),
+    reelPortraits,
+    sampleLabel,
     credits: attribution,
     startAtPlans,
   });
@@ -153,7 +157,7 @@
   let index, positions, ordered;
   const peak = highest(cost.days);
   const lead = highest(cost.models);
-  const book = createAlmanac({ cost, lang, assets, element, t, date, fmt, compact, percent, money, modelName, watchHistory });
+  const book = createAlmanac({ cost, lang, assets, reelPortraits, element, t, date, fmt, compact, percent, money, modelName, watchHistory });
 
   function overview() {
     const amount = $('#amount');

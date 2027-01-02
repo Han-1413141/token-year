@@ -71,7 +71,7 @@ function drawCompass({ root, axes, notes, labels, percent, focus, element, note 
   buttons[focus].click();
 }
 
-export function createAlmanac({ cost, lang, assets, element, t, date, fmt, compact, percent, money, modelName, watchHistory }) {
+export function createAlmanac({ cost, lang, assets, reelPortraits, element, t, date, fmt, compact, percent, money, modelName, watchHistory }) {
   const $ = s => document.querySelector(s);
   const sky = usageSky(cost);
   if (!sky) return () => {};
@@ -92,7 +92,7 @@ export function createAlmanac({ cost, lang, assets, element, t, date, fmt, compa
   drawCompass({ root, axes, notes, labels: copy.axes, percent, focus: [0,4,2,5,1,3,0][badge], element, note: $('#axisNote') });
 
   const reel = window.ModelReel;
-  const portraits = reel.portraits(cost.models);
+  const portraits = reelPortraits ? new Map(reelPortraits) : reel.portraits(cost.models);
   const members = known.slice(0, 3);
   const crew = $('#switchCrew');
   $('.partner').hidden = !members.length;
@@ -107,10 +107,10 @@ export function createAlmanac({ cost, lang, assets, element, t, date, fmt, compa
     if (!members.length) return;
     selected = index;
     const row = members[index];
-    const { actor, backdrop, accent } = reel.scene(row.name);
+    const { backdrop, accent } = reel.scene(row.name);
     $('.partner').style.setProperty('--glow', accent);
     $('.partnerArt img').src = backdrop === 'dawn' ? $('.hero img').src : assets[backdrop];
-    $('.partnerArt img + img').src = assets[portraits.get(row.name)] || assets['portrait-' + actor];
+    $('.partnerArt img + img').src = assets[portraits.get(row.name)] || assets['portrait-guide'];
     Array.from(crew.children).forEach((btn, i) => btn.setAttribute('aria-pressed', i === index));
     const body = $('#cardBody');
     const heading = element('h2');

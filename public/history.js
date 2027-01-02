@@ -876,7 +876,7 @@
     }
 
     // A report page, never a dialog. The ledger and the film are mutually exclusive views.
-    function watch(data, { asset, currency = 'CNY', paused = false, credits, onExit,
+    function watch(data, { asset, reelPortraits, currency = 'CNY', paused = false, credits, onExit,
       startAtPlans = false, sampleLabel = '' } = {}) {
       if (!data.models?.length || document.getElementById('modelRecap')) return;
       const [back, details, resume, skip, credit, recap, together, encounter] = captions[code] || captions.en;
@@ -918,6 +918,7 @@
         complete = false;
         seek(-1);
       });
+      if (sampleLabel) label.setAttribute('data-sample', sampleLabel);
       const prev = icon(previous, 'reelPrev', () => move(-1), 'M15 5l-7 7 7 7');
       const toggle = icon(play, 'reelToggle', togglePlayback, '');
       const forward = icon(next, 'reelNext', () => move(1), 'M9 5l7 7-7 7');
@@ -995,6 +996,7 @@
       const symbol = currency === 'USD' ? '$' : '¥';
       const moneyLabel = (entry) => (entry.percent ? '≈ ' : '') + symbol + entry.money.textContent;
       const route = window.ModelReel.route(track, entries, {
+        reelPortraits,
         select: (i) => {
           complete = false;
           seek(i);
@@ -1073,7 +1075,13 @@
         name.append(window.ModelReel.decorate(identifier, model.name));
         if (text.length > 16) name.classList.add('reelLong');
         if (text.length > 32) name.classList.add('reelVeryLong');
-        const intro = make('div', model.name === 'unknown' ? title : encounter, 'reelKicker');
+        const role = route.roles?.get(model.name);
+        const tierLabel = role?.distinctTier && role.stature === 'senior'
+          ? { 'zh-CN': '本年同厂最高档', 'zh-TW': '本年同廠最高階', en: 'Top tier this year', ja: '今年の最上位モデル' }
+          : role?.rank > 0 && role.rank <= 2
+            ? { 'zh-CN': '轻量型号', 'zh-TW': '輕量型號', en: 'Compact model', ja: '軽量モデル' }
+            : null;
+        const intro = make('div', tierLabel?.[code] || (model.name === 'unknown' ? title : encounter), 'reelKicker');
         hero.append(intro, name, date, stats);
         return hero;
       }

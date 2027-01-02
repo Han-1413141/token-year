@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#06172d">
+  <meta name="referrer" content="no-referrer">
+  <title>AI 伙伴立绘图鉴 · Token Year 2026</title>
+  <link rel="stylesheet" href="./portraits.css">
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <nav>
+        <a id="brand" href="/" dir="ltr">
+          <svg viewBox="0 0 42 42" width="34" height="34" fill="none" aria-hidden="true">
+            <circle cx="21" cy="21" r="16" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M5 19C13 24 24 19 35 10M7 29C15 30 28 24 37 17M13 35C18 35 31 31 35 25" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M11 1L13 8L20 10L13 12L11 19L9 12L2 10L9 8Z" fill="currentColor"/>
+          </svg>
+          <span>Model<b>Cost</b></span>
+        </a>
+        <select id="language" dir="auto" aria-label="语言"></select>
+      </nav>
+      <div class="intro">
+        <p class="eyebrow" dir="ltr">✦ &nbsp; TOKEN YEAR &nbsp; / &nbsp; 2026</p>
+        <h1>AI 伙伴立绘图鉴</h1>
+        <p id="hint"></p>
+        <a id="sample" href="/#sample-history">查看年报示例</a>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <aside>
+      <p><span id="artists"></span> <bdi>AI · ImageGen</bdi></p>
+      <div class="links">
+        <strong id="terms">仅限非商业分享</strong>
+        <a id="license" href="./portraits.LICENSE.txt">署名与许可</a>
+        <a id="credits" href="./portraits/credits.json">逐图来源</a>
+      </div>
+    </aside>
+    <noscript>请启用 JavaScript 查看图鉴。 Enable JavaScript to view the gallery.</noscript>
+    <nav class="stops">
+      <a href="#families" id="family-link"></a>
+      <a href="#editions" id="edition-link"></a>
+    </nav>
+    <section id="families" aria-labelledby="family-link"></section>
+    <h2 id="edition-heading"></h2>
+    <section id="editions" aria-labelledby="edition-heading"></section>
+    <footer>
+      <a id="home" href="/">返回年报</a>
+      <a id="top" href="#brand">返回顶部</a>
+    </footer>
+  </main>
+  <dialog id="viewer" aria-labelledby="caption">
+    <div class="controls">
+      <span id="counter" dir="ltr"></span>
+      <button id="close" type="button" autofocus>×</button>
+    </div>
+    <div id="preview"></div>
+    <div class="controls">
+      <button id="previous" type="button">←</button>
+      <div aria-live="polite" aria-atomic="true">
+        <h2 id="caption"></h2>
+        <p id="credit"></p>
+      </div>
+      <button id="next" type="button">→</button>
+    </div>
+  </dialog>
+  <script src="./translations.js"></script>
+  <script src="./locale.js"></script>
+  <script type="module" src="./portraits.js"></script>
+</body>
+</html>
