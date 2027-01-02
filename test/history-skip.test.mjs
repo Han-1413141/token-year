@@ -6,13 +6,16 @@ import { runInNewContext } from 'node:vm';
 const read = (path) => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 const source = read('public/history.js');
 
-test('The timeline has a short skip label for every report locale', () => {
+test('The timeline has short skip and continue labels for every report locale', () => {
   const context = { window: {} };
-  runInNewContext(source.replace('window.ModelHistory = { forLocale }', 'window.ModelHistory = { skipText }'), context);
-  const { skipText } = context.window.ModelHistory;
+  runInNewContext(source.replace('window.ModelHistory = { forLocale }', 'window.ModelHistory = { skipText, continueText }'), context);
+  const { skipText, continueText } = context.window.ModelHistory;
   const languages = Object.keys(JSON.parse(read('src/cost/strings.json')));
-  assert.deepEqual(Object.keys(skipText).sort(), languages.sort());
-  for (const lang of languages) assert.ok(skipText[lang].trim(), lang);
+  for (const labels of [skipText, continueText]) {
+    assert.deepEqual(Object.keys(labels).sort(), languages.sort());
+    for (const lang of languages) assert.ok(labels[lang].trim(), lang);
+  }
+  assert.equal(continueText['zh-CN'], '继续');
   assert.equal(skipText['zh-CN'], '跳过');
   assert.equal(skipText['zh-TW'], '跳過');
   assert.equal(skipText.en, 'Skip');
@@ -23,7 +26,8 @@ test('Both skip controls lead to the full, replayable timeline', () => {
   const noop = () => {};
   const element = (tag) => {
     const node = {
-      tag, value: '', clientWidth: 900, classList: { add: noop, toggle: noop }, style: { setProperty: noop },
+      tag, value: '', clientWidth: 900, classList: { add: noop, toggle: noop, remove: noop }, style: { setProperty: noop },
+      remove() { this.removed = true; },
       append(...children) { for (const child of children) child.parentElement = this; },
       prepend(text) { this.textContent = text; }, replaceWith: noop, replaceChildren: noop,
       setAttribute(name, value) { this[name] = value; },
@@ -43,12 +47,13 @@ test('Both skip controls lead to the full, replayable timeline', () => {
     route: () => ({ layout: noop, wave: () => .6 }),
     create: () => ({ resize: noop, draw: noop, switchScene: noop }),
   };
-  const window = { ModelReel, addEventListener: noop };
+  const window = { ModelReel, addEventListener: noop, scrollTo: noop };
   runInNewContext(source, { window, document, AbortController, requestAnimationFrame: noop, cancelAnimationFrame: noop });
   const models = ['a', 'b', 'c'].map((name) => ({
     name, first: '2026-01-01', last: '2026-01-02', days: 2, total: 100,
   }));
-  window.ModelHistory.forLocale('zh-CN').watch({ year: 2026, models }, { paused: true });
+  let exits = 0;
+  window.ModelHistory.forLocale('zh-CN').watch({ year: 2026, models }, { paused: true, onExit: () => exits++ });
   const get = (cls) => elements.find((node) => node.className === cls);
   const skip = get('reelRouteSkip');
   const top = get('reelSkip');
@@ -74,4 +79,12 @@ test('Both skip controls lead to the full, replayable timeline', () => {
     get('reelAgain').onclick();
     assert.equal(document.activeElement, get('reelToggle'));
   }
+  assert.equal(exits, 0);
+  top.onclick();
+  const proceed = get('reelContinue');
+  assert.equal(proceed.textContent, '继续');
+  assert.equal(proceed.parentElement, get('reelEnd'));
+  proceed.onclick();
+  assert.equal(exits, 1);
+  assert.ok(elements.find(node => node.id === 'modelRecap').removed);
 });

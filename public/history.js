@@ -716,6 +716,15 @@
     nl: 'Overslaan', he: 'דילוג', ha: 'Tsallaka', kn: 'ಬಿಟ್ಟುಬಿಡಿ', ml: 'ഒഴിവാക്കുക',
     am: 'ዝለል', ro: 'Sari', my: 'ကျော်ရန်', ne: 'छोड्नुहोस्',
   };
+  const continueText = {
+    'zh-CN': '继续', 'zh-TW': '繼續', en: 'Continue', es: 'Continuar', hi: 'जारी रखें', ar: 'متابعة',
+    fr: 'Continuer', bn: 'চালিয়ে যান', pt: 'Continuar', ru: 'Продолжить', id: 'Lanjutkan', ur: 'جاری رکھیں',
+    de: 'Weiter', ja: '続ける', pa: 'ਜਾਰੀ ਰੱਖੋ', mr: 'पुढे जा', te: 'కొనసాగించండి', tr: 'Devam et',
+    ta: 'தொடரவும்', vi: 'Tiếp tục', ko: '계속', it: 'Continua', fa: 'ادامه', sw: 'Endelea',
+    gu: 'ચાલુ રાખો', th: 'ดำเนินการต่อ', pl: 'Kontynuuj', uk: 'Продовжити', ms: 'Teruskan', fil: 'Ituloy',
+    nl: 'Verder', he: 'המשך', ha: 'Ci gaba', kn: 'ಮುಂದುವರಿಸಿ', ml: 'തുടരുക',
+    am: 'ቀጥል', ro: 'Continuă', my: 'ဆက်ရန်', ne: 'जारी राख्नुहोस्',
+  };
   const planText = {
     "zh-CN": ["订阅套餐", "按实际使用天数统计。一天用过两种套餐，两边各记一天。"],
     "zh-TW": ["訂閱方案", "按實際使用天數統計。一天用過兩種方案，兩邊各計一天。"],
@@ -953,7 +962,8 @@
       slider.oninput = () => seek(Number(slider.value));
       const known = entries.filter(({ model }) => model.name !== 'unknown').length;
       const totalModels = known > 1 ? recap.replace('{n}', known.toLocaleString(code)) : '';
-      epilogue.append(again, slider, number);
+      const proceed = button(continueText[code] || continueText.en, 'reelContinue', leave);
+      epilogue.append(again, slider, number, proceed);
       stage.append(chapter, epilogue, band);
       page.append(bar, stage, root);
       if (plans) {

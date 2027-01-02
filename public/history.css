@@ -168,10 +168,22 @@ body.watchingHistory > :is(#journey, header, main.wrap, footer, #tripTrain, #toa
   position: absolute; inset: auto var(--gutter) 4vh; display: flex; align-items: center; gap: 1.6vw;
   text-shadow: 0 2px 7px #030918; font-size: clamp(14px, 1.16vw, 24px);
 }
-#modelRecap .reelAgain { color: #052135; background: #ffda96; border-radius: 6em; padding: .66em 1.5em; }
-#modelRecap .reelAgain:hover { color: #052135; background: #ffedc7; }
-#modelRecap .reelEnd input { margin: 0; flex: 1; height: 20px; accent-color: #ffda96; cursor: pointer; }
+#modelRecap .reelEnd button {
+  color: #052135; background: #ffda96; border-radius: 6em; padding: .66em 1.5em; min-height: 42px;
+}
+#modelRecap .reelEnd button:not(:disabled):hover { color: #052135; background: #ffedc7; }
+.reelContinue::after { content: "→"; margin-inline-start: .55em; }
+[dir=rtl] .reelContinue::after { content: "←"; }
+#modelRecap .reelEnd input { margin: 0; flex: 1; min-width: 0; height: 20px; accent-color: #ffda96; cursor: pointer; }
 #modelRecap .reelEnd output { font: inherit; color: #fff; position: static; transform: none; opacity: 1; background: none; }
+@media (max-width: 600px) {
+  #modelRecap .reelEnd { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 8px 12px; }
+  #modelRecap .reelEnd input { grid-area: 1 / 1; width: 100%; }
+  #modelRecap .reelEnd output { grid-area: 1 / 2; justify-self: end; }
+  #modelRecap .reelEnd button { grid-area: 2 / 1 / 3 / 3; max-width: 48%; padding-inline: 1.1em; overflow-wrap: anywhere; }
+  #modelRecap .reelAgain { justify-self: start; }
+  #modelRecap .reelContinue { justify-self: end; }
+}
 
 #modelLog {
   overflow: auto; height: 100%; padding: var(--reel-nav) var(--gutter) 3vh;
